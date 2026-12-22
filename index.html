@@ -77,4 +77,62 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section><div class="wrap"><div class="community"><div><div class="kicker">Join the community</div><h2>Follow SUPER BETS on Telegram</h2><p class="sub">Get updates and join the conversation for free.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Join Telegram ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Football analysis · Community</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">18+ only. Betting involves risk and you can lose money. Nothing on this website is a guarantee of winnings or financial advice. Please gamble responsibly and only where legal. If gambling stops being fun, seek support.</p></div></footer>
-</body></html>
+
+<script src="supabase-config.js"></script>
+<script>
+async function loadPredictions() {
+  const container = document.querySelector('#predictions .grid');
+  if (!container) return;
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,
+      {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) throw new Error('Could not load predictions');
+
+    const predictions = await response.json();
+    container.replaceChildren();
+
+    if (!predictions.length) {
+      container.textContent = 'No predictions published yet.';
+      return;
+    }
+
+    predictions.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const title = document.createElement('h3');
+      title.textContent = p.match || 'Match';
+
+      const details = document.createElement('p');
+      details.textContent =
+        `${p.league || ''} · ${p.market || ''}`;
+
+      const selection = document.createElement('p');
+      selection.textContent = `Prediction: ${p.selection || '—'}`;
+
+      const odds = document.createElement('p');
+      odds.textContent = `Odds: ${p.odds ?? '—'}`;
+
+      const status = document.createElement('p');
+      status.textContent = `Status: ${p.status || 'PENDING'}`;
+
+      card.append(title, details, selection, odds, status);
+      container.appendChild(card);
+    });
+  } catch (error) {
+    container.textContent = 'Unable to load predictions.';
+    console.error(error);
+  }
+}
+
+loadPredictions();
+</script></body></html>
