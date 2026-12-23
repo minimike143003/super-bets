@@ -16,6 +16,16 @@
 </section>
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
+<div class="card"><div class="topline"><div><h2>Painel de desempenho</h2><p class="hint">Indicadores calculados a partir das previsões registadas. Grátis e VIP separados.</p></div><button class="secondary" onclick="loadPerformanceDashboard()">ATUALIZAR DESEMPENHO</button></div><div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
+<div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Total</div><h1 id="perfFreeTotal">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Taxa de acerto</div><h1 id="perfFreeRate">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Odd média</div><h1 id="perfFreeOdds">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Lucro simulado</div><h1 id="perfFreeProfit">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">VIP · Total</div><h1 id="perfVipTotal">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">VIP · Taxa de acerto</div><h1 id="perfVipRate">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">VIP · Odd média</div><h1 id="perfVipOdds">—</h1></div>
+<div class="card" style="margin:0;padding:16px"><div class="hint">VIP · Pendentes</div><h1 id="perfVipPending">—</h1></div>
+</div><p class="hint" style="margin-top:14px">Taxa de acerto = ganhas ÷ (ganhas + perdidas). Lucro grátis estimado com a aposta definida em cada previsão; não representa ganhos reais nem inclui comissões.</p><p id="performanceMessage" role="status" class="hint"></p></div>
 <div class="card"><h2>Publicar prognóstico</h2><div class="formgrid">
 <div class="wide"><label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto"></div>
 <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga"></div>
@@ -76,7 +86,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -329,6 +339,27 @@ tr.append(type,action,match,change,actor,date);body.append(tr);
 });
 say('predictionAuditMessage',(data||[]).length+' registo(s) carregado(s) — são apresentados os 50 mais recentes.');
 }catch(error){say('predictionAuditMessage','Não foi possível carregar a auditoria: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Verifica se a migração de auditoria foi executada corretamente.';tr.append(td);body.append(tr);}
+}
+
+function performanceSummary(rows,includeStake){
+const list=rows||[],won=list.filter(x=>String(x.status).toUpperCase()==='WON'),lost=list.filter(x=>String(x.status).toUpperCase()==='LOST'),pending=list.filter(x=>String(x.status).toUpperCase()==='PENDING');
+const resolved=won.length+lost.length,odds=list.map(x=>Number(x.odds)).filter(x=>Number.isFinite(x)&&x>0),average=odds.length?odds.reduce((a,b)=>a+b,0)/odds.length:null;
+let profit=0,settledStake=0;
+if(includeStake){[...won,...lost].forEach(x=>{const stake=Number(x.stake_eur),odd=Number(x.odds);if(Number.isFinite(stake)&&stake>0&&Number.isFinite(odd)&&odd>0){settledStake+=stake;profit+=String(x.status).toUpperCase()==='WON'?stake*(odd-1):-stake;}});}
+return {total:list.length,won:won.length,lost:lost.length,pending:pending.length,rate:resolved?won.length/resolved*100:null,average,profit:includeStake?profit:null,settledStake};
+}
+function setPerf(id,value){document.getElementById(id).textContent=value}
+async function loadPerformanceDashboard(){
+say('performanceMessage','A calcular indicadores...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const [freeResult,vipResult]=await Promise.all([db.from('predictions').select('status,odds,stake_eur'),db.from('vip_predictions').select('status,odds')]);
+if(freeResult.error)throw freeResult.error;if(vipResult.error)throw vipResult.error;
+const free=performanceSummary(freeResult.data,true),vip=performanceSummary(vipResult.data,false);
+setPerf('perfFreeTotal',String(free.total));setPerf('perfFreeRate',free.rate===null?'—':free.rate.toFixed(1)+'%');setPerf('perfFreeOdds',free.average===null?'—':free.average.toFixed(2));setPerf('perfFreeProfit',free.profit===null?'—':(free.profit>=0?'+':'')+free.profit.toFixed(2)+' €');
+setPerf('perfVipTotal',String(vip.total));setPerf('perfVipRate',vip.rate===null?'—':vip.rate.toFixed(1)+'%');setPerf('perfVipOdds',vip.average===null?'—':vip.average.toFixed(2));setPerf('perfVipPending',String(vip.pending));
+say('performanceMessage','Grátis: '+free.won+' ganhas, '+free.lost+' perdidas, '+free.pending+' pendentes. VIP: '+vip.won+' ganhas, '+vip.lost+' perdidas, '+vip.pending+' pendentes.');
+}catch(error){say('performanceMessage','Não foi possível calcular o desempenho: '+error.message);}
 }
 
 function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
