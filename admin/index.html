@@ -4,34 +4,99 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b16">
 <title>SUPER BETS | Administração</title>
 <style>
-:root{--bg:#070b16;--blue:#36a5ff;--cyan:#78d5ff;--muted:#91a2bc;--line:#263c5c;--white:#f4f8ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0,#17345d 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}.container{max-width:650px;margin:45px auto}.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:950;letter-spacing:1.5px;font-size:24px}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#58c5ff,#1766dc);color:#061326;font-size:24px;font-style:italic}.brand span:last-child{color:var(--cyan)}.eyebrow{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin:13px 0 28px}.card{background:linear-gradient(145deg,#14223b,#0d1628);border:1px solid var(--line);padding:25px;border-radius:18px;margin-top:17px;box-shadow:0 15px 40px #0003}h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:0 0 16px}.hint{font-size:13px;color:var(--muted);margin:0 0 17px}label{display:block;font-size:12px;color:#c3d4eb;font-weight:700;margin:13px 0 6px}input{width:100%;padding:14px;border:1px solid #2b4264;border-radius:9px;background:#091426;color:white;font:inherit;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #36a5ff20}button{width:100%;margin-top:19px;background:linear-gradient(110deg,#56c7ff,#2878f2);color:#061326;padding:14px 20px;border:0;border-radius:9px;font-weight:950;letter-spacing:.5px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:var(--cyan)}#status{white-space:pre-wrap;font-size:13px;color:var(--cyan);line-height:1.5}.back{display:inline-block;margin-top:5px;font-size:13px}
+:root{--bg:#070b16;--blue:#36a5ff;--cyan:#78d5ff;--muted:#91a2bc;--line:#263c5c;--white:#f4f8ff;--green:#49dfa0;--red:#ff8585;--gold:#e7c56d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0,#17345d 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}.container{max-width:980px;margin:35px auto}.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:950;letter-spacing:1.5px;font-size:24px}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#58c5ff,#1766dc);color:#061326;font-size:24px;font-style:italic}.brand span:last-child{color:var(--cyan)}.eyebrow{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin:13px 0 28px}.card{background:linear-gradient(145deg,#14223b,#0d1628);border:1px solid var(--line);padding:24px;border-radius:18px;margin-top:17px;box-shadow:0 15px 40px #0003}h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 16px}.hint{font-size:13px;color:var(--muted);margin:0 0 17px}label{display:block;font-size:12px;color:#c3d4eb;font-weight:700;margin:13px 0 6px}input,select{width:100%;padding:13px;border:1px solid #2b4264;border-radius:9px;background:#091426;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #36a5ff20}button{background:linear-gradient(110deg,#56c7ff,#2878f2);color:#061326;padding:12px 16px;border:0;border-radius:9px;font-weight:950;letter-spacing:.4px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:19px}.secondary{background:#152943;color:var(--white);border:1px solid #345174}.danger{background:#48212c;color:#ffdce1;border:1px solid #83404e}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.wide{grid-column:1/-1}#message,#loginMessage{white-space:pre-wrap;font-size:13px;color:var(--cyan);line-height:1.5;min-height:18px}.hidden{display:none!important}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:760px;background:#0d1628}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}td select{min-width:130px;padding:9px}.status{font-weight:900}.won{color:var(--green)}.lost{color:var(--red)}.pending{color:var(--gold)}.rowactions{display:flex;gap:7px;align-items:center}.rowactions button{padding:9px 11px}.back{display:inline-block;margin-top:18px;color:var(--cyan)}@media(max-width:620px){body{padding:14px}.container{margin:20px auto}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:18px}.topline{align-items:flex-start}}
 </style></head>
 <body><main class="container">
-<div class="brand"><span class="mark">S</span><span>SUPER BETS</span></div><div class="eyebrow">PAINEL DE ADMINISTRAÇÃO</div>
-<div class="card"><h1>Publicar prognóstico</h1><p class="hint">Preenche os dados do jogo. A publicação fica disponível na página principal.</p>
-<label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto">
-<label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga">
-<label for="market">Mercado</label><input id="market" placeholder="Ex.: Resultado final">
-<label for="selection">Seleção</label><input id="selection" placeholder="Ex.: Vitória do Benfica">
-<label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal">
-<button id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="status" role="status"></p>
-</div><div class="card"><h2>Site público</h2><a class="back" href="/">← Voltar à página principal</a></div>
+<div class="brand"><span class="mark">S</span><span>SUPER BETS</span></div><div class="eyebrow">PAINEL PRIVADO DE ADMINISTRAÇÃO</div>
+<section class="card" id="loginCard"><h1>Entrar na administração</h1><p class="hint">Acesso reservado à conta de administrador autorizada.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="O teu email de administrador">
+<label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" placeholder="A tua palavra-passe">
+<button class="primary" id="loginButton" onclick="login()">ENTRAR</button><p id="loginMessage" role="status"></p>
+</section>
+<section id="adminPanel" class="hidden">
+<div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
+<div class="card"><h2>Publicar prognóstico</h2><div class="formgrid">
+<div class="wide"><label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto"></div>
+<div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga"></div>
+<div><label for="market">Mercado</label><input id="market" placeholder="Ex.: Resultado final"></div>
+<div><label for="selection">Seleção</label><input id="selection" placeholder="Ex.: Vitória do Benfica"></div>
+<div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
+</div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
+<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
+</section>
+<a class="back" href="/">← Voltar ao site público</a>
 </main>
-<script src="/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
 <script>
-async function publish(){
-const status=document.getElementById('status'),button=document.getElementById('publishButton');
-const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.');
-if(!match||!market||!selection||!odds){status.textContent='Preenche jogo, mercado, seleção e odd.';return;}
-if(!Number.isFinite(Number(odds))||Number(odds)<=1){status.textContent='Introduz uma odd válida superior a 1.00.';return;}
-button.disabled=true;status.textContent='A publicar...';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const loginCard=document.getElementById('loginCard'),adminPanel=document.getElementById('adminPanel');
+function say(id,message){document.getElementById(id).textContent=message}
+function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden')}
+function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden')}
+async function verifyAdmin(user){
+const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
+if(error)throw error;if(!data)throw new Error('Esta conta não tem permissões de administrador.');
+return true;
+}
+async function login(){
+const button=document.getElementById('loginButton');button.disabled=true;say('loginMessage','A verificar acesso...');
 try{
-const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions`,{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({match,league,market,selection,odds:Number(odds),status:'PENDING'})});
-if(!response.ok)throw new Error(await response.text()||('Erro HTTP '+response.status));
-status.textContent='✓ Prognóstico publicado com sucesso! Já podes vê-lo na página principal.';
-['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');
-}catch(error){console.error(error);status.textContent='Não foi possível publicar.\n'+error.message;}
+const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
+if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
+const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();
+}catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
+async function logout(){await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
+async function publish(){
+const button=document.getElementById('publishButton');
+const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.');
+say('message','');
+if(!match||!market||!selection||!odds){say('message','Preenche jogo, mercado, seleção e odd.');return;}
+if(!Number.isFinite(Number(odds))||Number(odds)<=1){say('message','Introduz uma odd válida superior a 1.00.');return;}
+button.disabled=true;say('message','A publicar...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('A sessão expirou. Entra novamente.');
+await verifyAdmin(user);
+const {error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),status:'PENDING'});if(error)throw error;
+say('message','✓ Prognóstico publicado com sucesso.');['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');await loadPredictions();
+}catch(error){say('message','Não foi possível publicar. '+error.message);}
+finally{button.disabled=false;}
+}
+function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
+async function loadPredictions(){
+const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
+data.forEach(p=>{
+const tr=document.createElement('tr');
+const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
+const market=document.createElement('td');market.textContent=p.market||'—';
+const selection=document.createElement('td');selection.textContent=p.selection||'—';
+const odds=document.createElement('td');odds.textContent=p.odds??'—';
+const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
+[['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
+const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
+tr.append(info,market,selection,odds,state,action);body.append(tr);
+});
+say('listMessage',data.length+' prognóstico(s) carregado(s).');
+}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+}
+async function updateStatus(id,status,button){
+button.disabled=true;
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('predictions').update({status}).eq('id',id);if(error)throw error;
+say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await loadPredictions();
+}catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
+}
+(async()=>{
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();}}
+catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
+})();
 </script></body></html>
