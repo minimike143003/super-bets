@@ -24,6 +24,8 @@
 <div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
 <div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
+<div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
 <div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
@@ -47,7 +49,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();
+await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipRequests();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -67,6 +69,43 @@ say('message','✓ Prognóstico publicado com sucesso.');['team','league','marke
 }catch(error){say('message','Não foi possível publicar. '+error.message);}
 finally{button.disabled=false;}
 }
+
+async function loadVipRequests(){
+const body=document.getElementById('vipRequestsBody');if(!body)return;body.replaceChildren();say('vipMessage','A carregar pedidos VIP...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('vip_requests').select('id,user_id,status,created_at').order('created_at',{ascending:false});if(error)throw error;
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Ainda não existem pedidos VIP.';tr.append(td);body.append(tr);}
+data.forEach(request=>{
+const tr=document.createElement('tr');
+const who=document.createElement('td');who.textContent=request.user_id;
+const date=document.createElement('td');date.textContent=request.created_at?new Date(request.created_at).toLocaleString('pt-PT'):'—';
+const state=document.createElement('td');state.textContent=request.status==='PENDING'?'PENDENTE':request.status==='APPROVED'?'APROVADO':'RECUSADO';state.className='status '+(request.status==='APPROVED'?'won':request.status==='REJECTED'?'lost':'pending');
+const actions=document.createElement('td');actions.className='rowactions';
+if(request.status==='PENDING'){
+const accept=document.createElement('button');accept.textContent='ACEITAR';accept.onclick=()=>decideVipRequest(request,'APPROVED',accept);
+const reject=document.createElement('button');reject.textContent='RECUSAR';reject.className='danger';reject.onclick=()=>decideVipRequest(request,'REJECTED',reject);actions.append(accept,reject);
+}else{actions.textContent='—';}
+tr.append(who,date,state,actions);body.append(tr);
+});
+say('vipMessage',data.length+' pedido(s) carregado(s).');
+}catch(error){say('vipMessage','Erro ao carregar pedidos VIP: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Não foi possível carregar os pedidos.';tr.append(td);body.append(tr);}
+}
+async function decideVipRequest(request,status,button){
+button.disabled=true;say('vipMessage','A guardar decisão...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+if(status==='APPROVED'){
+const {error:memberError}=await db.from('vip_members').upsert({user_id:request.user_id,approved_by:user.id},{onConflict:'user_id'});if(memberError)throw memberError;
+}
+const {error}=await db.from('vip_requests').update({status}).eq('id',request.id);if(error)throw error;
+if(status==='REJECTED'){
+await db.from('vip_members').delete().eq('user_id',request.user_id);
+}
+say('vipMessage',status==='APPROVED'?'✓ Utilizador aprovado e acesso VIP concedido.':'Pedido recusado.');await loadVipRequests();
+}catch(error){say('vipMessage','Não foi possível guardar a decisão: '+error.message);button.disabled=false;}
+}
+
 function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
 async function loadPredictions(){
 const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
