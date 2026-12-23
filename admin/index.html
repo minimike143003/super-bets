@@ -32,6 +32,7 @@
 </div><p id="vipOverviewMessage" role="status" class="hint" style="margin-top:14px"></p></div>
 <div class="card"><div class="topline"><div><h2>Gerir membros VIP</h2><p class="hint">Consulta quem tem acesso aprovado e revoga o acesso quando necessário.</p></div><button class="secondary" onclick="loadVipMembersAdmin()">ATUALIZAR MEMBROS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Aprovado em</th><th>Acesso</th><th>Ação</th></tr></thead><tbody id="vipMembersBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMembersMessage" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Utilizadores banidos</h2><p class="hint">Consulta os banimentos e retira-os quando necessário.</p></div><button class="secondary" onclick="loadVipBans()">ATUALIZAR BANIMENTOS</button></div><div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Motivo</th><th>Banido em</th><th>Ação</th></tr></thead><tbody id="vipBansBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipBansMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
 <div class="card"><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p>
@@ -74,7 +75,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipRequests();await loadVipPredictionsAdmin();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -137,7 +138,7 @@ else{const fallback=document.createElement('div');fallback.style.opacity='.65';f
 person.append(identity);who.append(person);
 const date=document.createElement('td');date.textContent=member.approved_at?new Date(member.approved_at).toLocaleString('pt-PT'):'—';
 const state=document.createElement('td');state.textContent='APROVADO';state.className='status won';
-const action=document.createElement('td'),view=document.createElement('button'),revoke=document.createElement('button');view.textContent='VER FICHA';view.className='secondary';view.onclick=()=>showVipMemberDetails(member,profile);revoke.textContent='REVOGAR';revoke.className='danger';revoke.onclick=()=>revokeVipAccess(member.user_id,revoke);action.className='rowactions';action.append(view,revoke);
+const action=document.createElement('td'),view=document.createElement('button'),revoke=document.createElement('button');view.textContent='VER FICHA';view.className='secondary';view.onclick=()=>showVipMemberDetails(member,profile);revoke.textContent='REVOGAR';revoke.className='danger';revoke.onclick=()=>revokeVipAccess(member.user_id,revoke);const ban=document.createElement('button');ban.textContent='BANIR';ban.className='danger';ban.onclick=()=>banVipMember(member.user_id,ban);action.className='rowactions';action.append(view,revoke,ban);
 tr.append(who,date,state,action);body.append(tr);
 });
 say('vipMembersMessage',data.length+' membro(s) VIP carregado(s).');
@@ -173,6 +174,48 @@ const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão ex
 const {error}=await db.from('vip_members').delete().eq('user_id',userId);if(error)throw error;
 say('vipMembersMessage','✓ Acesso VIP revogado com sucesso.');await loadVipMembersAdmin();await loadVipOverview();
 }catch(error){say('vipMembersMessage','Não foi possível revogar o acesso: '+error.message);button.disabled=false;}
+}
+async function loadVipBans(){
+const body=document.getElementById('vipBansBody');if(!body)return;body.replaceChildren();say('vipBansMessage','A carregar banimentos...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('vip_bans').select('user_id,reason,banned_at').order('banned_at',{ascending:false});if(error)throw error;
+const ids=(data||[]).map(x=>x.user_id).filter(Boolean);let profiles={};
+if(ids.length){const {data:p}=await db.from('profiles').select('user_id,username,display_name,avatar_url').in('user_id',ids);(p||[]).forEach(x=>profiles[x.user_id]=x);}
+if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Não existem utilizadores banidos.';tr.append(td);body.append(tr);}
+(data||[]).forEach(item=>{
+const tr=document.createElement('tr'),who=document.createElement('td'),profile=profiles[item.user_id],person=document.createElement('div');person.style.display='flex';person.style.alignItems='center';person.style.gap='9px';
+if(profile&&profile.avatar_url){const img=document.createElement('img');img.src=profile.avatar_url;img.alt='';img.style.cssText='width:36px;height:36px;border-radius:50%;object-fit:cover';person.append(img);}
+const name=document.createElement('strong');name.textContent=(profile&&(profile.display_name||profile.username))||item.user_id;person.append(name);
+if(profile&&profile.username){const handle=document.createElement('small');handle.textContent=' @'+profile.username;person.append(handle);}
+who.append(person);
+const reason=document.createElement('td');reason.textContent=item.reason||'Sem motivo indicado';
+const date=document.createElement('td');date.textContent=item.banned_at?new Date(item.banned_at).toLocaleString('pt-PT'):'—';
+const action=document.createElement('td'),unban=document.createElement('button');unban.textContent='RETIRAR BAN';unban.className='secondary';unban.onclick=()=>unbanVipMember(item.user_id,unban);action.append(unban);tr.append(who,reason,date,action);body.append(tr);
+});
+say('vipBansMessage',(data||[]).length+' utilizador(es) banido(s).');
+}catch(error){say('vipBansMessage','Erro ao carregar banimentos: '+error.message);}
+}
+async function banVipMember(userId,button){
+const reason=prompt('Indica o motivo do banimento:','Violação das regras da comunidade');
+if(reason===null)return;
+button.disabled=true;say('vipMembersMessage','A aplicar banimento...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('vip_bans').insert({user_id:userId,reason:reason.trim()||'Sem motivo indicado',banned_by:user.id});if(error)throw error;
+say('vipMembersMessage','✓ Utilizador banido. O acesso VIP foi retirado e os pedidos pendentes foram recusados.');
+await loadVipMembersAdmin();await loadVipBans();await loadVipOverview();
+}catch(error){say('vipMembersMessage','Não foi possível banir: '+error.message);button.disabled=false;}
+}
+async function unbanVipMember(userId,button){
+if(!confirm('Queres retirar o banimento deste utilizador?'))return;
+button.disabled=true;say('vipBansMessage','A retirar banimento...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('vip_bans').delete().eq('user_id',userId);if(error)throw error;
+say('vipBansMessage','✓ Banimento retirado. O utilizador poderá voltar a pedir acesso VIP.');
+await loadVipBans();await loadVipOverview();
+}catch(error){say('vipBansMessage','Não foi possível retirar banimento: '+error.message);button.disabled=false;}
 }
 async function loadVipRequests(){
 const body=document.getElementById('vipRequestsBody');if(!body)return;body.replaceChildren();say('vipMessage','A carregar pedidos VIP...');
@@ -296,7 +339,7 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipRequests();await loadVipPredictionsAdmin();}}
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
 </script></body></html>
