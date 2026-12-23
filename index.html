@@ -52,6 +52,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
 <section id="vip-content" style="display:none"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Conteúdo reservado a membros aprovados</div><h2>PREVISÕES VIP</h2><p class="sub">Análises exclusivas da comunidade SUPER BETS VIP.</p></div></div>
+<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 22px">
+<div class="stat"><strong id="vipTotalStat">—</strong><span>Total de previsões</span></div>
+<div class="stat"><strong id="vipWonStat">—</strong><span>Ganhos</span></div>
+<div class="stat"><strong id="vipLostStat">—</strong><span>Perdidos</span></div>
+<div class="stat"><strong id="vipPendingStat">—</strong><span>Pendentes</span></div>
+<div class="stat"><strong id="vipRateStat">—</strong><span>Taxa de acerto</span></div>
+</div>
+<div class="section-head" style="margin-top:24px"><div><div class="kicker">Desempenho</div><h2>Histórico VIP</h2><p class="sub">Todas as previsões, das mais recentes às mais antigas.</p></div></div>
 <div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
 </div></section>
 <section id="results"><div class="wrap">
@@ -109,6 +117,16 @@ button.style.display='inline-flex';button.disabled=false;
 function renderVipPredictions(rows){
 const section=document.getElementById('vip-content'),grid=document.getElementById('vipPredictionGrid');
 section.style.display='block';grid.replaceChildren();
+const total=rows.length;
+const won=rows.filter(p=>p.status==='WON').length;
+const lost=rows.filter(p=>p.status==='LOST').length;
+const pending=rows.filter(p=>p.status==='PENDING').length;
+const settled=won+lost;
+document.getElementById('vipTotalStat').textContent=String(total);
+document.getElementById('vipWonStat').textContent=String(won);
+document.getElementById('vipLostStat').textContent=String(lost);
+document.getElementById('vipPendingStat').textContent=String(pending);
+document.getElementById('vipRateStat').textContent=settled?Math.round(won/settled*100)+'%':'—';
 if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não existem previsões VIP publicadas.';grid.append(empty);return;}
 rows.forEach(p=>{
 const card=document.createElement('article');card.className='card vip';
