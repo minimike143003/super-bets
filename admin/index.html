@@ -24,6 +24,12 @@
 <div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
 <div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Resumo da comunidade VIP</h2><p class="hint">Acompanha os membros e os pedidos de acesso num só lugar.</p></div><button class="secondary" onclick="loadVipOverview()">ATUALIZAR RESUMO</button></div>
+<div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
+<div class="card" style="margin:0;padding:17px"><div class="hint">Membros aprovados</div><h1 id="vipApprovedCount">—</h1></div>
+<div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos pendentes</div><h1 id="vipPendingCount">—</h1></div>
+<div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos recusados</div><h1 id="vipRejectedCount">—</h1></div>
+</div><p id="vipOverviewMessage" role="status" class="hint" style="margin-top:14px"></p></div>
 <div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
 <div class="card"><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p>
@@ -60,7 +66,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipRequests();await loadVipPredictionsAdmin();
+await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipRequests();await loadVipPredictionsAdmin();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -81,6 +87,22 @@ say('message','✓ Prognóstico publicado com sucesso.');['team','league','marke
 finally{button.disabled=false;}
 }
 
+async function loadVipOverview(){
+say('vipOverviewMessage','A atualizar resumo...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const [members,pending,rejected]=await Promise.all([
+db.from('vip_members').select('user_id',{count:'exact',head:true}),
+db.from('vip_requests').select('id',{count:'exact',head:true}).eq('status','PENDING'),
+db.from('vip_requests').select('id',{count:'exact',head:true}).eq('status','REJECTED')
+]);
+if(members.error)throw members.error;if(pending.error)throw pending.error;if(rejected.error)throw rejected.error;
+document.getElementById('vipApprovedCount').textContent=String(members.count??0);
+document.getElementById('vipPendingCount').textContent=String(pending.count??0);
+document.getElementById('vipRejectedCount').textContent=String(rejected.count??0);
+say('vipOverviewMessage','Resumo atualizado com sucesso.');
+}catch(error){say('vipOverviewMessage','Não foi possível carregar o resumo: '+error.message);}
+}
 async function loadVipRequests(){
 const body=document.getElementById('vipRequestsBody');if(!body)return;body.replaceChildren();say('vipMessage','A carregar pedidos VIP...');
 try{
@@ -188,7 +210,7 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();await loadVipRequests();await loadVipPredictionsAdmin();}}
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();await loadVipOverview();await loadVipRequests();await loadVipPredictionsAdmin();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
 </script></body></html>
