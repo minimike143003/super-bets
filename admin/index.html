@@ -69,12 +69,12 @@
 </div><button class="primary" id="vipPublishButton" onclick="publishVipPrediction()">PUBLICAR PREVISÃO VIP</button><p id="vipPublishMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Consulta e atualiza o estado das previsões exclusivas.</p></div><button class="secondary" onclick="loadVipPredictionsAdmin()">ATUALIZAR</button></div>
 <div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div>
-<div class="card"><div class="topline"><div><h2>Auditoria de previsões</h2><p class="hint">Histórico de publicações e alterações, com estado anterior e novo.</p></div><button class="secondary" onclick="loadPredictionAudit()">ATUALIZAR HISTÓRICO</button></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Tipo</th><th>Ação</th><th>Jogo</th><th>Alteração de estado</th><th>Responsável</th><th>Data e hora</th></tr></thead><tbody id="predictionAuditBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="predictionAuditMessage" role="status" class="hint"></p></div>
+<div class="card"><div class="topline"><div><h2>Auditoria de previsões</h2><p class="hint">Histórico de publicações e alterações, com estado anterior e novo.</p></div><button class="secondary" onclick="loadPredictionAudit()">ATUALIZAR HISTÓRICO</button></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Tipo</th><th>Ação</th><th>Jogo</th><th>Alteração de estado</th><th>Responsável</th><th>Data e hora</th><th>Detalhes da alteração</th></tr></thead><tbody id="predictionAuditBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="predictionAuditMessage" role="status" class="hint"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
 <div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
 <div id="vipMemberModal" role="dialog" aria-modal="true" aria-labelledby="vipMemberModalTitle"><div class="modalcard"><div class="topline"><h2 id="vipMemberModalTitle">Ficha do membro VIP</h2><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR</button></div><div id="vipMemberDetailsContent"><p class="hint">A carregar ficha...</p></div><h2 style="margin-top:22px">Histórico de pedidos VIP</h2><div id="vipMemberHistory">A carregar histórico...</div><div class="modalactions"><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR FICHA</button></div></div></div>
-<a class="back" href="/">← Voltar ao site público</a><div id="vipRequestAlert" role="alert" aria-live="assertive"><strong>🔔 NOVO PEDIDO VIP!</strong><p id="vipRequestAlertText">Alguém pediu acesso à área VIP.</p><button type="button" onclick="goToVipRequests()">VER PEDIDOS</button><button type="button" class="secondary" style="margin-left:6px" onclick="dismissVipRequestAlert()">FECHAR</button></div>
+<div id="publicationAlert" role="status" aria-live="polite" style="display:none;position:fixed;right:20px;bottom:20px;z-index:60;max-width:min(390px,calc(100vw - 28px));padding:17px 18px;border:1px solid #49dfa0;border-radius:14px;background:#102b2b;box-shadow:0 12px 40px #0009;color:#f4f8ff"><strong style="display:block;color:#49dfa0;margin-bottom:5px">🔔 NOVA PUBLICAÇÃO!</strong><p id="publicationAlertText" style="margin:0 0 12px;font-size:13px"></p><button type="button" class="secondary" onclick="dismissPublicationAlert()">FECHAR</button></div><a class="back" href="/">← Voltar ao site público</a><div id="vipRequestAlert" role="alert" aria-live="assertive"><strong>🔔 NOVO PEDIDO VIP!</strong><p id="vipRequestAlertText">Alguém pediu acesso à área VIP.</p><button type="button" onclick="goToVipRequests()">VER PEDIDOS</button><button type="button" class="secondary" style="margin-left:6px" onclick="dismissVipRequestAlert()">FECHAR</button></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
 <script>
@@ -85,6 +85,43 @@ function showVipRequestAlert(){const box=document.getElementById('vipRequestAler
 function dismissVipRequestAlert(){document.getElementById('vipRequestAlert').style.display='none'}
 function goToVipRequests(){dismissVipRequestAlert();document.getElementById('vipRequestsBody').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});loadVipRequests()}
 function subscribeToVipRequests(){if(vipRequestsChannel){db.removeChannel(vipRequestsChannel);vipRequestsChannel=null;}vipRequestsChannel=db.channel('admin-vip-requests').on('postgres_changes',{event:'INSERT',schema:'public',table:'vip_requests'},async(payload)=>{const req=payload.new||{};document.getElementById('vipRequestAlertText').textContent='Novo pedido de acesso VIP recebido ('+new Date(req.created_at||Date.now()).toLocaleString('pt-PT')+').';showVipRequestAlert();await loadVipRequests();await loadVipOverview();}).subscribe();}
+let publicationAlertTimer=null;
+let publicationAlertBaseline=null;
+function dismissPublicationAlert(){const el=document.getElementById('publicationAlert');if(el)el.style.display='none'}
+function showPublicationAlert(type,row){
+ const el=document.getElementById('publicationAlert');if(!el)return;
+ document.getElementById('publicationAlertText').textContent=(type==='VIP'?'VIP · ':'GRÁTIS · ')+(row.match||'Nova previsão')+' — publicada em '+new Date(row.created_at||Date.now()).toLocaleTimeString('pt-PT');
+ el.style.display='block';
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){const ctx=new Audio();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=880;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.1,ctx.currentTime+.02);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.28);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.3);setTimeout(()=>ctx.close(),400)}}catch(e){console.debug('Som indisponível',e)}
+}
+async function publicationPollSnapshot(){
+ const [free,vip]=await Promise.all([
+  db.from('predictions').select('created_at').order('created_at',{ascending:false}).limit(1),
+  db.from('vip_predictions').select('created_at').order('created_at',{ascending:false}).limit(1)
+ ]);
+ if(free.error)throw free.error;if(vip.error)throw vip.error;
+ return {FREE:free.data&&free.data[0]?free.data[0].created_at:null,VIP:vip.data&&vip.data[0]?vip.data[0].created_at:null};
+}
+async function checkNewPublications(){
+ if(!publicationAlertBaseline)return;
+ for(const type of ['FREE','VIP']){
+  const table=type==='FREE'?'predictions':'vip_predictions';
+  const since=publicationAlertBaseline[type];
+  let query=db.from(table).select('match,created_at').order('created_at',{ascending:false}).limit(10);
+  if(since)query=query.gt('created_at',since);
+  const {data,error}=await query;if(error)throw error;
+  if(data&&data.length){
+   const newest=data[0];showPublicationAlert(type,newest);
+   publicationAlertBaseline[type]=newest.created_at;
+  }
+ }
+}
+async function startPublicationAlerts(){
+ if(publicationAlertTimer)clearInterval(publicationAlertTimer);
+ try{publicationAlertBaseline=await publicationPollSnapshot()}catch(error){console.warn('Alertas de publicação indisponíveis:',error.message);return}
+ publicationAlertTimer=setInterval(()=>checkNewPublications().catch(error=>console.warn('Erro ao verificar publicações:',error.message)),20000);
+}
+function stopPublicationAlerts(){if(publicationAlertTimer)clearInterval(publicationAlertTimer);publicationAlertTimer=null;publicationAlertBaseline=null;dismissPublicationAlert()}
 function say(id,message){document.getElementById(id).textContent=message}
 function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden')}
 function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden')}
@@ -99,11 +136,11 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();startPublicationAlerts();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
-async function logout(){if(vipRequestsChannel){db.removeChannel(vipRequestsChannel);vipRequestsChannel=null;}await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
+async function logout(){stopPublicationAlerts();if(vipRequestsChannel){db.removeChannel(vipRequestsChannel);vipRequestsChannel=null;}await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
 async function publish(){
 const button=document.getElementById('publishButton');
 const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.'),stake_eur=Number(document.getElementById('stake').value);
@@ -384,26 +421,40 @@ say('scheduledListMessage','Agendamento cancelado.');await loadScheduledPredicti
 }
 
 function auditStatus(data){const s=data&&data.status;return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':s==='PENDING'?'PENDENTE':s||'—'}
+function auditStatus(data){const s=data&&data.status;return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':s==='PENDING'?'PENDENTE':s||'—'}
+function auditValue(value){
+ if(value===null||value===undefined||value==='')return '—';
+ if(typeof value==='object')return JSON.stringify(value);
+ return String(value);
+}
+function auditDiff(oldData,newData){
+ const ignored=new Set(['id','created_at','updated_at','created_by']);
+ const keys=[...new Set([...Object.keys(oldData||{}),...Object.keys(newData||{})])].filter(k=>!ignored.has(k)&&JSON.stringify((oldData||{})[k])!==JSON.stringify((newData||{})[k]));
+ if(!keys.length)return 'Sem diferenças de conteúdo detetadas.';
+ return keys.map(k=>k+': '+auditValue((oldData||{})[k])+' → '+auditValue((newData||{})[k])).join(' | ');
+}
 async function loadPredictionAudit(){
 const body=document.getElementById('predictionAuditBody');if(!body)return;body.replaceChildren();say('predictionAuditMessage','A carregar histórico...');
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('prediction_audit_log').select('prediction_type,prediction_id,action,actor_id,old_data,new_data,changed_at').order('changed_at',{ascending:false}).limit(50);if(error)throw error;
-if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem alterações registadas. As próximas publicações e edições aparecerão aqui.';tr.append(td);body.append(tr);}
+if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Ainda não existem alterações registadas. As próximas publicações e edições aparecerão aqui.';tr.append(td);body.append(tr);}
 (data||[]).forEach(item=>{
 const oldData=item.old_data||{},newData=item.new_data||{};
 const tr=document.createElement('tr');
 const type=document.createElement('td');type.textContent=item.prediction_type==='VIP'?'VIP':'GRÁTIS';
 const action=document.createElement('td');action.textContent=item.action==='PUBLISHED'?'PUBLICAÇÃO':item.action==='UPDATED'?'ALTERAÇÃO':item.action||'—';
 const match=document.createElement('td');match.textContent=(newData.match||oldData.match||'Previsão')+' · '+String(item.prediction_id||'').slice(0,8);
-const change=document.createElement('td');change.textContent=(oldData.status?(oldData.status==='WON'?'GANHA':oldData.status==='LOST'?'PERDIDA':'PENDENTE'):'—')+' → '+(newData.status?(newData.status==='WON'?'GANHA':newData.status==='LOST'?'PERDIDA':'PENDENTE'):'—');
+const change=document.createElement('td');change.textContent=(oldData.status?auditStatus(oldData):'—')+' → '+(newData.status?auditStatus(newData):'—');
 const actor=document.createElement('td');actor.textContent=item.actor_id?String(item.actor_id).slice(0,8)+'…':'Sistema';
 const date=document.createElement('td');date.textContent=item.changed_at?new Date(item.changed_at).toLocaleString('pt-PT'):'—';
-tr.append(type,action,match,change,actor,date);body.append(tr);
+const details=document.createElement('td');details.textContent=auditDiff(oldData,newData);details.style.cssText='max-width:420px;white-space:normal;overflow-wrap:anywhere';
+tr.append(type,action,match,change,actor,date,details);body.append(tr);
 });
-say('predictionAuditMessage',(data||[]).length+' registo(s) carregado(s) — são apresentados os 50 mais recentes.');
-}catch(error){say('predictionAuditMessage','Não foi possível carregar a auditoria: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Verifica se a migração de auditoria foi executada corretamente.';tr.append(td);body.append(tr);}
+say('predictionAuditMessage',(data||[]).length+' registo(s) carregado(s) — são apresentados os 50 mais recentes, incluindo diferenças dos campos alterados.');
+}catch(error){say('predictionAuditMessage','Não foi possível carregar a auditoria: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Verifica se a migração de auditoria foi executada corretamente.';tr.append(td);body.append(tr);}
 }
+
 
 function performanceSummary(rows,includeStake){
 const list=rows||[],won=list.filter(x=>String(x.status).toUpperCase()==='WON'),lost=list.filter(x=>String(x.status).toUpperCase()==='LOST'),pending=list.filter(x=>String(x.status).toUpperCase()==='PENDING');
