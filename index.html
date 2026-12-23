@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="mark">S</span><span style="color:#f4f8ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="#profileSettings">Perfil</a></nav>
+<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="profile.html">Perfil</a></nav>
 <div class="user-menu-wrap">
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
 <div class="user-menu-panel" id="userMenuPanel" style="display:none">
@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
-<div class="card vip"><span class="tag">ACESSO VIP · POR CONVITE</span><h3>A tua comunidade exclusiva</h3><p class="sub">O acesso VIP é aprovado manualmente. Abre o menu <strong>Entrar / Perfil</strong> na barra superior para criares conta, iniciares sessão, pedires acesso VIP. Para editares os teus dados, usa a secção Perfil na barra superior.</p><button class="btn" type="button" onclick="openUserMenu()">ABRIR PERFIL / CONTA</button></div>
+<div class="card vip"><span class="tag">ACESSO VIP · POR CONVITE</span><h3>A tua comunidade exclusiva</h3><p class="sub">O acesso VIP é aprovado manualmente. Abre o menu <strong>Entrar / Perfil</strong> na barra superior para criares conta, iniciares sessão, pedires acesso VIP. Para editares os teus dados, abre a página Perfil na barra superior.</p><button class="btn" type="button" onclick="openUserMenu()">ABRIR PERFIL / CONTA</button></div>
 
 <section id="vip-content" style="display:none"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Conteúdo reservado a membros aprovados</div><h2>PREVISÕES VIP</h2><p class="sub">Análises exclusivas da comunidade SUPER BETS VIP.</p></div></div>
@@ -61,11 +61,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div>
 <div class="section-head" style="margin-top:24px"><div><div class="kicker">Desempenho</div><h2>Histórico VIP</h2><p class="sub">Todas as previsões, das mais recentes às mais antigas.</p></div></div>
 <div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
-</div></section>
-<section id="profileSettings" class="profile-section"><div class="wrap">
-<div class="section-head"><div><div class="kicker">A tua identidade na comunidade</div><h2>O MEU PERFIL</h2><p class="sub">Atualiza a tua fotografia, nome, username e biografia.</p></div></div>
-<div id="vipProfileCard" class="card" style="display:none;margin:0 auto;max-width:680px;background:#0b1729"><h3 style="margin-top:0">O MEU PERFIL</h3><p class="sub">Personaliza a tua presença na comunidade SUPER BETS.</p><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0"><img id="profileAvatarPreview" alt="Foto de perfil" src="" style="width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #36a5ff;background:#14223b;display:none"><div><label for="profileAvatar">Fotografia de perfil</label><input id="profileAvatar" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:260px;color:#c5d5e9"></div></div><label for="profileDisplayName">Nome visível</label><input id="profileDisplayName" maxlength="40" placeholder="Como queres aparecer" style="display:block;width:100%;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><label for="profileUsername">Nome de utilizador</label><input id="profileUsername" maxlength="20" placeholder="ex.: superuser" style="display:block;width:100%;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><label for="profileBio">Biografia</label><textarea id="profileBio" maxlength="160" rows="3" placeholder="Conta um pouco sobre ti..." style="display:block;width:100%;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff;font:inherit"></textarea><button class="btn" type="button" id="saveProfileButton" onclick="saveVipProfile()" style="margin-top:14px">GUARDAR PERFIL</button><p id="profileMessage" role="status" aria-live="polite" style="color:#78d5ff;font-size:13px"></p></div>
-<div id="profileGuestMessage" class="empty" style="max-width:680px;margin:auto">Inicia sessão no menu do topo para poderes editar o teu perfil.</div>
 </div></section>
 <section id="communityMembers"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Conhece a comunidade</div><h2>Membros SUPER BETS</h2><p class="sub">Perfis públicos dos membros que escolheram partilhar a sua apresentação.</p></div></div>
