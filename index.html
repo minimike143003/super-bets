@@ -24,7 +24,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="mark">S</span><span style="color:#f4f8ff">SUPER <span>BETS</span></span></a>
-<nav><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a></nav>
+<nav><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a></nav>
 <a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a>
 </div></header>
 <main>
@@ -74,6 +74,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div>
 <div class="section-head" style="margin-top:24px"><div><div class="kicker">Desempenho</div><h2>Histórico VIP</h2><p class="sub">Todas as previsões, das mais recentes às mais antigas.</p></div></div>
 <div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
+</div></section>
+<section id="communityMembers"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Conhece a comunidade</div><h2>Membros SUPER BETS</h2><p class="sub">Perfis públicos dos membros que escolheram partilhar a sua apresentação.</p></div></div>
+<div class="grid" id="publicProfilesGrid"><div class="empty">A carregar membros...</div></div>
 </div></section>
 <section id="results"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
@@ -214,7 +218,27 @@ const {error}=await vipDb.from('vip_requests').insert({user_id:user.id,status:'P
 vipSay('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshVipStatus(user);
 }catch(error){vipSay('Não foi possível enviar o pedido: '+error.message);button.disabled=false}
 }
+async function loadPublicCommunity(){
+const grid=document.getElementById('publicProfilesGrid');
+try{
+const {data,error}=await vipDb.from('profiles').select('username,display_name,bio,avatar_url,created_at').not('username','is',null).order('created_at',{ascending:false}).limit(60);
+if(error)throw error;
+grid.replaceChildren();
+if(!data||!data.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não existem perfis públicos. Sê o primeiro a completar o teu perfil!';grid.append(empty);return;}
+data.forEach(profile=>{
+const card=document.createElement('article');card.className='card';card.style.textAlign='center';
+const avatar=document.createElement('img');avatar.alt='Fotografia de '+(profile.display_name||profile.username);avatar.src=profile.avatar_url||'';avatar.style.cssText='width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid #36a5ff;background:#14223b;margin:0 auto 12px;display:block';
+if(!profile.avatar_url){avatar.style.display='none';}
+const name=document.createElement('h3');name.style.cssText='margin:4px 0;font-size:19px';name.textContent=profile.display_name||profile.username;
+const username=document.createElement('div');username.style.cssText='color:#78d5ff;font-size:13px;font-weight:800';username.textContent='@'+profile.username;
+const bio=document.createElement('p');bio.className='note';bio.style.cssText='min-height:38px';bio.textContent=profile.bio||'Membro da comunidade SUPER BETS.';
+const joined=document.createElement('div');joined.className='league';joined.textContent=profile.created_at?'Perfil criado em '+new Date(profile.created_at).toLocaleDateString('pt-PT'):'Membro SUPER BETS';
+card.append(avatar,name,username,bio,joined);grid.append(card);
+});
+}catch(error){grid.replaceChildren();const msg=document.createElement('div');msg.className='empty';msg.textContent='Não foi possível carregar a comunidade: '+error.message;grid.append(msg);}
+}
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
+loadPublicCommunity();
 const grid=document.getElementById('predictionGrid');
 const resultsBody=document.getElementById('resultsBody');
 function safeStatus(value){const s=String(value||'PENDING').toUpperCase();return ['WON','LOST','PENDING'].includes(s)?s:'PENDING'}
