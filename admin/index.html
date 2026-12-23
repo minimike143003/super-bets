@@ -26,6 +26,17 @@
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
+<div class="card"><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p>
+<div class="formgrid">
+<div class="wide"><label for="vipMatch">Jogo</label><input id="vipMatch" placeholder="Ex.: Benfica vs Porto"></div>
+<div><label for="vipLeague">Competição</label><input id="vipLeague" placeholder="Ex.: Primeira Liga"></div>
+<div><label for="vipMarket">Mercado</label><input id="vipMarket" placeholder="Ex.: Mais de 2.5 golos"></div>
+<div><label for="vipSelection">Seleção</label><input id="vipSelection" placeholder="Ex.: Mais de 2.5"></div>
+<div><label for="vipOdds">Odd</label><input id="vipOdds" placeholder="Ex.: 1.85" inputmode="decimal"></div>
+<div class="wide"><label for="vipAnalysis">Análise</label><input id="vipAnalysis" placeholder="Explica a tua análise e os motivos da seleção"></div>
+</div><button class="primary" id="vipPublishButton" onclick="publishVipPrediction()">PUBLICAR PREVISÃO VIP</button><p id="vipPublishMessage" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Consulta e atualiza o estado das previsões exclusivas.</p></div><button class="secondary" onclick="loadVipPredictionsAdmin()">ATUALIZAR</button></div>
+<div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
 <div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
@@ -49,7 +60,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipRequests();
+await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipRequests();await loadVipPredictionsAdmin();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -106,6 +117,46 @@ say('vipMessage',status==='APPROVED'?'✓ Utilizador aprovado e acesso VIP conce
 }catch(error){say('vipMessage','Não foi possível guardar a decisão: '+error.message);button.disabled=false;}
 }
 
+
+async function publishVipPrediction(){
+const button=document.getElementById('vipPublishButton');button.disabled=true;say('vipPublishMessage','A publicar...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const match=document.getElementById('vipMatch').value.trim(),league=document.getElementById('vipLeague').value.trim(),market=document.getElementById('vipMarket').value.trim(),selection=document.getElementById('vipSelection').value.trim(),odds=Number(document.getElementById('vipOdds').value.trim().replace(',','.')),analysis=document.getElementById('vipAnalysis').value.trim();
+if(!match||!market||!selection||!Number.isFinite(odds)||odds<=1)throw new Error('Preenche jogo, mercado, seleção e uma odd válida superior a 1.00.');
+const {error}=await db.from('vip_predictions').insert({match,league,market,selection,odds,analysis,status:'PENDING',created_by:user.id});if(error)throw error;
+['vipMatch','vipLeague','vipMarket','vipSelection','vipOdds','vipAnalysis'].forEach(id=>document.getElementById(id).value='');
+say('vipPublishMessage','✓ Previsão VIP publicada.');await loadVipPredictionsAdmin();
+}catch(error){say('vipPublishMessage','Não foi possível publicar: '+error.message);}
+finally{button.disabled=false;}
+}
+async function loadVipPredictionsAdmin(){
+const body=document.getElementById('vipPredictionsBody');if(!body)return;body.replaceChildren();say('vipPredictionsMessage','A carregar...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('vip_predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Ainda não existem previsões VIP.';tr.append(td);body.append(tr);}
+data.forEach(p=>{
+const tr=document.createElement('tr');
+const match=document.createElement('td');match.textContent=p.match;
+const selection=document.createElement('td');selection.textContent=p.selection;
+const odds=document.createElement('td');odds.textContent=p.odds;
+const state=document.createElement('td'),select=document.createElement('select');select.setAttribute('aria-label','Estado da previsão VIP');
+[['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=p.status;state.append(select);
+const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateVipPredictionStatus(p.id,select.value,save);action.append(save);
+tr.append(match,selection,odds,state,action);body.append(tr);
+});
+say('vipPredictionsMessage',data.length+' previsão(ões) VIP carregada(s).');
+}catch(error){say('vipPredictionsMessage','Erro ao carregar previsões VIP: '+error.message);}
+}
+async function updateVipPredictionStatus(id,status,button){
+button.disabled=true;
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('vip_predictions').update({status}).eq('id',id);if(error)throw error;
+say('vipPredictionsMessage','✓ Estado da previsão VIP atualizado.');await loadVipPredictionsAdmin();
+}catch(error){say('vipPredictionsMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
+}
 function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
 async function loadPredictions(){
 const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
@@ -137,7 +188,7 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();}}
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();await loadVipRequests();await loadVipPredictionsAdmin();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
 </script></body></html>
