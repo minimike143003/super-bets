@@ -141,10 +141,25 @@ const body=document.getElementById('vipRequestsBody');if(!body)return;body.repla
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('vip_requests').select('id,user_id,status,created_at').order('created_at',{ascending:false});if(error)throw error;
+const userIds=[...new Set((data||[]).map(item=>item.user_id).filter(Boolean))];
+let profileMap={};
+if(userIds.length){
+const {data:profiles,error:profilesError}=await db.from('profiles').select('user_id,username,display_name,avatar_url').in('user_id',userIds);
+if(!profilesError)(profiles||[]).forEach(profile=>{profileMap[profile.user_id]=profile;});
+}
 if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Ainda não existem pedidos VIP.';tr.append(td);body.append(tr);}
 data.forEach(request=>{
 const tr=document.createElement('tr');
-const who=document.createElement('td');who.textContent=request.user_id;
+const who=document.createElement('td');who.style.minWidth='220px';
+const profile=profileMap[request.user_id];
+const person=document.createElement('div');person.style.display='flex';person.style.alignItems='center';person.style.gap='10px';
+if(profile&&profile.avatar_url){const avatar=document.createElement('img');avatar.src=profile.avatar_url;avatar.alt='';avatar.style.width='38px';avatar.style.height='38px';avatar.style.borderRadius='50%';avatar.style.objectFit='cover';person.append(avatar);}
+const identity=document.createElement('div');
+const display=document.createElement('div');display.style.fontWeight='700';display.textContent=(profile&&(profile.display_name||profile.username))||'Utilizador';
+identity.append(display);
+if(profile&&profile.username){const username=document.createElement('div');username.style.opacity='.75';username.style.fontSize='12px';username.textContent='@'+profile.username;identity.append(username);}
+else{const fallback=document.createElement('div');fallback.style.opacity='.65';fallback.style.fontSize='11px';fallback.textContent='Perfil não definido';identity.append(fallback);}
+person.append(identity);who.append(person);
 const date=document.createElement('td');date.textContent=request.created_at?new Date(request.created_at).toLocaleString('pt-PT'):'—';
 const state=document.createElement('td');state.textContent=request.status==='PENDING'?'PENDENTE':request.status==='APPROVED'?'APROVADO':'RECUSADO';state.className='status '+(request.status==='APPROVED'?'won':request.status==='REJECTED'?'lost':'pending');
 const actions=document.createElement('td');actions.className='rowactions';
