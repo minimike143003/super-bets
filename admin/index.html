@@ -22,9 +22,10 @@
 <div><label for="market">Mercado</label><input id="market" placeholder="Ex.: Resultado final"></div>
 <div><label for="selection">Seleção</label><input id="selection" placeholder="Ex.: Vitória do Benfica"></div>
 <div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
+<div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
-<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
+<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
 <a class="back" href="/">← Voltar ao site público</a>
 </main>
@@ -53,7 +54,7 @@ finally{button.disabled=false;}
 async function logout(){await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
 async function publish(){
 const button=document.getElementById('publishButton');
-const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.');
+const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.'),stake_eur=Number(document.getElementById('stake').value);
 say('message','');
 if(!match||!market||!selection||!odds){say('message','Preenche jogo, mercado, seleção e odd.');return;}
 if(!Number.isFinite(Number(odds))||Number(odds)<=1){say('message','Introduz uma odd válida superior a 1.00.');return;}
@@ -61,7 +62,7 @@ button.disabled=true;say('message','A publicar...');
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('A sessão expirou. Entra novamente.');
 await verifyAdmin(user);
-const {error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),status:'PENDING'});if(error)throw error;
+const {error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),stake_eur,status:'PENDING'});if(error)throw error;
 say('message','✓ Prognóstico publicado com sucesso.');['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');await loadPredictions();
 }catch(error){say('message','Não foi possível publicar. '+error.message);}
 finally{button.disabled=false;}
@@ -72,20 +73,21 @@ const body=document.getElementById('predictionsBody');body.replaceChildren();say
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
 data.forEach(p=>{
 const tr=document.createElement('tr');
 const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
 const market=document.createElement('td');market.textContent=p.market||'—';
 const selection=document.createElement('td');selection.textContent=p.selection||'—';
 const odds=document.createElement('td');odds.textContent=p.odds??'—';
+const stake=document.createElement('td');stake.textContent=p.stake_eur==null?'—':Number(p.stake_eur).toFixed(2)+' €';
 const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
 [['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
 const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
-tr.append(info,market,selection,odds,state,action);body.append(tr);
+tr.append(info,market,selection,odds,stake,state,action);body.append(tr);
 });
 say('listMessage',data.length+' prognóstico(s) carregado(s).');
-}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
 }
 async function updateStatus(id,status,button){
 button.disabled=true;
