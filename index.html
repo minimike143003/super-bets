@@ -45,6 +45,19 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;max-width:440px;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
 <label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;max-width:440px;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
 <div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div></div>
+<div id="vipProfileCard" class="card" style="display:none;margin-top:22px;background:#0b1729">
+<h3 style="margin-top:0">O MEU PERFIL</h3>
+<p class="sub">Personaliza a tua presença na comunidade SUPER BETS.</p>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0">
+<img id="profileAvatarPreview" alt="Foto de perfil" src="" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid #36a5ff;background:#14223b;display:none">
+<div><label for="profileAvatar">Fotografia de perfil</label><input id="profileAvatar" type="file" accept="image/png,image/jpeg,image/webp" style="max-width:320px;color:#c5d5e9"></div>
+</div>
+<label for="profileDisplayName">Nome visível</label><input id="profileDisplayName" maxlength="40" placeholder="Como queres aparecer" style="display:block;width:100%;max-width:440px;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
+<label for="profileUsername">Nome de utilizador</label><input id="profileUsername" maxlength="20" placeholder="ex.: superuser" style="display:block;width:100%;max-width:440px;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
+<label for="profileBio">Biografia</label><textarea id="profileBio" maxlength="160" rows="3" placeholder="Conta um pouco sobre ti..." style="display:block;width:100%;max-width:540px;padding:12px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff;font:inherit"></textarea>
+<button class="btn" type="button" id="saveProfileButton" onclick="saveVipProfile()" style="margin-top:14px">GUARDAR PERFIL</button>
+<p id="profileMessage" role="status" aria-live="polite" style="color:#78d5ff;font-size:13px"></p>
+</div>
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#b9dfff;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">SAIR</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p>
 </div>
@@ -78,6 +91,51 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <script src="supabase-config.js"></script>
 <script>
 const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let currentVipUser=null;
+let currentProfileAvatarUrl=null;
+function vipShowUser(user){currentVipUser=user;document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipProfileCard').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;loadVipProfile(user);refreshVipStatus(user)}
+function vipShowGuest(){currentVipUser=null;document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipProfileCard').style.display='none';document.getElementById('vipStatus').textContent=''}
+async function loadVipProfile(user){
+const message=document.getElementById('profileMessage');message.textContent='A carregar perfil...';
+try{
+const {data,error}=await vipDb.from('profiles').select('username,display_name,bio,avatar_url').eq('user_id',user.id).maybeSingle();if(error)throw error;
+document.getElementById('profileUsername').value=data?.username||'';
+document.getElementById('profileDisplayName').value=data?.display_name||'';
+document.getElementById('profileBio').value=data?.bio||'';
+currentProfileAvatarUrl=data?.avatar_url||null;
+const preview=document.getElementById('profileAvatarPreview');if(currentProfileAvatarUrl){preview.src=currentProfileAvatarUrl;preview.style.display='block'}else{preview.removeAttribute('src');preview.style.display='none'}
+message.textContent='';
+}catch(error){message.textContent='Não foi possível carregar o perfil: '+error.message}
+}
+document.getElementById('profileAvatar').addEventListener('change',event=>{
+const file=event.target.files?.[0];if(!file)return;
+if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024){vipSay('A fotografia deve ser JPG, PNG ou WEBP e ter no máximo 3 MB.');event.target.value='';return}
+const preview=document.getElementById('profileAvatarPreview');preview.src=URL.createObjectURL(file);preview.style.display='block';
+});
+async function saveVipProfile(){
+const button=document.getElementById('saveProfileButton'),message=document.getElementById('profileMessage');
+if(!currentVipUser){message.textContent='Inicia sessão para editar o perfil.';return}
+const username=document.getElementById('profileUsername').value.trim().toLowerCase();
+const display_name=document.getElementById('profileDisplayName').value.trim();
+const bio=document.getElementById('profileBio').value.trim();
+if(username&&!/^[a-z0-9_]{3,20}$/.test(username)){message.textContent='O username deve ter 3 a 20 caracteres: letras, números ou underscore.';return}
+if(display_name.length>40||bio.length>160){message.textContent='Verifica o limite de caracteres.';return}
+button.disabled=true;message.textContent='A guardar perfil...';
+try{
+const file=document.getElementById('profileAvatar').files?.[0];let avatar_url=currentProfileAvatarUrl;
+if(file){
+const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+const path=currentVipUser.id+'/avatar.'+ext;
+const {error:uploadError}=await vipDb.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;
+const {data}=vipDb.storage.from('avatars').getPublicUrl(path);avatar_url=data.publicUrl;
+}
+const {error}=await vipDb.from('profiles').upsert({user_id:currentVipUser.id,username:username||null,display_name:display_name||null,bio:bio||null,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
+currentProfileAvatarUrl=avatar_url;document.getElementById('profileAvatar').value='';
+message.textContent='✓ Perfil guardado com sucesso!';
+}catch(error){message.textContent='Não foi possível guardar: '+(error.code==='23505'?'Este username já está ocupado.':error.message)}
+finally{button.disabled=false}
+}
+
 function vipSay(message){document.getElementById('vipMessage').textContent=message}
 function vipShowUser(user){document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;refreshVipStatus(user)}
 function vipShowGuest(){document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent=''}
