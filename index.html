@@ -137,8 +137,8 @@ finally{button.disabled=false}
 }
 
 function vipSay(message){document.getElementById('vipMessage').textContent=message}
-function vipShowUser(user){document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;refreshVipStatus(user)}
-function vipShowGuest(){document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent=''}
+function vipShowUser(user){currentVipUser=user;document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipProfileCard').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;loadVipProfile(user);refreshVipStatus(user)}
+function vipShowGuest(){currentVipUser=null;document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipProfileCard').style.display='none';document.getElementById('vip-content').style.display='none';document.getElementById('vipStatus').textContent=''}
 async function vipSignUp(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
 if(!email||password.length<6){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return}
