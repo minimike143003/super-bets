@@ -24,14 +24,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="mark">S</span><span style="color:#f4f8ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="profile.html">Perfil</a></nav>
+<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a></nav>
 <div class="user-menu-wrap">
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
 <div class="user-menu-panel" id="userMenuPanel" style="display:none">
 <div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
 <div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div></div>
 
-<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#b9dfff;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
+<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#b9dfff;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p></div></div>
 </div></header>
 <main>
