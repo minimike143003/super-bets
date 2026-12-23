@@ -16,6 +16,19 @@
 </section>
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
+<div class="card"><div class="topline"><div><h2>Agendar publicação</h2><p class="hint">Prepara uma previsão grátis ou VIP para ser publicada automaticamente na data e hora escolhidas.</p></div><button class="secondary" onclick="loadScheduledPredictions()">ATUALIZAR AGENDA</button></div>
+<div class="formgrid">
+<div><label for="scheduleType">Tipo de previsão</label><select id="scheduleType"><option value="FREE">Grátis</option><option value="VIP">VIP</option></select></div>
+<div><label for="scheduleDate">Data e hora de publicação</label><input id="scheduleDate" type="datetime-local"></div>
+<div class="wide"><label for="scheduleMatch">Jogo</label><input id="scheduleMatch" placeholder="Ex.: Benfica vs Porto"></div>
+<div><label for="scheduleLeague">Competição</label><input id="scheduleLeague" placeholder="Ex.: Primeira Liga"></div>
+<div><label for="scheduleMarket">Mercado</label><input id="scheduleMarket" placeholder="Ex.: Resultado final"></div>
+<div><label for="scheduleSelection">Seleção</label><input id="scheduleSelection" placeholder="Ex.: Vitória do Benfica"></div>
+<div><label for="scheduleOdds">Odd</label><input id="scheduleOdds" inputmode="decimal" placeholder="Ex.: 1.85"></div>
+<div><label for="scheduleStake">Aposta grátis</label><select id="scheduleStake"><option value="5">5 €</option><option value="10" selected>10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
+<div class="wide"><label for="scheduleAnalysis">Análise VIP (opcional)</label><input id="scheduleAnalysis" placeholder="Análise da previsão VIP"></div>
+</div><button class="primary" id="scheduleButton" onclick="createScheduledPrediction()">GUARDAR AGENDAMENTO</button><p id="scheduleMessage" role="status"></p>
+<h2 style="margin-top:24px">Fila de publicações</h2><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Tipo</th><th>Jogo</th><th>Publicação</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="scheduledPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="scheduledListMessage" role="status" class="hint"></p></div>
 <div class="card"><div class="topline"><div><h2>Painel de desempenho</h2><p class="hint">Indicadores calculados a partir das previsões registadas. Grátis e VIP separados.</p></div><button class="secondary" onclick="loadPerformanceDashboard()">ATUALIZAR DESEMPENHO</button></div><div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
 <div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Total</div><h1 id="perfFreeTotal">—</h1></div>
 <div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Taxa de acerto</div><h1 id="perfFreeRate">—</h1></div>
@@ -86,7 +99,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -319,6 +332,57 @@ const {error}=await db.from('vip_predictions').update({status}).eq('id',id);if(e
 say('vipPredictionsMessage','✓ Estado da previsão VIP atualizado.');await loadVipPredictionsAdmin();
 }catch(error){say('vipPredictionsMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
+async function createScheduledPrediction(){
+const button=document.getElementById('scheduleButton');button.disabled=true;say('scheduleMessage','');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const prediction_type=document.getElementById('scheduleType').value;
+const match=document.getElementById('scheduleMatch').value.trim();
+const league=document.getElementById('scheduleLeague').value.trim();
+const market=document.getElementById('scheduleMarket').value.trim();
+const selection=document.getElementById('scheduleSelection').value.trim();
+const odds=Number(document.getElementById('scheduleOdds').value.trim().replace(',','.'));
+const dateValue=document.getElementById('scheduleDate').value;
+if(!match||!market||!selection||!dateValue||!Number.isFinite(odds)||odds<=1)throw new Error('Preenche jogo, mercado, seleção, data/hora e uma odd superior a 1.00.');
+const scheduled_for=new Date(dateValue).toISOString();
+if(new Date(scheduled_for).getTime()<=Date.now())throw new Error('Escolhe uma data e hora futuras.');
+const payload={prediction_type,match,league:league||null,market,selection,odds,scheduled_for,created_by:user.id,stake_eur:prediction_type==='FREE'?Number(document.getElementById('scheduleStake').value):null,analysis:prediction_type==='VIP'?document.getElementById('scheduleAnalysis').value.trim():null};
+const {error}=await db.from('scheduled_predictions').insert(payload);if(error)throw error;
+say('scheduleMessage','✓ Agendamento guardado. A publicação será automática à hora escolhida (verificação a cada minuto).');
+['scheduleMatch','scheduleLeague','scheduleMarket','scheduleSelection','scheduleOdds','scheduleAnalysis'].forEach(id=>document.getElementById(id).value='');
+await loadScheduledPredictions();
+}catch(error){say('scheduleMessage','Não foi possível agendar: '+error.message);}
+finally{button.disabled=false;}
+}
+async function loadScheduledPredictions(){
+const body=document.getElementById('scheduledPredictionsBody');if(!body)return;body.replaceChildren();say('scheduledListMessage','A carregar agenda...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('scheduled_predictions').select('*').order('scheduled_for',{ascending:true}).limit(100);if(error)throw error;
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Ainda não existem publicações agendadas.';tr.append(td);body.append(tr);}
+for(const item of data){
+const tr=document.createElement('tr');
+const type=document.createElement('td');type.textContent=item.prediction_type==='VIP'?'VIP':'Grátis';
+const match=document.createElement('td');match.textContent=item.match;
+const date=document.createElement('td');date.textContent=new Date(item.scheduled_for).toLocaleString('pt-PT');
+const status=document.createElement('td');status.textContent=item.status==='SCHEDULED'?'AGENDADA':item.status==='PUBLISHED'?'PUBLICADA':'CANCELADA';
+const action=document.createElement('td');
+if(item.status==='SCHEDULED'){const cancel=document.createElement('button');cancel.className='danger';cancel.textContent='CANCELAR';cancel.onclick=()=>cancelScheduledPrediction(item.id,cancel);action.append(cancel);}
+else if(item.status==='PUBLISHED'&&item.published_at){action.textContent='Publicada '+new Date(item.published_at).toLocaleTimeString('pt-PT');}
+tr.append(type,match,date,status,action);body.append(tr);
+}
+say('scheduledListMessage',data.length+' agendamento(s) no histórico.');
+}catch(error){say('scheduledListMessage','Erro ao carregar agenda: '+error.message);}
+}
+async function cancelScheduledPrediction(id,button){
+button.disabled=true;
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('scheduled_predictions').update({status:'CANCELLED',updated_at:new Date().toISOString()}).eq('id',id).eq('status','SCHEDULED');if(error)throw error;
+say('scheduledListMessage','Agendamento cancelado.');await loadScheduledPredictions();
+}catch(error){say('scheduledListMessage','Não foi possível cancelar: '+error.message);button.disabled=false;}
+}
+
 function auditStatus(data){const s=data&&data.status;return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':s==='PENDING'?'PENDENTE':s||'—'}
 async function loadPredictionAudit(){
 const body=document.getElementById('predictionAuditBody');if(!body)return;body.replaceChildren();say('predictionAuditMessage','A carregar histórico...');
@@ -393,7 +457,7 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();}}
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
 </script></body></html>
