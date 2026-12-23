@@ -195,6 +195,8 @@ async function refreshVipStatus(user){
 const status=document.getElementById('vipStatus'),button=document.getElementById('vipRequestButton');
 button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
 try{
+const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(banError)throw banError;
+if(banned){status.textContent='O teu acesso à comunidade foi bloqueado pela administração.';return;}
 const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(memberError)throw memberError;
 if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';await loadVipPredictions(user);return}
 const {data:requests,error}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;
@@ -244,6 +246,7 @@ async function requestVip(){
 const button=document.getElementById('vipRequestButton');button.disabled=true;vipSay('A enviar pedido...');
 try{
 const {data:{user},error:authError}=await vipDb.auth.getUser();if(authError)throw authError;if(!user)throw new Error('Inicia sessão primeiro.');
+const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(banError)throw banError;if(banned)throw new Error('A administração bloqueou o teu acesso à comunidade VIP.');
 const {error}=await vipDb.from('vip_requests').insert({user_id:user.id,status:'PENDING'});if(error)throw error;
 vipSay('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshVipStatus(user);
 }catch(error){vipSay('Não foi possível enviar o pedido: '+error.message);button.disabled=false}
