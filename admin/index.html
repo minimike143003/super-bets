@@ -52,7 +52,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script>
 <script>
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storageKey:'sb-super-bets-admin-auth'}});
 const loginCard=document.getElementById('loginCard'),adminPanel=document.getElementById('adminPanel');
 let vipRequestsChannel=null;
 function showVipRequestAlert(){const box=document.getElementById('vipRequestAlert');box.style.display='block';try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){const ctx=new Audio();[660,880].forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.16);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.16+.02);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.16+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*.16);osc.stop(ctx.currentTime+i*.16+.2)});setTimeout(()=>ctx.close(),700)}}catch(e){console.debug('Som indisponível',e)}}
