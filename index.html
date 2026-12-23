@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
 <div class="user-menu-panel" id="userMenuPanel" style="display:none">
 <div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
-<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div></div>
+<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
 
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#b9dfff;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p></div></div>
@@ -190,6 +190,14 @@ const {data,error}=await vipDb.auth.signInWithPassword({email,password});
 if(error){vipSay(error.message);return}
 vipShowUser(data.user);vipSay('Sessão iniciada.')
 }
+async function vipResetPassword(){
+const email=document.getElementById('vipEmail').value.trim();
+if(!email){vipSay('Escreve primeiro o teu email para receberes o link de recuperação.');return}
+vipSay('A enviar email de recuperação...');
+const {error}=await vipDb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/profile.html'});
+if(error){vipSay('Não foi possível enviar: '+error.message);return}
+vipSay('Email enviado! Abre a mensagem e segue o link para criares uma nova palavra-passe.');
+}
 async function vipSignOut(){await vipDb.auth.signOut();vipShowGuest();vipSay('Sessão terminada.')}
 async function refreshVipStatus(user){
 const status=document.getElementById('vipStatus'),button=document.getElementById('vipRequestButton');
@@ -314,5 +322,20 @@ completed.slice(0,20).forEach(p=>{const tr=document.createElement('tr');[p.match
 }catch(error){console.error(error);grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';resultsBody.innerHTML='<tr><td colspan="5" style="text-align:center;color:#91a2bc;padding:25px">Resultados indisponíveis.</td></tr>';}
 }
 loadPredictions();
+(async()=>{
+const params=new URLSearchParams(window.location.hash.slice(1));
+if(params.get('type')==='recovery'){
+const {data:{session}}=await vipDb.auth.getSession();
+if(session){
+const password=prompt('Define a tua nova palavra-passe (mínimo 6 caracteres):');
+if(password&&password.length>=6){
+const {error}=await vipDb.auth.updateUser({password});
+if(error)vipSay('Não foi possível alterar a palavra-passe: '+error.message);
+else{vipSay('Palavra-passe alterada com sucesso! Já podes iniciar sessão.');await vipDb.auth.signOut();vipShowGuest();}
+}else{vipSay('Recuperação não concluída. A palavra-passe deve ter pelo menos 6 caracteres.');}
+}
+history.replaceState(null,'',window.location.pathname+window.location.search);
+}
+})();
 </script>
 </body></html>
