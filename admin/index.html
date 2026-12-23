@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SUPER BETS | Admin</title>
 <style>
-*{box-sizing:border-box}body{background:#080d18;color:white;font-family:Arial,sans-serif;padding:25px;margin:0}.container{max-width:650px;margin:40px auto}h1{color:#20e58a;text-align:center}.card{background:#141e30;padding:22px;border-radius:14px;margin-top:20px}input,textarea{width:100%;padding:13px;margin:9px 0;box-sizing:border-box;border:0;border-radius:7px;background:#26344a;color:white}button{background:#20e58a;color:#06130d;padding:13px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}a{color:#20e58a}
+*{box-sizing:border-box}body{background:#080d18;color:white;font-family:Arial,sans-serif;padding:25px;margin:0}.container{max-width:650px;margin:40px auto}h1{color:#20e58a;text-align:center}.card{background:#141e30;padding:22px;border-radius:14px;margin-top:20px}input,textarea{width:100%;padding:13px;margin:9px 0;box-sizing:border-box;border:0;border-radius:7px;background:#26344a;color:white}button{background:#20e58a;color:#06130d;padding:13px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer}button:disabled{opacity:.6;cursor:wait}a{color:#20e58a}#status{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -14,20 +14,46 @@
 <div class="card">
 <h2>Publicar previsão</h2>
 <input id="team" placeholder="Jogo (ex: Benfica vs Porto)">
-<input id="market" placeholder="Mercado (ex: Mais de 1.5 golos)">
+<input id="league" placeholder="Competição (opcional)">
+<input id="market" placeholder="Mercado (ex: Resultado final)">
+<input id="selection" placeholder="Previsão (ex: Vitória do Benfica)">
 <input id="odds" placeholder="Odd (ex: 1.80)" inputmode="decimal">
-<textarea id="analysis" placeholder="Análise da previsão"></textarea>
-<button onclick="publish()">GUARDAR PREVISÃO</button>
-<p id="status"></p>
+<textarea id="analysis" placeholder="Análise da previsão (opcional)"></textarea>
+<button id="publishButton" onclick="publish()">PUBLICAR</button>
+<p id="status" role="status"></p>
 </div>
 <div class="card"><h2>Site</h2><a href="/">Voltar ao SUPER BETS</a></div>
 </div>
+<script src="/supabase-config.js"></script>
 <script>
-function publish(){
- const bet={team:document.getElementById('team').value.trim(),market:document.getElementById('market').value.trim(),odds:document.getElementById('odds').value.trim(),analysis:document.getElementById('analysis').value.trim()};
- if(!bet.team||!bet.market||!bet.odds){document.getElementById('status').textContent="Preenche jogo, mercado e odd.";return;}
- const bets=JSON.parse(localStorage.getItem('superbets')||'[]');bets.unshift(bet);localStorage.setItem('superbets',JSON.stringify(bets));
- document.getElementById('status').textContent="Guardado neste navegador. (Ainda não publicado no site.)";
+async function publish(){
+ const status=document.getElementById('status');
+ const button=document.getElementById('publishButton');
+ const match=document.getElementById('team').value.trim();
+ const league=document.getElementById('league').value.trim();
+ const market=document.getElementById('market').value.trim();
+ const selection=document.getElementById('selection').value.trim();
+ const odds=document.getElementById('odds').value.trim().replace(',','.');
+ const analysis=document.getElementById('analysis').value.trim();
+ if(!match||!market||!selection||!odds){status.textContent='Preenche jogo, mercado, previsão e odd.';return;}
+ if(!Number.isFinite(Number(odds))||Number(odds)<=1){status.textContent='Introduz uma odd válida superior a 1.00.';return;}
+ button.disabled=true;status.textContent='A publicar...';
+ try{
+  const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions`,{
+   method:'POST',
+   headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},
+   body:JSON.stringify({match,league,market,selection,odds:Number(odds),status:'PENDING',analysis})
+  });
+  if(!response.ok){
+   const detail=await response.text();
+   throw new Error(detail||('Erro HTTP '+response.status));
+  }
+  status.textContent='Previsão publicada! Atualiza a página principal para a veres.';
+  ['team','league','market','selection','odds','analysis'].forEach(id=>document.getElementById(id).value='');
+ }catch(error){
+  console.error(error);
+  status.textContent='Não foi possível publicar na base de dados.\n'+error.message+'\nSe aparecer "row-level security", é necessário autorizar inserções na tabela predictions no Supabase.';
+ }finally{button.disabled=false;}
 }
 </script>
 </body>
