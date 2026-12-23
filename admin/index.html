@@ -30,6 +30,8 @@
 <div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos pendentes</div><h1 id="vipPendingCount">—</h1></div>
 <div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos recusados</div><h1 id="vipRejectedCount">—</h1></div>
 </div><p id="vipOverviewMessage" role="status" class="hint" style="margin-top:14px"></p></div>
+<div class="card"><div class="topline"><div><h2>Gerir membros VIP</h2><p class="hint">Consulta quem tem acesso aprovado e revoga o acesso quando necessário.</p></div><button class="secondary" onclick="loadVipMembersAdmin()">ATUALIZAR MEMBROS</button></div>
+<div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Aprovado em</th><th>Acesso</th><th>Ação</th></tr></thead><tbody id="vipMembersBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMembersMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
 <div class="card"><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p>
@@ -66,7 +68,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipRequests();await loadVipPredictionsAdmin();
+await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipRequests();await loadVipPredictionsAdmin();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -102,6 +104,32 @@ document.getElementById('vipPendingCount').textContent=String(pending.count??0);
 document.getElementById('vipRejectedCount').textContent=String(rejected.count??0);
 say('vipOverviewMessage','Resumo atualizado com sucesso.');
 }catch(error){say('vipOverviewMessage','Não foi possível carregar o resumo: '+error.message);}
+}
+async function loadVipMembersAdmin(){
+const body=document.getElementById('vipMembersBody');if(!body)return;body.replaceChildren();say('vipMembersMessage','A carregar membros VIP...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('vip_members').select('user_id,approved_at').order('approved_at',{ascending:false});if(error)throw error;
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Ainda não existem membros VIP aprovados.';tr.append(td);body.append(tr);}
+data.forEach(member=>{
+const tr=document.createElement('tr');
+const who=document.createElement('td');who.textContent=member.user_id;
+const date=document.createElement('td');date.textContent=member.approved_at?new Date(member.approved_at).toLocaleString('pt-PT'):'—';
+const state=document.createElement('td');state.textContent='APROVADO';state.className='status won';
+const action=document.createElement('td'),revoke=document.createElement('button');revoke.textContent='REVOGAR ACESSO';revoke.className='danger';revoke.onclick=()=>revokeVipAccess(member.user_id,revoke);action.append(revoke);
+tr.append(who,date,state,action);body.append(tr);
+});
+say('vipMembersMessage',data.length+' membro(s) VIP carregado(s).');
+}catch(error){say('vipMembersMessage','Erro ao carregar membros VIP: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Não foi possível carregar os membros.';tr.append(td);body.append(tr);}
+}
+async function revokeVipAccess(userId,button){
+if(!confirm('Tens a certeza de que queres revogar o acesso VIP deste utilizador?'))return;
+button.disabled=true;say('vipMembersMessage','A revogar acesso...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+const {error}=await db.from('vip_members').delete().eq('user_id',userId);if(error)throw error;
+say('vipMembersMessage','✓ Acesso VIP revogado com sucesso.');await loadVipMembersAdmin();await loadVipOverview();
+}catch(error){say('vipMembersMessage','Não foi possível revogar o acesso: '+error.message);button.disabled=false;}
 }
 async function loadVipRequests(){
 const body=document.getElementById('vipRequestsBody');if(!body)return;body.replaceChildren();say('vipMessage','A carregar pedidos VIP...');
