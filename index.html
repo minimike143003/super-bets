@@ -86,6 +86,16 @@ const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let currentVipUser=null;
 let currentProfileAvatarUrl=null;
 let notificationRows=[];
+let notificationsChannel=null;
+function subscribeToNotifications(user){
+  if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}
+  if(!user)return;
+  notificationsChannel=vipDb.channel('notifications-'+user.id)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+user.id},()=>{
+      loadNotifications();
+    })
+    .subscribe();
+}
 function toggleNotifications(){const panel=document.getElementById('notificationPanel'),trigger=document.getElementById('notificationTrigger');const opening=panel.style.display==='none';panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening));if(opening)loadNotifications();}
 async function loadNotifications(){
 const list=document.getElementById('notificationsList'),count=document.getElementById('notificationCount');
@@ -108,8 +118,8 @@ function toggleUserMenu(){const panel=document.getElementById('userMenuPanel'),t
 function openUserMenu(){const panel=document.getElementById('userMenuPanel');panel.style.display='block';document.getElementById('userMenuTrigger').setAttribute('aria-expanded','true')}
 document.addEventListener('click',event=>{const wrap=document.querySelector('.user-menu-wrap');if(wrap&&!wrap.contains(event.target)){document.getElementById('userMenuPanel').style.display='none';document.getElementById('userMenuTrigger').setAttribute('aria-expanded','false')}});
 async function updateNavProfile(profile,user){const label=document.getElementById('navUserLabel'),avatar=document.getElementById('navUserAvatar');if(user&&!profile){const {data}=await vipDb.from('profiles').select('username,display_name,avatar_url').eq('user_id',user.id).maybeSingle();profile=data||null}const display=profile?.display_name||profile?.username||user?.email?.split('@')[0]||'A minha conta';label.textContent=display;document.getElementById('userMenuTitle').textContent=display;document.getElementById('userMenuSubtitle').textContent=profile?.username?'@'+profile.username:(user?.email||'Conta SUPER BETS');if(profile?.avatar_url){avatar.src=profile.avatar_url;avatar.style.display='block'}else{avatar.removeAttribute('src');avatar.style.display='none'}}
-function vipShowUser(user){currentVipUser=user;document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;updateNavProfile(null,user);refreshVipStatus(user)}
-function vipShowGuest(){currentVipUser=null;document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
+function vipShowUser(user){currentVipUser=user;loadNotifications();subscribeToNotifications(user);document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;updateNavProfile(null,user);refreshVipStatus(user)}
+function vipShowGuest(){currentVipUser=null;if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
 async function vipSignUp(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
 if(!email||password.length<6){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return}
