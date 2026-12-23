@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 <section id="stats"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
-<div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos registados</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div></div>
+<div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos registados</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div></div>
 <p class="note">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Não representa garantia de resultados futuros.</p>
 </div></section>
 <section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
@@ -75,6 +75,10 @@ const league=document.createElement('div');league.className='league';league.text
 const pick=document.createElement('div');pick.className='pick';const selection=document.createElement('strong');selection.textContent=p.selection||'—';const odds=document.createElement('span');odds.className='odds';odds.textContent='ODD '+(p.odds??'—');pick.append(selection,odds);card.append(tag,match,league,pick);grid.append(card);
 });
 const settled=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status))),won=settled.filter(p=>safeStatus(p.status)==='WON').length;
+const totalStaked=settled.reduce((sum,p)=>sum+Number(p.stake_eur||0),0);
+const profit=settled.reduce((sum,p)=>sum+(safeStatus(p.status)==='WON'?Number(p.stake_eur||0)*(Number(p.odds||0)-1):-Number(p.stake_eur||0)),0);
+document.getElementById('profitStat').textContent=profit.toFixed(2).replace('.',',')+' €';
+document.getElementById('roiStat').textContent=totalStaked?(profit/totalStaked*100).toFixed(2).replace('.',',')+'%':'—';
 document.getElementById('totalStat').textContent=String(rows.length);
 document.getElementById('settledStat').textContent=String(settled.length);
 document.getElementById('rateStat').textContent=settled.length?Math.round(won/settled.length*100)+'%':'—';
