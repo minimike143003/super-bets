@@ -41,7 +41,13 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
-<div class="card vip"><span class="tag">VIP · EM BREVE</span><h3>Análise premium, sem promessas de ganhos</h3><p class="sub">A área VIP está em preparação. Segue o canal oficial para receber novidades sobre a abertura.</p><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Saber mais no Telegram ↗</a></div>
+<div class="card vip"><span class="tag">ACESSO VIP · POR CONVITE</span><h3>Pede acesso à comunidade VIP</h3><p class="sub">Cria uma conta ou inicia sessão. Todos os pedidos são analisados e aprovados manualmente pela administração.</p>
+<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;max-width:440px;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
+<label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;max-width:440px;margin:7px 0;padding:13px;border:1px solid #345174;border-radius:9px;background:#091426;color:#fff">
+<div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div></div>
+<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#b9dfff;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">SAIR</button></div></div>
+<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p>
+</div>
 </div></section>
 <section id="results"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
@@ -55,8 +61,54 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
 <footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Análise desportiva · Comunidade</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">Apenas maiores de 18 anos. As apostas envolvem risco de perda de dinheiro. Este site não garante ganhos nem constitui aconselhamento financeiro. Aposta apenas onde seja legal e de forma responsável. Se sentires que estás a perder o controlo, procura ajuda especializada.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script>
+const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+function vipSay(message){document.getElementById('vipMessage').textContent=message}
+function vipShowUser(user){document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;refreshVipStatus(user)}
+function vipShowGuest(){document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent=''}
+async function vipSignUp(){
+const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
+if(!email||password.length<6){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return}
+vipSay('A criar conta...');
+const {data,error}=await vipDb.auth.signUp({email,password});
+if(error){vipSay(error.message);return}
+if(data.session){vipShowUser(data.user);vipSay('Conta criada. Já podes pedir acesso VIP.')}
+else{vipSay('Conta criada! Confirma o teu email através da mensagem enviada e depois inicia sessão aqui.')}
+}
+async function vipSignIn(){
+const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
+if(!email||!password){vipSay('Introduz o email e a palavra-passe.');return}
+vipSay('A iniciar sessão...');
+const {data,error}=await vipDb.auth.signInWithPassword({email,password});
+if(error){vipSay(error.message);return}
+vipShowUser(data.user);vipSay('Sessão iniciada.')
+}
+async function vipSignOut(){await vipDb.auth.signOut();vipShowGuest();vipSay('Sessão terminada.')}
+async function refreshVipStatus(user){
+const status=document.getElementById('vipStatus'),button=document.getElementById('vipRequestButton');
+button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
+try{
+const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(memberError)throw memberError;
+if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';return}
+const {data:requests,error}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;
+const latest=requests&&requests.length?requests[0]:null;
+if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';return}
+if(latest&&latest.status==='REJECTED'){status.textContent='O pedido anterior foi recusado. Podes voltar a pedir acesso.'}
+else{status.textContent='Ainda não pediste acesso VIP.'}
+button.style.display='inline-flex';button.disabled=false;
+}catch(error){status.textContent='Não foi possível verificar o acesso: '+error.message}
+}
+async function requestVip(){
+const button=document.getElementById('vipRequestButton');button.disabled=true;vipSay('A enviar pedido...');
+try{
+const {data:{user},error:authError}=await vipDb.auth.getUser();if(authError)throw authError;if(!user)throw new Error('Inicia sessão primeiro.');
+const {error}=await vipDb.from('vip_requests').insert({user_id:user.id,status:'PENDING'});if(error)throw error;
+vipSay('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshVipStatus(user);
+}catch(error){vipSay('Não foi possível enviar o pedido: '+error.message);button.disabled=false}
+}
+(async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 const grid=document.getElementById('predictionGrid');
 const resultsBody=document.getElementById('resultsBody');
 function safeStatus(value){const s=String(value||'PENDING').toUpperCase();return ['WON','LOST','PENDING'].includes(s)?s:'PENDING'}
