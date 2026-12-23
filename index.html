@@ -125,8 +125,8 @@ try{
 const file=document.getElementById('profileAvatar').files?.[0];let avatar_url=currentProfileAvatarUrl;
 if(file){
 const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-const path=currentVipUser.id+'/avatar.'+ext;
-const {error:uploadError}=await vipDb.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(uploadError)throw uploadError;
+const path=currentVipUser.id+'/'+Date.now()+'-avatar.'+ext;
+const {error:uploadError}=await vipDb.storage.from('avatars').upload(path,file,{upsert:false,contentType:file.type});if(uploadError)throw uploadError;
 const {data}=vipDb.storage.from('avatars').getPublicUrl(path);avatar_url=data.publicUrl;
 }
 const {error}=await vipDb.from('profiles').upsert({user_id:currentVipUser.id,username:username||null,display_name:display_name||null,bio:bio||null,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
