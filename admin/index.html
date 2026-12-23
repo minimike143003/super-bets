@@ -42,7 +42,7 @@ async function publish(){
   const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions`,{
    method:'POST',
    headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,'Content-Type':'application/json',Prefer:'return=minimal'},
-   body:JSON.stringify({match,league,market,selection,odds:Number(odds),status:'PENDING',analysis})
+   body:JSON.stringify({match,league,market,selection,odds:Number(odds),status:'PENDING'})
   });
   if(!response.ok){
    const detail=await response.text();
