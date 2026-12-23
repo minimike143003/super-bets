@@ -46,6 +46,7 @@
 </div><button class="primary" id="vipPublishButton" onclick="publishVipPrediction()">PUBLICAR PREVISÃO VIP</button><p id="vipPublishMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Consulta e atualiza o estado das previsões exclusivas.</p></div><button class="secondary" onclick="loadVipPredictionsAdmin()">ATUALIZAR</button></div>
 <div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div>
+<div class="card"><div class="topline"><div><h2>Auditoria de previsões</h2><p class="hint">Histórico de publicações e alterações, com estado anterior e novo.</p></div><button class="secondary" onclick="loadPredictionAudit()">ATUALIZAR HISTÓRICO</button></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Tipo</th><th>Ação</th><th>Jogo</th><th>Alteração de estado</th><th>Responsável</th><th>Data e hora</th></tr></thead><tbody id="predictionAuditBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="predictionAuditMessage" role="status" class="hint"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
 <div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
@@ -75,7 +76,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -308,6 +309,28 @@ const {error}=await db.from('vip_predictions').update({status}).eq('id',id);if(e
 say('vipPredictionsMessage','✓ Estado da previsão VIP atualizado.');await loadVipPredictionsAdmin();
 }catch(error){say('vipPredictionsMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
+function auditStatus(data){const s=data&&data.status;return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':s==='PENDING'?'PENDENTE':s||'—'}
+async function loadPredictionAudit(){
+const body=document.getElementById('predictionAuditBody');if(!body)return;body.replaceChildren();say('predictionAuditMessage','A carregar histórico...');
+try{
+const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+const {data,error}=await db.from('prediction_audit_log').select('prediction_type,prediction_id,action,actor_id,old_data,new_data,changed_at').order('changed_at',{ascending:false}).limit(50);if(error)throw error;
+if(!data||!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem alterações registadas. As próximas publicações e edições aparecerão aqui.';tr.append(td);body.append(tr);}
+(data||[]).forEach(item=>{
+const oldData=item.old_data||{},newData=item.new_data||{};
+const tr=document.createElement('tr');
+const type=document.createElement('td');type.textContent=item.prediction_type==='VIP'?'VIP':'GRÁTIS';
+const action=document.createElement('td');action.textContent=item.action==='PUBLISHED'?'PUBLICAÇÃO':item.action==='UPDATED'?'ALTERAÇÃO':item.action||'—';
+const match=document.createElement('td');match.textContent=(newData.match||oldData.match||'Previsão')+' · '+String(item.prediction_id||'').slice(0,8);
+const change=document.createElement('td');change.textContent=(oldData.status?(oldData.status==='WON'?'GANHA':oldData.status==='LOST'?'PERDIDA':'PENDENTE'):'—')+' → '+(newData.status?(newData.status==='WON'?'GANHA':newData.status==='LOST'?'PERDIDA':'PENDENTE'):'—');
+const actor=document.createElement('td');actor.textContent=item.actor_id?String(item.actor_id).slice(0,8)+'…':'Sistema';
+const date=document.createElement('td');date.textContent=item.changed_at?new Date(item.changed_at).toLocaleString('pt-PT'):'—';
+tr.append(type,action,match,change,actor,date);body.append(tr);
+});
+say('predictionAuditMessage',(data||[]).length+' registo(s) carregado(s) — são apresentados os 50 mais recentes.');
+}catch(error){say('predictionAuditMessage','Não foi possível carregar a auditoria: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Verifica se a migração de auditoria foi executada corretamente.';tr.append(td);body.append(tr);}
+}
+
 function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
 async function loadPredictions(){
 const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
@@ -339,7 +362,7 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();}}
+try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
 </script></body></html>
