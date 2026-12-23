@@ -1,138 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="SUPER BETS — football predictions, match analysis and transparent results.">
-<title>SUPER BETS | Football Predictions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="SUPER BETS — prognósticos desportivos, análise e resultados transparentes.">
+<title>SUPER BETS | Prognósticos</title>
 <style>
-:root{--bg:#070907;--panel:#101510;--panel2:#151d15;--green:#39f51c;--gold:#d8b45b;--muted:#a5afa4;--line:#253025;--white:#f5f8f4}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:5;background:rgba(7,9,7,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-size:22px;font-weight:900;letter-spacing:1.5px}.logo span{color:var(--green)}
-nav{display:flex;gap:22px;font-size:13px;color:#c5cec4}nav a:hover{color:var(--green)}
-.btn{display:inline-block;background:var(--green);color:#061004;font-weight:900;padding:12px 18px;border-radius:9px;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-.hero{padding:82px 0 64px;text-align:center;background:radial-gradient(ellipse at 50% 20%,rgba(57,245,28,.13),transparent 55%)}
-.kicker{color:var(--green);font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(42px,8vw,76px);line-height:1.02;letter-spacing:-3px;margin:18px 0}h1 span{color:var(--green)}
-.hero p{max-width:620px;margin:0 auto 26px;color:var(--muted);font-size:17px}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn.secondary{background:transparent;color:var(--white);border:1px solid #465246}
-section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
-h2{font-size:30px;margin:5px 0}.sub{color:var(--muted);font-size:14px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:20px}
-.tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--green);border:1px solid rgba(57,245,28,.35);padding:5px 8px;border-radius:5px;text-transform:uppercase}
-.match{font-size:19px;font-weight:800;margin:15px 0 4px}.league{font-size:12px;color:var(--muted)}
-.pick{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;gap:12px}
-.pick strong{color:var(--green)}.odds{color:var(--gold);font-weight:800}
-.note{font-size:12px;color:var(--muted);margin-top:14px}
-.vip{border-color:rgba(216,180,91,.45);background:linear-gradient(145deg,#211d12,#11150f)}
-.vip .tag{color:var(--gold);border-color:rgba(216,180,91,.45)}
-.empty{border:1px dashed #3b493b;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat strong{display:block;font-size:25px;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:560px;background:var(--panel)}th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.status{font-weight:800}.pending{color:var(--gold)}.won{color:var(--green)}.lost{color:#ff7777}
-.community{background:linear-gradient(120deg,rgba(57,245,28,.11),rgba(57,245,28,.02));border:1px solid rgba(57,245,28,.25);border-radius:18px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.disclaimer{max-width:800px;margin-top:12px}
-@media(max-width:760px){nav{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.section-head{display:block}.community{display:block}.community .btn{margin-top:16px}.hero{padding:65px 0 48px}h1{letter-spacing:-2px}}
+:root{--bg:#070b16;--panel:#0e1628;--panel2:#121e35;--blue:#36a5ff;--cyan:#78d5ff;--muted:#91a2bc;--line:#223451;--white:#f4f8ff;--gold:#e7c56d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#132c51 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(7,11,22,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950;letter-spacing:1.4px}.mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#58c5ff,#1766dc);box-shadow:0 0 25px #258cff55;color:#061326;font-size:21px;font-weight:1000;font-style:italic}.brand span{color:var(--blue)}nav{display:flex;gap:24px;color:#c0cce0;font-size:13px}nav a:hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#56c7ff,#2878f2);color:#061326;font-weight:900;padding:12px 18px;border-radius:10px;box-shadow:0 8px 26px #238cff30;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.secondary{background:#101d33;color:var(--white);border:1px solid #345174;box-shadow:none}
+.hero{padding:94px 0 82px;text-align:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#1679ff18;filter:blur(70px);left:calc(50% - 210px);top:10px;pointer-events:none}.hero .wrap{position:relative}.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.live{display:inline-flex;align-items:center;gap:8px;border:1px solid #2b527b;background:#0d1b31;padding:6px 11px;border-radius:99px;color:#b9dfff;font-size:11px;font-weight:800;letter-spacing:1px}.dot{width:7px;height:7px;border-radius:50%;background:#39d98a;box-shadow:0 0 12px #39d98a}
+h1{font-size:clamp(43px,8vw,82px);line-height:.99;letter-spacing:-3.5px;margin:22px 0}h1 span{background:linear-gradient(90deg,#f3f8ff,#53baff 65%,#2582ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:17px}.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:58px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}h2{font-size:30px;letter-spacing:-.7px;margin:5px 0}.sub{color:var(--muted);font-size:14px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#14223b,#0d1628);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 12px 35px #0002}.tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;color:var(--cyan);border:1px solid #2d6797;background:#102944;padding:5px 9px;border-radius:6px;text-transform:uppercase}.match{font-size:19px;font-weight:850;margin:15px 0 4px}.league{font-size:12px;color:var(--muted)}.pick{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;gap:12px}.pick strong{color:var(--cyan)}.odds{color:var(--gold);font-weight:900;font-size:18px}.note{font-size:12px;color:var(--muted);margin-top:14px}.empty{border:1px dashed #345174;border-radius:15px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1;background:#0c1729}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:23px;background:linear-gradient(145deg,#14223b,#0d1628);border:1px solid var(--line);border-radius:15px}.stat strong{display:block;font-size:30px;color:var(--cyan);letter-spacing:-1px}.stat span{font-size:12px;color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;border-collapse:collapse;min-width:560px;background:#0d1628}th,td{text-align:left;padding:14px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}.status{font-weight:900}.pending{color:var(--gold)}.won{color:#49dfa0}.lost{color:#ff8585}
+.vip{border-color:#315c89;background:radial-gradient(ellipse at 90% 0,#1b4b7a66,transparent 45%),linear-gradient(145deg,#13233b,#0d1628)}.vip .tag{color:#b6e4ff;border-color:#376d9b}.community{background:linear-gradient(110deg,#102b4b,#0d1b30);border:1px solid #2b5b89;border-radius:19px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.disclaimer{max-width:850px;margin-top:12px}
+@media(max-width:760px){nav{display:none}.nav{height:66px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.section-head{display:block}.community{display:block}.community .btn{margin-top:16px}.hero{padding:70px 0 55px}h1{letter-spacing:-2px}.brand{font-size:18px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#home">SUPER <span>BETS</span></a>
-  <nav><a href="#predictions">Predictions</a><a href="#vip">VIP</a><a href="#results">Results</a><a href="#stats">Statistics</a></nav>
-  <a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Join Telegram ↗</a>
+<a class="brand" href="#home"><span class="mark">S</span><span style="color:#f4f8ff">SUPER <span>BETS</span></span></a>
+<nav><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a></nav>
+<a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap">
-  <div class="kicker">Football · Analysis · Community</div>
-  <h1>BET SMART.<br><span>STAY INFORMED.</span></h1>
-  <p>Football predictions and match insights from the SUPER BETS community. Follow the analysis, check the records and make your own decisions.</p>
-  <div class="actions"><a class="btn" href="#predictions">View predictions</a><a class="btn secondary" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Join free Telegram</a></div>
+<div class="live"><span class="dot"></span> SUPER BETS · ONLINE</div>
+<div class="kicker" style="margin-top:22px">Desporto · Análise · Comunidade</div>
+<h1>JOGA COM<br><span>INFORMAÇÃO.</span></h1>
+<p>Prognósticos desportivos, análise de jogos e acompanhamento transparente dos resultados. Consulta os dados e toma sempre as tuas próprias decisões.</p>
+<div class="actions"><a class="btn" href="#predictions">Ver prognósticos</a><a class="btn secondary" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Comunidade gratuita</a></div>
 </div></section>
-
 <section id="predictions"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">Today's board</div><h2>Free predictions</h2><p class="sub">Published selections will appear here.</p></div></div>
-  <div class="grid"><div class="empty">No predictions have been published yet.<br><small>Add a real match, market and selection before sharing.</small></div></div>
+<div class="section-head"><div><div class="kicker">Seleções publicadas</div><h2>Prognósticos gratuitos</h2><p class="sub">As novas previsões aparecem automaticamente nesta área.</p></div></div>
+<div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div>
 </div></section>
-
 <section id="vip"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">Members area</div><h2>VIP predictions</h2><p class="sub">A space for premium analysis, when available.</p></div></div>
-  <div class="card vip"><span class="tag">VIP AREA</span><h3>More detailed match analysis</h3><p class="sub">VIP selections are not currently published on this page. Follow the official Telegram channel for announcements. Never pay anyone claiming guaranteed returns.</p><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Visit Telegram ↗</a></div>
+<div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
+<div class="card vip"><span class="tag">VIP · EM BREVE</span><h3>Análise premium, sem promessas de ganhos</h3><p class="sub">A área VIP está em preparação. Segue o canal oficial para receber novidades sobre a abertura.</p><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Saber mais no Telegram ↗</a></div>
 </div></section>
-
 <section id="results"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">Track record</div><h2>Latest results</h2><p class="sub">Only verified, recorded picks should be listed here.</p></div></div>
-  <div class="table-wrap"><table><thead><tr><th>Date</th><th>Match</th><th>Selection</th><th>Result</th></tr></thead><tbody><tr><td colspan="4" style="text-align:center;color:#a5afa4;padding:25px">No recorded results yet.</td></tr></tbody></table></div>
+<div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Jogo</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Estado</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" style="text-align:center;color:#91a2bc;padding:25px">A carregar resultados...</td></tr></tbody></table></div>
 </div></section>
-
 <section id="stats"><div class="wrap">
-  <div class="section-head"><div><div class="kicker">Full transparency</div><h2>Performance statistics</h2><p class="sub">Statistics will be calculated from the complete published record.</p></div></div>
-  <div class="stats"><div class="stat"><strong>—</strong><span>Verified predictions</span></div><div class="stat"><strong>—</strong><span>Win rate</span></div><div class="stat"><strong>—</strong><span>Profit / loss</span></div></div>
-  <p class="note">No performance figures are displayed until there is a complete, verifiable record. Past results do not guarantee future outcomes.</p>
+<div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
+<div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos registados</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div></div>
+<p class="note">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Não representa garantia de resultados futuros.</p>
 </div></section>
-
-<section><div class="wrap"><div class="community"><div><div class="kicker">Join the community</div><h2>Follow SUPER BETS on Telegram</h2><p class="sub">Get updates and join the conversation for free.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Join Telegram ↗</a></div></div></section>
+<section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Football analysis · Community</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">18+ only. Betting involves risk and you can lose money. Nothing on this website is a guarantee of winnings or financial advice. Please gamble responsibly and only where legal. If gambling stops being fun, seek support.</p></div></footer>
-
+<footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Análise desportiva · Comunidade</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">Apenas maiores de 18 anos. As apostas envolvem risco de perda de dinheiro. Este site não garante ganhos nem constitui aconselhamento financeiro. Aposta apenas onde seja legal e de forma responsável. Se sentires que estás a perder o controlo, procura ajuda especializada.</p></div></footer>
 <script src="supabase-config.js"></script>
 <script>
-async function loadPredictions() {
-  const container = document.querySelector('#predictions .grid');
-  if (!container) return;
-
-  try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,
-      {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-        }
-      }
-    );
-
-    if (!response.ok) throw new Error('Could not load predictions');
-
-    const predictions = await response.json();
-    container.replaceChildren();
-
-    if (!predictions.length) {
-      container.textContent = 'No predictions published yet.';
-      return;
-    }
-
-    predictions.forEach(p => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const title = document.createElement('h3');
-      title.textContent = p.match || 'Match';
-
-      const details = document.createElement('p');
-      details.textContent =
-        `${p.league || ''} · ${p.market || ''}`;
-
-      const selection = document.createElement('p');
-      selection.textContent = `Prediction: ${p.selection || '—'}`;
-
-      const odds = document.createElement('p');
-      odds.textContent = `Odds: ${p.odds ?? '—'}`;
-
-      const status = document.createElement('p');
-      status.textContent = `Status: ${p.status || 'PENDING'}`;
-
-      card.append(title, details, selection, odds, status);
-      container.appendChild(card);
-    });
-  } catch (error) {
-    container.textContent = 'Unable to load predictions.';
-    console.error(error);
-  }
+const grid=document.getElementById('predictionGrid');
+const resultsBody=document.getElementById('resultsBody');
+function safeStatus(value){const s=String(value||'PENDING').toUpperCase();return ['WON','LOST','PENDING'].includes(s)?s:'PENDING'}
+function statusLabel(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
+async function loadPredictions(){
+try{
+const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
+if(!response.ok)throw new Error('HTTP '+response.status);
+const rows=await response.json();grid.replaceChildren();
+if(!rows.length){grid.innerHTML='<div class="empty">Ainda não existem prognósticos publicados.</div>';}
+rows.forEach(p=>{
+const s=safeStatus(p.status),card=document.createElement('article');card.className='card';
+const tag=document.createElement('span');tag.className='tag';tag.textContent=s==='PENDING'?'PROGNÓSTICO ATIVO':'RESULTADO '+statusLabel(s);
+const match=document.createElement('h3');match.className='match';match.textContent=p.match||'Jogo';
+const league=document.createElement('div');league.className='league';league.textContent=[p.league,p.market].filter(Boolean).join(' · ');
+const pick=document.createElement('div');pick.className='pick';const selection=document.createElement('strong');selection.textContent=p.selection||'—';const odds=document.createElement('span');odds.className='odds';odds.textContent='ODD '+(p.odds??'—');pick.append(selection,odds);card.append(tag,match,league,pick);grid.append(card);
+});
+const settled=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status))),won=settled.filter(p=>safeStatus(p.status)==='WON').length;
+document.getElementById('totalStat').textContent=String(rows.length);
+document.getElementById('settledStat').textContent=String(settled.length);
+document.getElementById('rateStat').textContent=settled.length?Math.round(won/settled.length*100)+'%':'—';
+resultsBody.replaceChildren();const completed=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));
+if(!completed.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.style.cssText='text-align:center;color:#91a2bc;padding:25px';td.textContent='Ainda não existem resultados concluídos.';tr.append(td);resultsBody.append(tr);}
+completed.slice(0,20).forEach(p=>{const tr=document.createElement('tr');[p.match||'—',p.market||'—',p.selection||'—',p.odds??'—'].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td)});const td=document.createElement('td'),s=safeStatus(p.status);td.className='status '+(s==='WON'?'won':'lost');td.textContent=statusLabel(s);tr.append(td);resultsBody.append(tr);});
+}catch(error){console.error(error);grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';resultsBody.innerHTML='<tr><td colspan="5" style="text-align:center;color:#91a2bc;padding:25px">Resultados indisponíveis.</td></tr>';}
 }
-
 loadPredictions();
-</script></body></html>
+</script>
+</body></html>
