@@ -49,6 +49,11 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p>
 </div>
 </div></section>
+
+<section id="vip-content" style="display:none"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Conteúdo reservado a membros aprovados</div><h2>PREVISÕES VIP</h2><p class="sub">Análises exclusivas da comunidade SUPER BETS VIP.</p></div></div>
+<div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
+</div></section>
 <section id="results"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
 <div class="table-wrap"><table><thead><tr><th>Jogo</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Estado</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" style="text-align:center;color:#91a2bc;padding:25px">A carregar resultados...</td></tr></tbody></table></div>
@@ -91,7 +96,7 @@ const status=document.getElementById('vipStatus'),button=document.getElementById
 button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
 try{
 const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(memberError)throw memberError;
-if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';return}
+if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';await loadVipPredictions(user);return}
 const {data:requests,error}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;
 const latest=requests&&requests.length?requests[0]:null;
 if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';return}
@@ -99,6 +104,31 @@ if(latest&&latest.status==='REJECTED'){status.textContent='O pedido anterior foi
 else{status.textContent='Ainda não pediste acesso VIP.'}
 button.style.display='inline-flex';button.disabled=false;
 }catch(error){status.textContent='Não foi possível verificar o acesso: '+error.message}
+}
+
+function renderVipPredictions(rows){
+const section=document.getElementById('vip-content'),grid=document.getElementById('vipPredictionGrid');
+section.style.display='block';grid.replaceChildren();
+if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não existem previsões VIP publicadas.';grid.append(empty);return;}
+rows.forEach(p=>{
+const card=document.createElement('article');card.className='card vip';
+const tag=document.createElement('span');tag.className='tag';tag.textContent=p.status==='PENDING'?'VIP · ATIVA':p.status==='WON'?'VIP · GANHA':'VIP · PERDIDA';
+const match=document.createElement('h3');match.className='match';match.textContent=p.match;
+const league=document.createElement('div');league.className='league';league.textContent=[p.league,p.market].filter(Boolean).join(' · ');
+const pick=document.createElement('div');pick.className='pick';const selection=document.createElement('strong');selection.textContent=p.selection;const odds=document.createElement('span');odds.className='odds';odds.textContent='ODD '+p.odds;pick.append(selection,odds);
+card.append(tag,match,league,pick);
+if(p.analysis){const analysis=document.createElement('p');analysis.className='note';analysis.textContent=p.analysis;card.append(analysis);}
+grid.append(card);
+});
+}
+async function loadVipPredictions(user){
+const section=document.getElementById('vip-content');section.style.display='none';
+const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();
+if(memberError)throw memberError;
+if(!member)return;
+const {data,error}=await vipDb.from('vip_predictions').select('*').order('created_at',{ascending:false});
+if(error)throw error;
+renderVipPredictions(data||[]);
 }
 async function requestVip(){
 const button=document.getElementById('vipRequestButton');button.disabled=true;vipSay('A enviar pedido...');
