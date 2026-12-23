@@ -115,10 +115,25 @@ const body=document.getElementById('vipMembersBody');if(!body)return;body.replac
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('vip_members').select('user_id,approved_at').order('approved_at',{ascending:false});if(error)throw error;
+const userIds=[...new Set((data||[]).map(member=>member.user_id).filter(Boolean))];
+let profileMap={};
+if(userIds.length){
+const {data:profiles,error:profilesError}=await db.from('profiles').select('user_id,username,display_name,avatar_url').in('user_id',userIds);
+if(!profilesError)(profiles||[]).forEach(profile=>{profileMap[profile.user_id]=profile;});
+}
 if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Ainda não existem membros VIP aprovados.';tr.append(td);body.append(tr);}
 data.forEach(member=>{
 const tr=document.createElement('tr');
-const who=document.createElement('td');who.textContent=member.user_id;
+const who=document.createElement('td');who.style.minWidth='220px';
+const profile=profileMap[member.user_id];
+const person=document.createElement('div');person.style.display='flex';person.style.alignItems='center';person.style.gap='10px';
+if(profile&&profile.avatar_url){const avatar=document.createElement('img');avatar.src=profile.avatar_url;avatar.alt='';avatar.loading='lazy';avatar.style.width='40px';avatar.style.height='40px';avatar.style.borderRadius='50%';avatar.style.objectFit='cover';avatar.style.border='1px solid #345174';person.append(avatar);}
+const identity=document.createElement('div');
+const display=document.createElement('div');display.style.fontWeight='700';display.textContent=(profile&&(profile.display_name||profile.username))||'Utilizador';
+identity.append(display);
+if(profile&&profile.username){const username=document.createElement('div');username.style.opacity='.75';username.style.fontSize='12px';username.textContent='@'+profile.username;identity.append(username);}
+else{const fallback=document.createElement('div');fallback.style.opacity='.65';fallback.style.fontSize='11px';fallback.textContent='Perfil não definido';identity.append(fallback);}
+person.append(identity);who.append(person);
 const date=document.createElement('td');date.textContent=member.approved_at?new Date(member.approved_at).toLocaleString('pt-PT'):'—';
 const state=document.createElement('td');state.textContent='APROVADO';state.className='status won';
 const action=document.createElement('td'),revoke=document.createElement('button');revoke.textContent='REVOGAR ACESSO';revoke.className='danger';revoke.onclick=()=>revokeVipAccess(member.user_id,revoke);action.append(revoke);
