@@ -846,6 +846,72 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 }
 </style>
 
+
+<style id="super-bets-account-professional-v25">
+/* Sistema de conta: hierarquia visual e acabamento consistente */
+.user-menu-wrap{z-index:40}
+.user-menu-trigger{
+ min-width:166px!important;min-height:52px!important;gap:11px!important;padding:6px 11px 6px 7px!important;
+ border:1px solid #35452f!important;border-radius:10px!important;
+ background:linear-gradient(180deg,#151d13,#0c100b)!important;
+ box-shadow:0 5px 16px #0006,inset 0 1px #ffffff0a!important
+}
+.user-menu-trigger:before{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:8px!important;font-size:13px!important}
+.user-menu-trigger img{width:36px!important;height:36px!important;flex-basis:36px!important}
+.account-trigger-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0!important}
+.account-trigger-copy #navUserLabel{display:block!important;max-width:118px!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#f4f7f0!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important}
+.account-trigger-copy small{color:#91a187!important;font-size:7px!important;font-weight:900!important;letter-spacing:.16em!important;line-height:1.2!important}
+.account-trigger-chevron{margin-left:auto!important;color:#b7f34a!important;font-size:15px!important}
+.user-menu-panel{
+ top:calc(100% + 10px)!important;width:370px!important;max-width:calc(100vw - 24px)!important;
+ border:1px solid #394a32!important;border-radius:12px!important;
+ background:#0c110b!important;box-shadow:0 24px 70px #000e,0 0 0 1px #ffffff06!important
+}
+.user-menu-panel:before{height:2px!important;background:linear-gradient(90deg,transparent,#b7f34a 25%,#d7ff83 75%,transparent)!important}
+.user-menu-heading{
+ display:flex!important;flex-direction:row!important;align-items:center!important;gap:13px!important;
+ margin:0 0 0!important;padding:19px 20px 17px!important;
+ background:linear-gradient(110deg,#172315,#10170e)!important;
+ border-bottom:1px solid #2e3b29!important
+}
+.account-heading-mark{
+ display:grid!important;place-items:center!important;width:43px!important;height:43px!important;flex:0 0 43px!important;
+ border:1px solid #718f43!important;border-radius:9px!important;
+ background:linear-gradient(145deg,#d7ff83,#91d52d)!important;color:#10170b!important;
+ font-size:16px!important;font-style:italic!important;font-weight:1000!important;letter-spacing:-.1em!important;
+ box-shadow:0 5px 18px #b7f34a20!important
+}
+.account-heading-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;min-width:0!important}
+.account-heading-copy>small{color:#b7f34a!important;font-size:8px!important;font-weight:950!important;letter-spacing:.19em!important}
+.account-heading-copy strong{color:#f5f8f1!important;font-size:15px!important;font-weight:950!important;letter-spacing:-.025em!important;line-height:1.25!important}
+.account-heading-copy>span{color:#9eab96!important;font-size:10px!important;overflow-wrap:anywhere!important}
+#vipLoggedOut,#vipLoggedIn{padding:18px 20px 20px!important}
+.account-form-intro{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0 0 15px!important;padding:0 0 13px!important;border-bottom:1px solid #273323!important}
+.account-form-intro strong{color:#eef4e9!important;font-size:12px!important;font-weight:900!important}
+.account-form-intro span{color:#899783!important;font-size:10px!important}
+.user-menu-panel label{display:block!important;margin:12px 0 6px!important;color:#c5d0bf!important;font-size:9px!important;font-weight:900!important;letter-spacing:.12em!important}
+.user-menu-panel input{height:44px!important;min-height:44px!important;padding:0 13px!important;border:1px solid #34432e!important;border-radius:7px!important;background:#080c08!important;color:#f5f8f1!important;font-size:12px!important}
+.user-menu-panel input:focus{border-color:#b7f34a!important;box-shadow:0 0 0 3px #b7f34a15!important}
+.user-menu-panel .actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:16px!important}
+.user-menu-panel .btn{min-height:41px!important;padding:10px 12px!important;border-radius:7px!important;font-size:9px!important;letter-spacing:.07em!important}
+.user-menu-panel .btn:not(.secondary){background:linear-gradient(135deg,#d7ff83,#9bd83a)!important;color:#10170b!important;box-shadow:0 5px 16px #b7f34a18!important}
+.user-menu-panel .btn.secondary{background:#151d12!important;border:1px solid #3a4b33!important;color:#e0e9d9!important}
+#vipLoggedOut>button{width:100%!important;min-height:38px!important;margin-top:9px!important;background:transparent!important;border:1px solid #303d2b!important;color:#aab8a1!important;box-shadow:none!important}
+#vipLoggedOut>button:hover{border-color:#708e43!important;color:#d7ff83!important}
+#vipLoggedIn>p:first-child{margin:0 0 11px!important;padding:12px!important;border:1px solid #2e3d29!important;border-radius:8px!important;background:#080d08!important;color:#dce7d5!important;font-size:11px!important;line-height:1.5!important}
+#vipLoggedIn>p:nth-child(2){margin:0 0 14px!important;padding:10px 12px!important;border:1px solid #405633!important;border-left:3px solid #b7f34a!important;border-radius:7px!important;background:#b7f34a0a!important;font-size:10px!important}
+#vipLoggedIn .actions{grid-template-columns:1fr!important;margin-top:10px!important}
+#vipLoggedIn .actions .btn{width:100%!important}
+#vipMessage{margin:0 20px 18px!important;padding:10px 12px!important;border:1px solid #405633!important;border-radius:7px!important;background:#b7f34a0a!important;color:#d7ff83!important;font-size:10px!important}
+@media(max-width:900px){.user-menu-trigger{min-width:0!important}.account-trigger-copy #navUserLabel{max-width:90px!important}}
+@media(max-width:650px){
+ .user-menu-trigger{min-height:44px!important;padding:5px 8px 5px 5px!important}
+ .user-menu-trigger:before,.user-menu-trigger img{width:31px!important;height:31px!important;flex-basis:31px!important}
+ .account-trigger-copy small{font-size:6px!important}
+ .user-menu-panel{top:78px!important;right:10px!important;left:10px!important;width:auto!important;max-width:none!important}
+}
+</style>
+
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -854,10 +920,10 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 <nav aria-label="Navegação principal"><a href="#home">Início</a><a href="live.html">EM DIRETO</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="#news">Última hora</a></nav>
 <div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
 <div class="user-menu-wrap">
-<button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
+<button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span class="account-trigger-copy"><span id="navUserLabel">Entrar / Perfil</span><small>ÁREA DE MEMBRO</small></span><span class="account-trigger-chevron" aria-hidden="true">⌄</span></button>
 <div class="user-menu-panel" id="userMenuPanel" style="display:none">
-<div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
-<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
+<div class="user-menu-heading"><span class="account-heading-mark">SB</span><div class="account-heading-copy"><small>ÁREA PESSOAL</small><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div></div>
+<div id="vipLoggedOut"><div class="account-form-intro"><strong>Entra na tua conta</strong><span>Acede ao teu perfil e à área VIP.</span></div><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
 
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#a0d578;font-size:13px;margin-top:14px"></p></div></div>
