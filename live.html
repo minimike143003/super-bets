@@ -1257,6 +1257,30 @@ const totalGames=document.getElementById("totalGames"),liveGames=document.getEle
 const sports={football:"⚽ Futebol",basketball:"🏀 Basquetebol"},states={live:"Ao vivo",upcoming:"Próximos",finished:"Terminados",all:"Todos"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const field=(o,ks,def="")=>{for(const k of ks)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return def;};
+function liveClockInfo(g){
+ const raw=String(field(g,["live_minute","minute","elapsed"],"")).trim();
+ const text=String(field(g,["status_text","status_label"],"")).trim();
+ const paused=/half[ _-]?time|halftime|\bht\b|intervalo|break/i.test(text);
+ const extra=raw.match(/^(\d{1,3})\s*\+\s*(\d{1,2})/);
+ const numeric=raw.match(/^(\d{1,3})/);
+ let minute=numeric?Number(numeric[1]):null;
+ if(paused&&minute===null)minute=45;
+ if(minute===null&&!paused){
+  const kickoff=field(g,["time","start_time","date"],"");
+  const started=kickoff?new Date(kickoff).getTime():NaN;
+  if(Number.isFinite(started)){const elapsed=Math.max(0,Math.floor((Date.now()-started)/60000));minute=/second|2nd|segunda/i.test(text)?45+Math.max(0,elapsed-60):Math.min(45,elapsed);}
+ }
+ const label=paused?(minute===null?45:minute)+"' · INTERVALO":extra?extra[1]+"'+ "+extra[2]:minute!==null?minute+"'":text;
+ return {minute,label,paused:paused||/finished|ended|final/i.test(String(field(g,["status"],"")))};
+}
+function tickLiveClocks(){
+ document.querySelectorAll('[data-live-clock="true"]').forEach(el=>{
+  const base=Number(el.dataset.liveBase),started=Number(el.dataset.liveStart);
+  if(!Number.isFinite(base)||!Number.isFinite(started))return;
+  el.textContent=(base+Math.max(0,Math.floor((Date.now()-started)/60000)))+"'";
+ });
+}
+
 function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function render(data){
 const games=Array.isArray(data.matches)?data.matches:[];
@@ -1285,9 +1309,9 @@ const groupsHtml=[...groups.values()].map(group=>'<div class="competition-block"
 const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
 const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
 const hasScore=hs!==""&&as!=="",score=hasScore?esc(hs)+" : "+esc(as):"—";
-const statusText=field(g,["status_text","live_minute","minute"],"");
 const kickoff=field(g,["time","start_time","date"],"");
-let timeLabel=statusText||"";
+const clockInfo=liveClockInfo(g);
+let timeLabel=clockInfo.label;
 if(!timeLabel&&kickoff){const parsed=new Date(kickoff);timeLabel=Number.isNaN(parsed.getTime())?String(kickoff):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
 const matchPath=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
 const urlId=matchPath.length?matchPath[matchPath.length-1]:"",urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
@@ -1298,7 +1322,8 @@ const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_l
 const liveNow=statusOf(g)==="live",finished=statusOf(g)==="finished";
 const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
 const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");
-return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'">'+esc(stateLabel)+'</span><br><span class="ver">DETALHES ↗</span></div></button>';
+const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live-clock="true" data-live-base="'+clockInfo.minute+'" data-live-start="'+Date.now()+'"':"";
+return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'"'+clockAttrs+'>'+esc(stateLabel)+'</span><br><span class="ver">DETALHES ↗</span></div></button>';
 }).join("")+'</div>').join("");
 return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div>'+groupsHtml+'</section>';
 }).join("");
@@ -1469,7 +1494,10 @@ const as=field(root,["away_score","score_away","away_goals","away_points"]);
 const result=(hs!==""&&as!=="")?hs+" : "+as:field(root,["score","result"],btn.dataset.score||"—");
 const homeLogo=field(root,["home_logo","home_team_logo"],btn.dataset.homeLogo||"");
 const awayLogo=field(root,["away_logo","away_team_logo"],btn.dataset.awayLogo||"");
-const statusText=field(root,["status_text","live_minute","status"],"Informação da partida");
+const rootClock=liveClockInfo(root);
+const isLiveDetail=String(field(root,["status"],"")).toLowerCase()==="live";
+const statusText=isLiveDetail?(rootClock.label||"EM DIRETO"):field(root,["status_text","status"],"Informação da partida");
+const detailClockAttrs=isLiveDetail&&rootClock.minute!==null&&!rootClock.paused?' data-live-clock="true" data-live-base="'+rootClock.minute+'" data-live-start="'+Date.now()+'"':"";
 const competition=field(root,["competition_name","competition","league_name"],btn.dataset.competition||"Partida");
 const time=field(root,["time","date","start_time"],"");
 const country=field(root,["country","country_name"],"");
@@ -1502,7 +1530,7 @@ const info=Object.entries(root||{}).filter(([k,v])=>!metadata.has(k.toLowerCase(
 if(info.length)panes.overview+='<section class="detail-section" style="margin-top:12px"><h3>OUTROS DADOS</h3>'+renderDetailData(Object.fromEntries(info))+'</section>';
 const matchTime=time?new Date(time):null;
 const niceTime=matchTime&&!Number.isNaN(matchTime.getTime())?matchTime.toLocaleString("pt-PT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):time;
-let html='<section class="match-hero"><div class="match-hero-top"><span>'+esc(country?country+" · ":"")+esc(competition)+'</span><span class="match-status '+(live?'live':'')+'">'+esc(statusText)+'</span></div><div class="match-hero-teams"><div class="match-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(home)+'</span></div><div class="match-hero-score">'+esc(result)+'</div><div class="match-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(away)+'</span></div></div><div class="match-hero-bottom"><span>'+esc(niceTime||"SUPER BETS · MATCH CENTRE")+'</span><span>SUPER BETS MATCH CENTRE</span></div></section><div class="detail-tabs"><button class="detail-tab active" data-detail-tab="overview">VISÃO GERAL</button>'+groups.map((g,i)=>'<button class="detail-tab" data-detail-tab="tab'+i+'">'+g.tab+'</button>').join("")+'</div><div class="detail-pane" id="detailPane">'+panes.overview+'</div>';
+let html='<section class="match-hero"><div class="match-hero-top"><span>'+esc(country?country+" · ":"")+esc(competition)+'</span><span class="match-status '+(live?'live':'')+'"'+detailClockAttrs+'>'+esc(statusText)+'</span></div><div class="match-hero-teams"><div class="match-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(home)+'</span></div><div class="match-hero-score">'+esc(result)+'</div><div class="match-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(away)+'</span></div></div><div class="match-hero-bottom"><span>'+esc(niceTime||"SUPER BETS · MATCH CENTRE")+'</span><span>SUPER BETS MATCH CENTRE</span></div></section><div class="detail-tabs"><button class="detail-tab active" data-detail-tab="overview">VISÃO GERAL</button>'+groups.map((g,i)=>'<button class="detail-tab" data-detail-tab="tab'+i+'">'+g.tab+'</button>').join("")+'</div><div class="detail-pane" id="detailPane">'+panes.overview+'</div>';
 detailContent.innerHTML=html;
 detailContent.querySelectorAll("[data-detail-tab]").forEach(tab=>tab.addEventListener("click",()=>{
 detailContent.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));
@@ -1520,6 +1548,7 @@ document.getElementById("detailClose").addEventListener("click",()=>{detailOverl
 detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
 function refresh(){if(timer)clearInterval(timer);load();timer=setInterval(load,60000);}
+setInterval(tickLiveClocks,10000);
 document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sport=b.dataset.sport;document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
 document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
 document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=Number(b.dataset.day);document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
