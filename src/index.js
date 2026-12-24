@@ -229,8 +229,8 @@ async function fetchArticleImage(articleUrl) {
     articleImages.sort((a, b) => a.priority - b.priority);
     candidates.push(...articleImages.map(entry => entry.value));
     // Fallback para WordPress: algumas páginas escondem a imagem destacada no HTML.
-    const wordpressImages = html.match(/https?:\\?\\?\/\\?\\?\/www\\.centralnoticias\\.pt\\?\\/wp-content\\?\\/uploads\\?\\/[^"'\\s<>\\\\]+?\\.(?:jpg|jpeg|png|webp)(?:\\?[^"'\\s<>\\\\]*)?/gi) || [];
-    candidates.push(...wordpressImages.map(value => value.replace(/\\\\\\//g, "/").replace(/&amp;/g, "&")));
+    const wordpressImages = html.match(/https?:\/\/www\.centralnoticias\.pt\/wp-content\/uploads\/[^"'\s<>]+?\.(?:jpg|jpeg|png|webp)(?:\?[^"'\s<>]*)?/gi) || [];
+    candidates.push(...wordpressImages.map(value => value.replace(/&amp;/g, "&")));
     for (const candidate of candidates) {
       try {
         const imageUrl = new URL(decodeEntities(candidate), response.url);
