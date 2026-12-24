@@ -386,6 +386,30 @@ footer{border-top-color:#303b59}
 }
 @keyframes sbPanelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 </style>
+
+<style id="super-bets-black-neon-lime-v6">
+:root{
+ --bg:#080b09;--panel:#111713;--panel2:#19221b;--blue:#b7f34a;--cyan:#d7ff83;
+ --muted:#a1ad9f;--line:#2b3a2b;--white:#f5f8f1;--gold:#d8e6a8;
+}
+body{background:radial-gradient(ellipse at 50% -18%,#263a1c 0,transparent 42%),radial-gradient(circle at 90% 30%,#182719 0,transparent 28%),var(--bg);color:var(--white)}
+header{background:rgba(8,11,9,.9);border-bottom-color:#293629}
+.mark{background:linear-gradient(145deg,#d7ff83,#83c52b);box-shadow:0 0 25px #b7f34a44;color:#10170b}
+.brand span,.hero h1 span,.section-title span,.accent,.highlight{color:var(--blue)}
+button,.btn,.primary,.cta,.vip-btn{background:linear-gradient(135deg,#c8ff62,#91d52d)!important;color:#11180b!important;border-color:#b7f34a!important;box-shadow:0 8px 26px #9bd83a24}
+button:hover,.btn:hover,.primary:hover,.cta:hover,.vip-btn:hover{filter:brightness(1.08);box-shadow:0 10px 32px #b7f34a40}
+a:hover,nav a:hover{color:#d7ff83}
+.card,.stat-card,.prediction-card,.news-card,.community-card,.vip-card,.hero-visual,.panel,.modal-content{background:linear-gradient(155deg,#151e17,#0e140f)!important;border-color:#2b3a2b!important}
+input,select,textarea{background:#0d140f!important;color:#f5f8f1!important;border-color:#354532!important}
+.status.won,.live,.live-badge{color:#cfff75!important}
+.status.pending{color:#e5e9dd!important}
+.status.lost{color:#ff8585!important}
+.badge,.tag,.chip{border-color:#526b37}
+.hero-visual{box-shadow:0 24px 70px #0008,0 0 55px #a5e83a12}
+hr{border-color:#2b3a2b}
+::selection{background:#b7f34a;color:#10170b}
+@media(prefers-reduced-motion:no-preference){.hero-visual{animation:limeFloat 7s ease-in-out infinite}@keyframes limeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
