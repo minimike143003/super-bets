@@ -532,7 +532,8 @@ loadSportsNews();
   const category=categories[index++];
   try{
    const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v3:'+category)||'null');
-   const savedAt=Number(localStorage.getItem('superBetsSportsNews:v3:time:'+category)||0);\n   if(Array.isArray(cached)&&cached.length&&Date.now()-savedAt<5*60*1000){setTimeout(next,250);return;}
+   const savedAt=Number(localStorage.getItem('superBetsSportsNews:v3:time:'+category)||0);
+   if(Array.isArray(cached)&&cached.length&&Date.now()-savedAt<5*60*1000){setTimeout(next,250);return;}
   }catch(e){}
   fetchSportsNewsCache(category).catch(()=>{}).finally(()=>setTimeout(next,700));
  }
