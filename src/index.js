@@ -121,20 +121,17 @@ async function fetchFreshNews(category, cache, cacheKey) {
   }
 
   let items = [];
-  if (category === "all" || category === "football") {
-    try {
-      items = await getFeed(googleUrl);
-    } catch (_) {
-      const results = await Promise.allSettled(localFeeds.map(getFeed));
-      items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
-    }
-  } else {
+  try {
+    // Google News is configured for Portugal/Portuguese for every category.
+    items = await getFeed(googleUrl);
+  } catch (_) {
     const results = await Promise.allSettled(localFeeds.map(getFeed));
     items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
+  }
+  if (category !== "all" && category !== "football") {
     const matcher = keywords[category];
     if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
   }
-
   items = [...new Map(items.map(item => [item.link, item])).values()]
     .sort((a, b) => {
       const da = Date.parse(a.date);
