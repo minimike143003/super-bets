@@ -104,7 +104,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
   ];
   const keywords = {
     basketball: /basquetebol|basketball|nba|euroleague|liga betclic/i,
-    tennis: /t[eé]nis|tennis|atp|wta|grand slam|roland garros|wimbledon/i,
+    tennis: /t[eé]nis|tennis|tenistas?|atp|wta|grand slam|roland garros|wimbledon|raquete|davis cup|billie jean king cup/i,
     formula1: /f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
     other: /andebol|voleibol|ciclismo|atletismo|rugby|surf|nata[cç][aã]o|motogp/i
   };
