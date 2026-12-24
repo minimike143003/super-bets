@@ -176,24 +176,24 @@ async function fetchArticleImage(articleUrl) {
     if (!response.ok) return "";
     const html = (await response.text()).slice(0, 700000);
     const candidates = [];
-    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
     for (const tag of metaTags) {
-      const property = tag.match(/(?:property|name)\\s*=\\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      const property = tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
       if (["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(property)) {
-        const content = tag.match(/content\\s*=\\s*["']([^"']+)["']/i)?.[1];
+        const content = tag.match(/content\s*=\s*["']([^"']+)["']/i)?.[1];
         if (content) candidates.push(content);
       }
     }
-    const imageLinks = html.match(/<link\\b[^>]*>/gi) || [];
+    const imageLinks = html.match(/<link\b[^>]*>/gi) || [];
     for (const tag of imageLinks) {
       if (/rel=["'][^"']*image_src/i.test(tag)) {
         const href = tag.match(/href=["']([^"']+)["']/i)?.[1];
         if (href) candidates.push(href);
       }
     }
-    const jsonLdBlocks = html.match(/<script[^>]+type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+    const jsonLdBlocks = html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi) || [];
     for (const block of jsonLdBlocks) {
-      const raw = block.replace(/^<script[^>]*>|<\\/script>$/gi, "");
+      const raw = block.replace(/^<script[^>]*>|<\/script>$/gi, "");
       try {
         const data = JSON.parse(raw);
         const collect = value => {
@@ -211,7 +211,7 @@ async function fetchArticleImage(articleUrl) {
     for (const candidate of candidates) {
       try {
         const imageUrl = new URL(decodeEntities(candidate), response.url);
-        if (imageUrl.protocol === "https:" && !/\\.(?:svg|gif)(?:[?#]|$)/i.test(imageUrl.href)) return imageUrl.href;
+        if (imageUrl.protocol === "https:" && !/\.(?:svg|gif)(?:[?#]|$)/i.test(imageUrl.href)) return imageUrl.href;
       } catch (_) {}
     }
   } catch (_) {}
