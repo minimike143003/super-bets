@@ -80,8 +80,9 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </div></section>
 <section id="stats"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
-<div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos registados</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div></div>
-<p class="note">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Não representa garantia de resultados futuros.</p>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#0d192c;color:#eaf3ff;border:1px solid #294363;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
+<div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos no período</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div><div class="stat"><strong id="averageOddsStat">—</strong><span>Odd média · resolvidos</span></div><div class="stat"><strong id="winsLossesStat">—</strong><span>Ganhos / perdas</span></div></div>
+<p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
 </div></section>
 <section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
@@ -370,19 +371,38 @@ activeFilter=button.dataset.filter;
 document.querySelectorAll("#predictionFilters .filter-btn").forEach(b=>{const selected=b===button;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});
 renderPredictionCards();
 }));
+let publicStatsPeriod='all';
+function renderPublicStats(rows){
+ const now=Date.now();
+ const filtered=publicStatsPeriod==='all'?rows:rows.filter(p=>{
+  const date=new Date(p.created_at).getTime();
+  return Number.isFinite(date)&&date>=now-Number(publicStatsPeriod)*24*60*60*1000;
+ });
+ const settled=filtered.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));
+ const won=settled.filter(p=>safeStatus(p.status)==='WON').length;
+ const lost=settled.length-won;
+ const totalStaked=settled.reduce((sum,p)=>sum+Math.max(0,Number(p.stake_eur)||0),0);
+ const profit=settled.reduce((sum,p)=>sum+(safeStatus(p.status)==='WON'?Math.max(0,Number(p.stake_eur)||0)*(Math.max(0,Number(p.odds)||0)-1):-Math.max(0,Number(p.stake_eur)||0)),0);
+ const odds=settled.map(p=>Number(p.odds)).filter(n=>Number.isFinite(n)&&n>0);
+ document.getElementById('profitStat').textContent=profit.toFixed(2).replace('.',',')+' €';
+ document.getElementById('roiStat').textContent=totalStaked?(profit/totalStaked*100).toFixed(2).replace('.',',')+'%':'—';
+ document.getElementById('totalStat').textContent=String(filtered.length);
+ document.getElementById('settledStat').textContent=String(settled.length);
+ document.getElementById('rateStat').textContent=settled.length?Math.round(won/settled.length*100)+'%':'—';
+ document.getElementById('averageOddsStat').textContent=odds.length?(odds.reduce((a,b)=>a+b,0)/odds.length).toFixed(2).replace('.',','):'—';
+ document.getElementById('winsLossesStat').textContent=won+' / '+lost;
+ const periodLabel=publicStatsPeriod==='all'?'todo o histórico':'os últimos '+publicStatsPeriod+' dias';
+ document.getElementById('publicStatsNote').textContent='A mostrar '+periodLabel+'. A taxa de acerto considera apenas previsões ganhas ou perdidas. Lucro e ROI são simulações calculadas pelo valor de aposta e odd registados; não representam ganhos garantidos.';
+}
+document.getElementById('publicStatsPeriod').addEventListener('change',event=>{
+ publicStatsPeriod=event.target.value;
+ renderPublicStats(allPredictions);
+});
 async function loadPredictions(){
 try{
 const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
 if(!response.ok)throw new Error('HTTP '+response.status);
-const rows=await response.json();allPredictions=rows;renderPredictionCards();
-const settled=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status))),won=settled.filter(p=>safeStatus(p.status)==='WON').length;
-const totalStaked=settled.reduce((sum,p)=>sum+Number(p.stake_eur||0),0);
-const profit=settled.reduce((sum,p)=>sum+(safeStatus(p.status)==='WON'?Number(p.stake_eur||0)*(Number(p.odds||0)-1):-Number(p.stake_eur||0)),0);
-document.getElementById('profitStat').textContent=profit.toFixed(2).replace('.',',')+' €';
-document.getElementById('roiStat').textContent=totalStaked?(profit/totalStaked*100).toFixed(2).replace('.',',')+'%':'—';
-document.getElementById('totalStat').textContent=String(rows.length);
-document.getElementById('settledStat').textContent=String(settled.length);
-document.getElementById('rateStat').textContent=settled.length?Math.round(won/settled.length*100)+'%':'—';
+const rows=await response.json();allPredictions=rows;renderPredictionCards();renderPublicStats(rows);
 resultsBody.replaceChildren();const completed=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));
 if(!completed.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.style.cssText='text-align:center;color:#91a2bc;padding:25px';td.textContent='Ainda não existem resultados concluídos.';tr.append(td);resultsBody.append(tr);}
 completed.slice(0,20).forEach(p=>{const tr=document.createElement('tr');[p.match||'—',p.market||'—',p.selection||'—',p.odds??'—'].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td)});const td=document.createElement('td'),s=safeStatus(p.status);td.className='status '+(s==='WON'?'won':'lost');td.textContent=statusLabel(s);tr.append(td);resultsBody.append(tr);});
