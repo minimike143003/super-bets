@@ -473,9 +473,15 @@ async function fetchSportsNewsCache(category){
   const proxyUrls=['https://proxy.cors.dev/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
   for(const proxyUrl of proxyUrls){
    try{
-    const response=await fetch(proxyUrl,{cache:'no-store',credentials:'omit'});
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),5000);
+    let response,xml;
+    try{
+     response=await fetch(proxyUrl,{cache:'no-store',credentials:'omit',signal:controller.signal});
+     if(!response.ok)continue;
+     xml=await response.text();
+    }finally{clearTimeout(timeout);}
     if(!response.ok)continue;
-    const xml=await response.text();
     const parsed=new DOMParser().parseFromString(xml,'text/xml');
     const root=parsed.documentElement;
     if(parsed.querySelector('parsererror')||!root||!['rss','RDF','feed'].includes(root.localName))continue;
@@ -554,7 +560,8 @@ loadSportsNews();
   }catch(e){}
   fetchSportsNewsCache(category).catch(()=>{}).finally(()=>setTimeout(next,700));
  }
- setTimeout(next,1200);
+ // Dá prioridade ao carregamento da categoria principal antes de pré-carregar as restantes.
+ setTimeout(next,7000);
 })();
 setInterval(()=>loadSportsNews(),5*60*1000);
 
