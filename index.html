@@ -1424,7 +1424,17 @@ const [homeResult,awayResult]=await Promise.all(teams.map(async name=>{
 try{const payload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+encodeURIComponent(name));return Array.isArray(payload.teams)?payload.teams[0]:null;}catch(e){return null;}
 }));
 const country=homeResult?.strCountry||awayResult?.strCountry||predictionCountryFromLeague(leagueName);
-data={home:homeResult?.strTeam||teams[0],away:awayResult?.strTeam||teams[1],homeBadge:homeResult?.strBadge||"",awayBadge:awayResult?.strBadge||"",leagueBadge:"",country};
+let leagueBadge="";
+if(country){
+try{
+const leaguePayload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?s=Soccer&c="+encodeURIComponent(country));
+const leagueRows=Array.isArray(leaguePayload.countries)?leaguePayload.countries:Array.isArray(leaguePayload.leagues)?leaguePayload.leagues:[];
+const wantedLeague=predictionNameKey(leagueName);
+const matched=leagueRows.find(item=>{const name=predictionNameKey(item.strLeague||item.strLeagueAlternate);return name===wantedLeague||name.includes(wantedLeague)||wantedLeague.includes(name);});
+leagueBadge=matched?.strBadge||"";
+}catch(e){}
+}
+data={home:homeResult?.strTeam||teams[0],away:awayResult?.strTeam||teams[1],homeBadge:homeResult?.strBadge||"",awayBadge:awayResult?.strBadge||"",leagueBadge,country};
 }
 }else{
 const country=predictionCountryFromLeague(leagueName);
