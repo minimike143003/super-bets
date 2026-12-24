@@ -384,6 +384,64 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 @media(max-width:760px){.lineups-grid{grid-template-columns:minmax(0,1fr)!important}.tactic-pitch{min-height:390px!important}.tactic-rows{min-height:320px!important}}
 @media(min-width:761px) and (max-width:1050px){.tactic-player{width:62px!important}.tactic-player b{max-width:62px!important;font-size:8px!important}.tactic-row>div{gap:2px!important}}
 </style>
+
+<style id="lineups-n1tips-clean">
+/* Alinhamentos: centro de jogo compacto, limpo e inspirado em plataformas de livescore */
+.lineups-premium{display:grid!important;gap:14px!important}
+.lineups-intro{padding:13px 16px!important;border:1px solid #26384d!important;border-radius:10px!important;background:#0b1421!important}
+.lineups-intro b{font-size:11px!important;letter-spacing:1.35px!important;color:#eaf3ff!important}
+.lineups-intro small{font-size:10px!important;color:#91a5bd!important}
+.lineups-intro>span{border:1px solid #245b91!important;background:#10243a!important;color:#62baff!important;font-size:9px!important}
+.lineups-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+.lineup-side{min-width:0!important;border:1px solid #26384d!important;border-radius:11px!important;background:#0b1421!important;box-shadow:none!important}
+.lineup-side-head{min-height:62px!important;padding:12px 14px!important;background:#111e2e!important;border-bottom:1px solid #26384d!important}
+.lineup-side-head small{font-size:9px!important;letter-spacing:1.15px!important;color:#8da5c0!important}
+.lineup-side-head b{font-size:14px!important;color:#f2f6fc!important}
+.formation-chip{padding:7px 9px!important;border:1px solid #31577b!important;border-radius:6px!important;background:#0b1725!important;color:#7dc5ff!important;font-size:11px!important}
+.tactic-pitch{position:relative!important;min-height:0!important;height:365px!important;margin:10px!important;padding:12px 8px 14px!important;overflow:hidden!important;border:1px solid #2d5948!important;border-radius:8px!important;background:repeating-linear-gradient(0deg,#174b37 0,#174b37 44px,#1b553e 44px,#1b553e 88px)!important}
+.tactic-pitch:before{content:"";position:absolute;inset:8px;border:1px solid #d6f5e333;border-radius:4px;pointer-events:none}
+.tactic-pitch-title{position:relative!important;z-index:1!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0 4px 8px!important;padding:0 2px 8px!important;border-bottom:1px solid #d6f5e322!important}
+.tactic-pitch-title span{font-size:8px!important;letter-spacing:1.2px!important;color:#d4eadb!important}
+.tactic-pitch-title strong{font-size:11px!important;color:#fff!important}
+.tactic-pitch-markings{position:absolute!important;inset:8px!important;pointer-events:none!important}
+.tactic-pitch-markings:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #e3f5e333}
+.tactic-pitch-markings:after{content:"";position:absolute;width:72px;height:72px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #e3f5e333;border-radius:50%}
+.tactic-pitch-markings i{position:absolute;left:22%;right:22%;top:0;height:42px;border:1px solid #e3f5e322;border-top:0}
+.tactic-pitch-markings b{position:absolute;left:22%;right:22%;bottom:0;height:42px;border:1px solid #e3f5e322;border-bottom:0}
+.tactic-rows{position:relative!important;z-index:1!important;display:flex!important;flex-direction:column!important;justify-content:space-around!important;gap:8px!important;min-height:0!important;height:300px!important;padding:3px 0!important}
+.tactic-row{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;min-width:0!important}
+.tactic-row>small{margin:0!important;color:#c6e8d5!important;font-size:7px!important;font-weight:900!important;letter-spacing:1.1px!important}
+.tactic-row>div{display:flex!important;justify-content:center!important;align-items:flex-start!important;flex-wrap:nowrap!important;gap:clamp(2px,1vw,10px)!important;width:100%!important}
+.tactic-player{display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:center!important;gap:3px!important;width:auto!important;max-width:90px!important;min-width:0!important}
+.tactic-shirt{display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border:1px solid #8ccaff!important;border-radius:50%!important;background:#1675c8!important;color:#fff!important;font-size:9px!important;font-weight:900!important;box-shadow:0 2px 6px #0019!important}
+.tactic-player b{display:block!important;width:100%!important;max-width:90px!important;overflow:hidden!important;color:#fff!important;font-size:8px!important;font-weight:750!important;line-height:1.2!important;text-align:center!important;text-overflow:ellipsis!important;white-space:nowrap!important;text-shadow:0 1px 2px #001!important}
+.tactic-player i{padding:1px 4px!important;border-radius:4px!important;background:#f0b94b!important;color:#17202b!important;font-size:7px!important;font-style:normal!important}
+.tactic-goal{display:none!important}
+.lineup-bench{padding:0 12px 12px!important}
+.lineup-subhead{padding:3px 1px 9px!important;border-bottom:1px solid #26384d!important;color:#d7e5f5!important;font-size:10px!important;letter-spacing:.8px!important}
+.lineup-subhead span{color:#8da5bd!important;font-size:9px!important}
+.lineup-bench .lineup-player-card{grid-template-columns:27px minmax(0,1fr) auto!important;gap:7px!important;min-height:36px!important;margin:5px 0!important;padding:5px 7px!important;border:1px solid #22354a!important;border-radius:6px!important;background:#101d2c!important}
+.lineup-bench .lineup-shirt{width:24px!important;height:24px!important;border:1px solid #365779!important;border-radius:5px!important;background:#172e47!important;color:#b9dcff!important;font-size:9px!important}
+.lineup-bench .lineup-player-name{font-size:9px!important;color:#e6edf6!important}
+.lineup-bench .lineup-position{font-size:8px!important;color:#91a5bd!important}
+.lineup-coach{padding:10px 13px!important;border-top:1px solid #26384d!important;background:#0e1a29!important}
+.lineup-coach small{font-size:8px!important;color:#8da5bd!important}
+.lineup-coach b{font-size:9px!important;color:#dce8f5!important}
+.lineup-no-bench{padding:10px!important;color:#9eb0c4!important;font-size:9px!important}
+@media(max-width:760px){
+ .lineups-grid{grid-template-columns:1fr!important}
+ .tactic-pitch{height:360px!important}
+ .tactic-player{max-width:100px!important}
+ .tactic-player b{max-width:100px!important;font-size:9px!important}
+}
+@media(max-width:420px){
+ .tactic-pitch{height:340px!important;margin:8px!important;padding:10px 5px!important}
+ .tactic-rows{height:280px!important}
+ .tactic-shirt{width:23px!important;height:23px!important}
+ .tactic-player b{font-size:7px!important}
+ .lineup-side-head b{font-size:12px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
