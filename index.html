@@ -405,6 +405,15 @@ async function loadSportsNews(manual=false){
   const payload=await response.json();
   if(payload.status!=='ok'||!Array.isArray(payload.items))throw new Error(payload.message||'Feed indisponível');
   const items=payload.items.slice(0,12);
+  try{
+   const cachedItems=items.map(item=>{
+    const parsed=new Date(item.pubDate);
+    let safeLink='';
+    try{const u=new URL(item.link);if(u.protocol==='https:')safeLink=u.href;}catch{}
+    return {title:item.title||'Notícia desportiva',summary:String(item.description||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\\s+/g,' ').trim().slice(0,180),source:item.author||payload.feed?.title||'Fonte noticiosa',date:Number.isNaN(parsed.getTime())?'Recente':parsed.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link:safeLink};
+   });
+   localStorage.setItem('superBetsSportsNews:'+activeSportsNewsCategory,JSON.stringify(cachedItems));
+  }catch(cacheError){}
   grid.replaceChildren();
   if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não há notícias nesta modalidade.';grid.append(empty);}
   items.forEach(item=>{
@@ -423,8 +432,28 @@ async function loadSportsNews(manual=false){
   const label=({all:'Todas',football:'Futebol',basketball:'Basquetebol',tennis:'Ténis',formula1:'Fórmula 1',other:'Outros'})[activeSportsNewsCategory];
   status.textContent=label+' · Atualizado: '+new Date().toLocaleString('pt-PT')+' · '+items.length+' notícias';
  }catch(error){
-  grid.replaceChildren();const empty=document.createElement('div');empty.className='empty';empty.textContent='Não foi possível carregar as notícias neste momento. Tenta novamente mais tarde.';grid.append(empty);
-  status.textContent='Notícias temporariamente indisponíveis.';
+  // Mantém as notícias já apresentadas se o serviço externo falhar.
+  if(!grid.children.length){
+   try{
+    const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:'+activeSportsNewsCategory)||'null');
+    if(Array.isArray(cached)&&cached.length){
+     cached.forEach(item=>{
+      const card=document.createElement('article');card.className='news-card';
+      const tag=document.createElement('span');tag.className='tag';tag.textContent='NOTÍCIA · EM CACHE';
+      const title=document.createElement('h3');title.textContent=item.title||'Notícia desportiva';
+      const summary=document.createElement('p');summary.textContent=item.summary||'Abre o artigo para consultar os detalhes.';
+      const meta=document.createElement('div');meta.className='news-meta';
+      const source=document.createElement('span');source.className='news-source';source.textContent=item.source||'Fonte noticiosa';
+      const date=document.createElement('span');date.textContent=item.date||'';
+      meta.append(source,date);
+      const link=document.createElement('a');link.className='news-open';link.textContent='LER NOTÍCIA ↗';link.target='_blank';link.rel='noopener noreferrer';
+      try{const u=new URL(item.link);if(u.protocol==='https:')link.href=u.href;else link.textContent='Fonte indisponível';}catch{link.textContent='Fonte indisponível';}
+      card.append(tag,title,summary,meta,link);grid.append(card);
+     });
+    }
+   }catch(cacheError){}
+  }
+  status.textContent=grid.children.length?'Sem ligação ao serviço de notícias. A mostrar as últimas notícias guardadas.':'Serviço de notícias temporariamente indisponível. Tenta novamente daqui a pouco.';
  }finally{if(button){button.disabled=false;button.textContent='ATUALIZAR';}}
 }
 loadSportsNews();
