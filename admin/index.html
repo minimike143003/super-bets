@@ -17,6 +17,7 @@
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
 <div class="card"><div class="topline"><div><h2>Cópia de segurança</h2><p class="hint">Descarrega uma cópia dos prognósticos grátis, VIP e publicações agendadas em formato JSON.</p></div><button class="secondary" id="backupButton" onclick="downloadPredictionsBackup()">DESCARREGAR BACKUP</button></div><p id="backupMessage" class="hint" role="status">Guarda este ficheiro num local seguro. Esta opção exporta os dados; não restaura automaticamente previsões apagadas.</p></div>
+<div class="card"><div class="topline"><div><h2>Restaurar cópia de segurança</h2><p class="hint">Seleciona um ficheiro JSON criado pelo SUPER BETS. Os registos existentes nunca serão substituídos.</p></div></div><label for="restoreFile">Ficheiro de backup (.json)</label><input id="restoreFile" type="file" accept=".json,application/json"><button class="primary" id="restoreButton" onclick="restorePredictionsBackup()">RESTAURAR BACKUP</button><p id="restoreMessage" class="hint" role="status">A restauração recupera apenas registos em falta. Agendamentos antigos ainda por publicar serão recuperados como cancelados para evitar publicações inesperadas.</p></div>
 <div class="card"><div class="topline"><div><h2>Agendar publicação</h2><p class="hint">Prepara uma previsão grátis ou VIP para ser publicada automaticamente na data e hora escolhidas.</p></div><button class="secondary" onclick="loadScheduledPredictions()">ATUALIZAR AGENDA</button></div>
 <div class="formgrid">
 <div><label for="scheduleType">Tipo de previsão</label><select id="scheduleType"><option value="FREE">Grátis</option><option value="VIP">VIP</option></select></div>
@@ -432,6 +433,57 @@ async function fetchAllRows(table){
  }
  return rows;
 }
+async function restorePredictionsBackup(){
+ const button=document.getElementById('restoreButton'),message=document.getElementById('restoreMessage'),fileInput=document.getElementById('restoreFile');
+ const file=fileInput.files&&fileInput.files[0];
+ if(!file){message.textContent='Seleciona primeiro o ficheiro JSON do backup.';return;}
+ button.disabled=true;message.textContent='A validar o ficheiro de backup...';
+ try{
+  const {data:{user}}=await db.auth.getUser();
+  if(!user)throw new Error('Sessão expirada. Entra novamente.');
+  await verifyAdmin(user);
+  if(file.size>25*1024*1024)throw new Error('O ficheiro é demasiado grande (máximo 25 MB).');
+  const backup=JSON.parse(await file.text());
+  if(!backup||backup.app!=='SUPER BETS'||backup.format_version!==1||!backup.data)throw new Error('Este ficheiro não é um backup SUPER BETS compatível.');
+  const definitions=[
+   {key:'predictions',label:'grátis'},
+   {key:'vip_predictions',label:'VIP'},
+   {key:'scheduled_predictions',label:'agendadas'}
+  ];
+  for(const item of definitions){if(!Array.isArray(backup.data[item.key]))throw new Error('O backup não contém uma lista válida de '+item.label+'.');}
+  const total=definitions.reduce((sum,item)=>sum+backup.data[item.key].length,0);
+  if(!total)throw new Error('O backup não contém registos para restaurar.');
+  const date=backup.backup_created_at?new Date(backup.backup_created_at).toLocaleString('pt-PT'):'data desconhecida';
+  if(!confirm('Vais restaurar '+backup.data.predictions.length+' previsões grátis, '+backup.data.vip_predictions.length+' VIP e '+backup.data.scheduled_predictions.length+' agendamentos.\n\nBackup criado em: '+date+'.\n\nOs registos que já existem serão ignorados, nunca substituídos. Continuar?'))return;
+  const restored={predictions:0,vip_predictions:0,scheduled_predictions:0},skipped={predictions:0,vip_predictions:0,scheduled_predictions:0};
+  for(const item of definitions){
+   const rows=backup.data[item.key];
+   for(let start=0;start<rows.length;start+=100){
+    const chunk=rows.slice(start,start+100);
+    if(chunk.some(row=>!row||typeof row!=='object'||!row.id))throw new Error('Há registos inválidos na lista '+item.label+'.');
+    const ids=chunk.map(row=>row.id);
+    const {data:existing,error:lookupError}=await db.from(item.key).select('id').in('id',ids);
+    if(lookupError)throw lookupError;
+    const existingIds=new Set((existing||[]).map(row=>row.id));
+    const missing=chunk.filter(row=>!existingIds.has(row.id)).map(row=>{
+     const copy={...row};
+     if(item.key==='scheduled_predictions'&&copy.status==='SCHEDULED'&&new Date(copy.scheduled_for).getTime()<=Date.now())copy.status='CANCELLED';
+     return copy;
+    });
+    skipped[item.key]+=chunk.length-missing.length;
+    if(missing.length){
+     const {error:insertError}=await db.from(item.key).insert(missing);
+     if(insertError)throw insertError;
+     restored[item.key]+=missing.length;
+    }
+   }
+  }
+  message.textContent='✓ Restauração concluída. Recuperados: '+restored.predictions+' grátis, '+restored.vip_predictions+' VIP e '+restored.scheduled_predictions+' agendamentos. Ignorados por já existirem: '+skipped.predictions+' grátis, '+skipped.vip_predictions+' VIP e '+skipped.scheduled_predictions+' agendamentos.';
+  await Promise.all([loadPredictions(),loadVipPredictionsAdmin(),loadScheduledPredictions(),loadPredictionAudit(),loadPerformanceDashboard()]);
+ }catch(error){message.textContent='Não foi possível restaurar o backup: '+error.message;}
+ finally{button.disabled=false;}
+}
+
 async function downloadPredictionsBackup(){
  const button=document.getElementById('backupButton');
  const message=document.getElementById('backupMessage');
