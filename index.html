@@ -791,7 +791,18 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 #predictionGrid>.card .prediction-comments{position:relative;z-index:2}
 @media(max-width:700px){.prediction-tools{grid-template-columns:1fr;gap:10px;padding:10px}.prediction-count{padding:2px 3px 0}#predictionFilters{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.prediction-search{height:46px}}
 </style>
-</head>
+<style id="super-bets-prediction-team-crests-v28">
+#predictionGrid .prediction-teams{display:flex;align-items:center;justify-content:center;gap:14px;min-height:78px;margin:12px 0 7px;padding:12px 8px;border:1px solid #293725;background:linear-gradient(110deg,#0c130a,#10190d);border-radius:7px}
+#predictionGrid .prediction-team{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;flex:1}
+#predictionGrid .prediction-team img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}
+#predictionGrid .prediction-team b{font-size:13px;color:#f1f6ec;line-height:1.25}
+#predictionGrid .prediction-teams:before{content:"VS";display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #455b32;border-radius:50%;background:#172311;color:#b7f34a;font-size:9px;font-weight:950}
+#predictionGrid .prediction-league-meta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:2px 0 12px;color:#b9c5b0;font-size:10px;font-weight:800}
+#predictionGrid .prediction-league-meta img{width:23px;height:23px;object-fit:contain;filter:drop-shadow(0 2px 4px #0008)}
+#predictionGrid .prediction-country-flag{font-size:15px;line-height:1}
+#predictionGrid .prediction-league-meta small{color:#87947e;font-size:9px;font-weight:700}
+@media(max-width:520px){#predictionGrid .prediction-teams{gap:7px;padding:10px 5px}#predictionGrid .prediction-team{gap:5px;flex-direction:column;text-align:center}#predictionGrid .prediction-team img{width:34px;height:34px}#predictionGrid .prediction-team b{font-size:11px}#predictionGrid .prediction-league-meta{font-size:9px}}
+</style></head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
@@ -1113,6 +1124,7 @@ const pick=document.createElement('div');pick.className='pick';const selection=d
 card.append(tag,match,league,pick);
 if(p.analysis){const analysis=document.createElement('p');analysis.className='note';analysis.textContent=p.analysis;card.append(analysis);}
 grid.append(card);
+predictionBadgeForCard(p,card);
 });
 }
 function renderVipAdvancedStats(rows){
@@ -1327,6 +1339,86 @@ async function loadPredictionComments(predictionId,list,hint){
    article.append(author,username,body,date);if(currentVipUser&&item.user_id!==currentVipUser.id){const report=document.createElement('button');report.type='button';report.textContent='DENUNCIAR';report.className='comments-toggle';report.style.cssText='margin-top:8px;margin-right:7px;border-color:#9b7a39;color:#f2d48a';report.addEventListener('click',()=>reportPredictionComment(item.id,report));article.append(report);}if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.textContent='APAGAR';remove.className='comments-toggle';remove.style.cssText='margin-top:8px;border-color:#8b3434;color:#ffaaaa';remove.addEventListener('click',()=>deletePredictionComment(item.id,remove));article.append(remove);}list.append(article);
   });
  }catch(error){hint.textContent="Não foi possível carregar comentários: "+error.message;}
+}
+const predictionBadgeCache=new Map();
+const predictionBadgeQueue=[];
+let predictionBadgeBusy=false;
+function predictionNameKey(value){return String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function predictionFlagEmoji(country){
+const codes={"portugal":"pt","england":"gb-eng","scotland":"gb-sct","wales":"gb-wls","northern ireland":"gb-nir","spain":"es","france":"fr","germany":"de","italy":"it","netherlands":"nl","holland":"nl","belgium":"be","turkey":"tr","türkiye":"tr","brazil":"br","argentina":"ar","usa":"us","united states":"us","mexico":"mx","saudi arabia":"sa","japan":"jp","south korea":"kr","korea republic":"kr","china":"cn","australia":"au","morocco":"ma","egypt":"eg","switzerland":"ch","austria":"at","greece":"gr","ukraine":"ua","poland":"pl","denmark":"dk","sweden":"se","norway":"no","ireland":"ie","czech republic":"cz","czechia":"cz","croatia":"hr","serbia":"rs","romania":"ro","russia":"ru","south africa":"za","scotland":"gb-sct","international":"un"};
+const code=codes[String(country||"").toLowerCase()];
+if(!code)return "";
+if(code.startsWith("gb-"))return code==="gb-eng"?"🏴":code==="gb-sct"?"🏴":"🏴";
+return String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0)));
+}
+function predictionCachedBadge(key){
+try{const raw=localStorage.getItem("sb_badge_"+key);if(!raw)return null;const item=JSON.parse(raw);if(item.exp>Date.now())return item.data;}catch(e){}
+return null;
+}
+function predictionStoreBadge(key,data){
+try{localStorage.setItem("sb_badge_"+key,JSON.stringify({exp:Date.now()+7*86400000,data}));}catch(e){}
+}
+function predictionBadgeForCard(p,card){
+const key=predictionNameKey(p.match)+"|"+predictionNameKey(p.league);
+const cached=predictionBadgeCache.get(key)||predictionCachedBadge(key);
+if(cached){predictionApplyBadges(card,cached);return;}
+const match=String(p.match||"").trim();
+if(!match)return;
+predictionBadgeQueue.push({key,match,card});
+predictionProcessBadgeQueue();
+}
+function predictionProcessBadgeQueue(){
+if(predictionBadgeBusy||!predictionBadgeQueue.length)return;
+predictionBadgeBusy=true;
+const job=predictionBadgeQueue.shift();
+(async()=>{
+try{
+const url="https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e="+encodeURIComponent(job.match);
+const response=await fetch(url);
+if(!response.ok)throw new Error("Badge lookup failed");
+const payload=await response.json();
+const events=Array.isArray(payload.events)?payload.events:[];
+const wanted=predictionNameKey(job.match);
+const leagueWanted=predictionNameKey(job.card.querySelector(".league")?.textContent||"");
+const ranked=events.map(event=>{
+const title=predictionNameKey(event.strEvent);
+const league=predictionNameKey(event.strLeague);
+let score=title===wanted?5:title.includes(wanted)||wanted.includes(title)?3:0;
+if(leagueWanted&&league&&(league.includes(leagueWanted)||leagueWanted.includes(league)))score+=2;
+if(event.strHomeTeamBadge)score+=1;if(event.strAwayTeamBadge)score+=1;
+return {event,score};
+}).sort((a,b)=>b.score-a.score);
+const best=ranked[0];
+if(best&&best.score>=3){
+const e=best.event;
+const data={home:e.strHomeTeam||"",away:e.strAwayTeam||"",homeBadge:e.strHomeTeamBadge||"",awayBadge:e.strAwayTeamBadge||"",leagueBadge:e.strLeagueBadge||"",country:e.strCountry||""};
+predictionBadgeCache.set(job.key,data);predictionStoreBadge(job.key,data);predictionApplyBadges(job.card,data);
+}
+}catch(error){/* fallback to clean text card when artwork is unavailable */}
+finally{predictionBadgeBusy=false;setTimeout(predictionProcessBadgeQueue,2100);}
+})();
+}
+function predictionApplyBadges(card,data){
+if(!card||!card.isConnected)return;
+const match=card.querySelector(".match");
+if(match&&data.home&&data.away){
+const row=document.createElement("div");row.className="prediction-teams";
+[[data.home,data.homeBadge,"home"],[data.away,data.awayBadge,"away"]].forEach(([name,badge,side])=>{
+const team=document.createElement("span");team.className="prediction-team";
+if(badge){const img=document.createElement("img");img.src=badge;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();team.append(img);}
+const label=document.createElement("b");label.textContent=name;team.append(label);row.append(team);
+});
+match.replaceWith(row);
+}
+const league=card.querySelector(".league");
+if(league){
+const meta=document.createElement("div");meta.className="prediction-league-meta";
+if(data.leagueBadge){const img=document.createElement("img");img.src=data.leagueBadge;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();meta.append(img);}
+if(data.country){const flag=document.createElement("span");flag.className="prediction-country-flag";flag.textContent=predictionFlagEmoji(data.country);flag.setAttribute("aria-label",data.country);meta.append(flag);}
+const name=document.createElement("span");name.textContent=league.textContent;meta.append(name);
+if(data.country){const country=document.createElement("small");country.textContent=data.country;meta.append(country);}
+league.replaceWith(meta);
+}
 }
 function renderPredictionCards(){
 const search=document.getElementById("predictionSearch");
