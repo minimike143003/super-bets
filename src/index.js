@@ -8,7 +8,6 @@ const NEWS_QUERIES = {
 };
 
 const ALLOWED = new Set(Object.keys(NEWS_QUERIES));
-const CACHE_TTL_SECONDS = 180;
 const REFRESH_AFTER_MS = 120000;
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -24,9 +23,9 @@ function json(data, status = 200, extraHeaders = {}) {
 
 function decodeEntities(value) {
   return String(value || "")
-    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
@@ -35,23 +34,22 @@ function decodeEntities(value) {
 }
 
 function readTag(xml, tag) {
-  const escaped = tag.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
-  const match = xml.match(new RegExp("<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escaped + ">", "i"));
+  const match = xml.match(new RegExp("<" + tag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tag + ">", "i"));
   return match ? decodeEntities(match[1]).trim() : "";
 }
 
 function plainText(value, maxLength = 220) {
   return decodeEntities(value)
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLength);
 }
 
 function parseFeed(xml) {
-  const blocks = xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || [];
+  const blocks = xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || [];
   const items = [];
   for (const block of blocks) {
     const title = plainText(readTag(block, "title"), 180);
@@ -103,7 +101,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
   });
   if (!upstream.ok) throw new Error("Fonte de notícias respondeu HTTP " + upstream.status);
   const xml = await upstream.text();
-  if (!/<rss[\\s>]/i.test(xml)) throw new Error("A fonte não devolveu um feed RSS válido.");
+  if (!/<rss[\s>]/i.test(xml)) throw new Error("A fonte não devolveu um feed RSS válido.");
   const items = parseFeed(xml);
   if (!items.length) throw new Error("O feed não devolveu notícias.");
   const response = json({ category, items, updatedAt: new Date().toISOString() }, 200, {
