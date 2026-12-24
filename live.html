@@ -316,6 +316,38 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 .empty-symbol{display:block;margin-bottom:6px;color:#5ccfff;font-size:22px}
 .detail-empty b{display:block;color:#dcecff;font-size:12px}.detail-empty p{margin:5px 0 0;color:#829bb8}
 @media(max-width:600px){.detail-section{padding:13px}.lineups-grid,.odds-grid{grid-template-columns:1fr}.stats-heading{font-size:8px}.stat-row-values{grid-template-columns:34px 1fr 34px}.stat-row-values span{font-size:9px}.timeline-list:before{left:40px}.timeline-event{grid-template-columns:31px 20px minmax(0,1fr);gap:9px}.timeline-symbol{width:20px;height:20px}.lineup-team header{padding:10px}}
+</style><style id="tactical-lineups-v2">
+.lineups-premium{gap:16px}
+.lineups-intro{padding:16px 18px;border-radius:16px;background:radial-gradient(ellipse at 0 0,#164a78 0,transparent 58%),linear-gradient(115deg,#0b2035,#071321);border-color:#23527a;box-shadow:0 12px 30px #0005}
+.lineups-intro b{font-size:11px;letter-spacing:1.6px;color:#c5efff}.lineups-intro small{font-size:10px;color:#91aac4}.lineups-intro>span{padding:7px 10px;background:#0d2b45;border-color:#3286bd}
+.lineups-grid{gap:16px}
+.lineup-side{border-radius:17px;background:#081726;border-color:#1c3e5b;box-shadow:0 14px 35px #0005}
+.lineup-side-head{padding:15px 16px;background:linear-gradient(105deg,#102d49,#0a1a2c);border-bottom-color:#1c4567}
+.lineup-side-head small{font-size:9px;letter-spacing:1.4px;color:#68caff}.lineup-side-head b{font-size:14px;letter-spacing:.1px}
+.formation-chip{padding:7px 10px;border-radius:9px;background:#0c2942;color:#8ee0ff;font-size:11px}
+.tactic-pitch{position:relative;isolation:isolate;overflow:hidden;margin:12px;padding:14px 10px 20px;border:1px solid #347b5c;border-radius:13px;background:repeating-linear-gradient(0deg,#0b553e 0,#0b553e 48px,#0d6046 48px,#0d6046 96px);min-height:360px}
+.tactic-pitch-markings{position:absolute;inset:8px;border:1px solid #d5f7e52b;border-radius:7px;pointer-events:none;z-index:-1}
+.tactic-pitch-markings:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #d5f7e52b}
+.tactic-pitch-markings:after{content:"";position:absolute;width:74px;height:74px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #d5f7e52b;border-radius:50%}
+.tactic-pitch-markings i{position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:48%;height:38px;border:1px solid #d5f7e52b;border-top:0;border-radius:0 0 5px 5px}
+.tactic-pitch-markings b{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);width:48%;height:38px;border:1px solid #d5f7e52b;border-bottom:0;border-radius:5px 5px 0 0}
+.tactic-pitch-title{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;color:#c6f4dc}
+.tactic-pitch-title span{font-size:8px;font-weight:900;letter-spacing:1.3px;opacity:.8}.tactic-pitch-title strong{font-size:10px}
+.tactic-rows{display:flex;flex-direction:column;justify-content:space-around;gap:12px;min-height:285px}
+.tactic-row{text-align:center}.tactic-row>small{display:block;margin-bottom:6px;color:#b5e8ce;font-size:7px;font-weight:1000;letter-spacing:1.2px;text-shadow:0 1px 3px #003}
+.tactic-row>div{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:6px}
+.tactic-player{display:flex;flex-direction:column;align-items:center;gap:4px;width:62px;min-width:0;color:#f3fff8}
+.tactic-shirt{display:grid;place-items:center;width:27px;height:27px;border:2px solid #d8f6ff;border-radius:50%;background:linear-gradient(145deg,#168bd0,#07528d);box-shadow:0 2px 7px #0019;color:#fff;font-size:9px;font-weight:1000}
+.tactic-player b{display:block;max-width:62px;overflow:hidden;color:#f0fff7;font-size:8px;font-weight:800;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #002}
+.tactic-player i{margin-top:-3px;padding:1px 4px;border-radius:4px;background:#ffd36b;color:#17283a;font-size:7px;font-style:normal;font-weight:1000}
+.tactic-goal{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:27%;height:8px;border:1px solid #d5f7e55c;border-bottom:0;border-radius:5px 5px 0 0}
+.lineup-bench{padding:0 13px 13px}.lineup-subhead{padding:10px 2px 8px;border-bottom:1px solid #1c3852;color:#9bdfff}
+.lineup-bench .lineup-player-card{grid-template-columns:30px minmax(0,1fr) auto auto;margin:6px 0;padding:8px 9px;border:1px solid #1d3c59;border-radius:9px;background:linear-gradient(100deg,#0e2439,#0a1a2a)}
+.lineup-shirt{width:26px;height:26px;border-radius:8px;background:#123d5e;color:#a8e7ff}
+.lineup-player-name{font-size:10px}.lineup-position{font-size:9px}.lineup-rating{font-size:9px}
+.lineup-no-bench{padding:12px 3px;color:#718ba5;font-size:10px}
+.lineup-coach{margin-top:2px;padding:12px 16px;background:#091827}
+@media(max-width:650px){.lineups-grid{grid-template-columns:1fr}.tactic-pitch{min-height:350px}.tactic-rows{min-height:275px}.lineups-intro{flex-direction:row;align-items:center}.lineup-side-head b{font-size:13px}}
 </style>
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
@@ -455,12 +487,21 @@ return '<div class="lineup-player-card"><span class="lineup-shirt">'+(number?esc
 }
 function lineupSide(team,teamName,side,formationValue,benchValue){
 const obj=team&&typeof team==="object"&&!Array.isArray(team)?team:{players:team};
-const starters=Array.isArray(team)?team:lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
+const starters=(Array.isArray(team)?team:lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"])).filter(Boolean);
 const bench=Array.isArray(benchValue)?benchValue:lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
 const coach=pick(obj,["coach","manager","trainer"],"");
 const formation=formationValue||pick(obj,["formation","system","tactic"],"");
-const normalized=starters.filter(Boolean);
-return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"ALINHAMENTO")+'</span></header><div class="lineup-pitch"><div class="pitch-lines"></div><div class="pitch-label">11 INICIAL</div><div class="lineup-roster">'+(normalized.length?normalized.map(lineupPlayer).join(""):'<div class="detail-empty">Onze inicial ainda não disponível.</div>')+'</div></div>'+(bench.length?'<div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+bench.map(lineupPlayer).join("")+'</div>':'')+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?pick(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
+const roles=[["F","AVANÇADOS"],["M","MÉDIOS"],["D","DEFESAS"],["G","GUARDA-REDES"]];
+const rows=roles.map(([code,label])=>{
+const players=starters.filter(p=>String(pick(p,["position_name","position","role","pos","line"],"")).toUpperCase().includes(code));
+return players.length?'<div class="tactic-row" data-role="'+code+'"><small>'+label+'</small><div>'+players.map((p,i)=>{
+const n=pick(p,["number","shirt_number","jersey","shirt"],"—");
+const name=pick(p,["name","player","player_name","full_name","short_name"],"Jogador");
+const captain=pick(p,["captain","is_captain"],false);
+return '<div class="tactic-player"><span class="tactic-shirt">'+esc(n)+'</span><b>'+esc(name)+'</b>'+(captain?'<i>C</i>':'')+'</div>';
+}).join("")+'</div></div>':'';
+}).join("");
+return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"—")+'</span></header><div class="tactic-pitch"><div class="tactic-pitch-markings"><i></i><b></b><em></em></div><div class="tactic-pitch-title"><span>FORMAÇÃO TÁTICA</span><strong>'+esc(formation||"ONZE INICIAL")+'</strong></div><div class="tactic-rows">'+(rows||"")+'</div><div class="tactic-goal"><span></span></div></div><div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+(bench.length?bench.map(lineupPlayer).join(""):'<div class="lineup-no-bench">Sem suplentes disponíveis.</div>')+'</div>'+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?pick(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
 }
 function renderLineups(v,home,away){
 if(!v||typeof v!=="object")return genericRows(v);
