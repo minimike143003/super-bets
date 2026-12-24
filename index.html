@@ -765,6 +765,87 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 @media(max-width:560px){section#predictions,section#vip,section#communityMembers,section#results,section#stats{padding-top:53px!important;padding-bottom:53px!important}#predictionFilters{width:100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}#predictionFilters .filter-btn{padding:10px 4px!important;font-size:8px!important}#predictionGrid>.card{min-height:0!important;padding:19px!important}#stats .stat{min-height:105px!important;padding:14px!important}#results th,#results td{padding:12px 10px!important;font-size:9px!important}#news .news-portal{padding:19px!important}}
 @media(prefers-reduced-motion:reduce){#predictionGrid>.card,#news .news-card{transition:none!important}}
 </style>
+
+<style id="super-bets-account-menu-redesign-v24">
+/* Perfil e conta — acabamento premium, alinhado com a identidade SB */
+header .nav{gap:clamp(10px,1.5vw,20px)}
+header nav{gap:clamp(10px,1.35vw,20px)}
+.user-menu-wrap{margin-left:2px}
+.user-menu-trigger{
+  min-height:46px!important;display:flex!important;align-items:center!important;gap:10px!important;
+  padding:6px 12px 6px 7px!important;border:1px solid #3b4b32!important;border-radius:9px!important;
+  background:linear-gradient(145deg,#182116,#0c100b)!important;color:#f5f8f1!important;
+  box-shadow:0 7px 22px #0006,inset 0 1px #ffffff0a!important;
+  font-size:11px!important;font-weight:900!important;letter-spacing:.025em!important;
+  transition:border-color .2s,transform .2s,box-shadow .2s!important
+}
+.user-menu-trigger:before{
+  content:"SB";width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;
+  border-radius:7px;background:linear-gradient(145deg,#d7ff83,#91d52d);
+  color:#10170b;font-size:12px;font-style:italic;font-weight:1000;letter-spacing:-.08em;
+  box-shadow:0 0 18px #b7f34a25
+}
+.user-menu-trigger:has(img[style*="display: block"]):before{display:none}
+.user-menu-trigger img{
+  width:32px!important;height:32px!important;flex:0 0 32px!important;
+  border:2px solid #b7f34a!important;box-shadow:0 0 0 3px #b7f34a18!important
+}
+.user-menu-trigger span:first-of-type{max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.user-menu-trigger span:last-child{color:#b7f34a;font-size:15px;margin-left:2px;transition:transform .2s}
+.user-menu-trigger[aria-expanded="true"]{border-color:#b7f34a!important;box-shadow:0 0 0 3px #b7f34a18,0 12px 28px #0009!important}
+.user-menu-trigger[aria-expanded="true"] span:last-child{transform:rotate(180deg)}
+.user-menu-trigger:hover{transform:translateY(-1px);border-color:#b7f34a!important;box-shadow:0 10px 26px #0008,0 0 20px #b7f34a12!important}
+.user-menu-panel{
+  width:min(390px,calc(100vw - 24px))!important;max-height:min(78vh,680px)!important;
+  padding:0!important;overflow-x:hidden!important;border:1px solid #43583a!important;
+  border-radius:12px!important;background:linear-gradient(155deg,#151e12 0%,#090d09 72%)!important;
+  box-shadow:0 28px 80px #000d,0 0 0 1px #ffffff08!important;
+  scrollbar-color:#536b37 #101610!important
+}
+.user-menu-panel:before{content:"";display:block;height:3px;background:linear-gradient(90deg,#7ba936,#d7ff83 55%,#7ba936)}
+.user-menu-heading{position:relative!important;margin:0 0 14px!important;padding:19px 19px 15px!important;
+  border-bottom:1px solid #34432d!important;background:radial-gradient(ellipse at 100% 0%,#b7f34a15,transparent 58%)!important}
+.user-menu-heading:before{content:"CONTA SUPER BETS";display:block;margin-bottom:7px;color:#b7f34a;font-size:8px;font-weight:950;letter-spacing:.2em}
+.user-menu-heading strong{color:#f5f8f1!important;font-size:17px!important;font-weight:950!important;letter-spacing:-.035em}
+.user-menu-heading span{color:#a6b39e!important;font-size:11px!important}
+#vipLoggedOut,#vipLoggedIn{padding:0 19px 19px!important}
+.user-menu-panel label{margin:12px 0 5px!important;color:#c5d2bc!important;font-size:10px!important;font-weight:850!important;letter-spacing:.06em!important;text-transform:uppercase}
+.user-menu-panel input{
+  min-height:43px!important;padding:11px 12px!important;border:1px solid #35452e!important;
+  border-radius:7px!important;background:#080c08!important;color:#f5f8f1!important;
+  font-size:12px!important;outline:none!important;transition:border-color .2s,box-shadow .2s!important
+}
+.user-menu-panel input:focus{border-color:#b7f34a!important;box-shadow:0 0 0 3px #b7f34a18!important}
+.user-menu-panel input::placeholder{color:#75836d!important}
+.user-menu-panel .actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:14px!important}
+.user-menu-panel .btn{
+  min-height:40px!important;padding:10px 11px!important;border-radius:7px!important;
+  font-size:9px!important;font-weight:950!important;letter-spacing:.045em!important;
+  text-align:center!important;white-space:normal!important
+}
+.user-menu-panel .btn.secondary{background:#151d12!important;color:#dce8d3!important;border:1px solid #405438!important}
+.user-menu-panel .btn.secondary:hover{border-color:#b7f34a!important;color:#d7ff83!important}
+#vipLoggedOut>button{width:100%!important}
+#vipLoggedIn>p:first-child{margin:0 0 8px!important;padding:11px 12px!important;border:1px solid #34432d!important;border-radius:7px!important;background:#0b100a!important;color:#dce8d3!important;font-size:11px!important;overflow-wrap:anywhere}
+#vipLoggedIn>p:nth-child(2){margin:0 0 12px!important;padding:9px 11px!important;border-left:2px solid #b7f34a!important;background:#b7f34a0b!important;font-size:11px!important}
+#vipLoggedIn .actions{grid-template-columns:1fr!important}
+#vipMessage{margin:0 19px 17px!important;padding:10px 11px!important;border-radius:7px!important;background:#b7f34a0b!important;color:#d7ff83!important;font-size:11px!important}
+.notification-trigger{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border:1px solid #35452e!important;border-radius:8px!important;background:#101610!important;color:#d7ff83!important;font-size:18px!important;transition:.2s!important}
+.notification-trigger:hover{border-color:#b7f34a!important;background:#182315!important}
+@media(max-width:900px){
+ header .nav{gap:9px!important}
+ header nav{gap:9px!important}
+ .user-menu-trigger{gap:7px!important;padding-right:9px!important}
+ .user-menu-trigger span:first-of-type{max-width:84px}
+}
+@media(max-width:650px){
+ .user-menu-panel{position:fixed!important;top:82px!important;right:12px!important;left:12px!important;width:auto!important;max-height:calc(100dvh - 96px)!important}
+ .user-menu-trigger{min-height:42px!important;padding:5px 8px 5px 5px!important}
+ .user-menu-trigger:before,.user-menu-trigger img{width:29px!important;height:29px!important;flex-basis:29px!important}
+ .user-menu-trigger span:first-of-type{max-width:74px;font-size:10px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
