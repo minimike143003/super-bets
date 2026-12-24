@@ -453,17 +453,26 @@ const rating=pick(obj,["rating","score"],"");
 const sub=pick(obj,["substitute","is_substitute"],false);
 return '<div class="lineup-player-card"><span class="lineup-shirt">'+(number?esc(number):"—")+'</span><span class="lineup-player-name">'+esc(name)+(captain?'<i>C</i>':'')+'</span><span class="lineup-position">'+esc(position||"—")+'</span>'+(rating!==""?'<b class="lineup-rating">'+esc(rating)+'</b>':'')+'</div>';
 }
-function lineupSide(team,teamName,side){
+function lineupSide(team,teamName,side,formationValue,benchValue){
 const obj=team&&typeof team==="object"&&!Array.isArray(team)?team:{players:team};
-const starters=lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
-const bench=lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
+const starters=Array.isArray(team)?team:lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
+const bench=Array.isArray(benchValue)?benchValue:lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
 const coach=pick(obj,["coach","manager","trainer"],"");
-const formation=pick(obj,["formation","system","tactic"],"");
+const formation=formationValue||pick(obj,["formation","system","tactic"],"");
 const normalized=starters.filter(Boolean);
 return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"ALINHAMENTO")+'</span></header><div class="lineup-pitch"><div class="pitch-lines"></div><div class="pitch-label">11 INICIAL</div><div class="lineup-roster">'+(normalized.length?normalized.map(lineupPlayer).join(""):'<div class="detail-empty">Onze inicial ainda não disponível.</div>')+'</div></div>'+(bench.length?'<div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+bench.map(lineupPlayer).join("")+'</div>':'')+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?pick(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
 }
 function renderLineups(v,home,away){
 if(!v||typeof v!=="object")return genericRows(v);
+const homeXi=pick(v,["Home Xi","home_xi","homeXi","home_starting_xi"],null);
+const awayXi=pick(v,["Away Xi","away_xi","awayXi","away_starting_xi"],null);
+const homeSubs=pick(v,["Home Subs","home_subs","homeSubs"],[]);
+const awaySubs=pick(v,["Away Subs","away_subs","awaySubs"],[]);
+const homeFormation=pick(v,["Home Formation","home_formation","homeFormation"],"");
+const awayFormation=pick(v,["Away Formation","away_formation","awayFormation"],"");
+if(Array.isArray(homeXi)||Array.isArray(awayXi)){
+return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>'+((pick(v,["Confirmed","confirmed"],false))?'Equipas confirmadas':'Onze inicial, suplentes e organização das equipas')+'</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(Array.isArray(homeXi)?lineupSide(homeXi,home,"home",homeFormation,homeSubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(Array.isArray(awayXi)?lineupSide(awayXi,away,"away",awayFormation,awaySubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
+}
 const homeData=pick(v,["home","home_team","home_lineup","local","team1","home_players"],null);
 const awayData=pick(v,["away","away_team","away_lineup","visitor","team2","away_players"],null);
 if(!homeData&&!awayData){
