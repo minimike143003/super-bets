@@ -282,7 +282,7 @@ export default {
       const date = url.searchParams.get("date") || new Date().toISOString().slice(0, 10);
       if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
       if (!["live", "upcoming", "finished", "all"].includes(status)) return json({ error: "Estado inválido." }, 400);
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(date + "T00:00:00Z"))) return json({ error: "Data inválida." }, 400);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + "T00:00:00Z"))) return json({ error: "Data inválida." }, 400);
       const cache = caches.default;
       const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date=" + date, url.origin), { method: "GET" });
       try {
