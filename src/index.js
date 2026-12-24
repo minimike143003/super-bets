@@ -275,6 +275,34 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/live") {
+      if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
+      const sport = (url.searchParams.get("sport") || "football").toLowerCase();
+      const status = (url.searchParams.get("status") || "live").toLowerCase();
+      const date = url.searchParams.get("date") || new Date().toISOString().slice(0, 10);
+      if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
+      if (!["live", "upcoming", "finished", "all"].includes(status)) return json({ error: "Estado inválido." }, 400);
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || Number.isNaN(Date.parse(date + "T00:00:00Z"))) return json({ error: "Data inválida." }, 400);
+      const cache = caches.default;
+      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date=" + date, url.origin), { method: "GET" });
+      try {
+        const cached = await cache.match(cacheKey);
+        if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
+        const states = status === "all" ? ["live", "upcoming", "finished"] : [status];
+        const batches = await Promise.all(states.map(async state => {
+          const upstream = new URL("https://sportscore.com/api/v1/fixtures/");
+          upstream.searchParams.set("sport", sport); upstream.searchParams.set("date", date);
+          upstream.searchParams.set("status", state); upstream.searchParams.set("limit", "50");
+          const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
+          if (!response.ok) throw new Error("SportScore HTTP " + response.status);
+          return response.json();
+        }));
+        const allMatches = batches.flatMap(data => Array.isArray(data.matches) ? data.matches : []);
+        const matches = [...new Map(allMatches.map((m, i) => [m.id || m.slug || [m.home, m.away, m.date, m.time].join("|") || String(i), m])).values()];
+        const result = json({ sport, date, status, count: matches.length, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
+        await cache.put(cacheKey, result.clone()); return result;
+      } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }
+    }
     if (url.pathname !== "/api/news") {
       return env.ASSETS.fetch(request);
     }
