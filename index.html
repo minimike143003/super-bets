@@ -258,6 +258,66 @@ footer .wrap{width:min(1220px,92%)}
 }
 @keyframes sbLiveGlow{50%{box-shadow:0 0 0 5px #36a5ff0a,0 0 34px #168cff32}}
 
+
+/* SUPER BETS — signature homepage layout v4 */
+.hero-signature{min-height:650px;display:flex;align-items:center;text-align:left;padding:82px 0 76px;isolation:isolate}
+.hero-signature:before{width:760px;height:760px;left:auto;right:-12%;top:-18%;background:radial-gradient(circle,#1688ff2b 0,transparent 68%);filter:blur(30px)}
+.hero-signature:after{opacity:.13;background-size:54px 54px}
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);align-items:center;gap:clamp(35px,6vw,82px);max-width:1220px}
+.hero-copy{position:relative;z-index:2}
+.hero-copy .live{font-size:10px;letter-spacing:1.15px}
+.hero-copy .kicker{margin-top:25px!important}
+.hero-copy h1{font-size:clamp(54px,7vw,91px);letter-spacing:-5px;line-height:.94;margin:23px 0}
+.hero-copy>p{max-width:590px;margin:0 0 26px;font-size:16px;line-height:1.8}
+.hero-copy .actions{justify-content:flex-start;gap:11px}
+.hero-copy .actions .btn{font-size:10px;letter-spacing:.65px;padding:14px 17px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:17px;margin-top:27px;color:#91a9c5;font-size:10px;font-weight:800;letter-spacing:.25px}
+.hero-trust span{display:inline-flex;align-items:center;gap:7px}
+.hero-trust i,.visual-live i{width:6px;height:6px;border-radius:50%;background:#48dfa2;box-shadow:0 0 12px #48dfa2;display:inline-block}
+.hero-visual{position:relative;isolation:isolate;max-width:510px;width:100%;justify-self:end;padding:22px;border:1px solid #31577a;border-radius:25px;background:linear-gradient(145deg,#142c49ed,#091423f5 72%);box-shadow:0 35px 90px #0009,0 0 55px #168cff18;overflow:hidden}
+.hero-visual:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 0,#278fff2b,transparent 48%),linear-gradient(135deg,#ffffff08,transparent 45%)}
+.visual-orbit{position:absolute;z-index:-1;border:1px solid #56baff16;border-radius:50%;pointer-events:none}
+.orbit-one{width:460px;height:460px;right:-210px;top:-255px}
+.orbit-two{width:350px;height:350px;right:-155px;top:-200px}
+.visual-topline{display:flex;align-items:center;gap:11px;padding:1px 2px 18px;border-bottom:1px solid #294563;color:#f3f8ff;font-size:11px;font-weight:950;letter-spacing:1.2px}
+.visual-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#77dcff,#2478ed);color:#061326;font-size:14px;font-weight:1000;box-shadow:0 0 25px #258cff55}
+.visual-topline small{display:block;margin-top:3px;color:#83b7df;font-size:8px;letter-spacing:1.5px}
+.visual-topline b{margin-left:auto;padding:6px 8px;border:1px solid #35638b;border-radius:7px;color:#9bdcff;font-size:8px;letter-spacing:1px}
+.visual-main{padding:25px 3px 14px}
+.visual-eyebrow{color:#7fd5ff;font-size:9px;font-weight:950;letter-spacing:2px}
+.visual-title{margin-top:10px;color:#f4f8ff;font-size:clamp(27px,3vw,36px);font-weight:950;letter-spacing:-1.3px;line-height:1.05}
+.visual-main>p{margin:9px 0 21px;color:#9aabc3;font-size:12px}
+.visual-feature{display:flex;align-items:center;gap:13px;margin-top:9px;padding:13px 14px;border:1px solid #294765;border-radius:13px;background:linear-gradient(100deg,#142944b8,#0d1a2cbb);transition:transform .2s,border-color .2s,background .2s}
+.visual-feature:hover{transform:translateX(4px);border-color:#4e9bd0;background:#173351}
+.feature-icon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:10px;background:#1d5482;color:#a8e4ff;font-size:18px}
+.visual-feature strong{display:block;color:#eff8ff;font-size:10px;letter-spacing:1px}
+.visual-feature small{display:block;margin-top:3px;color:#91a9c5;font-size:10px}
+.feature-arrow{margin-left:auto;color:#6dcaff;font-size:17px}
+.visual-bottom{display:flex;align-items:center;gap:9px;padding:14px 2px 1px;border-top:1px solid #294563;color:#7592b2;font-size:8px;font-weight:900;letter-spacing:1.2px}
+.visual-live{display:inline-flex;align-items:center;gap:6px;margin-left:auto;color:#9edfc6}
+.visual-live i{width:5px;height:5px}
+#news.news-section{border-top:1px solid #1c3550;border-bottom:1px solid #1c3550}
+@media(max-width:900px){
+ .hero-signature{min-height:0;padding:72px 0 64px}
+ .hero-layout{grid-template-columns:1fr;max-width:760px;gap:37px}
+ .hero-copy{max-width:700px}
+ .hero-visual{justify-self:center;max-width:620px}
+ .hero-copy h1{font-size:clamp(53px,10vw,82px)}
+}
+@media(max-width:600px){
+ .hero-signature{padding:58px 0 48px}
+ .hero-layout{gap:30px}
+ .hero-copy h1{font-size:clamp(46px,12vw,66px);letter-spacing:-3px}
+ .hero-copy>p{font-size:14px}
+ .hero-copy .actions{display:grid;grid-template-columns:1fr}
+ .hero-copy .actions .btn{width:100%}
+ .hero-trust{gap:10px 14px;font-size:9px}
+ .hero-visual{padding:16px;border-radius:19px}
+ .visual-main{padding-top:21px}
+ .visual-feature{padding:11px 10px;gap:10px}
+ .visual-feature small{font-size:9px}
+ .visual-bottom{font-size:7px;letter-spacing:.7px;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -276,28 +336,27 @@ footer .wrap{width:min(1220px,92%)}
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#78d5ff;font-size:13px;margin-top:14px"></p></div></div>
 </div></header>
 <main>
-<section class="hero" id="home"><div class="wrap">
-<div class="live"><span class="dot"></span> SUPER BETS · ONLINE</div>
+<section class="hero hero-signature" id="home"><div class="wrap hero-layout">
+<div class="hero-copy">
+<div class="live"><span class="dot"></span> SUPER BETS · PLATAFORMA DESPORTIVA</div>
 <div class="kicker" style="margin-top:22px">Desporto · Análise · Comunidade</div>
 <h1>JOGA COM<br><span>INFORMAÇÃO.</span></h1>
 <p>Prognósticos desportivos, análise de jogos e acompanhamento transparente dos resultados. Consulta os dados e toma sempre as tuas próprias decisões.</p>
-<div class="actions"><a class="btn" href="#predictions">Ver prognósticos</a><a class="btn secondary" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Comunidade gratuita</a></div>
-</div></section>
-<section id="news" class="news-section"><div class="wrap news-portal">
-<div class="news-portal-top"><div><div class="kicker">SUPER BETS · NEWSROOM</div><h2>Todas as notícias</h2><p class="sub">Acompanha as últimas novidades do mundo do desporto.</p></div><div class="news-toolbar"><span class="news-live"><i></i> NOTÍCIAS AO VIVO</span><button class="btn secondary" id="refreshNewsButton" type="button" style="padding:9px 13px;font-size:10px" onclick="loadSportsNews(true)">ATUALIZAR</button></div></div>
-<div class="news-search"><span aria-hidden="true">⌕</span><input id="sportsNewsSearch" type="search" placeholder="Pesquisar notícias..." aria-label="Pesquisar notícias" oninput="filterSportsNewsSearch()"><button type="button" onclick="filterSportsNewsSearch()" aria-label="Pesquisar">➜</button></div>
-<div class="news-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
-<button class="news-filter active" type="button" data-news-category="all" onclick="selectSportsNewsCategory('all')">TODAS</button>
-<button class="news-filter" type="button" data-news-category="football" onclick="selectSportsNewsCategory('football')">⚽ FUTEBOL</button>
-<button class="news-filter" type="button" data-news-category="basketball" onclick="selectSportsNewsCategory('basketball')">🏀 BASQUETEBOL</button>
-<button class="news-filter" type="button" data-news-category="tennis" onclick="selectSportsNewsCategory('tennis')">🎾 TÉNIS</button>
-<button class="news-filter" type="button" data-news-category="formula1" onclick="selectSportsNewsCategory('formula1')">🏎️ FÓRMULA 1</button>
-<button class="news-filter" type="button" data-news-category="other" onclick="selectSportsNewsCategory('other')">🏆 OUTROS</button>
+<div class="actions"><a class="btn" href="#predictions">EXPLORAR PROGNÓSTICOS <span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">COMUNIDADE GRATUITA</a></div>
+<div class="hero-trust"><span><i></i> Resultados transparentes</span><span><i></i> Comunidade ativa</span><span><i></i> Análise desportiva</span></div>
 </div>
-<div class="news-results-head"><strong id="sportsNewsCount">Últimas notícias</strong><span class="news-status" id="newsUpdatedAt" aria-live="polite">A carregar notícias...</span></div>
-<div class="news-grid" id="sportsNewsGrid"><div class="empty">A procurar as últimas notícias...</div></div>
-<p class="note">Notícias agregadas a partir de fontes noticiosas. Abre cada notícia para consultar o artigo original.</p>
+<div class="hero-visual" aria-label="Áreas da plataforma SUPER BETS">
+<div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+<div class="visual-topline"><span class="visual-mark">SB</span><span>SUPER BETS <small>SPORTS INTELLIGENCE</small></span><b>PLATAFORMA</b></div>
+<div class="visual-main"><div class="visual-eyebrow">O TEU CENTRO DESPORTIVO</div><div class="visual-title">Tudo o que<br>interessa ao jogo.</div><p>Informação organizada. Decisões conscientes.</p>
+<div class="visual-feature"><span class="feature-icon">◉</span><span><strong>EM DIRETO</strong><small>Acompanha jogos e acontecimentos</small></span><span class="feature-arrow">↗</span></div>
+<div class="visual-feature"><span class="feature-icon">▤</span><span><strong>PROGNÓSTICOS</strong><small>Consulta seleções e respetivos resultados</small></span><span class="feature-arrow">↗</span></div>
+<div class="visual-feature"><span class="feature-icon">⌁</span><span><strong>ESTATÍSTICAS</strong><small>Transparência no desempenho publicado</small></span><span class="feature-arrow">↗</span></div>
+</div>
+<div class="visual-bottom"><span>ANÁLISE</span><span>·</span><span>RESULTADOS</span><span>·</span><span>COMUNIDADE</span><span class="visual-live"><i></i> ONLINE</span></div>
+</div>
 </div></section>
+
 <section id="predictions"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Seleções publicadas</div><h2>Prognósticos gratuitos</h2><p class="sub">As novas previsões aparecem automaticamente nesta área.</p></div></div>
 <div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL">TODAS</button><button class="filter-btn" type="button" data-filter="PENDING">PENDENTES</button><button class="filter-btn" type="button" data-filter="WON">GANHAS</button><button class="filter-btn" type="button" data-filter="LOST">PERDIDAS</button></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div>
@@ -337,6 +396,21 @@ footer .wrap{width:min(1220px,92%)}
 <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#0d192c;color:#eaf3ff;border:1px solid #294363;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
 <div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos no período</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div><div class="stat"><strong id="averageOddsStat">—</strong><span>Odd média · resolvidos</span></div><div class="stat"><strong id="winsLossesStat">—</strong><span>Ganhos / perdas</span></div></div>
 <p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
+</div></section>
+<section id="news" class="news-section"><div class="wrap news-portal">
+<div class="news-portal-top"><div><div class="kicker">SUPER BETS · NEWSROOM</div><h2>Todas as notícias</h2><p class="sub">Acompanha as últimas novidades do mundo do desporto.</p></div><div class="news-toolbar"><span class="news-live"><i></i> NOTÍCIAS AO VIVO</span><button class="btn secondary" id="refreshNewsButton" type="button" style="padding:9px 13px;font-size:10px" onclick="loadSportsNews(true)">ATUALIZAR</button></div></div>
+<div class="news-search"><span aria-hidden="true">⌕</span><input id="sportsNewsSearch" type="search" placeholder="Pesquisar notícias..." aria-label="Pesquisar notícias" oninput="filterSportsNewsSearch()"><button type="button" onclick="filterSportsNewsSearch()" aria-label="Pesquisar">➜</button></div>
+<div class="news-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
+<button class="news-filter active" type="button" data-news-category="all" onclick="selectSportsNewsCategory('all')">TODAS</button>
+<button class="news-filter" type="button" data-news-category="football" onclick="selectSportsNewsCategory('football')">⚽ FUTEBOL</button>
+<button class="news-filter" type="button" data-news-category="basketball" onclick="selectSportsNewsCategory('basketball')">🏀 BASQUETEBOL</button>
+<button class="news-filter" type="button" data-news-category="tennis" onclick="selectSportsNewsCategory('tennis')">🎾 TÉNIS</button>
+<button class="news-filter" type="button" data-news-category="formula1" onclick="selectSportsNewsCategory('formula1')">🏎️ FÓRMULA 1</button>
+<button class="news-filter" type="button" data-news-category="other" onclick="selectSportsNewsCategory('other')">🏆 OUTROS</button>
+</div>
+<div class="news-results-head"><strong id="sportsNewsCount">Últimas notícias</strong><span class="news-status" id="newsUpdatedAt" aria-live="polite">A carregar notícias...</span></div>
+<div class="news-grid" id="sportsNewsGrid"><div class="empty">A procurar as últimas notícias...</div></div>
+<p class="note">Notícias agregadas a partir de fontes noticiosas. Abre cada notícia para consultar o artigo original.</p>
 </div></section>
 <section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
