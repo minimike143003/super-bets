@@ -54,15 +54,26 @@ function parseFeed(xml) {
   for (const block of blocks) {
     const title = plainText(readTag(block, "title"), 180);
     const description = readTag(block, "description");
+    const contentEncoded = readTag(block, "content:encoded");
     const link = readTag(block, "link");
     const pubDate = readTag(block, "pubDate");
     const source = plainText(readTag(block, "source"), 80) || "Google Notícias";
-    const imageMatch = description.match(/<img[^>]+src=["']([^"']+)["']/i);
+
+    // Try common RSS image locations before falling back to an article preview.
+    const imageCandidates = [
+      description.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1],
+      contentEncoded.match(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/i)?.[1],
+      block.match(/<(?:media:content|media:thumbnail)[^>]+url=["']([^"']+)["']/i)?.[1],
+      block.match(/<enclosure[^>]+url=["']([^"']+)["'][^>]*(?:type=["']image\/[^"']+["'])?/i)?.[1]
+    ].filter(Boolean);
     let image = "";
-    if (imageMatch) {
+    for (const candidateUrl of imageCandidates) {
       try {
-        const candidate = new URL(decodeEntities(imageMatch[1]));
-        if (candidate.protocol === "https:") image = candidate.href;
+        const candidate = new URL(decodeEntities(candidateUrl));
+        if (candidate.protocol === "https:") {
+          image = candidate.href;
+          break;
+        }
       } catch (_) {}
     }
     let safeLink = "";
