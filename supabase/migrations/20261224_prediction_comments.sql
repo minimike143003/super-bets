@@ -1,7 +1,7 @@
 -- Comentários nas previsões gratuitas do SUPER BETS
 create table if not exists public.prediction_comments (
   id uuid primary key default gen_random_uuid(),
-  prediction_id uuid not null references public.predictions(id) on delete cascade,
+  prediction_id bigint not null references public.predictions(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
   author_username text,
   author_display_name text,
