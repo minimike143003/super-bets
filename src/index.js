@@ -86,7 +86,7 @@ function parseFeed(xml) {
           }),
       link: safeLink
     });
-    if (items.length >= 12) break;
+    if (items.length >= 100) break;
   }
   return [...new Map(items.map(item => [item.link, item])).values()];
 }
