@@ -420,7 +420,7 @@ function sportsNewsFeedUrl(query){
 }
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
- activeSportsNewsCategory=sportsNewsFeeds[category]?category:'all';
+ activeSportsNewsCategory=sportsNewsQueries[category]?category:'all';
  document.querySelectorAll('#newsFilters .news-filter').forEach(button=>{
   const active=button.dataset.newsCategory===activeSportsNewsCategory;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
@@ -466,7 +466,7 @@ function renderCachedSportsNews(items,category){
 async function fetchSportsNewsCache(category){
  const queries=sportsNewsQueries[category]||sportsNewsQueries.all;
  const collected=[];
- const clean=value=>(value||'').replace(/<!\\[CDATA\\[/gi,'').replace(/\\]\\]>/g,'').replace(/\\s+/g,' ').trim();
+ const clean=value=>(value||'').replace(/<!\[CDATA\[/gi,'').replace(/\]\]>/g,'').replace(/\s+/g,' ').trim();
  for(const query of queries){
   const feed=sportsNewsFeedUrl(query);
   try{
@@ -485,7 +485,7 @@ async function fetchSportsNewsCache(category){
     try{const u=new URL(get('link'));if(u.protocol==='https:')link=u.href;}catch{}
     const summary=clean(new DOMParser().parseFromString(description,'text/html').body.textContent||'').slice(0,180);
     let source='Google Notícias';
-    try{const host=new URL(link).hostname.replace(/^www\\./,'');source=host;}catch{}
+    try{const host=new URL(link).hostname.replace(/^www\./,'');source=host;}catch{}
     if(title&&link)collected.push({title,summary,image,source,date:Number.isNaN(parsed.getTime())?'Recente':parsed.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
    });
    if(collected.length>=8)break;
