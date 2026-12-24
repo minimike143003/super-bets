@@ -377,12 +377,12 @@ card.append(avatar,name,username,bio,joined);grid.append(card);
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 loadPublicCommunity();
 const sportsNewsFeeds={
- all:'https://news.google.com/rss/search?q='+encodeURIComponent('(desporto OR futebol OR basquetebol OR ténis) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- football:'https://news.google.com/rss/search?q='+encodeURIComponent('(futebol OR Liga Portugal OR Champions League) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- basketball:'https://news.google.com/rss/search?q='+encodeURIComponent('(basquetebol OR NBA OR EuroLeague OR EuroCup OR FIBA OR Liga Betclic)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- tennis:'https://news.google.com/rss/search?q='+encodeURIComponent('(ténis OR tenis OR ATP OR WTA OR Grand Slam OR Wimbledon OR Roland Garros)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- formula1:'https://news.google.com/rss/search?q='+encodeURIComponent('(Fórmula 1 OR F1) notícias')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- other:'https://news.google.com/rss/search?q='+encodeURIComponent('(andebol OR voleibol OR ciclismo OR atletismo OR rugby) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT'
+ all:'https://news.google.com/rss/search?q='+encodeURIComponent('(desporto OR futebol OR basquetebol OR ténis) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:observador.pt OR site:publico.pt OR site:maisfutebol.iol.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ football:'https://news.google.com/rss/search?q='+encodeURIComponent('(futebol OR Liga Portugal OR Champions League) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:maisfutebol.iol.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ basketball:'https://news.google.com/rss/search?q='+encodeURIComponent('(basquetebol OR NBA OR EuroLeague OR EuroCup OR FIBA OR Liga Betclic) (site:fpb.pt OR site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:nba.com/pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ tennis:'https://news.google.com/rss/search?q='+encodeURIComponent('(ténis OR tenis OR ATP OR WTA OR Grand Slam OR Wimbledon OR Roland Garros) (site:fptenis.pt OR site:record.pt OR site:abola.pt OR site:rtp.pt OR site:eurosport.pt OR site:publico.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ formula1:'https://news.google.com/rss/search?q='+encodeURIComponent('(Fórmula 1 OR F1) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:observador.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ other:'https://news.google.com/rss/search?q='+encodeURIComponent('(andebol OR voleibol OR ciclismo OR atletismo OR rugby) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:publico.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT'
 };
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
