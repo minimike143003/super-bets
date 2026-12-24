@@ -203,6 +203,61 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 <p class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</p>
 <div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </main>
+
+<style id="match-data-redesign">
+/* Match data: purpose-built live stats, timeline, lineups and odds */
+.detail-section{padding:18px;margin:12px 0;border-radius:16px;background:linear-gradient(145deg,#10243c,#081626);border:1px solid #2a4d70}
+.detail-section-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.detail-section-top h3{margin:0;color:#83dcff;font-size:11px;letter-spacing:1.5px}
+.detail-section-top>span{color:#718eaf;font-size:9px;font-weight:800;text-transform:uppercase}
+.stats-heading{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:3px 0 16px;color:#91aac8;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+.stats-heading span:nth-child(2){color:#5fcaff}
+.stats-heading span:last-child{text-align:right}
+.stats-list{display:grid;gap:15px}
+.stat-row{padding:0 0 13px;border-bottom:1px solid #203b58}
+.stat-row:last-child{border:0;padding-bottom:0}
+.stat-row-values{display:grid;grid-template-columns:42px 1fr 42px;gap:10px;align-items:center;margin-bottom:8px}
+.stat-row-values b{font-size:13px;color:#eff8ff;font-variant-numeric:tabular-nums}
+.stat-row-values b:last-child{text-align:right}
+.stat-row-values span{text-align:center;color:#a8bed8;font-size:10px;font-weight:800}
+.stat-dual{display:flex;gap:4px;height:7px;overflow:hidden;border-radius:99px;background:#142b43}
+.stat-dual i{display:block;height:100%;border-radius:99px}
+.stat-dual .home-fill{margin-left:auto;background:linear-gradient(90deg,#176acb,#55c9ff)}
+.stat-dual .away-fill{margin-right:auto;background:linear-gradient(90deg,#f6a64b,#ffcf78)}
+.detail-stat-simple{display:flex;justify-content:space-between;gap:14px;padding:12px 2px;border-bottom:1px solid #203b58;font-size:11px}
+.detail-stat-simple span{color:#9db5d0}.detail-stat-simple b{color:#eef7ff}
+.timeline-list{position:relative;padding:4px 0}
+.timeline-list:before{content:"";position:absolute;left:45px;top:15px;bottom:15px;width:2px;background:linear-gradient(#2c9be9,#24415f);opacity:.8}
+.timeline-event{position:relative;display:grid;grid-template-columns:36px 22px minmax(0,1fr);gap:12px;align-items:start;padding:9px 0}
+.timeline-minute{padding-top:4px;color:#83d8ff;font-size:10px;font-weight:950;text-align:right;font-variant-numeric:tabular-nums}
+.timeline-symbol{z-index:1;width:22px;height:22px;display:grid;place-items:center;border:1px solid #3c6b94;border-radius:50%;background:#102b47;font-size:11px}
+.timeline-copy{padding:10px 12px;border:1px solid #254565;border-radius:11px;background:linear-gradient(110deg,#102943,#0a192b);min-width:0}
+.timeline-copy b{display:block;color:#eaf5ff;font-size:11px}
+.timeline-copy small{display:block;margin-top:3px;color:#78cfff;font-size:9px}
+.timeline-copy p{margin:5px 0 0;color:#91a9c5;font-size:10px;line-height:1.5}
+.lineups-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lineup-team{min-width:0;border:1px solid #294c6d;border-radius:13px;overflow:hidden;background:#091a2c}
+.lineup-team header{position:relative;top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:linear-gradient(100deg,#153b60,#0c2036);border-bottom:1px solid #2b4d70}
+.lineup-team header b{font-size:11px;color:#eaf6ff}.lineup-team header span{font-size:9px;color:#83d8ff;font-weight:900}
+.lineup-player-list{padding:6px 11px}
+.lineup-player{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #1c344d}
+.lineup-player:last-child{border:0}
+.lineup-player>b{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#143657;color:#8fe0ff;font-size:10px}
+.lineup-player>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e2efff;font-size:10px;font-weight:800}
+.lineup-player>small{color:#829bb8;font-size:9px}
+.odds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.odds-market{min-width:0;padding:13px;border:1px solid #2a4d70;border-radius:12px;background:linear-gradient(135deg,#102943,#09192b)}
+.odds-market>b{display:block;margin-bottom:10px;color:#9bdfff;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
+.odds-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.odds-picks>div{padding:9px 5px;text-align:center;border:1px solid #294a69;border-radius:8px;background:#071626}
+.odds-picks small{display:block;color:#819ab7;font-size:8px;text-transform:uppercase}
+.odds-picks strong{display:block;margin-top:3px;color:#f1f8ff;font-size:14px;font-variant-numeric:tabular-nums}
+.data-record{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #203b58}
+.data-record>b{color:#65ceff;font-size:10px}.data-record>div{min-width:0}
+.empty-symbol{display:block;margin-bottom:6px;color:#5ccfff;font-size:22px}
+.detail-empty b{display:block;color:#dcecff;font-size:12px}.detail-empty p{margin:5px 0 0;color:#829bb8}
+@media(max-width:600px){.detail-section{padding:13px}.lineups-grid,.odds-grid{grid-template-columns:1fr}.stats-heading{font-size:8px}.stat-row-values{grid-template-columns:34px 1fr 34px}.stat-row-values span{font-size:9px}.timeline-list:before{left:40px}.timeline-event{grid-template-columns:31px 20px minmax(0,1fr);gap:9px}.timeline-symbol{width:20px;height:20px}.lineup-team header{padding:10px}}
+</style>
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
 (()=>{
@@ -265,44 +320,101 @@ try{const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date="+date
 catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
 }
 function prettyLabel(k){
-const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Resultado ao intervalo (casa)",away_ht_score:"Resultado ao intervalo (fora)",home_score:"Golos casa",away_score:"Golos fora",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Fora",draw:"Empate"};
-return labels[String(k).toLowerCase()]||String(k).replace(/[_-]/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Intervalo · casa",away_ht_score:"Intervalo · visitante",home_score:"Golos casa",away_score:"Golos visitante",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Visitante",draw:"Empate",yellow_cards:"Cartões amarelos",red_cards:"Cartões vermelhos",corners:"Cantos",shots:"Remates",shots_on_target:"Remates à baliza",possession:"Posse de bola",fouls:"Faltas",offsides:"Fora de jogo"};
+return labels[String(k).toLowerCase()]||String(k).replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
 }
 const hiddenDetailKeys=new Set(["home_logo","away_logo","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id"]);
-function renderDetailData(value,depth=0){
+const normKey=k=>String(k??"").toLowerCase().replace(/[\s_-]/g,"");
+const pick=(o,keys,def="")=>field(o,keys,def);
+const num=v=>{if(typeof v==="number")return v;if(typeof v==="string"){const n=Number(v.replace("%","").replace(",","."));return Number.isFinite(n)?n:null;}return null;};
+function genericRows(value,depth=0){
 if(value===null||value===undefined)return '<span class="detail-muted">—</span>';
 if(typeof value!=="object")return '<span>'+esc(value)+'</span>';
-if(Array.isArray(value)){
-if(!value.length)return '<div class="detail-empty">Sem dados disponíveis.</div>';
-return value.map((item,i)=>{
-if(item&&typeof item==="object"){
-const minute=field(item,["minute","time","elapsed","clock"],"");
-const heading=field(item,["player","name","type","label","company","team","title"],"Registo "+(i+1));
-const desc=field(item,["description","detail","assist","reason","outcome"],"");
-return '<div class="event-card"><div class="event-time">'+esc(minute||String(i+1).padStart(2,"0"))+'</div><div><div class="event-info">'+esc(heading)+'</div>'+(desc?'<div class="event-sub">'+esc(desc)+'</div>':renderDetailData(item,depth+1))+'</div></div>';
-}
-return '<div class="detail-item"><div class="detail-item-title">Registo '+(i+1)+'</div>'+renderDetailData(item,depth+1)+'</div>';
-}).join("");
-}
+if(Array.isArray(value))return value.length?value.map((v,i)=>'<div class="data-record"><b>'+String(i+1).padStart(2,"0")+'</b><div>'+genericRows(v,depth+1)+'</div></div>').join(""):'<div class="detail-empty">Sem dados disponíveis.</div>';
 const entries=Object.entries(value).filter(([k,v])=>!hiddenDetailKeys.has(k.toLowerCase())&&v!==null&&v!==undefined);
 if(!entries.length)return '<div class="detail-empty">Sem informação adicional.</div>';
-const hasHome=entries.some(([k])=>["home","home_value","home_team","team1","local"].includes(k.toLowerCase()));
-const hasAway=entries.some(([k])=>["away","away_value","away_team","team2","visitor"].includes(k.toLowerCase()));
-if(hasHome&&hasAway&&entries.length<=8){
-const h=Number(field(value,["home","home_value","home_team","team1","local"],0));
-const a=Number(field(value,["away","away_value","away_team","team2","visitor"],0));
-if(Number.isFinite(h)&&Number.isFinite(a)&&h>=0&&a>=0&&(h+a)>0){
-const total=h+a, hp=h/total*100, ap=a/total*100;
-return '<div class="stat-compare"><div class="stat-compare-head"><span>'+esc(h)+'</span><span>'+esc(prettyLabel(entries[0][0]))+'</span><span>'+esc(a)+'</span></div><div class="stat-track"><i class="stat-home" style="width:'+hp+'%"></i><i class="stat-away" style="width:'+ap+'%"></i></div><div class="stat-values"><span>Casa</span><span>Visitante</span></div></div>';
+return '<div class="detail-data">'+entries.map(([k,v])=>'<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+genericRows(v,depth+1)+'</span></div>').join("")+'</div>';
 }
+function flattenRecords(v){
+if(Array.isArray(v))return v;
+if(!v||typeof v!=="object")return [];
+for(const key of ["items","data","statistics","stats","values","events","incidents","players","lineup","starting_xi","substitutes","bookmakers","companies","markets"]){if(Array.isArray(v[key]))return v[key];}
+return Object.entries(v).filter(([,x])=>x&&typeof x==="object").map(([name,x])=>Array.isArray(x)?{name,items:x}:({name,...x}));
 }
-return '<div class="detail-data">'+entries.map(([k,v])=>{
-const key=k.toLowerCase();
-if(["home","away","draw","1","x","2"].includes(key)&&typeof v!=="object"){
-return '<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+esc(v)+'</span></div>';
+function renderStats(v,home,away){
+const records=flattenRecords(v);
+const cards=records.map((item,i)=>{
+if(!item||typeof item!=="object")return "";
+const label=pick(item,["name","label","stat","type","title","key"],"Indicador "+(i+1));
+const h=num(pick(item,["home","home_value","value_home","team1","local","homeValue","value1"],null));
+const a=num(pick(item,["away","away_value","value_away","team2","visitor","awayValue","value2"],null));
+const rawH=pick(item,["home","home_value","value_home","team1","local","homeValue","value1"],"—");
+const rawA=pick(item,["away","away_value","value_away","team2","visitor","awayValue","value2"],"—");
+if(h===null||a===null)return '<div class="detail-stat-simple"><span>'+esc(label)+'</span><b>'+esc(rawH)+' · '+esc(rawA)+'</b></div>';
+const max=Math.max(Math.abs(h),Math.abs(a),1),hp=Math.max(0,Math.min(100,h/max*100)),ap=Math.max(0,Math.min(100,a/max*100));
+return '<div class="stat-row"><div class="stat-row-values"><b>'+esc(rawH)+'</b><span>'+esc(label)+'</span><b>'+esc(rawA)+'</b></div><div class="stat-dual"><i class="home-fill" style="width:'+hp+'%"></i><i class="away-fill" style="width:'+ap+'%"></i></div></div>';
+}).filter(Boolean).join("");
+return cards?'<div class="stats-heading"><span>'+esc(home)+'</span><span>COMPARAÇÃO</span><span>'+esc(away)+'</span></div><div class="stats-list">'+cards+'</div>':genericRows(v);
 }
-return '<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+renderDetailData(v,depth+1)+'</span></div>';
+function eventIcon(item){
+const t=normKey(pick(item,["type","event_type","incident","name","label"],""));
+if(t.includes("goal")||t.includes("score"))return "⚽";
+if(t.includes("yellow"))return "🟨";
+if(t.includes("red"))return "🟥";
+if(t.includes("sub"))return "🔁";
+if(t.includes("penalty"))return "⚽";
+if(t.includes("var"))return "📺";
+if(t.includes("corner"))return "🚩";
+return "•";
+}
+function renderEvents(v){
+const records=flattenRecords(v);
+if(!records.length)return genericRows(v);
+return '<div class="timeline-list">'+records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<div class="timeline-event"><div class="timeline-minute">'+(i+1)+'</div><div class="timeline-symbol">•</div><div class="timeline-copy">'+esc(item)+'</div></div>';
+const minute=pick(item,["minute","time","elapsed","clock","match_time"],"—");
+const title=pick(item,["player","player_name","name","type","event_type","label","title"],"Ocorrência");
+const detail=pick(item,["description","detail","assist","reason","outcome","comment"],"");
+const team=pick(item,["team","team_name","side"],"");
+return '<div class="timeline-event"><div class="timeline-minute">'+esc(minute)+'</div><div class="timeline-symbol">'+eventIcon(item)+'</div><div class="timeline-copy"><b>'+esc(title)+'</b>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></div>';
 }).join("")+'</div>';
+}
+function playerList(v){
+const list=Array.isArray(v)?v:Array.isArray(v?.players)?v.players:Array.isArray(v?.lineup)?v.lineup:[];
+if(!list.length)return genericRows(v);
+return '<div class="lineup-player-list">'+list.map((p,i)=>{
+const name=typeof p==="string"?p:pick(p,["name","player","player_name","full_name"],"Jogador "+(i+1));
+const number=typeof p==="object"?pick(p,["number","shirt_number","jersey","shirt"],""):"";
+const position=typeof p==="object"?pick(p,["position","role","pos"],""):"";
+return '<div class="lineup-player"><b>'+(number?esc(number):String(i+1).padStart(2,"0"))+'</b><span>'+esc(name)+'</span><small>'+esc(position)+'</small></div>';
+}).join("")+'</div>';
+}
+function renderLineups(v,home,away){
+if(!v||typeof v!=="object")return genericRows(v);
+const homeData=pick(v,["home","home_team","home_lineup","local","team1"],null);
+const awayData=pick(v,["away","away_team","away_lineup","visitor","team2"],null);
+const formationH=typeof homeData==="object"?pick(homeData,["formation","system"],""):pick(v,["home_formation","formation_home"],"");
+const formationA=typeof awayData==="object"?pick(awayData,["formation","system"],""):pick(v,["away_formation","formation_away"],"");
+if(!homeData&&!awayData)return genericRows(v);
+return '<div class="lineups-grid"><section class="lineup-team"><header><b>'+esc(home)+'</b><span>'+esc(formationH||"CASA")+'</span></header>'+playerList(typeof homeData==="object"?pick(homeData,["players","lineup","starting_xi"],homeData):homeData)+'</section><section class="lineup-team"><header><b>'+esc(away)+'</b><span>'+esc(formationA||"FORA")+'</span></header>'+playerList(typeof awayData==="object"?pick(awayData,["players","lineup","starting_xi"],awayData):awayData)+'</section></div>';
+}
+function renderOdds(v){
+const records=flattenRecords(v);
+if(!records.length)return genericRows(v);
+return '<div class="odds-grid">'+records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<div class="odds-market">'+esc(item)+'</div>';
+const name=pick(item,["name","market","label","type","title","company","bookmaker"],"Mercado "+(i+1));
+const values=Object.entries(item).filter(([k,val])=>!["name","market","label","type","title","company","bookmaker","id","url"].includes(k.toLowerCase())&&val!==null&&typeof val!=="object");
+const nested=Object.entries(item).filter(([,val])=>val&&typeof val==="object");
+return '<div class="odds-market"><b>'+esc(name)+'</b>'+(values.length?'<div class="odds-picks">'+values.map(([k,val])=>'<div><small>'+esc(prettyLabel(k))+'</small><strong>'+esc(val)+'</strong></div>').join("")+'</div>':'')+(nested.length?genericRows(Object.fromEntries(nested)):'')+'</div>';
+}).join("")+'</div>';
+}
+function renderDetailSection(group,found,home,away){
+if(!found.length)return '<div class="detail-empty"><span class="empty-symbol">⌁</span><b>Dados ainda não disponíveis</b><p>A fonte ainda não disponibilizou informação para esta secção deste encontro.</p></div>';
+return found.map(([k,v])=>{
+let content=group.title==="Ocorrências"?renderEvents(v):group.title==="Estatísticas"?renderStats(v,home,away):group.title==="Alinhamentos"?renderLineups(v,home,away):renderOdds(v);
+return '<section class="detail-section"><div class="detail-section-top"><h3>'+esc(group.title.toUpperCase())+'</h3><span>'+esc(prettyLabel(k))+'</span></div>'+content+'</section>';
+}).join("");
 }
 function showDetail(data,btn){
 const root=data.match||data.fixture||(data.data&&data.data.match)||data.data||data;
@@ -334,7 +446,7 @@ groups.forEach((group,index)=>{
 const found=Object.entries(root||{}).filter(([k,v])=>group.keys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
 found.forEach(([k])=>used.add(k));
 const count=found.reduce((n,[,v])=>n+(Array.isArray(v)?v.length:typeof v==="object"?Object.keys(v||{}).length:1),0);
-panes["tab"+index]=found.length?found.map(([k,v])=>'<section class="detail-section"><h3>'+esc(group.title.toUpperCase())+(count?' · '+count:'')+'</h3>'+renderDetailData(v)+'</section>').join(""):'<div class="detail-empty">Ainda não existem dados disponíveis nesta secção para esta partida. A informação aparece quando a SportScore a disponibiliza.</div>';
+panes["tab"+index]=renderDetailSection(group,found,home,away);
 });
 const metadata=new Set(["home","away","home_name","away_name","home_team_name","away_team_name","home_team","away_team","team_home","team_away","home_score","away_score","score_home","score_away","home_goals","away_goals","home_points","away_points","score","result","home_logo","away_logo","home_team_logo","away_team_logo","status","status_text","live_minute","time","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id","events","incidents","timeline","statistics","stats","team_statistics","match_statistics","lineups","formations","players","odds","markets","betting_odds"]);
 const info=Object.entries(root||{}).filter(([k,v])=>!metadata.has(k.toLowerCase())&&!used.has(k)&&!overviewKeys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
