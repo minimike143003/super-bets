@@ -419,6 +419,30 @@ section:not(.news-section){background-color:transparent}
 section:not(.hero):not(.news-section):nth-of-type(even){background:linear-gradient(180deg,#090d09 0%,#050605 100%)!important}
 .news-section{background:linear-gradient(180deg,#090d09,#050605)!important}
 </style>
+
+<style id="super-bets-remove-blue-accents-v8">
+:root{--blue:#b7f34a!important;--cyan:#d7ff83!important}
+a:not(.btn):not(.news-open),nav a,.brand span,.kicker,.hero .kicker,h1 span,h2 span,
+.section-title span,.accent,.highlight,.sub,.tag,.live,.live-badge,
+.news-source,.news-open,.news-filter.active,.filter-btn.active,
+.comments-toggle,.notification-item.unread strong,.notification-toast strong,
+.user-menu-trigger:hover,.notification-trigger:hover{color:#d7ff83!important}
+.mark,.btn,.btn:not(.secondary),button.primary,button.cta,.filter-btn.active,
+.news-filter.active,.notification-count{
+ background:linear-gradient(135deg,#d7ff83,#91d52d)!important;
+ color:#10170b!important;border-color:#b7f34a!important
+}
+.live,.live-badge,.tag,.chip,.comments-toggle,.user-menu-trigger,
+.notification-trigger,.filter-btn,.news-filter{
+ border-color:#526b37!important
+}
+a:hover,nav a:hover,.news-open:hover{color:#b7f34a!important}
+.hero:before,.hero:after{border-color:#b7f34a18!important}
+svg [fill="#36a5ff"],svg [fill="#56c7ff"],svg [fill="#78d5ff"],
+svg [stroke="#36a5ff"],svg [stroke="#56c7ff"],svg [stroke="#78d5ff"]{
+ fill:#b7f34a!important;stroke:#b7f34a!important
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
