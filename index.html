@@ -1012,6 +1012,33 @@ header nav{gap:clamp(10px,1.35vw,20px)}
  #vipMessage{margin-left:17px!important;margin-right:17px!important}
 }
 </style>
+
+<style id="super-bets-account-refinement-v28">
+/* Final interaction and hierarchy polish for the member area */
+.user-menu-trigger{position:relative!important;isolation:isolate!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+.user-menu-trigger:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,#b7f34a12,transparent 48%);opacity:0;transition:opacity .2s ease;z-index:-1}
+.user-menu-trigger:hover{transform:translateY(-1px)!important;border-color:#8eae63!important;box-shadow:inset 0 1px 0 #ffffff12,0 11px 28px #0007,0 0 0 3px #b7f34a0b!important}
+.user-menu-trigger:hover:after{opacity:1}
+.user-menu-trigger:focus-visible{outline:2px solid #d7ff83!important;outline-offset:3px!important}
+.user-menu-panel{transform-origin:top right;animation:sbAccountEnter .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sbAccountEnter{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.user-menu-heading{position:relative!important;overflow:hidden!important}
+.user-menu-heading:after{content:"SB";position:absolute;right:13px;top:-20px;font-size:94px;line-height:1;font-weight:1000;letter-spacing:-10px;color:#d7ff8308;pointer-events:none}
+.account-heading-mark{position:relative!important;z-index:1!important;border:1px solid #d7ff8340!important}
+.account-heading-copy{position:relative!important;z-index:1!important}
+.account-form-intro{position:relative!important}
+#vipLoggedOut label:after{content:"";display:inline-block;width:4px;height:4px;margin:0 0 2px 6px;border-radius:50%;background:#b7f34a;opacity:.85}
+#vipLoggedOut .actions .btn:first-child{box-shadow:0 5px 16px #b7f34a1c!important}
+#vipLoggedOut .actions .btn:first-child:hover{filter:brightness(1.08)!important;transform:translateY(-1px)!important;box-shadow:0 8px 22px #b7f34a30!important}
+#vipLoggedOut .actions .btn.secondary:hover,#vipLoggedIn .actions .btn.secondary:hover{border-color:#9acb61!important;background:#202d1d!important;color:#f5ffe9!important}
+#vipLoggedOut .actions .btn,#vipLoggedIn .actions>*{transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+#vipLoggedIn #vipAccount{position:relative!important;padding-left:40px!important}
+#vipLoggedIn #vipAccount:before{content:"✓";position:absolute;left:12px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#b7f34a;color:#10170b;font-size:11px;font-weight:1000}
+#vipLoggedIn #vipStatus{border-radius:0 8px 8px 0!important}
+#vipMessage:empty{display:none!important}
+.account-panel-foot{letter-spacing:1.45px!important}
+@media(prefers-reduced-motion:reduce){.user-menu-panel{animation:none!important}.user-menu-trigger,#vipLoggedOut .actions .btn,#vipLoggedIn .actions>*{transition:none!important}}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
