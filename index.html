@@ -465,40 +465,34 @@ function renderCachedSportsNews(items,category){
 }
 async function fetchSportsNewsCache(category){
  const queries=sportsNewsQueries[category]||sportsNewsQueries.all;
- const feed=sportsNewsFeedUrl(queries.join(' OR '));
  const clean=value=>(value||'').replace(/<!\[CDATA\[/gi,'').replace(/\]\]>/g,'').replace(/\s+/g,' ').trim();
- const proxyUrls=['https://proxy.cors.dev/'+feed,'https://cors.tools/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
- const controllers=proxyUrls.map(()=>new AbortController());
- let doc;
- try{
-  doc=await Promise.any(proxyUrls.map(async(url,index)=>{
-   const timer=setTimeout(()=>controllers[index].abort(),3500);
-   try{
-    const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:controllers[index].signal});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const parsed=new DOMParser().parseFromString(await response.text(),'text/xml');
-    const root=parsed.documentElement;
-    if(parsed.querySelector('parsererror')||!root||!['rss','RDF','feed'].includes(root.localName)||!parsed.querySelector('item, entry'))throw new Error('RSS inválido');
-    return parsed;
-   }finally{clearTimeout(timer);}
-  }));
- }finally{controllers.forEach(c=>c.abort());}
+ // Um único pedido direto ao proxy CORS documentado, sem corridas entre serviços.
+ const feed=sportsNewsFeedUrl(queries[0]);
+ const response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw new Error('Fonte de notícias: HTTP '+response.status);
+ const doc=new DOMParser().parseFromString(await response.text(),'text/xml');
+ const root=doc.documentElement;
+ if(doc.querySelector('parsererror')||!root||!['rss','RDF','feed'].includes(root.localName))throw new Error('Resposta RSS inválida.');
+ const entries=Array.from(doc.querySelectorAll(root.localName==='feed'?'entry':'item'));
  const collected=[];
- Array.from(doc.querySelectorAll('item, entry')).forEach(item=>{
+ entries.forEach(item=>{
   const get=tag=>clean(item.getElementsByTagName(tag)[0]?.textContent||'');
   const title=get('title'),description=get('description')||get('summary')||get('content');
   const media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('media:thumbnail')[0]||item.querySelector('enclosure');
   let image='';
   try{const candidate=media?.getAttribute('url')||media?.getAttribute('href')||new DOMParser().parseFromString(description,'text/html').querySelector('img')?.src||'';const u=new URL(candidate);if(u.protocol==='https:')image=u.href;}catch(e){}
-  const dateText=get('pubDate')||get('published')||get('updated'),parsedDate=new Date(dateText);
+  const dateText=get('pubDate')||get('published')||get('updated')||get('dc:date'),parsedDate=new Date(dateText);
   let link='';
-  try{const raw=get('link')||item.querySelector('link[rel="alternate"]')?.getAttribute('href')||'';const u=new URL(raw);if(u.protocol==='https:')link=u.href;}catch(e){}
+  try{
+   const raw=get('link')||item.querySelector('link[rel="alternate"]')?.getAttribute('href')||item.querySelector('link')?.getAttribute('href')||'';
+   const u=new URL(raw);if(u.protocol==='https:')link=u.href;
+  }catch(e){}
   const summary=clean(new DOMParser().parseFromString(description,'text/html').body.textContent||'').slice(0,180);
   let source='Google Notícias';try{source=new URL(link).hostname.replace(/^www\./,'');}catch(e){}
   if(title&&link)collected.push({title,summary,image,source,date:Number.isNaN(parsedDate.getTime())?'Recente':parsedDate.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
  });
  const unique=[...new Map(collected.map(item=>[item.link,item])).values()].slice(0,18);
- if(!unique.length)throw new Error('Sem notícias disponíveis.');
+ if(!unique.length)throw new Error('O feed não devolveu notícias.');
  try{localStorage.setItem('superBetsSportsNews:v3:'+category,JSON.stringify(unique));localStorage.setItem('superBetsSportsNews:v3:time:'+category,String(Date.now()));}catch(e){}
  return unique.slice(0,12);
 }
