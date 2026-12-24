@@ -465,61 +465,41 @@ function renderCachedSportsNews(items,category){
 }
 async function fetchSportsNewsCache(category){
  const queries=sportsNewsQueries[category]||sportsNewsQueries.all;
- const collected=[];
+ const feed=sportsNewsFeedUrl(queries.join(' OR '));
  const clean=value=>(value||'').replace(/<!\[CDATA\[/gi,'').replace(/\]\]>/g,'').replace(/\s+/g,' ').trim();
- for(const query of queries){
-  const feed=sportsNewsFeedUrl(query);
-  let doc=null;
-  const proxyUrls=['https://proxy.cors.dev/'+feed,'https://cors.tools/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
-  for(const proxyUrl of proxyUrls){
-   try{
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),15000);
-    let response,xml;
-    try{
-     response=await fetch(proxyUrl,{cache:'no-store',credentials:'omit',signal:controller.signal});
-     if(!response.ok)continue;
-     xml=await response.text();
-    }finally{clearTimeout(timeout);}
-    if(!response.ok)continue;
-    const parsed=new DOMParser().parseFromString(xml,'text/xml');
-    const root=parsed.documentElement;
-    if(parsed.querySelector('parsererror')||!root||!['rss','RDF','feed'].includes(root.localName))continue;
-    if(!parsed.querySelector('item, entry'))continue;
-    doc=parsed;break;
-   }catch(e){}
-  }
-  if(!doc)continue;
-  Array.from(doc.querySelectorAll('item, entry')).forEach(item=>{
-   const get=tag=>clean(item.getElementsByTagName(tag)[0]?.textContent||'');
-   const title=get('title');
-   const description=get('description')||get('summary')||get('content');
-   const media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('media:thumbnail')[0]||item.querySelector('enclosure');
-   let image='';
-   try{
-    const candidate=media?.getAttribute('url')||media?.getAttribute('href')||new DOMParser().parseFromString(description,'text/html').querySelector('img')?.src||'';
-    const imageUrl=new URL(candidate);if(imageUrl.protocol==='https:')image=imageUrl.href;
-   }catch(e){}
-   const dateText=get('pubDate')||get('published')||get('updated');
-   const parsedDate=new Date(dateText);
-   let link='';
-   try{
-    const rawLink=get('link')||item.querySelector('link[rel="alternate"]')?.getAttribute('href')||'';
-    const u=new URL(rawLink);if(u.protocol==='https:')link=u.href;
-   }catch(e){}
-   const summary=clean(new DOMParser().parseFromString(description,'text/html').body.textContent||'').slice(0,180);
-   let source='Google Notícias';
-   try{source=new URL(link).hostname.replace(/^www\./,'');}catch(e){}
-   if(title&&link)collected.push({title,summary,image,source,date:Number.isNaN(parsedDate.getTime())?'Recente':parsedDate.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
-  });
-  if(collected.length>=8)break;
- }
- const unique=[...new Map(collected.map(item=>[item.link,item])).values()].slice(0,18);
- if(!unique.length)throw new Error('O serviço de notícias está temporariamente indisponível.');
+ const proxyUrls=['https://proxy.cors.dev/'+feed,'https://cors.tools/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
+ const controllers=proxyUrls.map(()=>new AbortController());
+ let doc;
  try{
-  localStorage.setItem('superBetsSportsNews:v3:'+category,JSON.stringify(unique));
-  localStorage.setItem('superBetsSportsNews:v3:time:'+category,String(Date.now()));
- }catch(e){}
+  doc=await Promise.any(proxyUrls.map(async(url,index)=>{
+   const timer=setTimeout(()=>controllers[index].abort(),3500);
+   try{
+    const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:controllers[index].signal});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const parsed=new DOMParser().parseFromString(await response.text(),'text/xml');
+    const root=parsed.documentElement;
+    if(parsed.querySelector('parsererror')||!root||!['rss','RDF','feed'].includes(root.localName)||!parsed.querySelector('item, entry'))throw new Error('RSS inválido');
+    return parsed;
+   }finally{clearTimeout(timer);}
+  }));
+ }finally{controllers.forEach(c=>c.abort());}
+ const collected=[];
+ Array.from(doc.querySelectorAll('item, entry')).forEach(item=>{
+  const get=tag=>clean(item.getElementsByTagName(tag)[0]?.textContent||'');
+  const title=get('title'),description=get('description')||get('summary')||get('content');
+  const media=item.getElementsByTagName('media:content')[0]||item.getElementsByTagName('media:thumbnail')[0]||item.querySelector('enclosure');
+  let image='';
+  try{const candidate=media?.getAttribute('url')||media?.getAttribute('href')||new DOMParser().parseFromString(description,'text/html').querySelector('img')?.src||'';const u=new URL(candidate);if(u.protocol==='https:')image=u.href;}catch(e){}
+  const dateText=get('pubDate')||get('published')||get('updated'),parsedDate=new Date(dateText);
+  let link='';
+  try{const raw=get('link')||item.querySelector('link[rel="alternate"]')?.getAttribute('href')||'';const u=new URL(raw);if(u.protocol==='https:')link=u.href;}catch(e){}
+  const summary=clean(new DOMParser().parseFromString(description,'text/html').body.textContent||'').slice(0,180);
+  let source='Google Notícias';try{source=new URL(link).hostname.replace(/^www\./,'');}catch(e){}
+  if(title&&link)collected.push({title,summary,image,source,date:Number.isNaN(parsedDate.getTime())?'Recente':parsedDate.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
+ });
+ const unique=[...new Map(collected.map(item=>[item.link,item])).values()].slice(0,18);
+ if(!unique.length)throw new Error('Sem notícias disponíveis.');
+ try{localStorage.setItem('superBetsSportsNews:v3:'+category,JSON.stringify(unique));localStorage.setItem('superBetsSportsNews:v3:time:'+category,String(Date.now()));}catch(e){}
  return unique.slice(0,12);
 }
 async function loadSportsNews(manual=false){
