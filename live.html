@@ -1146,6 +1146,35 @@ main.wrap{padding-top:15px!important}
 .detail-data{grid-template-columns:1fr!important}
 }
 </style>
+
+<style id="odds-centre-premium-v2">
+.odds-premium{display:grid;gap:14px}
+.odds-intro{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid #3472a1;border-radius:14px;background:radial-gradient(ellipse at 0 0,#1b568044,transparent 65%),linear-gradient(110deg,#123454,#091a2c);box-shadow:0 10px 28px #0003}
+.odds-intro-icon{width:42px;height:42px;flex:0 0 42px;border:1px solid #4388b5;border-radius:12px;background:linear-gradient(145deg,#1d6598,#103451);box-shadow:0 5px 16px #0004;color:#a8eaff}
+.odds-intro>div{min-width:0;flex:1}.odds-intro b{font-size:12px;letter-spacing:.3px}.odds-intro small{font-size:9px}
+.odds-intro .odds-live-tag{white-space:nowrap}
+.odds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.odds-market{min-width:0;padding:0;overflow:hidden;border:1px solid #2c5276;border-radius:14px;background:linear-gradient(145deg,#102944,#081727);box-shadow:0 9px 24px #0004;transition:border-color .2s,transform .2s}
+.odds-market:hover{border-color:#4b9bd0;transform:translateY(-2px)}
+.odds-market>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:13px 15px;border-bottom:1px solid #254765;background:linear-gradient(100deg,#153858,#0b1c30)}
+.odds-market>header>div{min-width:0}.odds-market>header b{display:block;color:#e8f6ff;font-size:11px;letter-spacing:.65px;text-transform:uppercase;overflow-wrap:anywhere}
+.odds-market>header small{display:block;margin-top:4px;color:#8baac8;font-size:8px;letter-spacing:.8px;font-weight:850;text-transform:uppercase}
+.odds-market-tag{flex:0 0 auto;padding:5px 7px;border:1px solid #356d96;border-radius:6px;background:#0b2942;color:#8ddfff;font-size:8px;font-weight:950;letter-spacing:1px}
+.odds-market .odds-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+.odds-market .odds-pick{display:flex;min-width:0;min-height:66px;flex-direction:column;justify-content:center;align-items:center;padding:9px 5px;border:1px solid #2c5275;border-radius:10px;background:linear-gradient(145deg,#0b2036,#071421);text-align:center;transition:.18s}
+.odds-market .odds-pick:hover{border-color:#53baff;background:linear-gradient(145deg,#123657,#0a1c30)}
+.odds-market .odds-pick small{color:#9bb6d1;font-size:8px;font-weight:800;line-height:1.35}
+.odds-market .odds-pick strong{margin-top:5px;color:#8ee1ff;font-size:18px;font-weight:1000;font-variant-numeric:tabular-nums;line-height:1.1}
+.odds-nested{display:grid;gap:9px;padding:12px}
+.odds-submarket{padding:10px;border:1px solid #254765;border-radius:9px;background:#091a2b}
+.odds-submarket>small{display:block;margin-bottom:7px;color:#86d9ff;font-size:9px;font-weight:950;text-transform:uppercase;letter-spacing:.7px}
+.odds-no-picks{padding:17px;color:#91a9c5;text-align:center;font-size:10px}
+.odds-disclaimer{margin:0;color:#718ca9;font-size:9px;line-height:1.5}
+.odds-empty{display:grid;justify-items:center;gap:7px;padding:34px 15px;border:1px dashed #315879;border-radius:13px;background:#0a1a2c;text-align:center}
+.odds-empty>span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#123b5c;color:#8fe0ff;font-size:22px}
+.odds-empty b{color:#e2f3ff;font-size:12px}.odds-empty small{color:#8ba4c1;font-size:9px}
+@media(max-width:650px){.odds-grid{grid-template-columns:1fr}.odds-intro{align-items:flex-start;flex-wrap:wrap}.odds-intro .odds-live-tag{margin-left:54px}.odds-market .odds-picks{gap:6px;padding:10px}.odds-market .odds-pick{min-height:60px}.odds-market .odds-pick strong{font-size:16px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
@@ -1469,14 +1498,46 @@ return '<div class="lineups-premium"><div class="lineups-grid">'+lineupSide(home
 }
 function renderOdds(v){
 const records=flattenRecords(v);
-if(!records.length)return genericRows(v);
-return '<div class="odds-grid">'+records.map((item,i)=>{
-if(!item||typeof item!=="object")return '<div class="odds-market">'+esc(item)+'</div>';
-const name=pick(item,["name","market","label","type","title","company","bookmaker"],"Mercado "+(i+1));
-const values=Object.entries(item).filter(([k,val])=>!["name","market","label","type","title","company","bookmaker","id","url"].includes(k.toLowerCase())&&val!==null&&typeof val!=="object");
-const nested=Object.entries(item).filter(([,val])=>val&&typeof val==="object");
-return '<div class="odds-market"><b>'+esc(name)+'</b>'+(values.length?'<div class="odds-picks">'+values.map(([k,val])=>'<div><small>'+esc(prettyLabel(k))+'</small><strong>'+esc(val)+'</strong></div>').join("")+'</div>':'')+(nested.length?genericRows(Object.fromEntries(nested)):'')+'</div>';
-}).join("")+'</div>';
+if(!records.length)return '<div class="odds-empty"><span>↗</span><b>Odds não disponíveis</b><small>A fonte ainda não publicou mercados para este encontro.</small></div>';
+const skip=new Set(["name","market","label","type","title","company","bookmaker","provider","id","url","slug","updated","updated_at","source","sport","status"]);
+const isOddKey=k=>/(odd|odds|price|decimal|value|coefficient|cotacao)/i.test(k);
+const isMetaKey=k=>/(name|label|title|selection|outcome|participant|team|home|away|draw|market|bookmaker|company|provider)/i.test(k);
+const renderPicks=item=>{
+const picks=[];
+const walk=(node,path=[],depth=0)=>{
+if(depth>5||node===null||node===undefined)return;
+if(Array.isArray(node)){node.forEach((x,i)=>walk(x,path.concat(String(i+1)),depth+1));return;}
+if(typeof node!=="object")return;
+const entries=Object.entries(node);
+const oddEntry=entries.find(([k,val])=>isOddKey(k)&&val!==null&&val!==""&&typeof val!=="object");
+if(oddEntry){
+const label=pick(node,["selection","outcome","name","label","title","participant","team"],path[path.length-1]||"Seleção");
+const price=oddEntry[1];
+picks.push({label:String(label),price:String(price)});
+return;
+}
+const scalar=entries.filter(([k,val])=>!skip.has(k.toLowerCase())&&val!==null&&val!==""&&typeof val!=="object");
+const numeric=scalar.filter(([k,val])=>isOddKey(k)||((typeof val==="number"||/^\d+[.,]?\d*$/.test(String(val)))&&!isMetaKey(k)));
+if(numeric.length){
+numeric.forEach(([k,val])=>picks.push({label:prettyLabel(k),price:String(val)}));
+}
+entries.filter(([,val])=>val&&typeof val==="object").forEach(([k,val])=>walk(val,path.concat(prettyLabel(k)),depth+1));
+};
+walk(item);
+return picks;
+};
+const cards=records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<article class="odds-market"><header><b>'+esc(String(item))+'</b></header></article>';
+const name=pick(item,["market","name","label","type","title"],"Mercado "+(i+1));
+const bookmaker=pick(item,["bookmaker","company","provider","source"],"");
+const picks=renderPicks(item);
+const unique=picks.filter((p,j)=>p.price&&p.label&&picks.findIndex(x=>x.label===p.label&&x.price===p.price)===j);
+const values=Object.entries(item).filter(([k,val])=>!skip.has(k.toLowerCase())&&val!==null&&typeof val!=="object"&&!isOddKey(k));
+const nested=Object.entries(item).filter(([k,val])=>val&&typeof val==="object"&&!["items","outcomes","selections","values","odds"].includes(k.toLowerCase()));
+const pickHtml=unique.length?'<div class="odds-picks">'+unique.map(p=>'<div class="odds-pick"><small>'+esc(p.label)+'</small><strong>'+esc(p.price)+'</strong></div>').join("")+'</div>':(nested.length?'<div class="odds-nested">'+nested.map(([k,val])=>'<div class="odds-submarket"><small>'+esc(prettyLabel(k))+'</small>'+genericRows(val)+'</div>').join("")+'</div>':(values.length?'<div class="odds-picks">'+values.map(([k,val])=>'<div class="odds-pick"><small>'+esc(prettyLabel(k))+'</small><strong>'+esc(val)+'</strong></div>').join("")+'</div>':'<div class="odds-no-picks">Seleções ainda não disponibilizadas.</div>'));
+return '<article class="odds-market"><header><div><b>'+esc(name)+'</b><small>'+(bookmaker?esc(bookmaker):'MERCADO DISPONÍVEL')+'</small></div><span class="odds-market-tag">ODDS</span></header>'+pickHtml+'</article>';
+}).join("");
+return '<div class="odds-premium"><div class="odds-intro"><span class="odds-intro-icon">↗</span><div><b>Mercados e cotações</b><small>Consulta as odds disponibilizadas para este encontro.</small></div><span class="odds-live-tag">DADOS DA FONTE</span></div><div class="odds-grid">'+cards+'</div><p class="odds-disclaimer">As cotações são informativas e podem mudar. Confirma sempre os valores junto da casa de apostas.</p></div>';
 }
 function renderDetailSection(group,found,home,away){
 if(!found.length)return '<div class="detail-empty"><span class="empty-symbol">⌁</span><b>Dados ainda não disponíveis</b><p>A fonte ainda não disponibilizou informação para esta secção deste encontro.</p></div>';
