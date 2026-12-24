@@ -99,13 +99,9 @@ async function fetchFreshNews(category, cache, cacheKey) {
   const localFeeds = [
     "https://www.abola.pt/rss-articles.xml",
     "https://www.record.pt/rss/",
-    "https://maisfutebol.iol.pt/rss.xml"
+    "https://maisfutebol.iol.pt/rss.xml",
+    "https://www.rtp.pt/noticias/rss/desporto"
   ];
-  const specialistFeeds = {
-    basketball: ["https://feeds.bbci.co.uk/sport/basketball/rss.xml"],
-    tennis: ["https://feeds.bbci.co.uk/sport/tennis/rss.xml"],
-    formula1: ["https://feeds.bbci.co.uk/sport/formula1/rss.xml"]
-  };
   const keywords = {
     basketball: /basquetebol|basketball|nba|euroleague|liga betclic/i,
     tennis: /t[eé]nis|tennis|atp|wta|grand slam|roland garros|wimbledon/i,
@@ -125,20 +121,18 @@ async function fetchFreshNews(category, cache, cacheKey) {
   }
 
   let items = [];
-  try {
-    items = await getFeed(googleUrl);
-  } catch (_) {
-    const feeds = category === "all" || category === "football" || category === "other"
-      ? localFeeds
-      : [...localFeeds, ...(specialistFeeds[category] || [])];
-    const results = await Promise.allSettled(feeds.map(getFeed));
-    items = results
-      .filter(result => result.status === "fulfilled")
-      .flatMap(result => result.value);
-    if (category !== "all" && category !== "football") {
-      const matcher = keywords[category];
-      if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
+  if (category === "all" || category === "football") {
+    try {
+      items = await getFeed(googleUrl);
+    } catch (_) {
+      const results = await Promise.allSettled(localFeeds.map(getFeed));
+      items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
     }
+  } else {
+    const results = await Promise.allSettled(localFeeds.map(getFeed));
+    items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
+    const matcher = keywords[category];
+    if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
   }
 
   items = [...new Map(items.map(item => [item.link, item])).values()]
