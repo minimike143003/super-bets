@@ -92,6 +92,10 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <script>
 const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let currentVipUser=null;
+let currentUserIsAdmin=false;
+let adminCheckUserId=null;
+async function checkCurrentUserIsAdmin(){if(!currentVipUser){currentUserIsAdmin=false;adminCheckUserId=null;return false;}if(adminCheckUserId===currentVipUser.id)return currentUserIsAdmin;adminCheckUserId=currentVipUser.id;try{const {data,error}=await vipDb.from('admin_users').select('user_id').eq('user_id',currentVipUser.id).maybeSingle();currentUserIsAdmin=!error&&!!data;}catch(error){currentUserIsAdmin=false;}return currentUserIsAdmin;}
+async function deletePredictionComment(commentId,button){if(!currentVipUser||!currentUserIsAdmin)return;if(!confirm('Queres mesmo apagar este comentário?'))return;button.disabled=true;try{const {error}=await vipDb.from('prediction_comments').delete().eq('id',commentId);if(error)throw error;const card=button.closest('.prediction-comments');if(card){const list=card.querySelector('.comment-list');const predictionId=card.dataset.predictionId;const hint=card.querySelector('.comment-hint');await loadPredictionComments(predictionId,list,hint);}}catch(error){alert('Não foi possível apagar o comentário: '+error.message);button.disabled=false;}}
 let currentProfileAvatarUrl=null;
 let notificationRows=[];
 let notificationsChannel=null;
@@ -359,6 +363,7 @@ async function loadPredictionComments(predictionId,list,hint){
  try{
   const {data,error}=await vipDb.from("prediction_comments").select("id,user_id,author_username,author_display_name,body,created_at").eq("prediction_id",predictionId).order("created_at",{ascending:true}).limit(100);
   if(error)throw error;
+  const isAdmin=await checkCurrentUserIsAdmin();
   hint.textContent=data.length?data.length+" comentário(s)":"Ainda não existem comentários. Sê o primeiro!";
   data.forEach(item=>{
    const article=document.createElement("article");article.className="comment-item";
@@ -366,7 +371,7 @@ async function loadPredictionComments(predictionId,list,hint){
    const username=document.createElement("span");username.style.cssText="color:#91a2bc;font-size:11px;margin-left:6px";username.textContent=item.author_username?"@"+item.author_username:"";
    const body=document.createElement("p");body.textContent=item.body;
    const date=document.createElement("small");date.textContent=new Date(item.created_at).toLocaleString("pt-PT");
-   article.append(author,username,body,date);list.append(article);
+   article.append(author,username,body,date);if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.textContent='APAGAR';remove.className='comments-toggle';remove.style.cssText='margin-top:8px;border-color:#8b3434;color:#ffaaaa';remove.addEventListener('click',()=>deletePredictionComment(item.id,remove));article.append(remove);}list.append(article);
   });
  }catch(error){hint.textContent="Não foi possível carregar comentários: "+error.message;}
 }
@@ -380,7 +385,7 @@ const tag=document.createElement("span");tag.className="tag";tag.textContent=s==
 const match=document.createElement("h3");match.className="match";match.textContent=p.match||"Jogo";
 const league=document.createElement("div");league.className="league";league.textContent=[p.league,p.market].filter(Boolean).join(" · ");
 const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const odds=document.createElement("span");odds.className="odds";odds.textContent="ODD "+(p.odds??"—");pick.append(selection,odds);card.append(tag,match,league,pick);
-const comments=document.createElement("div");comments.className="prediction-comments";
+const comments=document.createElement("div");comments.className="prediction-comments";comments.dataset.predictionId=String(p.id);
 const toggle=document.createElement("button");toggle.type="button";toggle.className="comments-toggle";toggle.textContent="💬 Comentários";toggle.setAttribute("aria-expanded","false");
 const panel=document.createElement("div");panel.className="comments-panel";panel.hidden=true;
 const list=document.createElement("div");list.className="comment-list";
