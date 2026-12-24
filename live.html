@@ -85,6 +85,41 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 .detail-loading:before{content:"";width:8px;height:8px;border-radius:50%;background:#56cfff;box-shadow:0 0 15px #56cfff;animation:pulse 1s infinite}
 @media(max-width:650px){.detail-overlay{padding:0;align-items:stretch}.detail-card{width:100%;min-height:100%;border-radius:0;border-left:0;border-right:0}.detail-head{position:sticky;top:0}.detail-content{padding:13px}.match-hero{padding:22px 12px 18px}.match-hero-teams{gap:7px;margin:22px auto 13px}.match-hero-team{flex-direction:column;gap:7px;text-align:center!important;font-size:11px;line-height:1.25}.match-hero-team:last-child{justify-content:center}.match-hero-team img{width:43px;height:43px}.match-hero-score{font-size:27px}.detail-grid{grid-template-columns:1fr}.detail-tab{padding:9px 12px}.detail-row{font-size:11px}}
 
+
+/* Extra polish: match centre v2 */
+.match-hero{padding:30px 26px 25px;min-height:245px}
+.match-hero-top{gap:10px}
+.match-hero-team{flex-direction:column;justify-content:center;text-align:center;gap:10px}
+.match-hero-team:last-child{text-align:center}
+.match-hero-team img{width:76px;height:76px;padding:7px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff16}
+.match-hero-team span{max-width:230px}
+.match-hero-score{padding:9px 18px;border:1px solid #4779a1;border-radius:15px;background:#061426aa;box-shadow:inset 0 1px #ffffff12,0 8px 25px #0004}
+.match-hero-bottom{margin-top:8px;letter-spacing:.6px}
+.detail-tabs{position:sticky;top:0;z-index:3;background:#091526ed;backdrop-filter:blur(14px);margin:0 -2px;padding:15px 2px 12px}
+.detail-tab{position:relative}
+.detail-tab.active{box-shadow:0 6px 20px #268cff35, inset 0 1px #ffffff66}
+.detail-pane{min-height:170px}
+.detail-section{position:relative;overflow:hidden}
+.detail-section:after{content:"";position:absolute;right:-40px;top:-55px;width:110px;height:110px;border-radius:50%;background:#279cff0b;pointer-events:none}
+.stat-compare{display:grid;gap:11px;padding:11px 0}
+.stat-compare-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;font-weight:900}
+.stat-compare-head span:nth-child(2){color:#9db6d2;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+.stat-track{height:8px;border-radius:99px;background:#203650;display:flex;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+.stat-home{height:100%;background:linear-gradient(90deg,#267cff,#62d5ff);border-radius:99px 0 0 99px}
+.stat-away{height:100%;background:linear-gradient(90deg,#ff9b67,#ff5475);border-radius:0 99px 99px 0}
+.stat-values{display:flex;justify-content:space-between;color:#91a9c7;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.event-card{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:start;padding:12px;margin:9px 0;border:1px solid #24415f;border-radius:12px;background:linear-gradient(110deg,#10233b,#0a192b)}
+.event-time{padding:7px 5px;text-align:center;border-radius:8px;background:#15385a;color:#83dcff;font-size:11px;font-weight:1000}
+.event-info{font-size:12px;color:#e3efff;font-weight:800}
+.event-sub{font-size:10px;color:#8da7c6;font-weight:600;margin-top:3px}
+.odds-card{padding:13px;margin:9px 0;border:1px solid #2a496b;border-radius:12px;background:linear-gradient(120deg,#10243c,#0a192a)}
+.odds-book{font-size:11px;font-weight:950;color:#82dfff;margin-bottom:9px}
+.odds-values{display:flex;gap:8px;flex-wrap:wrap}
+.odds-value{flex:1;min-width:68px;padding:9px 7px;border:1px solid #294968;border-radius:8px;background:#071526;text-align:center}
+.odds-value b{display:block;color:#f4f8ff;font-size:14px;font-variant-numeric:tabular-nums}
+.odds-value small{display:block;color:#8ea7c5;font-size:9px;margin-top:2px}
+@media(max-width:650px){.match-hero{padding:22px 10px 18px;min-height:0}.match-hero-team img{width:51px;height:51px;padding:5px;border-radius:13px}.match-hero-team{gap:7px}.match-hero-score{font-size:25px;padding:8px 9px}.detail-tabs{top:0}.stat-compare-head{font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -150,11 +185,35 @@ if(value===null||value===undefined)return '<span class="detail-muted">—</span>
 if(typeof value!=="object")return '<span>'+esc(value)+'</span>';
 if(Array.isArray(value)){
 if(!value.length)return '<div class="detail-empty">Sem dados disponíveis.</div>';
-return value.map((item,i)=>'<div class="detail-item"><div class="detail-item-title">'+esc(typeof item==="object"?(field(item,["minute","time","player","name","type","label","company"],"Registo "+(i+1))):"Registo "+(i+1))+'</div>'+renderDetailData(item,depth+1)+'</div>').join("");
+return value.map((item,i)=>{
+if(item&&typeof item==="object"){
+const minute=field(item,["minute","time","elapsed","clock"],"");
+const heading=field(item,["player","name","type","label","company","team","title"],"Registo "+(i+1));
+const desc=field(item,["description","detail","assist","reason","outcome"],"");
+return '<div class="event-card"><div class="event-time">'+esc(minute||String(i+1).padStart(2,"0"))+'</div><div><div class="event-info">'+esc(heading)+'</div>'+(desc?'<div class="event-sub">'+esc(desc)+'</div>':renderDetailData(item,depth+1))+'</div></div>';
+}
+return '<div class="detail-item"><div class="detail-item-title">Registo '+(i+1)+'</div>'+renderDetailData(item,depth+1)+'</div>';
+}).join("");
 }
 const entries=Object.entries(value).filter(([k,v])=>!hiddenDetailKeys.has(k.toLowerCase())&&v!==null&&v!==undefined);
 if(!entries.length)return '<div class="detail-empty">Sem informação adicional.</div>';
-return '<div class="detail-data">'+entries.map(([k,v])=>'<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+renderDetailData(v,depth+1)+'</span></div>').join("")+'</div>';
+const hasHome=entries.some(([k])=>["home","home_value","home_team","team1","local"].includes(k.toLowerCase()));
+const hasAway=entries.some(([k])=>["away","away_value","away_team","team2","visitor"].includes(k.toLowerCase()));
+if(hasHome&&hasAway&&entries.length<=8){
+const h=Number(field(value,["home","home_value","home_team","team1","local"],0));
+const a=Number(field(value,["away","away_value","away_team","team2","visitor"],0));
+if(Number.isFinite(h)&&Number.isFinite(a)&&h>=0&&a>=0&&(h+a)>0){
+const total=h+a, hp=h/total*100, ap=a/total*100;
+return '<div class="stat-compare"><div class="stat-compare-head"><span>'+esc(h)+'</span><span>'+esc(prettyLabel(entries[0][0]))+'</span><span>'+esc(a)+'</span></div><div class="stat-track"><i class="stat-home" style="width:'+hp+'%"></i><i class="stat-away" style="width:'+ap+'%"></i></div><div class="stat-values"><span>Casa</span><span>Visitante</span></div></div>';
+}
+}
+return '<div class="detail-data">'+entries.map(([k,v])=>{
+const key=k.toLowerCase();
+if(["home","away","draw","1","x","2"].includes(key)&&typeof v!=="object"){
+return '<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+esc(v)+'</span></div>';
+}
+return '<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+renderDetailData(v,depth+1)+'</span></div>';
+}).join("")+'</div>';
 }
 function showDetail(data,btn){
 const root=data.match||data.fixture||(data.data&&data.data.match)||data.data||data;
