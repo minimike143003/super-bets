@@ -471,9 +471,23 @@ const team=pick(item,["team","team_name","side"],"");
 return '<div class="timeline-event"><div class="timeline-minute">'+esc(minute)+'</div><div class="timeline-symbol">'+eventIcon(item)+'</div><div class="timeline-copy"><b>'+esc(title)+'</b>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></div>';
 }).join("")+'</div>';
 }
+function lineupRead(o,keys,def=""){
+if(!o||typeof o!=="object")return def;
+for(const key of keys){
+if(o[key]!==undefined&&o[key]!==null&&o[key]!=="")return o[key];
+const found=Object.keys(o).find(k=>k.toLowerCase().replace(/[ _-]/g,"")===String(key).toLowerCase().replace(/[ _-]/g,""));
+if(found&&o[found]!==undefined&&o[found]!==null&&o[found]!=="")return o[found];
+}
+return def;
+}
+function lineupList(value){
+if(Array.isArray(value))return value.filter(Boolean);
+if(value&&typeof value==="object")return Object.keys(value).sort((a,b)=>Number(a)-Number(b)).map(k=>value[k]).filter(x=>x&&typeof x==="object");
+return [];
+}
 function lineupArray(team,keys){
-for(const key of keys){if(Array.isArray(team?.[key]))return team[key];}
-return Array.isArray(team)?team:[];
+for(const key of keys){const value=lineupRead(team,[key],null);const list=lineupList(value);if(list.length)return list;}
+return lineupList(team);
 }
 function lineupPlayer(p,i){
 const obj=p&&typeof p==="object"?p:{name:p};
@@ -487,41 +501,47 @@ return '<div class="lineup-player-card"><span class="lineup-shirt">'+(number?esc
 }
 function lineupSide(team,teamName,side,formationValue,benchValue){
 const obj=team&&typeof team==="object"&&!Array.isArray(team)?team:{players:team};
-const starters=(Array.isArray(team)?team:lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"])).filter(Boolean);
-const bench=Array.isArray(benchValue)?benchValue:lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
-const coach=pick(obj,["coach","manager","trainer"],"");
-const formation=formationValue||pick(obj,["formation","system","tactic"],"");
-const roles=[["F","AVANÇADOS"],["M","MÉDIOS"],["D","DEFESAS"],["G","GUARDA-REDES"]];
-const rows=roles.map(([code,label])=>{
-const players=starters.filter(p=>String(pick(p,["position_name","position","role","pos","line"],"")).toUpperCase().includes(code));
-return players.length?'<div class="tactic-row" data-role="'+code+'"><small>'+label+'</small><div>'+players.map((p,i)=>{
-const n=pick(p,["number","shirt_number","jersey","shirt"],"—");
-const name=pick(p,["name","player","player_name","full_name","short_name"],"Jogador");
-const captain=pick(p,["captain","is_captain"],false);
+const starters=lineupList(team).length?lineupList(team):lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
+const bench=lineupList(benchValue).length?lineupList(benchValue):lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
+const coach=lineupRead(obj,["coach","manager","trainer"],"");
+const formation=formationValue||lineupRead(obj,["formation","system","tactic"],"");
+const positionOf=p=>String(lineupRead(p,["position_name","position","role","pos","line"],"")).toUpperCase();
+const groups=[["F","AVANÇADOS"],["M","MÉDIOS"],["D","DEFESAS"],["G","GUARDA-REDES"]];
+let buckets=groups.map(([code])=>starters.filter(p=>{
+const pos=positionOf(p);
+if(code==="G")return pos==="G"||pos.includes("GOALKEEP")||pos.includes("KEEPER")||pos.includes("GUARDA");
+if(code==="D")return pos==="D"||pos.includes("DEFEN");
+if(code==="M")return pos==="M"||pos.includes("MIDFIEL");
+return pos==="F"||pos.includes("FORWARD")||pos.includes("ATTACK");
+}));
+if(!buckets.some(group=>group.length))buckets=[starters.slice(0,3),starters.slice(3,6),starters.slice(6,10),starters.slice(10)];
+const rows=groups.map(([code,label],i)=>{
+const players=buckets[i]||[];
+return players.length?'<div class="tactic-row" data-role="'+code+'"><small>'+label+'</small><div>'+players.map((p,j)=>{
+const n=lineupRead(p,["number","shirt_number","jersey","shirt"],"—");
+const name=lineupRead(p,["name","player","player_name","full_name","short_name"],"Jogador");
+const captain=lineupRead(p,["captain","is_captain"],false);
 return '<div class="tactic-player"><span class="tactic-shirt">'+esc(n)+'</span><b>'+esc(name)+'</b>'+(captain?'<i>C</i>':'')+'</div>';
 }).join("")+'</div></div>':'';
 }).join("");
-return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"—")+'</span></header><div class="tactic-pitch"><div class="tactic-pitch-markings"><i></i><b></b><em></em></div><div class="tactic-pitch-title"><span>FORMAÇÃO TÁTICA</span><strong>'+esc(formation||"ONZE INICIAL")+'</strong></div><div class="tactic-rows">'+(rows||"")+'</div><div class="tactic-goal"><span></span></div></div><div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+(bench.length?bench.map(lineupPlayer).join(""):'<div class="lineup-no-bench">Sem suplentes disponíveis.</div>')+'</div>'+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?pick(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
+return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"—")+'</span></header><div class="tactic-pitch"><div class="tactic-pitch-markings"><i></i><b></b><em></em></div><div class="tactic-pitch-title"><span>FORMAÇÃO TÁTICA</span><strong>'+esc(formation||"ONZE INICIAL")+'</strong></div><div class="tactic-rows">'+(rows||'<div class="lineup-no-bench">Jogadores ainda não disponibilizados.</div>')+'</div><div class="tactic-goal"><span></span></div></div><div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+(bench.length?bench.map(lineupPlayer).join(""):'<div class="lineup-no-bench">Sem suplentes disponíveis.</div>')+'</div>'+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?lineupRead(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
 }
 function renderLineups(v,home,away){
 if(!v||typeof v!=="object")return genericRows(v);
-const homeXi=pick(v,["Home Xi","home_xi","homeXi","home_starting_xi"],null);
-const awayXi=pick(v,["Away Xi","away_xi","awayXi","away_starting_xi"],null);
-const homeSubs=pick(v,["Home Subs","home_subs","homeSubs"],[]);
-const awaySubs=pick(v,["Away Subs","away_subs","awaySubs"],[]);
-const homeFormation=pick(v,["Home Formation","home_formation","homeFormation"],"");
-const awayFormation=pick(v,["Away Formation","away_formation","awayFormation"],"");
-if(Array.isArray(homeXi)||Array.isArray(awayXi)){
-return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>'+((pick(v,["Confirmed","confirmed"],false))?'Equipas confirmadas':'Onze inicial, suplentes e organização das equipas')+'</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(Array.isArray(homeXi)?lineupSide(homeXi,home,"home",homeFormation,homeSubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(Array.isArray(awayXi)?lineupSide(awayXi,away,"away",awayFormation,awaySubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
+const homeXi=lineupRead(v,["Home Xi","home_xi","homeXi","home_starting_xi"],null);
+const awayXi=lineupRead(v,["Away Xi","away_xi","awayXi","away_starting_xi"],null);
+const homeSubs=lineupRead(v,["Home Subs","home_subs","homeSubs"],[]);
+const awaySubs=lineupRead(v,["Away Subs","away_subs","awaySubs"],[]);
+const homeFormation=lineupRead(v,["Home Formation","home_formation","homeFormation"],"");
+const awayFormation=lineupRead(v,["Away Formation","away_formation","awayFormation"],"");
+const h=lineupList(homeXi),a=lineupList(awayXi);
+if(h.length||a.length){
+return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>'+((lineupRead(v,["Confirmed","confirmed"],false))?'Equipas confirmadas':'Onze inicial, suplentes e organização das equipas')+'</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(h.length?lineupSide(h,home,"home",homeFormation,homeSubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(a.length?lineupSide(a,away,"away",awayFormation,awaySubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
 }
-const homeData=pick(v,["home","home_team","home_lineup","local","team1","home_players"],null);
-const awayData=pick(v,["away","away_team","away_lineup","visitor","team2","away_players"],null);
-if(!homeData&&!awayData){
-const flat=lineupArray(v,["players","lineup","starting_xi"]);
-if(flat.length)return '<div class="lineup-single"><div class="lineup-subhead"><b>JOGADORES</b><span>'+flat.length+' atletas</span></div>'+flat.map(lineupPlayer).join("")+'</div>';
-return genericRows(v);
-}
-return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>Onze inicial, suplentes e organização das equipas, quando disponíveis.</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(homeData?lineupSide(homeData,home,"home"):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(awayData?lineupSide(awayData,away,"away"):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
+const homeData=lineupRead(v,["home","home_team","home_lineup","local","team1","home_players"],null);
+const awayData=lineupRead(v,["away","away_team","away_lineup","visitor","team2","away_players"],null);
+if(!homeData&&!awayData)return genericRows(v);
+return '<div class="lineups-premium"><div class="lineups-grid">'+lineupSide(homeData,home,"home")+lineupSide(awayData,away,"away")+'</div></div>';
 }
 function renderOdds(v){
 const records=flattenRecords(v);
