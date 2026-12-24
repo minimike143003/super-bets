@@ -376,17 +376,17 @@ card.append(avatar,name,username,bio,joined);grid.append(card);
 }
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 loadPublicCommunity();
-const sportsNewsQueries={
- all:'(desporto OR futebol OR basquetebol OR ténis OR Fórmula 1) Portugal',
- football:'(futebol OR Liga Portugal OR Champions League) Portugal',
- basketball:'(basquetebol OR basketball OR NBA OR EuroLeague OR EuroCup OR FIBA OR Liga Betclic OR Liga Endesa)',
- tennis:'(ténis OR tenis OR tennis OR ATP Tour OR WTA Tour OR Grand Slam OR Australian Open OR Roland Garros OR Wimbledon OR US Open)',
- formula1:'(Fórmula 1 OR F1 OR Formula One) notícias',
- other:'(andebol OR voleibol OR ciclismo OR atletismo OR rugby) Portugal'
+const sportsNewsFeeds={
+ all:'https://feeds.bbci.co.uk/sport/rss.xml',
+ football:'https://feeds.bbci.co.uk/sport/football/rss.xml',
+ basketball:'https://feeds.bbci.co.uk/sport/basketball/rss.xml',
+ tennis:'https://feeds.bbci.co.uk/sport/tennis/rss.xml',
+ formula1:'https://feeds.bbci.co.uk/sport/formula1/rss.xml',
+ other:'https://feeds.bbci.co.uk/sport/rss.xml'
 };
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
- activeSportsNewsCategory=sportsNewsQueries[category]?category:'all';
+ activeSportsNewsCategory=sportsNewsFeeds[category]?category:'all';
  document.querySelectorAll('#newsFilters .news-filter').forEach(button=>{
   const active=button.dataset.newsCategory===activeSportsNewsCategory;
   button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
@@ -411,7 +411,7 @@ function renderCachedSportsNews(items,category){
  if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não há notícias nesta modalidade.';grid.append(empty);}
 }
 async function fetchSportsNewsCache(category){
- const feed='https://news.google.com/rss/search?q='+encodeURIComponent(sportsNewsQueries[category])+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT';
+ const feed=sportsNewsFeeds[category]||sportsNewsFeeds.all;
  const response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
  if(!response.ok)throw new Error('HTTP '+response.status);
  const doc=new DOMParser().parseFromString(await response.text(),'text/xml');
