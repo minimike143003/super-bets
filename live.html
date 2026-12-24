@@ -21,11 +21,41 @@ main{padding:36px 0 70px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:
 <div class="eyebrow">CENTRO DE RESULTADOS</div><h1>EM <span style="color:var(--blue)">DIRETO</span></h1><p class="intro">Acompanha os jogos, resultados e informação disponível de futebol e basquetebol num só lugar.</p>
 <div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
 <div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div>
-<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><small id="updateLabel">Dados em ligação</small></div><div class="empty"><div class="empty-icon">🏟️</div><strong>Estamos a preparar os jogos em direto</strong><p>A estrutura já está pronta. Estamos a ligar as fontes de resultados para mostrar apenas informação real, sem inventar jogos ou marcadores.</p></div></section>
+<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><small id="updateLabel">A carregar jogos…</small></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
 <p class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</p>
 <div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </main>
 <script>
-(()=>{let sport="football",status="live",day=0;const title=document.getElementById("listTitle");const sportNames={football:"⚽ Futebol",basketball:"🏀 Basquetebol"};const statusNames={live:"Ao vivo",upcoming:"Próximos",finished:"Terminados",all:"Todos"};function paint(){title.textContent=sportNames[sport]+" · "+statusNames[status];}document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sport=b.dataset.sport;document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));paint();}));document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));paint();}));document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=Number(b.dataset.day);document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("updateLabel").textContent=day===0?"Hoje":day===-1?"Ontem":day===1?"Amanhã":"Daqui a "+day+" dias";}));paint();})();
+(()=>{
+let sport="football",status="live",day=0,timer=null;
+const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
+const sports={football:"⚽ Futebol",basketball:"🏀 Basquetebol"},states={live:"Ao vivo",upcoming:"Próximos",finished:"Terminados",all:"Todos"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const field=(o,ks,def="")=>{for(const k of ks)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return def;};
+function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function render(data){
+const games=Array.isArray(data.matches)?data.matches:[];
+if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">🏟️</div><strong>Não há jogos para mostrar</strong><p>Não foram encontrados jogos para esta modalidade, estado e data. Experimenta outro filtro ou dia.</p></div>';return;}
+const groups=new Map();
+games.forEach(g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");if(!groups.has(c))groups.set(c,[]);groups.get(c).push(g);});
+box.innerHTML=[...groups].map(([league,items])=>'<div class="group"><div class="group-title">'+esc(league)+'</div>'+items.map(g=>{
+const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
+const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
+const score=hs!==""&&as!==""?esc(hs)+" : "+esc(as):"—";
+const minute=field(g,["minute","time_elapsed","elapsed","status_text","time"],field(g,["status"],""));
+return '<div class="match"><div class="teams"><span>'+esc(home)+'</span><span>'+esc(away)+'</span></div><div class="score">'+score+'</div><div class="match-meta">'+esc(minute)+'</div></div>';
+}).join("")+'</div>').join("");
+}
+async function load(){
+title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
+try{const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date="+date(),{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar jogos");render(data);label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+catch(e){box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
+}
+function refresh(){if(timer)clearInterval(timer);load();timer=setInterval(load,60000);}
+document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sport=b.dataset.sport;document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=Number(b.dataset.day);document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+refresh();
+})();
 </script>
 </body></html>
