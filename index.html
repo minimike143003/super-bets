@@ -1216,6 +1216,53 @@ header nav{gap:clamp(10px,1.35vw,20px)}
  #vipMessage{margin-left:14px!important;margin-right:14px!important}
 }
 </style>
+
+<style id="super-bets-account-clean-rebuild">
+/* Account menu — single coherent layout */
+.user-menu-wrap{position:relative!important;margin-left:auto!important}
+.user-menu-trigger{display:flex!important;align-items:center!important;gap:10px!important;min-height:44px!important;padding:5px 11px 5px 7px!important;border:1px solid #34432d!important;border-radius:10px!important;background:#10160f!important;color:#f1f5ec!important}
+.user-menu-trigger:before{display:none!important}
+.user-menu-trigger #navUserAvatar{display:none;width:31px!important;height:31px!important;object-fit:cover!important;border-radius:50%!important}
+.account-trigger-copy{display:flex!important;flex-direction:column!important;gap:3px!important;text-align:left!important;line-height:1.1!important}
+.account-trigger-copy>span{font-size:11px!important;font-weight:850!important;letter-spacing:.1px!important}
+.account-trigger-copy small{font-size:7px!important;font-weight:800!important;letter-spacing:1.2px!important;color:#a6b69b!important}
+.account-trigger-chevron{font-size:13px!important;color:#b7f34a!important}
+.user-menu-panel{position:absolute!important;z-index:1000!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;width:min(330px,calc(100vw - 24px))!important;max-height:calc(100dvh - 90px)!important;overflow:auto!important;padding:0!important;border:1px solid #35452e!important;border-radius:13px!important;background:#0b100c!important;box-shadow:0 20px 55px #000c!important;color:#eef4e9!important}
+.user-menu-panel:before{content:""!important;display:block!important;height:3px!important;background:linear-gradient(90deg,#b7f34a,#d7ff83)!important}
+.user-menu-heading{display:flex!important;align-items:center!important;gap:11px!important;padding:14px 15px!important;border-bottom:1px solid #273325!important;background:#101810!important}
+.account-heading-mark{display:grid!important;place-items:center!important;flex:0 0 37px!important;width:37px!important;height:37px!important;border:1px solid #58763b!important;border-radius:9px!important;background:#b7f34a!important;color:#10170b!important;font-size:12px!important;font-weight:1000!important}
+.account-heading-copy{display:flex!important;min-width:0!important;flex-direction:column!important;gap:3px!important}
+.account-heading-copy small{font-size:7px!important;letter-spacing:1.3px!important;font-weight:900!important;color:#b7f34a!important}
+.account-heading-copy strong{font-size:12px!important;line-height:1.25!important;color:#f4f7ef!important}
+.account-heading-copy span{font-size:9px!important;line-height:1.35!important;color:#9eaa98!important}
+#vipLoggedOut{display:block!important;padding:14px 15px 13px!important;background:transparent!important}
+.account-form-intro{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0 0 13px!important;padding:0 0 11px!important;border-bottom:1px solid #263124!important}
+.account-form-intro strong{font-size:12px!important;font-weight:900!important;color:#f1f5ec!important}
+.account-form-intro span{font-size:9px!important;color:#9eaa98!important}
+#userMenuPanel #vipLoggedOut label{display:block!important;margin:10px 0 5px!important;font-size:8px!important;font-weight:850!important;letter-spacing:.8px!important;color:#bdc9b5!important}
+#userMenuPanel #vipLoggedOut input{display:block!important;box-sizing:border-box!important;width:100%!important;height:39px!important;min-height:39px!important;margin:0!important;padding:0 11px!important;border:1px solid #35452e!important;border-radius:8px!important;outline:none!important;background:#070b08!important;color:#f4f7ef!important;font-size:11px!important}
+#userMenuPanel #vipLoggedOut input:focus{border-color:#b7f34a!important;box-shadow:0 0 0 3px #b7f34a1c!important}
+#userMenuPanel #vipLoggedOut .actions{display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:8px!important;margin:14px 0 0!important;padding:0!important}
+#userMenuPanel #vipLoggedOut .actions .btn{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:38px!important;margin:0!important;padding:7px 5px!important;border:1px solid #b7f34a!important;border-radius:8px!important;background:#b7f34a!important;color:#11170c!important;font-size:8px!important;font-weight:950!important;letter-spacing:.25px!important;white-space:nowrap!important}
+#userMenuPanel #vipLoggedOut .actions .btn.secondary{border-color:#35452e!important;background:#151d15!important;color:#e0e9d9!important}
+#userMenuPanel #vipLoggedOut>button.btn.secondary{display:block!important;width:100%!important;min-height:28px!important;margin:6px 0 0!important;padding:5px!important;border:0!important;background:transparent!important;color:#9eaa98!important;text-align:center!important;font-size:8px!important;font-weight:800!important}
+#userMenuPanel #vipLoggedIn{padding:14px 15px!important;background:transparent!important}
+#userMenuPanel #vipLoggedIn #vipAccount{margin:0 0 9px!important;padding:10px!important;border:1px solid #2e3b29!important;border-radius:8px!important;background:#111910!important;color:#edf4e7!important;font-size:11px!important}
+#userMenuPanel #vipLoggedIn #vipStatus{margin:0 0 11px!important;padding:9px 10px!important;border-radius:7px!important;background:#172315!important;color:#cce9b8!important;font-size:9px!important}
+#userMenuPanel #vipLoggedIn .actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin:0!important}
+#userMenuPanel #vipLoggedIn .actions>*{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-height:36px!important;margin:0!important;padding:7px 5px!important;border:1px solid #35452e!important;border-radius:8px!important;background:#151d15!important;color:#e4ecde!important;font-size:8px!important;font-weight:850!important;text-align:center!important}
+#userMenuPanel #vipLoggedIn .actions>*:first-child,#userMenuPanel #vipLoggedIn .actions>*:nth-child(2){grid-column:1/-1!important}
+#userMenuPanel #vipLoggedIn .actions>*:nth-child(2){border-color:#b7f34a!important;background:#b7f34a!important;color:#11170c!important}
+#userMenuPanel #vipMessage{margin:0 15px 10px!important;color:#d7ff83!important;font-size:9px!important;line-height:1.4!important}
+.account-panel-foot{display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:9px 12px!important;border-top:1px solid #273325!important;color:#879481!important;font-size:7px!important;font-weight:850!important;letter-spacing:1px!important}
+.account-panel-foot>span{width:6px!important;height:6px!important;border-radius:50%!important;background:#b7f34a!important;box-shadow:0 0 8px #b7f34a!important}
+.account-panel-foot i{font-style:normal!important;color:#52614b!important}
+@media(max-width:600px){
+ .user-menu-panel{position:fixed!important;top:68px!important;right:12px!important;left:auto!important;width:min(330px,calc(100vw - 24px))!important}
+ .user-menu-trigger{min-height:40px!important;padding:4px 8px!important}
+ .account-trigger-copy>span{font-size:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
