@@ -1221,11 +1221,104 @@ button.primary,.live-tab.active,.live-filter.active,.detail-tab.active{color:#10
  box-shadow:0 12px 34px #0008!important
 }
 </style>
+
+<style id="super-bets-live-control-room-v11">
+/* A complete broadcast control-room art direction; all live data hooks stay intact */
+:root{--sb-acid:#b7f34a;--sb-soft:#d7ff83}
+html{scroll-padding-top:90px}
+body{background:#070a06!important;color:#eef4e9!important}
+body:before{opacity:.13!important;background-image:linear-gradient(#b7f34a0b 1px,transparent 1px),linear-gradient(90deg,#b7f34a0b 1px,transparent 1px)!important;background-size:50px 50px!important}
+header{background:rgba(7,10,6,.95)!important;border-bottom:1px solid #2b3826!important;backdrop-filter:blur(22px)!important}
+header:after{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,#b7f34a55,transparent)}
+.nav{max-width:1320px!important;min-height:70px!important}
+nav a{padding:9px 11px!important;border-radius:4px!important}
+nav a.active{background:#b7f34a10!important}
+nav a.active:after{bottom:-21px!important;height:2px!important}
+main.wrap{width:min(1320px,94%)!important;padding:32px 0 70px!important}
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,.58fr)!important;align-items:center!important;gap:35px!important;min-height:280px!important;padding:clamp(25px,4vw,48px)!important;border:1px solid #3b5031!important;border-radius:8px!important;background:radial-gradient(ellipse at 82% 45%,#b7f34a17,transparent 42%),linear-gradient(115deg,#172113,#0b1009 72%)!important;box-shadow:0 28px 75px #0008!important}
+.hero:after{right:-75px!important;top:-180px!important;width:390px!important;height:390px!important;border-color:#b7f34a24!important;box-shadow:0 0 0 35px #b7f34a08,0 0 0 70px #b7f34a05!important}
+.hero-content{max-width:700px!important}
+.eyebrow{font-size:8px!important;letter-spacing:.2em!important;color:#d7ff83!important}
+h1{font-size:clamp(40px,5.5vw,68px)!important;letter-spacing:-.075em!important;line-height:.95!important;margin:17px 0!important}
+h1 span{background:linear-gradient(100deg,#d7ff83,#91d52d)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.intro{max-width:540px!important;color:#b2bdaa!important;font-size:13px!important;line-height:1.8!important}
+.live-pill{border-radius:4px!important;background:#11190d!important;border-color:#526b37!important;color:#d7ff83!important;font-size:8px!important;letter-spacing:.13em!important}
+.pulse{background:#b7f34a!important;box-shadow:0 0 12px #b7f34a!important}
+.live-hero-console{position:relative!important;z-index:1!important;padding:18px!important;border:1px solid #3c5032!important;border-radius:6px!important;background:linear-gradient(145deg,#10180d,#0a0f09)!important;box-shadow:0 18px 45px #0006!important}
+.live-console-head{display:flex!important;align-items:center!important;gap:10px!important;padding-bottom:15px!important;border-bottom:1px solid #303e2a!important}
+.live-console-mark{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:4px!important;background:linear-gradient(145deg,#d7ff83,#91d52d)!important;color:#10170b!important;font-size:12px!important;font-weight:1000!important}
+.live-console-head>span:nth-child(2){display:grid!important;gap:3px!important}
+.live-console-head b{font-size:9px!important;letter-spacing:.15em!important;color:#eef4e9!important}
+.live-console-head small{font-size:7px!important;letter-spacing:.12em!important;color:#8f9c86!important}
+.live-console-head i{margin-left:auto!important;color:#d7ff83!important;font-size:7px!important;font-style:normal!important;letter-spacing:.1em!important}
+.live-console-feature{display:grid!important;grid-template-columns:26px minmax(0,1fr) 15px!important;align-items:center!important;gap:10px!important;padding:14px 0!important;border-bottom:1px solid #263323!important}
+.live-console-feature>span{font-size:8px!important;color:#8d9a83!important}
+.live-console-feature div{display:grid!important;gap:4px!important}
+.live-console-feature b{font-size:10px!important;letter-spacing:.12em!important;color:#edf4e8!important}
+.live-console-feature small{font-size:9px!important;color:#9ca994!important}
+.live-console-feature em{font-size:13px!important;color:#d7ff83!important;font-style:normal!important}
+.live-console-foot{display:flex!important;gap:7px!important;flex-wrap:wrap!important;padding-top:13px!important;color:#87947e!important;font-size:6px!important;letter-spacing:.13em!important}
+.stats-strip{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:14px 0 30px!important}
+.stat-tile{min-height:105px!important;padding:17px 19px!important;border:1px solid #2c3927!important;border-radius:6px!important;background:linear-gradient(145deg,#151e11,#0c110a)!important}
+.stat-label{font-size:8px!important;letter-spacing:.16em!important;color:#9eaa96!important}
+.stat-value{font-size:clamp(25px,3.2vw,36px)!important;letter-spacing:-.07em!important;color:#d7ff83!important}
+.stat-value.blue,.stat-value.red{color:#d7ff83!important}
+.stat-sub{font-size:9px!important;color:#8f9c86!important}
+.section-kicker{margin:0 2px 11px!important;color:#b7f34a!important;font-size:8px!important;letter-spacing:.2em!important}
+.control-panel{padding:13px!important;border:1px solid #2d3b28!important;border-radius:6px!important;background:#0d130b!important;box-shadow:0 14px 38px #0005!important}
+.tab,.filter,.date{border-radius:4px!important;font-size:9px!important;letter-spacing:.1em!important}
+.tab{padding:11px 16px!important;background:#151e11!important;color:#b8c5ae!important;border-color:#34432d!important}
+.tab.active{background:#b7f34a!important;border-color:#d7ff83!important;color:#10170b!important;box-shadow:0 5px 16px #b7f34a20!important}
+.filter{padding:10px 13px!important;background:#11180f!important;border-color:#34432d!important;color:#aab6a2!important}
+.filter.active{background:#b7f34a!important;border-color:#d7ff83!important;color:#10170b!important;box-shadow:none!important}
+.date{background:#11180f!important;border-color:#34432d!important;color:#aab6a2!important}
+.date.active{background:#b7f34a!important;border-color:#d7ff83!important;color:#10170b!important;box-shadow:none!important}
+.panel{margin-top:12px!important;border:1px solid #2d3b28!important;border-radius:7px!important;background:#0b1009!important;box-shadow:0 20px 55px #0007!important}
+.panel-head{padding:15px 18px!important;background:#151e11!important;border-bottom:1px solid #2d3b28!important}
+.panel-head strong{font-size:11px!important;letter-spacing:.08em!important}
+.panel-head small{font-size:8px!important;color:#a2b098!important}
+.group{border-bottom:1px solid #293625!important}
+.group-title{padding:13px 17px!important;background:#11180f!important;color:#dfe9d7!important;font-size:9px!important;letter-spacing:.15em!important}
+.group-title:before{background:linear-gradient(#d7ff83,#91d52d)!important;box-shadow:0 0 10px #b7f34a!important}
+.match{grid-template-columns:minmax(0,1fr) 90px 100px!important;min-height:72px!important;padding:14px 17px!important;border-top:1px solid #202b1e!important}
+.match-open:hover{background:#151e11!important;box-shadow:inset 3px 0 #b7f34a!important}
+.teams{font-size:12px!important}
+.team-line{font-size:11px!important;color:#eaf2e4!important}
+.score{font-size:20px!important;color:#f2f7ef!important;letter-spacing:-.04em!important}
+.match-meta{font-size:9px!important;color:#a6b29d!important}
+.match-meta .live-minute{color:#d7ff83!important}
+.match-meta .ver{color:#d7ff83!important;font-size:8px!important;letter-spacing:.1em!important}
+.footnote{margin:13px 3px!important;padding:12px 14px!important;border-left:2px solid #78964a!important;background:#0d130b!important;color:#9ca994!important;font-size:9px!important;line-height:1.7!important}
+.powered{margin-top:22px!important;padding-top:15px!important;border-top:1px solid #293625!important;color:#87947e!important;font-size:8px!important;letter-spacing:.08em!important}
+.powered a{color:#d7ff83!important}
+.detail-overlay{background:#000e!important;backdrop-filter:blur(12px)!important}
+.detail-card{border:1px solid #43583a!important;border-radius:8px!important;background:#090e08!important}
+.detail-head{background:#11180f!important;border-color:#2d3b28!important}
+.detail-tabs{background:#0b1009!important;border-color:#2d3b28!important}
+.detail-tab{border-radius:4px!important;font-size:8px!important;letter-spacing:.1em!important}
+.detail-tab.active{background:#b7f34a14!important;border-color:#b7f34a55!important;color:#d7ff83!important}
+.detail-pane{background:#090e08!important}
+.detail-section,.detail-kpi,.event-card,.lineup-side,.stat-card{border-radius:6px!important;border-color:#2d3b28!important;background:#11180f!important}
+.detail-section-top h3,.detail-section-title,.stats-heading{color:#d7ff83!important}
+.stat-track{background:#293625!important}
+.stat-track>span{background:linear-gradient(90deg,#91d52d,#d7ff83)!important}
+.event-time,.event-minute{color:#d7ff83!important}
+.lineup-pitch{border-radius:5px!important}
+button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline-offset:3px!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr!important;gap:23px!important}.live-hero-console{max-width:620px!important}.hero-content{max-width:740px!important}}
+@media(max-width:650px){main.wrap{padding-top:18px!important}.hero{padding:22px 17px!important;gap:19px!important}.hero h1{font-size:39px!important}.intro{font-size:12px!important}.live-hero-console{padding:14px!important}.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:10px 0 24px!important}.stat-tile{min-height:83px!important;padding:12px!important}.stat-value{font-size:25px!important}.toolbar{align-items:stretch!important;gap:10px!important}.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.tab,.filter{width:100%!important}.datebar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}.date{padding:9px 5px!important;font-size:8px!important}.match{grid-template-columns:minmax(0,1fr) 52px 72px!important;gap:6px!important;padding:11px 8px!important}.teams{font-size:10px!important}.team-line{font-size:9px!important;gap:6px!important}.team-logo,.team-placeholder{width:18px!important;height:18px!important;flex-basis:18px!important}.score{font-size:15px!important}.match-meta{font-size:8px!important}.match-meta .ver{font-size:7px!important}.panel-head{padding:12px!important}.group-title{padding:11px!important}.detail-card{border-radius:0!important}.detail-pane{padding:8px!important}}
+@media(prefers-reduced-motion:reduce){.match,.tab,.filter,.date{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div></section><div class="stats-strip" aria-label="Resumo dos jogos">
+<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div><aside class="live-hero-console" aria-label="Áreas do centro em direto">
+  <div class="live-console-head"><span class="live-console-mark">SB</span><span><b>MATCH CENTRE</b><small>SUPER BETS / LIVE SYSTEM</small></span><i>● ONLINE</i></div>
+  <div class="live-console-feature"><span>01</span><div><b>FUTEBOL</b><small>Resultados, minutos e acontecimentos</small></div><em>↗</em></div>
+  <div class="live-console-feature"><span>02</span><div><b>BASQUETEBOL</b><small>Jogos e dados disponíveis por partida</small></div><em>↗</em></div>
+  <div class="live-console-foot"><span>LIVE TRACKING</span><span>·</span><span>MATCH DETAILS</span><span>·</span><span>STATS</span></div>
+</aside></section><div class="stats-strip" aria-label="Resumo dos jogos">
 <div class="stat-tile"><div class="stat-label">Jogos encontrados</div><div class="stat-value blue" id="totalGames">—</div><div class="stat-sub">Na data e modalidade selecionadas</div></div>
 <div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value red" id="liveGames">—</div><div class="stat-sub">Partidas assinaladas como live</div></div>
 <div class="stat-tile"><div class="stat-label">Atualização</div><div class="stat-value" id="syncState">LIVE</div><div class="stat-sub" id="syncSub">A sincronizar dados</div></div>
