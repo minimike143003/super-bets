@@ -1116,6 +1116,42 @@ header nav{gap:clamp(10px,1.35vw,20px)}
  #vipLoggedOut,#vipLoggedIn{padding:13px 15px 14px!important}
 }
 </style>
+
+<style id="super-bets-account-professional-v31">
+/* Clear, compact account hierarchy */
+.user-menu-panel{width:min(350px,calc(100vw - 28px))!important;border-radius:15px!important;background:#0c110d!important;border-color:#3b4e31!important;box-shadow:0 22px 58px #000b!important}
+.user-menu-panel:before{height:3px!important}
+.user-menu-heading{padding:15px 16px 13px!important;gap:11px!important;background:linear-gradient(115deg,#172117,#0e140f)!important}
+.account-heading-mark{width:39px!important;height:39px!important;flex-basis:39px!important;border-radius:11px!important;font-size:13px!important}
+.account-heading-copy{gap:3px!important}
+.account-heading-copy small{font-size:7px!important;letter-spacing:1.55px!important}
+.account-heading-copy strong{font-size:13px!important;letter-spacing:-.15px!important}
+.account-heading-copy span{font-size:9px!important}
+#vipLoggedOut,#vipLoggedIn{padding:14px 16px 15px!important}
+.account-form-intro{display:flex!important;flex-direction:column!important;gap:4px!important;margin:0 0 12px!important;padding:0 0 11px!important}
+.account-form-intro strong{font-size:12px!important}
+.account-form-intro span{font-size:9px!important}
+#vipLoggedOut label{margin:9px 0 5px!important;font-size:8px!important;letter-spacing:1px!important}
+#vipLoggedOut input{min-height:39px!important;margin:0!important;padding:0 11px!important;border-radius:8px!important;font-size:11px!important}
+#vipLoggedOut .actions{grid-template-columns:1.15fr .85fr!important;gap:7px!important;margin-top:13px!important}
+#vipLoggedOut .actions .btn{min-height:37px!important;padding:8px 7px!important;border-radius:8px!important;font-size:8px!important;letter-spacing:.35px!important}
+#vipLoggedOut .actions .btn:first-child{background:linear-gradient(135deg,#d7ff83,#a6df52)!important;color:#10170b!important;border:1px solid #d7ff83!important}
+#vipLoggedOut .actions .btn.secondary{background:#151d16!important;color:#dce8d3!important;border:1px solid #3b4c34!important}
+#vipLoggedOut>button.btn.secondary{min-height:29px!important;margin:5px 0 0!important;padding:5px!important;font-size:8px!important;letter-spacing:.45px!important;color:#9eaf95!important}
+#vipLoggedIn{background:transparent!important}
+#vipLoggedIn #vipAccount{margin:0 0 9px!important;padding:10px 10px 10px 37px!important;border-radius:9px!important;font-size:11px!important}
+#vipLoggedIn #vipStatus{margin:0 0 12px!important;padding:9px 10px!important;border-radius:8px!important;font-size:9px!important}
+#vipLoggedIn .actions{gap:7px!important}
+#vipLoggedIn .actions>*{min-height:35px!important;border-radius:8px!important;font-size:8px!important}
+#vipMessage{margin:0 16px 10px!important;font-size:10px!important}
+.account-panel-foot{padding:9px 12px!important;font-size:7px!important;letter-spacing:1.1px!important}
+@media(max-width:600px){
+ .user-menu-panel{top:68px!important;width:min(350px,calc(100vw - 24px))!important;max-height:calc(100dvh - 80px)!important}
+ .user-menu-heading{padding:13px 14px 11px!important}
+ #vipLoggedOut,#vipLoggedIn{padding:12px 14px 13px!important}
+ #vipMessage{margin-left:14px!important;margin-right:14px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -1127,7 +1163,7 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span class="account-trigger-copy"><span id="navUserLabel">Entrar / Perfil</span><small>ÁREA DE MEMBRO</small></span><span class="account-trigger-chevron" aria-hidden="true">⌄</span></button>
 <div class="user-menu-panel" id="userMenuPanel" style="display:none">
 <div class="user-menu-heading"><span class="account-heading-mark">SB</span><div class="account-heading-copy"><small>ÁREA PESSOAL</small><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div></div>
-<div id="vipLoggedOut"><div class="account-form-intro"><strong>Entra na tua conta</strong><span>Acede ao teu perfil e à área VIP.</span></div><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
+<div id="vipLoggedOut"><div class="account-form-intro"><strong>Entra na tua conta</strong><span>Acede ao teu perfil e à área VIP.</span></div><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button><button class="btn secondary" type="button" onclick="vipSignUp()">CRIAR CONTA</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
 
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#a0d578;font-size:13px;margin-top:14px"></p><div class="account-panel-foot"><span></span> ACESSO SEGURO <i>·</i> SUPER BETS</div></div></div>
