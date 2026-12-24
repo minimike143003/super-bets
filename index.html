@@ -772,7 +772,26 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 #communityMembers .community-earned-badges span{padding:4px 7px;border:1px solid #34432d;border-radius:999px;background:#0b100a;color:#a8c18f;font-size:8px;font-weight:850;letter-spacing:.5px}
 #communityMembers .grid>.card{display:flex;flex-direction:column;align-items:center}
 #communityMembers .grid>.card .note{width:100%;margin-top:12px}
-</style></head>
+</style><style id="super-bets-predictions-discovery-v27">
+.prediction-tools{display:grid;grid-template-columns:minmax(220px,1.7fr) minmax(190px,1fr) auto;align-items:end;gap:12px;margin:0 0 20px;padding:13px;border:1px solid #293725;background:linear-gradient(110deg,#0d140b,#090e08);border-radius:8px}
+.prediction-search,.prediction-competition{display:flex;flex-direction:column;gap:6px;min-width:0}
+.prediction-search{height:44px;flex-direction:row;align-items:center;padding:0 12px;border:1px solid #35452d;background:#070b06;border-radius:5px}
+.prediction-search>span{font-size:22px;color:#b7f34a}
+.prediction-search input,.prediction-competition select{width:100%;min-width:0;height:42px;border:0;outline:0;background:transparent;color:#f1f6ec;font:inherit;font-size:12px}
+.prediction-search input::placeholder{color:#87947e}
+.prediction-competition>span{font-size:8px;font-weight:950;letter-spacing:.14em;color:#9eae93}
+.prediction-competition select{height:44px;padding:0 10px;border:1px solid #35452d;border-radius:5px;background:#070b06}
+.prediction-competition option{background:#10180d;color:#f1f6ec}
+.prediction-count{padding:0 4px 12px;color:#b7f34a;font-size:10px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+#predictionGrid>.card .status-tag{display:inline-flex;align-items:center;gap:7px}
+#predictionGrid>.card .status-pending{color:#d7ff83!important;border-color:#789b43!important;background:#b7f34a14!important}
+#predictionGrid>.card .status-won{color:#8ce5b5!important;border-color:#397b58!important;background:#173b291c!important}
+#predictionGrid>.card .status-lost{color:#ffaaa5!important;border-color:#87443f!important;background:#4a201d35!important}
+#predictionGrid>.card .pick{min-height:62px}
+#predictionGrid>.card .prediction-comments{position:relative;z-index:2}
+@media(max-width:700px){.prediction-tools{grid-template-columns:1fr;gap:10px;padding:10px}.prediction-count{padding:2px 3px 0}#predictionFilters{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.prediction-search{height:46px}}
+</style>
+</head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
@@ -838,7 +857,7 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 
 <section id="predictions"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Seleções publicadas</div><h2>Prognósticos gratuitos</h2><p class="sub">As novas previsões aparecem automaticamente nesta área.</p></div></div>
-<div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL">TODAS</button><button class="filter-btn" type="button" data-filter="PENDING">PENDENTES</button><button class="filter-btn" type="button" data-filter="WON">GANHAS</button><button class="filter-btn" type="button" data-filter="LOST">PERDIDAS</button></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div>
+<div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL">TODAS</button><button class="filter-btn" type="button" data-filter="PENDING">PENDENTES</button><button class="filter-btn" type="button" data-filter="WON">GANHAS</button><button class="filter-btn" type="button" data-filter="LOST">PERDIDAS</button></div><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div>
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
@@ -1310,12 +1329,34 @@ async function loadPredictionComments(predictionId,list,hint){
  }catch(error){hint.textContent="Não foi possível carregar comentários: "+error.message;}
 }
 function renderPredictionCards(){
-const filtered=activeFilter==="ALL"?allPredictions:allPredictions.filter(p=>safeStatus(p.status)===activeFilter);
+const search=document.getElementById("predictionSearch");
+const competition=document.getElementById("predictionCompetition");
+const count=document.getElementById("predictionCount");
+const term=(search?.value||"").trim().toLocaleLowerCase();
+const selectedLeague=competition?.value||"ALL";
+if(competition){
+const current=competition.value||"ALL";
+const leagues=[...new Set(allPredictions.map(p=>(p.league||"Sem competição").trim()))].sort((a,b)=>a.localeCompare(b));
+if(competition.options.length!==leagues.length+1){
+competition.replaceChildren();
+const all=document.createElement("option");all.value="ALL";all.textContent="Todas as competições";competition.append(all);
+leagues.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;competition.append(option);});
+}
+competition.value=leagues.includes(current)?current:"ALL";
+}
+const filtered=allPredictions.filter(p=>{
+const statusMatches=activeFilter==="ALL"||safeStatus(p.status)===activeFilter;
+const league=(p.league||"Sem competição").trim();
+const leagueMatches=selectedLeague==="ALL"||league===selectedLeague;
+const text=[p.match,p.league,p.market,p.selection].filter(Boolean).join(" ").toLocaleLowerCase();
+return statusMatches&&leagueMatches&&text.includes(term);
+});
 grid.replaceChildren();
-if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=allPredictions.length?"Não existem prognósticos nesta categoria.":"Ainda não existem prognósticos publicados.";grid.append(empty);return;}
+if(count)count.textContent=filtered.length+" de "+allPredictions.length+" prognósticos";
+if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=allPredictions.length?"Não encontrámos prognósticos com estes critérios. Experimenta alterar a pesquisa ou os filtros.":"Ainda não existem prognósticos publicados.";grid.append(empty);return;}
 filtered.forEach(p=>{
 const s=safeStatus(p.status),card=document.createElement("article");card.className="card";
-const tag=document.createElement("span");tag.className="tag";tag.textContent=s==="PENDING"?"PROGNÓSTICO ATIVO":"RESULTADO "+statusLabel(s);
+const tag=document.createElement("span");tag.className="tag status-tag status-"+s.toLowerCase();tag.textContent=s==="PENDING"?"● EM ABERTO":s==="WON"?"✓ RESULTADO GANHO":"× RESULTADO PERDIDO";
 const match=document.createElement("h3");match.className="match";match.textContent=p.match||"Jogo";
 const league=document.createElement("div");league.className="league";league.textContent=[p.league,p.market].filter(Boolean).join(" · ");
 const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const odds=document.createElement("span");odds.className="odds";odds.textContent="ODD "+(p.odds??"—");pick.append(selection,odds);card.append(tag,match,league,pick);
@@ -1336,6 +1377,8 @@ form.addEventListener("submit",async event=>{event.preventDefault();if(!currentV
 grid.append(card);
 });
 }
+document.getElementById("predictionSearch")?.addEventListener("input",renderPredictionCards);
+document.getElementById("predictionCompetition")?.addEventListener("change",renderPredictionCards);
 document.querySelectorAll("#predictionFilters .filter-btn").forEach(button=>button.addEventListener("click",()=>{
 activeFilter=button.dataset.filter;
 document.querySelectorAll("#predictionFilters .filter-btn").forEach(b=>{const selected=b===button;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected));});
