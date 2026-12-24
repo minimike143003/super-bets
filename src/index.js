@@ -92,18 +92,64 @@ function parseFeed(xml) {
 }
 
 async function fetchFreshNews(category, cache, cacheKey) {
-  const feedUrl = "https://news.google.com/rss/search?q=" +
+  const googleUrl = "https://news.google.com/rss/search?q=" +
     encodeURIComponent(NEWS_QUERIES[category]) +
     "&hl=pt-PT&gl=PT&ceid=PT:pt-PT";
-  const upstream = await fetch(feedUrl, {
-    headers: { "Accept": "application/rss+xml, application/xml, text/xml" },
-    signal: AbortSignal.timeout(7000)
-  });
-  if (!upstream.ok) throw new Error("Fonte de notícias respondeu HTTP " + upstream.status);
-  const xml = await upstream.text();
-  if (!/<rss[\s>]/i.test(xml)) throw new Error("A fonte não devolveu um feed RSS válido.");
-  const items = parseFeed(xml);
-  if (!items.length) throw new Error("O feed não devolveu notícias.");
+
+  const localFeeds = [
+    "https://www.abola.pt/rss-articles.xml",
+    "https://www.record.pt/rss/",
+    "https://maisfutebol.iol.pt/rss.xml"
+  ];
+  const specialistFeeds = {
+    basketball: ["https://feeds.bbci.co.uk/sport/basketball/rss.xml"],
+    tennis: ["https://feeds.bbci.co.uk/sport/tennis/rss.xml"],
+    formula1: ["https://feeds.bbci.co.uk/sport/formula1/rss.xml"]
+  };
+  const keywords = {
+    basketball: /basquetebol|basketball|nba|euroleague|liga betclic/i,
+    tennis: /t[eé]nis|tennis|atp|wta|grand slam|roland garros|wimbledon/i,
+    formula1: /f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
+    other: /andebol|voleibol|ciclismo|atletismo|rugby|surf|nata[cç][aã]o|motogp/i
+  };
+
+  async function getFeed(url) {
+    const response = await fetch(url, {
+      headers: { "Accept": "application/rss+xml, application/xml, text/xml" },
+      signal: AbortSignal.timeout(6500)
+    });
+    if (!response.ok) throw new Error("RSS HTTP " + response.status);
+    const xml = await response.text();
+    if (!/<(?:rss|feed)[\s>]/i.test(xml)) throw new Error("Feed RSS inválido");
+    return parseFeed(xml);
+  }
+
+  let items = [];
+  try {
+    items = await getFeed(googleUrl);
+  } catch (_) {
+    const feeds = category === "all" || category === "football" || category === "other"
+      ? localFeeds
+      : [...localFeeds, ...(specialistFeeds[category] || [])];
+    const results = await Promise.allSettled(feeds.map(getFeed));
+    items = results
+      .filter(result => result.status === "fulfilled")
+      .flatMap(result => result.value);
+    if (category !== "all" && category !== "football") {
+      const matcher = keywords[category];
+      if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
+    }
+  }
+
+  items = [...new Map(items.map(item => [item.link, item])).values()]
+    .sort((a, b) => {
+      const da = Date.parse(a.date);
+      const db = Date.parse(b.date);
+      return (Number.isNaN(db) ? 0 : db) - (Number.isNaN(da) ? 0 : da);
+    })
+    .slice(0, 12);
+  if (!items.length) throw new Error("As fontes alternativas não devolveram notícias para esta modalidade.");
+
   const response = json({ category, items, updatedAt: new Date().toISOString() }, 200, {
     "X-News-Cached-At": String(Date.now())
   });
