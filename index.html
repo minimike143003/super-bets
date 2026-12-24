@@ -912,6 +912,52 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 }
 </style>
 
+
+<style id="super-bets-account-detail-finish-v26">
+/* Refinamento final da experiência de conta */
+.user-menu-trigger{position:relative!important;min-width:178px!important;min-height:54px!important;padding:7px 12px 7px 8px!important;border-radius:10px!important;background:linear-gradient(135deg,#192416 0%,#0b100a 78%)!important}
+.user-menu-trigger:after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#b7f34a66,transparent);opacity:0;transition:opacity .2s}
+.user-menu-trigger:hover:after,.user-menu-trigger[aria-expanded="true"]:after{opacity:1}
+.account-trigger-copy{gap:4px!important}
+.account-trigger-copy small{font-size:7px!important;letter-spacing:.2em!important;color:#829379!important}
+.account-trigger-copy #navUserLabel{font-size:11px!important;letter-spacing:.01em!important}
+.user-menu-panel{width:382px!important;border-color:#3a4933!important;background:linear-gradient(160deg,#111910 0%,#090d09 65%,#0d120b 100%)!important}
+.user-menu-panel:before{height:2px!important}
+.user-menu-heading{padding:20px 21px 18px!important;gap:14px!important}
+.account-heading-mark{width:46px!important;height:46px!important;flex-basis:46px!important;border-radius:10px!important;font-size:17px!important}
+.account-heading-copy>small{font-size:7px!important;letter-spacing:.22em!important}
+.account-heading-copy strong{font-size:16px!important}
+.account-heading-copy>span{font-size:10px!important}
+#vipLoggedOut,#vipLoggedIn{padding:19px 21px 16px!important}
+.account-form-intro{margin-bottom:17px!important;padding-bottom:14px!important}
+.account-form-intro strong{font-size:13px!important;letter-spacing:-.01em!important}
+.account-form-intro span{font-size:10px!important}
+.user-menu-panel label{margin:13px 0 7px!important;font-size:8px!important;letter-spacing:.15em!important}
+.user-menu-panel input{height:46px!important;border-radius:8px!important;background:linear-gradient(180deg,#090e08,#070a07)!important}
+.user-menu-panel input:hover{border-color:#526b3d!important}
+.user-menu-panel .actions{gap:9px!important;margin-top:17px!important}
+.user-menu-panel .btn{min-height:43px!important;border-radius:8px!important;font-size:8px!important;letter-spacing:.09em!important}
+.user-menu-panel .btn:not(.secondary){box-shadow:0 6px 18px #b7f34a20,inset 0 1px #ffffff55!important}
+.user-menu-panel .btn:not(.secondary):hover{filter:brightness(1.08)!important;transform:translateY(-1px)!important}
+#vipLoggedOut>button{margin-top:11px!important;min-height:36px!important;font-size:8px!important;letter-spacing:.08em!important}
+#vipLoggedIn>p:first-child{padding:13px!important;border-radius:8px!important;line-height:1.55!important}
+#vipLoggedIn>p:nth-child(2){padding:11px 13px!important;border-radius:8px!important;line-height:1.5!important}
+#vipLoggedIn .actions{gap:8px!important}
+#vipLoggedIn .actions .btn{min-height:42px!important}
+.account-panel-foot{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:12px 15px!important;border-top:1px solid #263323!important;color:#71806a!important;font-size:7px!important;font-weight:900!important;letter-spacing:.16em!important}
+.account-panel-foot span{width:6px!important;height:6px!important;border-radius:50%!important;background:#b7f34a!important;box-shadow:0 0 9px #b7f34a88!important}
+.account-panel-foot i{font-style:normal!important;color:#b7f34a!important}
+#vipMessage:empty{display:none!important}
+#vipMessage:not(:empty){margin:0 21px 13px!important}
+@media(max-width:650px){
+ .user-menu-trigger{min-width:0!important;min-height:45px!important}
+ .user-menu-panel{width:auto!important}
+ .user-menu-heading{padding:17px 18px 15px!important}
+ #vipLoggedOut,#vipLoggedIn{padding:17px 18px 14px!important}
+ #vipMessage:not(:empty){margin:0 18px 12px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -926,7 +972,7 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 <div id="vipLoggedOut"><div class="account-form-intro"><strong>Entra na tua conta</strong><span>Acede ao teu perfil e à área VIP.</span></div><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#050805;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
 
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
-<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#a0d578;font-size:13px;margin-top:14px"></p></div></div>
+<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#a0d578;font-size:13px;margin-top:14px"></p><div class="account-panel-foot"><span></span> ACESSO SEGURO <i>·</i> SUPER BETS</div></div></div>
 </div></header>
 <main>
 <section class="hero hero-signature sb-hero-rebuilt" id="home">
