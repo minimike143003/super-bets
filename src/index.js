@@ -165,6 +165,59 @@ async function fetchFreshNews(category, cache, cacheKey) {
   return response;
 }
 
+async function fetchArticleImage(articleUrl) {
+  try {
+    const response = await fetch(articleUrl, {
+      headers: { "Accept": "text/html,application/xhtml+xml" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(4500)
+    });
+    if (!response.ok) return "";
+    const html = (await response.text()).slice(0, 500000);
+    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+    for (const tag of metaTags) {
+      const property = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      if (!["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(property)) continue;
+      const content = tag.match(/content=["']([^"']+)["']/i)?.[1];
+      if (!content) continue;
+      const imageUrl = new URL(decodeEntities(content), response.url);
+      if (imageUrl.protocol === "https:") return imageUrl.href;
+    }
+  } catch (_) {}
+  return "";
+}
+
+async function enrichCachedNewsImages(category, cache, cacheKey) {
+  const cached = await cache.match(cacheKey);
+  if (!cached) return;
+  const checkedAt = Number(cached.headers.get("X-News-Images-Checked-At") || 0);
+  if (checkedAt && Date.now() - checkedAt < 15 * 60 * 1000) return;
+  let payload;
+  try { payload = await cached.clone().json(); } catch (_) { return; }
+  if (!Array.isArray(payload.items)) return;
+  const missing = payload.items.map((item, index) => ({ item, index }))
+    .filter(entry => !entry.item.image && entry.item.link)
+    .slice(0, 8);
+  if (!missing.length) return;
+  const found = await Promise.all(missing.map(entry => fetchArticleImage(entry.item.link)));
+  let changed = false;
+  found.forEach((image, index) => {
+    if (image) {
+      payload.items[missing[index].index].image = image;
+      changed = true;
+    }
+  });
+  const headers = new Headers(cached.headers);
+  headers.set("X-News-Images-Checked-At", String(Date.now()));
+  if (changed) {
+    const updated = json(payload, 200, Object.fromEntries(headers.entries()));
+    await cache.put(cacheKey, updated);
+  } else {
+    const checked = new Response(cached.body, { status: cached.status, headers });
+    await cache.put(cacheKey, checked);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -185,14 +238,19 @@ export default {
       if (cached) {
         const cachedAt = Number(cached.headers.get("X-News-Cached-At") || 0);
         if (cachedAt && Date.now() - cachedAt > REFRESH_AFTER_MS) {
-          ctx.waitUntil(fetchFreshNews(category, cache, cacheKey).catch(() => {}));
+          ctx.waitUntil((async () => {
+            await fetchFreshNews(category, cache, cacheKey);
+            await enrichCachedNewsImages(category, cache, cacheKey);
+          })().catch(() => {}));
         }
         return new Response(cached.body, {
           status: cached.status,
           headers: new Headers(cached.headers)
         });
       }
-      return await fetchFreshNews(category, cache, cacheKey);
+      const fresh = await fetchFreshNews(category, cache, cacheKey);
+      ctx.waitUntil(enrichCachedNewsImages(category, cache, cacheKey).catch(() => {}));
+      return fresh;
     } catch (error) {
       return json({ error: "Notícias temporariamente indisponíveis.", detail: error.message }, 502, {
         "Cache-Control": "no-store"
