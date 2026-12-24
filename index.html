@@ -1367,35 +1367,82 @@ if(!match)return;
 predictionBadgeQueue.push({key,match,card});
 predictionProcessBadgeQueue();
 }
+function predictionSplitTeams(match){
+const clean=String(match||"").replace(/\\s+/g," ").trim();
+const parts=clean.split(/\\s+(?:vs?\\.?|v\\.?|x|[-–—])\\s+/i).map(x=>x.trim()).filter(Boolean);
+return parts.length===2?parts:null;
+}
+function predictionCountryFromLeague(league){
+const value=predictionNameKey(league);
+if(/primeira liga|liga portugal|liga betclic/.test(value))return "Portugal";
+if(/premier league|championship|fa cup|league cup/.test(value))return "England";
+if(/la liga|copa del rey/.test(value))return "Spain";
+if(/ligue 1|coupe de france/.test(value))return "France";
+if(/bundesliga|dfb pokal/.test(value))return "Germany";
+if(/serie a|coppa italia/.test(value))return "Italy";
+if(/eredivisie|knvb/.test(value))return "Netherlands";
+if(/pro league|croky cup/.test(value))return "Belgium";
+if(/super lig/.test(value))return "Turkey";
+if(/brasileirao|copa do brasil/.test(value))return "Brazil";
+if(/mls|us open cup/.test(value))return "USA";
+return "";
+}
+async function predictionFetchJson(url){
+const response=await fetch(url,{headers:{Accept:"application/json"}});
+if(!response.ok)throw new Error("Sports badge service returned "+response.status);
+return response.json();
+}
 function predictionProcessBadgeQueue(){
 if(predictionBadgeBusy||!predictionBadgeQueue.length)return;
 predictionBadgeBusy=true;
 const job=predictionBadgeQueue.shift();
 (async()=>{
 try{
-const url="https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e="+encodeURIComponent(job.match);
-const response=await fetch(url);
-if(!response.ok)throw new Error("Badge lookup failed");
-const payload=await response.json();
+const leagueText=job.card.querySelector(".league")?.textContent||"";
+const leagueName=leagueText.split(" · ")[0].trim();
+const teams=predictionSplitTeams(job.match);
+let data=null;
+if(teams){
+const eventQuery=teams.map(name=>name.replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"")).join("_vs_");
+try{
+const payload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/searchevents.php?e="+encodeURIComponent(eventQuery));
 const events=Array.isArray(payload.events)?payload.events:[];
-const wanted=predictionNameKey(job.match);
-const leagueWanted=predictionNameKey(job.card.querySelector(".league")?.textContent||"");
-const ranked=events.map(event=>{
-const title=predictionNameKey(event.strEvent);
-const league=predictionNameKey(event.strLeague);
-let score=title===wanted?5:title.includes(wanted)||wanted.includes(title)?3:0;
-if(leagueWanted&&league&&(league.includes(leagueWanted)||leagueWanted.includes(league)))score+=2;
-if(event.strHomeTeamBadge)score+=1;if(event.strAwayTeamBadge)score+=1;
-return {event,score};
-}).sort((a,b)=>b.score-a.score);
-const best=ranked[0];
-if(best&&best.score>=3){
+const wantedHome=predictionNameKey(teams[0]),wantedAway=predictionNameKey(teams[1]);
+const best=events.map(event=>{
+const home=predictionNameKey(event.strHomeTeam),away=predictionNameKey(event.strAwayTeam);
+const direct=(home===wantedHome||home.includes(wantedHome)||wantedHome.includes(home))&&(away===wantedAway||away.includes(wantedAway)||wantedAway.includes(away));
+const reverse=(home===wantedAway||home.includes(wantedAway)||wantedAway.includes(home))&&(away===wantedHome||away.includes(wantedHome)||wantedHome.includes(away));
+return {event,score:direct||reverse?10:0};
+}).sort((a,b)=>b.score-a.score)[0];
+if(best?.score){
 const e=best.event;
-const data={home:e.strHomeTeam||"",away:e.strAwayTeam||"",homeBadge:e.strHomeTeamBadge||"",awayBadge:e.strAwayTeamBadge||"",leagueBadge:e.strLeagueBadge||"",country:e.strCountry||""};
+data={home:e.strHomeTeam||teams[0],away:e.strAwayTeam||teams[1],homeBadge:e.strHomeTeamBadge||"",awayBadge:e.strAwayTeamBadge||"",leagueBadge:e.strLeagueBadge||"",country:e.strCountry||""};
+}
+}catch(e){}
+if(!data){
+const [homeResult,awayResult]=await Promise.all(teams.map(async name=>{
+try{const payload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t="+encodeURIComponent(name));return Array.isArray(payload.teams)?payload.teams[0]:null;}catch(e){return null;}
+}));
+const country=homeResult?.strCountry||awayResult?.strCountry||predictionCountryFromLeague(leagueName);
+data={home:homeResult?.strTeam||teams[0],away:awayResult?.strTeam||teams[1],homeBadge:homeResult?.strBadge||"",awayBadge:awayResult?.strBadge||"",leagueBadge:"",country};
+}
+}else{
+const country=predictionCountryFromLeague(leagueName);
+if(country){
+try{
+const payload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/search_all_leagues.php?s=Soccer&c="+encodeURIComponent(country));
+const leagues=Array.isArray(payload.countries)?payload.countries:Array.isArray(payload.leagues)?payload.leagues:[];
+const wanted=predictionNameKey(leagueName);
+const found=leagues.find(item=>{const name=predictionNameKey(item.strLeague||item.strLeagueAlternate);return name===wanted||name.includes(wanted)||wanted.includes(name);});
+data={home:"",away:"",homeBadge:"",awayBadge:"",leagueBadge:found?.strBadge||"",country};
+}catch(e){}
+}
+}
+if(data&&(data.homeBadge||data.awayBadge||data.leagueBadge||data.country)){
 predictionBadgeCache.set(job.key,data);predictionStoreBadge(job.key,data);predictionApplyBadges(job.card,data);
 }
-}catch(error){/* fallback to clean text card when artwork is unavailable */}
-finally{predictionBadgeBusy=false;setTimeout(predictionProcessBadgeQueue,2100);}
+}catch(error){/* retain the original card if artwork cannot be matched */}
+finally{predictionBadgeBusy=false;setTimeout(predictionProcessBadgeQueue,1200);}
 })();
 }
 function predictionApplyBadges(card,data){
