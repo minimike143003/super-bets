@@ -275,6 +275,32 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/live-detail") {
+      if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
+      const sport = (url.searchParams.get("sport") || "football").toLowerCase();
+      const id = (url.searchParams.get("id") || "").trim();
+      const slug = (url.searchParams.get("slug") || "").trim();
+      if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
+      if ((!id && !slug) || (id && !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) || (slug && !/^[a-zA-Z0-9_-]{1,160}$/.test(slug))) return json({ error: "Identificador do jogo inválido." }, 400);
+      const cache = caches.default;
+      const keyValue = id ? "id=" + id : "slug=" + slug;
+      const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue, url.origin), { method: "GET" });
+      try {
+        const cached = await cache.match(cacheKey);
+        if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
+        const upstream = new URL("https://sportscore.com/api/widget/match/");
+        upstream.searchParams.set("sport", sport);
+        if (id) upstream.searchParams.set("id", id); else upstream.searchParams.set("slug", slug);
+        const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
+        if (!response.ok) throw new Error("SportScore HTTP " + response.status);
+        const data = await response.json();
+        const result = json(data, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
+        await cache.put(cacheKey, result.clone());
+        return result;
+      } catch (error) {
+        return json({ error: "Não foi possível carregar os detalhes deste jogo.", detail: error.message }, 502, { "Cache-Control": "no-store" });
+      }
+    }
     if (url.pathname === "/api/live") {
       if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
