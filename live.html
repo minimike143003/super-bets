@@ -17,12 +17,46 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 .powered{margin-top:25px;padding-top:17px;border-top:1px solid #1c3554;font-size:10px;color:#8298b8}.powered a{color:var(--cyan);text-decoration:underline}
 @media(max-width:760px){.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 0}nav{order:3;width:100%;overflow:auto;padding:5px 0 10px;gap:18px}nav a{flex:0 0 auto}nav a.active:after{bottom:-13px}main{padding-top:25px}.hero{padding:25px 20px;border-radius:19px}.toolbar{align-items:flex-start;flex-direction:column}.control-panel{padding:12px}.match{grid-template-columns:minmax(0,1fr) 65px 72px;gap:8px;padding:13px 11px}.teams{font-size:11px;gap:8px}.team-logo,.team-placeholder{width:21px;height:21px;flex-basis:21px}.score{font-size:15px}.match-meta{font-size:9px}.match-meta .ver{font-size:8px}.detail-content{padding:12px}.detail-score{gap:9px;padding:18px 8px}.detail-team{font-size:11px}.detail-logo{width:30px;height:30px}.detail-result{font-size:22px}.detail-section{padding:12px}}
 @media(max-width:420px){.tab{padding:10px 12px}.filter{padding:8px 9px;font-size:9px}.match{grid-template-columns:minmax(0,1fr) 54px 63px}.team-line{gap:7px}.score{font-size:14px}.hero-chip{font-size:10px}}
+</style><style>
+/* SUPER BETS LIVE — high-impact visual layer */
+.hero{min-height:290px;display:flex;align-items:center;padding:38px 42px;background:radial-gradient(ellipse at 82% 50%,#1d68b655 0,transparent 36%),linear-gradient(115deg,#102d50 0%,#09182c 55%,#07111f 100%);border-color:#3472a8;box-shadow:0 28px 85px #0008,0 0 38px #147de51c,inset 0 1px #ffffff20}
+.hero:after{width:390px;height:390px;right:5%;top:50%;transform:translateY(-50%);border:1px solid #6bd8ff38;box-shadow:0 0 0 18px #65cfff0b,0 0 0 42px #65cfff09,0 0 0 78px #65cfff06,0 0 100px #268cff35}
+.hero:before{content:"";position:absolute;right:12%;top:50%;transform:translateY(-50%);width:210px;height:210px;border-radius:50%;background:conic-gradient(from 40deg,transparent 0 40%,#4bbcff44 48%,transparent 55% 100%);filter:blur(1px);animation:orbit 14s linear infinite}
+@keyframes orbit{to{transform:translateY(-50%) rotate(360deg)}}
+.hero-content{max-width:710px}.hero h1{font-size:clamp(44px,7vw,76px);text-shadow:0 5px 35px #258cff30}.hero .intro{font-size:15px;max-width:540px}.hero-bottom{margin-top:27px}.hero-chip{background:#07182cbd;border-color:#4278a8;box-shadow:inset 0 1px #ffffff0d}.live-pill{box-shadow:0 0 25px #ff547526}
+.stats-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 29px}
+.stat-tile{position:relative;overflow:hidden;padding:15px 18px;border:1px solid #23466c;border-radius:15px;background:linear-gradient(135deg,#102743,#0a172a);box-shadow:0 12px 30px #0003}
+.stat-tile:after{content:"";position:absolute;width:90px;height:90px;right:-28px;top:-35px;border-radius:50%;background:#3daeff14;filter:blur(1px)}
+.stat-label{color:#8fa9c8;font-size:9px;font-weight:950;letter-spacing:1.2px;text-transform:uppercase}
+.stat-value{margin-top:3px;font-size:26px;font-weight:1000;line-height:1.2;letter-spacing:-.7px;color:#f4f9ff;font-variant-numeric:tabular-nums}
+.stat-value.blue{color:#75d8ff}.stat-value.red{color:#ff8da5}.stat-sub{font-size:9px;color:#7892b2;margin-top:3px}
+.section-kicker{display:flex;align-items:center;gap:10px;margin-top:0}.section-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#294b70,transparent)}
+.control-panel{border-color:#2b4e74;background:linear-gradient(145deg,#101f35,#081322);box-shadow:0 16px 42px #0005}
+.panel{border-color:#2b4c70;box-shadow:0 25px 70px #0006}.panel-head{padding:18px 21px;background:linear-gradient(90deg,#153354,#0b192c)}.panel-head strong{font-size:15px}
+.group{padding:0 10px 8px}.group-title{margin:8px 0 3px;border-radius:9px;padding:12px 13px;background:linear-gradient(90deg,#122c4a,#0b192b)}
+.match{position:relative;margin:7px 0;padding:16px 17px;border:1px solid #1e3857!important;border-radius:13px;background:linear-gradient(110deg,#0d1d32,#091525);grid-template-columns:minmax(0,1fr) 92px 100px;box-shadow:0 4px 14px #0002}
+.match-open:hover{background:linear-gradient(105deg,#16385b,#0d2038);border-color:#4389c4!important;box-shadow:inset 3px 0 #53caff,0 8px 25px #0004;transform:translateY(-1px)}
+.match-open:after{content:"";position:absolute;right:0;top:0;width:38px;height:38px;background:linear-gradient(135deg,transparent 50%,#3e9bff12 50%);border-radius:0 12px 0 0;pointer-events:none}
+.match-meta .live-minute{display:inline-flex;align-items:center;gap:5px;color:#ff9caf;background:#39182a;border:1px solid #74344b;padding:4px 7px;border-radius:6px}
+.match-meta .live-minute:before{content:"";width:5px;height:5px;border-radius:50%;background:#ff607e;box-shadow:0 0 8px #ff607e}
+.score{font-size:21px;text-shadow:0 0 18px #58caff30}
+.team-line span{font-size:12px}
+.detail-card{border-color:#3a6590;box-shadow:0 35px 120px #000d,0 0 45px #168aff18}
+.detail-score{background:radial-gradient(ellipse at center,#1a4771,#0c1c31 78%);border-color:#35618c}
+.detail-section{background:linear-gradient(145deg,#10243d,#0a1729);box-shadow:0 8px 24px #0002}
+@media(max-width:760px){.hero{min-height:0;padding:28px 21px}.hero:after{right:-135px;opacity:.65}.hero:before{right:-70px;opacity:.4}.hero .intro{font-size:13px}.stats-strip{gap:7px;margin:13px 0 23px}.stat-tile{padding:11px 10px;border-radius:11px}.stat-value{font-size:21px}.stat-label{font-size:8px;letter-spacing:.6px}.stat-sub{font-size:8px}.group{padding:0 6px 6px}.match{grid-template-columns:minmax(0,1fr) 60px 75px;padding:13px 10px;gap:7px}.score{font-size:16px}.team-line span{font-size:10px}}
+@media(max-width:390px){.stat-value{font-size:18px}.stat-tile{padding:10px 8px}.stat-label{font-size:7px}.match{grid-template-columns:minmax(0,1fr) 52px 68px}.team-line{gap:6px}}
+@media(prefers-reduced-motion:reduce){.pulse,.hero:before{animation:none}.match-open:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · LIVE CENTRE</div><h1>EM <span>DIRETO</span></h1><p class="intro">O teu centro de jogos em tempo real. Acompanha resultados, minutos, ocorrências, estatísticas e informação disponível de cada partida.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> LIVE MATCHES</span><span class="hero-chip">⚽ Futebol</span><span class="hero-chip">🏀 Basquetebol</span><span class="hero-chip">↻ Atualização automática</span></div></div></section><div class="section-kicker">ESCOLHE O TEU JOGO</div>
+<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · LIVE CENTRE</div><h1>EM <span>DIRETO</span></h1><p class="intro">O teu centro de jogos em tempo real. Acompanha resultados, minutos, ocorrências, estatísticas e informação disponível de cada partida.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> LIVE MATCHES</span><span class="hero-chip">⚽ Futebol</span><span class="hero-chip">🏀 Basquetebol</span><span class="hero-chip">↻ Atualização automática</span></div></div></section><div class="stats-strip" aria-label="Resumo dos jogos">
+<div class="stat-tile"><div class="stat-label">Jogos encontrados</div><div class="stat-value blue" id="totalGames">—</div><div class="stat-sub">Na data e modalidade selecionadas</div></div>
+<div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value red" id="liveGames">—</div><div class="stat-sub">Partidas assinaladas como live</div></div>
+<div class="stat-tile"><div class="stat-label">Atualização</div><div class="stat-value" id="syncState">LIVE</div><div class="stat-sub" id="syncSub">A sincronizar dados</div></div>
+</div><div class="section-kicker">ESCOLHE O TEU JOGO</div>
 <div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
 <div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div></div>
 <section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><small id="updateLabel">A carregar jogos…</small></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
@@ -34,12 +68,17 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 (()=>{
 let sport="football",status="live",day=0,timer=null;
 const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
+const totalGames=document.getElementById("totalGames"),liveGames=document.getElementById("liveGames"),syncState=document.getElementById("syncState"),syncSub=document.getElementById("syncSub");
 const sports={football:"⚽ Futebol",basketball:"🏀 Basquetebol"},states={live:"Ao vivo",upcoming:"Próximos",finished:"Terminados",all:"Todos"};
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const field=(o,ks,def="")=>{for(const k of ks)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return def;};
 function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function render(data){
 const games=Array.isArray(data.matches)?data.matches:[];
+if(totalGames)totalGames.textContent=String(games.length);
+if(liveGames)liveGames.textContent=String(games.filter(g=>String(field(g,["status"],"")).toLowerCase()==="live").length);
+if(syncState)syncState.textContent="OK";
+if(syncSub)syncSub.textContent="Dados recebidos";
 if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">🏟️</div><strong>Não há jogos para mostrar</strong><p>Não foram encontrados jogos para esta modalidade, estado e data. Experimenta outro filtro ou dia.</p></div>';return;}
 const groups=new Map();
 games.forEach(g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");if(!groups.has(c))groups.set(c,[]);groups.get(c).push(g);});
@@ -61,7 +100,7 @@ const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_l
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
 try{const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date="+date(),{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar jogos");render(data);label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
-catch(e){box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
+catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
 }
 function prettyLabel(k){
 const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Resultado ao intervalo (casa)",away_ht_score:"Resultado ao intervalo (fora)",home_score:"Golos casa",away_score:"Golos fora",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Fora",draw:"Empate"};
