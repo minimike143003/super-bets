@@ -95,6 +95,17 @@ let currentVipUser=null;
 let currentUserIsAdmin=false;
 let adminCheckUserId=null;
 async function checkCurrentUserIsAdmin(){if(!currentVipUser){currentUserIsAdmin=false;adminCheckUserId=null;return false;}if(adminCheckUserId===currentVipUser.id)return currentUserIsAdmin;adminCheckUserId=currentVipUser.id;try{const {data,error}=await vipDb.from('admin_users').select('user_id').eq('user_id',currentVipUser.id).maybeSingle();currentUserIsAdmin=!error&&!!data;}catch(error){currentUserIsAdmin=false;}return currentUserIsAdmin;}
+
+async function reportPredictionComment(commentId,button){
+ if(!currentVipUser){alert('Inicia sessão para denunciares um comentário.');return;}
+ const reason=prompt('Motivo da denúncia:\n1 - Spam ou publicidade\n2 - Insultos ou assédio\n3 - Conteúdo ofensivo\n4 - Informação enganosa\n5 - Outro\n\nEscreve o número correspondente:');
+ if(reason===null)return;
+ const reasons={'1':'SPAM','2':'HARASSMENT','3':'OFFENSIVE','4':'MISINFORMATION','5':'OTHER'};
+ const selected=reasons[reason.trim()];if(!selected){alert('Escolhe um motivo válido de 1 a 5.');return;}
+ button.disabled=true;
+ try{const {error}=await vipDb.from('prediction_comment_reports').insert({comment_id:commentId,reporter_user_id:currentVipUser.id,reason:selected});if(error){if(error.code==='23505')throw new Error('Já denunciaste este comentário.');throw error;}button.textContent='DENUNCIADO';button.disabled=true;alert('Denúncia enviada. Obrigado por ajudares a manter a comunidade segura.');}
+ catch(error){button.disabled=false;alert('Não foi possível enviar a denúncia: '+error.message);}
+}
 async function deletePredictionComment(commentId,button){if(!currentVipUser||!currentUserIsAdmin)return;if(!confirm('Queres mesmo apagar este comentário?'))return;button.disabled=true;try{const {error}=await vipDb.from('prediction_comments').delete().eq('id',commentId);if(error)throw error;const card=button.closest('.prediction-comments');if(card){const list=card.querySelector('.comment-list');const predictionId=card.dataset.predictionId;const hint=card.querySelector('.comment-hint');await loadPredictionComments(predictionId,list,hint);}}catch(error){alert('Não foi possível apagar o comentário: '+error.message);button.disabled=false;}}
 let currentProfileAvatarUrl=null;
 let notificationRows=[];
@@ -371,7 +382,7 @@ async function loadPredictionComments(predictionId,list,hint){
    const username=document.createElement("span");username.style.cssText="color:#91a2bc;font-size:11px;margin-left:6px";username.textContent=item.author_username?"@"+item.author_username:"";
    const body=document.createElement("p");body.textContent=item.body;
    const date=document.createElement("small");date.textContent=new Date(item.created_at).toLocaleString("pt-PT");
-   article.append(author,username,body,date);if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.textContent='APAGAR';remove.className='comments-toggle';remove.style.cssText='margin-top:8px;border-color:#8b3434;color:#ffaaaa';remove.addEventListener('click',()=>deletePredictionComment(item.id,remove));article.append(remove);}list.append(article);
+   article.append(author,username,body,date);if(currentVipUser&&item.user_id!==currentVipUser.id){const report=document.createElement('button');report.type='button';report.textContent='DENUNCIAR';report.className='comments-toggle';report.style.cssText='margin-top:8px;margin-right:7px;border-color:#9b7a39;color:#f2d48a';report.addEventListener('click',()=>reportPredictionComment(item.id,report));article.append(report);}if(isAdmin){const remove=document.createElement('button');remove.type='button';remove.textContent='APAGAR';remove.className='comments-toggle';remove.style.cssText='margin-top:8px;border-color:#8b3434;color:#ffaaaa';remove.addEventListener('click',()=>deletePredictionComment(item.id,remove));article.append(remove);}list.append(article);
   });
  }catch(error){hint.textContent="Não foi possível carregar comentários: "+error.message;}
 }
