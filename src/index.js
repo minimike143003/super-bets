@@ -128,6 +128,12 @@ async function fetchFreshNews(category, cache, cacheKey) {
     const results = await Promise.allSettled(localFeeds.map(getFeed));
     items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
   }
+  if (category === "tennis") {
+    try {
+      const tennisFeed = await getFeed("https://www.centralnoticias.pt/?cat=19&feed=rss2");
+      items = items.concat(tennisFeed);
+    } catch (_) {}
+  }
   if (category !== "all" && category !== "football") {
     const matcher = keywords[category];
     if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
