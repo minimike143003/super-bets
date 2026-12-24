@@ -31,6 +31,7 @@
 <div class="wide"><label for="scheduleAnalysis">Análise VIP (opcional)</label><input id="scheduleAnalysis" placeholder="Análise da previsão VIP"></div>
 </div><button class="primary" id="scheduleButton" onclick="createScheduledPrediction()">GUARDAR AGENDAMENTO</button><p id="scheduleMessage" role="status"></p>
 <h2 style="margin-top:24px">Fila de publicações</h2><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Tipo</th><th>Jogo</th><th>Publicação</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="scheduledPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="scheduledListMessage" role="status" class="hint"></p></div>
+<div class="card"><div class="topline"><div><h2>Denúncias de comentários</h2><p class="hint">Revê denúncias enviadas pelos membros e marca cada caso como resolvido ou ignorado.</p></div><button class="secondary" onclick="loadCommentReports()">ATUALIZAR DENÚNCIAS</button></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Comentário</th><th>Motivo</th><th>Denunciado em</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="commentReportsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="commentReportsMessage" class="hint" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Painel de desempenho</h2><p class="hint">Indicadores calculados a partir das previsões registadas. Grátis e VIP separados.</p></div><button class="secondary" onclick="loadPerformanceDashboard()">ATUALIZAR DESEMPENHO</button></div><div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
 <div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Total</div><h1 id="perfFreeTotal">—</h1></div>
 <div class="card" style="margin:0;padding:16px"><div class="hint">Grátis · Taxa de acerto</div><h1 id="perfFreeRate">—</h1></div>
@@ -138,7 +139,7 @@ try{
 const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
 if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
 const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();startPublicationAlerts();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();
+await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();startPublicationAlerts();say('loginMessage','');await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();await loadCommentReports();
 }catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
 finally{button.disabled=false;}
 }
@@ -394,6 +395,18 @@ await loadScheduledPredictions();
 }catch(error){say('scheduleMessage','Não foi possível agendar: '+error.message);}
 finally{button.disabled=false;}
 }
+
+async function loadCommentReports(){
+ const body=document.getElementById('commentReportsBody');if(!body)return;body.replaceChildren();say('commentReportsMessage','A carregar denúncias...');
+ try{
+  const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+  const {data,error}=await db.from('prediction_comment_reports').select('id,comment_id,reason,status,created_at,prediction_comments(body,author_username,author_display_name)').order('created_at',{ascending:false}).limit(200);if(error)throw error;
+  if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Ainda não existem denúncias.';tr.append(td);body.append(tr);}
+  for(const item of data){const tr=document.createElement('tr');const comment=document.createElement('td');comment.style.maxWidth='320px';const record=item.prediction_comments;comment.textContent=record?((record.author_display_name||record.author_username||'Membro')+': '+record.body):'Comentário já eliminado';comment.style.whiteSpace='normal';const reason=document.createElement('td');const labels={SPAM:'Spam/publicidade',HARASSMENT:'Insultos/assédio',OFFENSIVE:'Conteúdo ofensivo',MISINFORMATION:'Informação enganosa',OTHER:'Outro'};reason.textContent=labels[item.reason]||item.reason;const date=document.createElement('td');date.textContent=new Date(item.created_at).toLocaleString('pt-PT');const status=document.createElement('td');status.textContent=item.status==='RESOLVED'?'RESOLVIDA':item.status==='DISMISSED'?'IGNORADA':'PENDENTE';status.className='status '+(item.status==='RESOLVED'?'won':item.status==='DISMISSED'?'lost':'pending');const actions=document.createElement('td');actions.className='rowactions';if(item.status==='PENDING'){const resolve=document.createElement('button');resolve.textContent='RESOLVER';resolve.onclick=()=>updateCommentReport(item.id,'RESOLVED',resolve);const dismiss=document.createElement('button');dismiss.textContent='IGNORAR';dismiss.className='danger';dismiss.onclick=()=>updateCommentReport(item.id,'DISMISSED',dismiss);actions.append(resolve,dismiss);}else actions.textContent='—';tr.append(comment,reason,date,status,actions);body.append(tr);}
+  say('commentReportsMessage',data.length+' denúncia(s) carregada(s).');
+ }catch(error){say('commentReportsMessage','Não foi possível carregar denúncias: '+error.message);}
+}
+async function updateCommentReport(id,status,button){button.disabled=true;try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);const {error}=await db.from('prediction_comment_reports').update({status,reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq('id',id);if(error)throw error;await loadCommentReports();}catch(error){say('commentReportsMessage','Não foi possível atualizar denúncia: '+error.message);button.disabled=false;}}
 async function loadScheduledPredictions(){
 const body=document.getElementById('scheduledPredictionsBody');if(!body)return;body.replaceChildren();say('scheduledListMessage','A carregar agenda...');
 try{
