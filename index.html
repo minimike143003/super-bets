@@ -470,11 +470,11 @@ async function fetchSportsNewsCache(category){
  for(const query of queries){
   const feed=sportsNewsFeedUrl(query);
   let doc=null;
-  const proxyUrls=['https://proxy.cors.dev/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
+  const proxyUrls=['https://proxy.cors.dev/'+feed,'https://cors.tools/'+feed,'https://api.allorigins.win/raw?url='+encodeURIComponent(feed)];
   for(const proxyUrl of proxyUrls){
    try{
     const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),5000);
+    const timeout=setTimeout(()=>controller.abort(),15000);
     let response,xml;
     try{
      response=await fetch(proxyUrl,{cache:'no-store',credentials:'omit',signal:controller.signal});
