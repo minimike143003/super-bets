@@ -766,7 +766,13 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 @media(prefers-reduced-motion:reduce){#predictionGrid>.card,#news .news-card{transition:none!important}}
 </style>
 
-</head>
+<style id="super-bets-community-member-levels">
+#communityMembers .community-level-badge{display:inline-flex;margin:10px auto 0;padding:6px 10px;border:1px solid #536b3c;border-radius:999px;background:#b7f34a14;color:#d7ff83;font-size:9px;font-weight:950;letter-spacing:1px}
+#communityMembers .community-earned-badges{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
+#communityMembers .community-earned-badges span{padding:4px 7px;border:1px solid #34432d;border-radius:999px;background:#0b100a;color:#a8c18f;font-size:8px;font-weight:850;letter-spacing:.5px}
+#communityMembers .grid>.card{display:flex;flex-direction:column;align-items:center}
+#communityMembers .grid>.card .note{width:100%;margin-top:12px}
+</style></head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
@@ -1156,9 +1162,15 @@ const avatar=document.createElement('img');avatar.alt='Fotografia de '+(profile.
 if(!profile.avatar_url){avatar.style.display='none';}
 const name=document.createElement('h3');name.style.cssText='margin:4px 0;font-size:19px';name.textContent=profile.display_name||profile.username;
 const username=document.createElement('div');username.style.cssText='color:#a0d578;font-size:13px;font-weight:800';username.textContent='@'+profile.username;
+const profileScore=[!!profile.avatar_url,!!profile.display_name,/^[a-z0-9_]{3,20}$/i.test(profile.username||''),!!(profile.bio&&profile.bio.trim())].filter(Boolean).length*25;
+const profileLevel=['NOVATO','MEMBRO','ATIVO','PRO','ELITE'][Math.min(4,Math.floor(profileScore/25))];
+const levelBadge=document.createElement('span');levelBadge.className='community-level-badge';levelBadge.textContent='✦ '+profileLevel;
+const earnedBadges=[profile.avatar_url?'FOTO':null,(profile.display_name&&profile.username)?'IDENTIDADE':null,profile.bio?'BIO':'',profileScore===100?'COMPLETO':null].filter(Boolean);
+const badges=document.createElement('div');badges.className='community-earned-badges';
+earnedBadges.forEach(label=>{const badge=document.createElement('span');badge.textContent='✓ '+label;badges.append(badge)});
 const bio=document.createElement('p');bio.className='note';bio.style.cssText='min-height:38px';bio.textContent=profile.bio||'Membro da comunidade SUPER BETS.';
 const joined=document.createElement('div');joined.className='league';joined.textContent=profile.created_at?'Perfil criado em '+new Date(profile.created_at).toLocaleDateString('pt-PT'):'Membro SUPER BETS';
-card.append(avatar,name,username,bio,joined);grid.append(card);
+card.append(avatar,name,username,levelBadge);if(earnedBadges.length)card.append(badges);card.append(bio,joined);grid.append(card);
 });
 }catch(error){grid.replaceChildren();const msg=document.createElement('div');msg.className='empty';msg.textContent='Não foi possível carregar a comunidade: '+error.message;grid.append(msg);}
 }
