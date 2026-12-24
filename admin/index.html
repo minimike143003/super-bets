@@ -444,7 +444,7 @@ if(!data||!data.length){const tr=document.createElement('tr'),td=document.create
 const oldData=item.old_data||{},newData=item.new_data||{};
 const tr=document.createElement('tr');
 const type=document.createElement('td');type.textContent=item.prediction_type==='VIP'?'VIP':'GRÁTIS';
-const action=document.createElement('td');action.textContent=item.action==='PUBLISHED'?'PUBLICAÇÃO':item.action==='UPDATED'?'ALTERAÇÃO':item.action||'—';
+const action=document.createElement('td');action.textContent=item.action==='PUBLISHED'?'PUBLICAÇÃO':item.action==='UPDATED'?'ALTERAÇÃO':item.action==='DELETED'?'ELIMINADO':item.action||'—';
 const match=document.createElement('td');match.textContent=(newData.match||oldData.match||'Previsão')+' · '+String(item.prediction_id||'').slice(0,8);
 const change=document.createElement('td');change.textContent=(oldData.status?auditStatus(oldData):'—')+' → '+(newData.status?auditStatus(newData):'—');
 const actor=document.createElement('td');actor.textContent=item.actor_id?String(item.actor_id).slice(0,8)+'…':'Sistema';
