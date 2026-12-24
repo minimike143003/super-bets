@@ -1,0 +1,150 @@
+const NEWS_QUERIES = {
+  all: "desporto Portugal futebol basquetebol ténis notícias",
+  football: "futebol português Liga Portugal notícias",
+  basketball: "basquetebol Portugal NBA EuroLeague Liga Betclic notícias",
+  tennis: "ténis Portugal ATP WTA Nuno Borges Francisco Cabral notícias",
+  formula1: "Fórmula 1 F1 notícias Portugal",
+  other: "andebol voleibol ciclismo atletismo rugby Portugal notícias"
+};
+
+const ALLOWED = new Set(Object.keys(NEWS_QUERIES));
+const CACHE_TTL_SECONDS = 180;
+const REFRESH_AFTER_MS = 120000;
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=60, s-maxage=180, stale-while-revalidate=300",
+      ...extraHeaders
+    }
+  });
+}
+
+function decodeEntities(value) {
+  return String(value || "")
+    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'");
+}
+
+function readTag(xml, tag) {
+  const escaped = tag.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
+  const match = xml.match(new RegExp("<" + escaped + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escaped + ">", "i"));
+  return match ? decodeEntities(match[1]).trim() : "";
+}
+
+function plainText(value, maxLength = 220) {
+  return decodeEntities(value)
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+function parseFeed(xml) {
+  const blocks = xml.match(/<item(?:\\s[^>]*)?>[\\s\\S]*?<\\/item>/gi) || [];
+  const items = [];
+  for (const block of blocks) {
+    const title = plainText(readTag(block, "title"), 180);
+    const description = readTag(block, "description");
+    const link = readTag(block, "link");
+    const pubDate = readTag(block, "pubDate");
+    const source = plainText(readTag(block, "source"), 80) || "Google Notícias";
+    const imageMatch = description.match(/<img[^>]+src=["']([^"']+)["']/i);
+    let image = "";
+    if (imageMatch) {
+      try {
+        const candidate = new URL(decodeEntities(imageMatch[1]));
+        if (candidate.protocol === "https:") image = candidate.href;
+      } catch (_) {}
+    }
+    let safeLink = "";
+    try {
+      const candidate = new URL(link);
+      if (candidate.protocol === "https:") safeLink = candidate.href;
+    } catch (_) {}
+    if (!title || !safeLink) continue;
+    const parsedDate = new Date(pubDate);
+    items.push({
+      title,
+      summary: plainText(description, 180),
+      image,
+      source,
+      date: Number.isNaN(parsedDate.getTime())
+        ? "Recente"
+        : parsedDate.toLocaleString("pt-PT", {
+            day: "2-digit", month: "2-digit",
+            hour: "2-digit", minute: "2-digit",
+            timeZone: "Europe/Lisbon"
+          }),
+      link: safeLink
+    });
+    if (items.length >= 12) break;
+  }
+  return [...new Map(items.map(item => [item.link, item])).values()];
+}
+
+async function fetchFreshNews(category, cache, cacheKey) {
+  const feedUrl = "https://news.google.com/rss/search?q=" +
+    encodeURIComponent(NEWS_QUERIES[category]) +
+    "&hl=pt-PT&gl=PT&ceid=PT:pt-PT";
+  const upstream = await fetch(feedUrl, {
+    headers: { "Accept": "application/rss+xml, application/xml, text/xml" },
+    signal: AbortSignal.timeout(7000)
+  });
+  if (!upstream.ok) throw new Error("Fonte de notícias respondeu HTTP " + upstream.status);
+  const xml = await upstream.text();
+  if (!/<rss[\\s>]/i.test(xml)) throw new Error("A fonte não devolveu um feed RSS válido.");
+  const items = parseFeed(xml);
+  if (!items.length) throw new Error("O feed não devolveu notícias.");
+  const response = json({ category, items, updatedAt: new Date().toISOString() }, 200, {
+    "X-News-Cached-At": String(Date.now())
+  });
+  await cache.put(cacheKey, response.clone());
+  return response;
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname !== "/api/news") {
+      return env.ASSETS.fetch(request);
+    }
+    if (request.method !== "GET") {
+      return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
+    }
+    const requested = (url.searchParams.get("category") || "all").toLowerCase();
+    const category = ALLOWED.has(requested) ? requested : "all";
+    const cache = caches.default;
+    const cacheUrl = new URL("/api/news?category=" + category, url.origin);
+    const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
+
+    try {
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        const cachedAt = Number(cached.headers.get("X-News-Cached-At") || 0);
+        if (cachedAt && Date.now() - cachedAt > REFRESH_AFTER_MS) {
+          ctx.waitUntil(fetchFreshNews(category, cache, cacheKey).catch(() => {}));
+        }
+        return new Response(cached.body, {
+          status: cached.status,
+          headers: new Headers(cached.headers)
+        });
+      }
+      return await fetchFreshNews(category, cache, cacheKey);
+    } catch (error) {
+      return json({ error: "Notícias temporariamente indisponíveis.", detail: error.message }, 502, {
+        "Cache-Control": "no-store"
+      });
+    }
+  }
+};
