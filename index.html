@@ -537,6 +537,39 @@ button,.btn,.mark,.news-open,.filter-btn.active,.news-filter.active{
 }
 h1,h2,h3,.brand,.kicker,.accent,.highlight,a:not(.btn){text-shadow:none}
 </style>
+
+<style id="super-bets-news-category-contrast-v14">
+/* Categorias das notícias — texto sempre legível */
+#news #newsFilters,
+#news .news-filters{display:flex!important;gap:10px!important;flex-wrap:wrap!important}
+#news #newsFilters button,
+#news .news-filters button,
+#news button.news-filter{
+ background:#20271d!important;
+ background-image:none!important;
+ color:#f1f7e9!important;
+ -webkit-text-fill-color:#f1f7e9!important;
+ border:1px solid #536b3c!important;
+ font-size:12px!important;font-weight:900!important;
+ letter-spacing:.25px!important;
+ opacity:1!important;text-shadow:none!important;
+}
+#news #newsFilters button:hover,
+#news .news-filters button:hover,
+#news button.news-filter:hover{
+ background:#2b3823!important;color:#ffffff!important;
+ -webkit-text-fill-color:#ffffff!important;border-color:#b7f34a!important;
+}
+#news #newsFilters button.active,
+#news .news-filters button.active,
+#news button.news-filter.active,
+#news #newsFilters button[aria-pressed="true"]{
+ background:#b7f34a!important;background-image:none!important;
+ color:#10170b!important;-webkit-text-fill-color:#10170b!important;
+ border:1px solid #d7ff83!important;
+ box-shadow:0 0 0 2px #b7f34a22,0 5px 16px #b7f34a22!important;
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
