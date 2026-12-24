@@ -377,12 +377,12 @@ card.append(avatar,name,username,bio,joined);grid.append(card);
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 loadPublicCommunity();
 const sportsNewsFeeds={
- all:'https://feeds.bbci.co.uk/sport/rss.xml',
- football:'https://feeds.bbci.co.uk/sport/football/rss.xml',
- basketball:'https://feeds.bbci.co.uk/sport/basketball/rss.xml',
- tennis:'https://feeds.bbci.co.uk/sport/tennis/rss.xml',
- formula1:'https://feeds.bbci.co.uk/sport/formula1/rss.xml',
- other:'https://feeds.bbci.co.uk/sport/rss.xml'
+ all:'https://news.google.com/rss/search?q='+encodeURIComponent('(desporto OR futebol OR basquetebol OR ténis) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ football:'https://news.google.com/rss/search?q='+encodeURIComponent('(futebol OR Liga Portugal OR Champions League) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ basketball:'https://news.google.com/rss/search?q='+encodeURIComponent('(basquetebol OR NBA OR EuroLeague OR EuroCup OR FIBA OR Liga Betclic)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ tennis:'https://news.google.com/rss/search?q='+encodeURIComponent('(ténis OR tenis OR ATP OR WTA OR Grand Slam OR Wimbledon OR Roland Garros)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ formula1:'https://news.google.com/rss/search?q='+encodeURIComponent('(Fórmula 1 OR F1) notícias')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
+ other:'https://news.google.com/rss/search?q='+encodeURIComponent('(andebol OR voleibol OR ciclismo OR atletismo OR rugby) Portugal')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT'
 };
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
@@ -412,7 +412,8 @@ function renderCachedSportsNews(items,category){
 }
 async function fetchSportsNewsCache(category){
  const feed=sportsNewsFeeds[category]||sportsNewsFeeds.all;
- const response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
+ let response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed),{cache:'no-store',credentials:'omit'});
+ if(!response.ok)response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
  if(!response.ok)throw new Error('HTTP '+response.status);
  const doc=new DOMParser().parseFromString(await response.text(),'text/xml');
  if(doc.querySelector('parsererror'))throw new Error('RSS inválido');
