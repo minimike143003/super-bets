@@ -340,7 +340,20 @@ export default {
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }
     }
     if (url.pathname !== "/api/news") {
-      return env.ASSETS.fetch(request);
+      const assetResponse = await env.ASSETS.fetch(request);
+      const contentType = assetResponse.headers.get("Content-Type") || "";
+      if (contentType.includes("text/html")) {
+        const headers = new Headers(assetResponse.headers);
+        headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
+        headers.set("Pragma", "no-cache");
+        headers.set("Expires", "0");
+        return new Response(assetResponse.body, {
+          status: assetResponse.status,
+          statusText: assetResponse.statusText,
+          headers
+        });
+      }
+      return assetResponse;
     }
     if (request.method !== "GET") {
       return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
