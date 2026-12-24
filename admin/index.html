@@ -68,10 +68,10 @@
 <div class="wide"><label for="vipAnalysis">Análise</label><input id="vipAnalysis" placeholder="Explica a tua análise e os motivos da seleção"></div>
 </div><button class="primary" id="vipPublishButton" onclick="publishVipPrediction()">PUBLICAR PREVISÃO VIP</button><p id="vipPublishMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Consulta e atualiza o estado das previsões exclusivas.</p></div><button class="secondary" onclick="loadVipPredictionsAdmin()">ATUALIZAR</button></div>
-<div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div>
+<div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th><th>Ação</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Auditoria de previsões</h2><p class="hint">Histórico de publicações e alterações, com estado anterior e novo.</p></div><button class="secondary" onclick="loadPredictionAudit()">ATUALIZAR HISTÓRICO</button></div><div class="tablewrap"><table style="min-width:850px"><thead><tr><th>Tipo</th><th>Ação</th><th>Jogo</th><th>Alteração de estado</th><th>Responsável</th><th>Data e hora</th><th>Detalhes da alteração</th></tr></thead><tbody id="predictionAuditBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="predictionAuditMessage" role="status" class="hint"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
-<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
+<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th><th>Apagar</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="8">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
 <div id="vipMemberModal" role="dialog" aria-modal="true" aria-labelledby="vipMemberModalTitle"><div class="modalcard"><div class="topline"><h2 id="vipMemberModalTitle">Ficha do membro VIP</h2><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR</button></div><div id="vipMemberDetailsContent"><p class="hint">A carregar ficha...</p></div><h2 style="margin-top:22px">Histórico de pedidos VIP</h2><div id="vipMemberHistory">A carregar histórico...</div><div class="modalactions"><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR FICHA</button></div></div></div>
 <div id="publicationAlert" role="status" aria-live="polite" style="display:none;position:fixed;right:20px;bottom:20px;z-index:60;max-width:min(390px,calc(100vw - 28px));padding:17px 18px;border:1px solid #49dfa0;border-radius:14px;background:#102b2b;box-shadow:0 12px 40px #0009;color:#f4f8ff"><strong style="display:block;color:#49dfa0;margin-bottom:5px">🔔 NOVA PUBLICAÇÃO!</strong><p id="publicationAlertText" style="margin:0 0 12px;font-size:13px"></p><button type="button" class="secondary" onclick="dismissPublicationAlert()">FECHAR</button></div><a class="back" href="/">← Voltar ao site público</a><div id="vipRequestAlert" role="alert" aria-live="assertive"><strong>🔔 NOVO PEDIDO VIP!</strong><p id="vipRequestAlertText">Alguém pediu acesso à área VIP.</p><button type="button" onclick="goToVipRequests()">VER PEDIDOS</button><button type="button" class="secondary" style="margin-left:6px" onclick="dismissVipRequestAlert()">FECHAR</button></div>
@@ -347,7 +347,7 @@ const body=document.getElementById('vipPredictionsBody');if(!body)return;body.re
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('vip_predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.textContent='Ainda não existem previsões VIP.';tr.append(td);body.append(tr);}
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem previsões VIP.';tr.append(td);body.append(tr);}
 data.forEach(p=>{
 const tr=document.createElement('tr');
 const match=document.createElement('td');match.textContent=p.match;
@@ -356,7 +356,8 @@ const odds=document.createElement('td');odds.textContent=p.odds;
 const state=document.createElement('td'),select=document.createElement('select');select.setAttribute('aria-label','Estado da previsão VIP');
 [['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=p.status;state.append(select);
 const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateVipPredictionStatus(p.id,select.value,save);action.append(save);
-tr.append(match,selection,odds,state,action);body.append(tr);
+const deleteCell=document.createElement('td'),remove=document.createElement('button');remove.className='danger';remove.textContent='APAGAR';remove.onclick=()=>deletePrediction('vip_predictions',p.id,remove,'VIP');deleteCell.append(remove);
+tr.append(match,selection,odds,state,action,deleteCell);body.append(tr);
 });
 say('vipPredictionsMessage',data.length+' previsão(ões) VIP carregada(s).');
 }catch(error){say('vipPredictionsMessage','Erro ao carregar previsões VIP: '+error.message);}
@@ -483,7 +484,7 @@ const body=document.getElementById('predictionsBody');body.replaceChildren();say
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
 data.forEach(p=>{
 const tr=document.createElement('tr');
 const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
@@ -494,10 +495,23 @@ const stake=document.createElement('td');stake.textContent=p.stake_eur==null?'�
 const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
 [['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
 const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
-tr.append(info,market,selection,odds,stake,state,action);body.append(tr);
+const deleteCell=document.createElement('td'),remove=document.createElement('button');remove.className='danger';remove.textContent='APAGAR';remove.onclick=()=>deletePrediction('predictions',p.id,remove,'GRÁTIS');deleteCell.append(remove);
+tr.append(info,market,selection,odds,stake,state,action,deleteCell);body.append(tr);
 });
 say('listMessage',data.length+' prognóstico(s) carregado(s).');
-}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+}
+async function deletePrediction(table,id,button,type){
+ if(!['predictions','vip_predictions'].includes(table))return;
+ if(!confirm('Tens a certeza de que queres apagar definitivamente este prognóstico '+type+'? Esta ação não pode ser desfeita.'))return;
+ button.disabled=true;
+ try{
+  const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+  const {error}=await db.from(table).delete().eq('id',id);if(error)throw error;
+  say(table==='predictions'?'listMessage':'vipPredictionsMessage','✓ Prognóstico '+type+' apagado.');
+  if(table==='predictions')await loadPredictions();else await loadVipPredictionsAdmin();
+  await loadPredictionAudit();await loadPerformanceDashboard();
+ }catch(error){say(table==='predictions'?'listMessage':'vipPredictionsMessage','Não foi possível apagar: '+error.message);button.disabled=false;}
 }
 async function updateStatus(id,status,button){
 button.disabled=true;
