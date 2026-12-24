@@ -608,6 +608,29 @@ h1,h2,h3,.brand,.kicker,.accent,.highlight,a:not(.btn){text-shadow:none}
 </div>
 </div></section>
 
+<section class="sb-command" aria-label="Acesso rápido à plataforma">
+  <div class="wrap">
+    <div class="command-heading"><span>SUPER BETS / CENTRO DE CONTROLO</span><i></i><small>ESCOLHE O TEU PRÓXIMO PASSO</small></div>
+    <div class="command-grid">
+      <a class="command-card command-live" href="live.html">
+        <span class="command-index">01 / LIVE</span><span class="command-icon">↗</span>
+        <strong>Centro em direto</strong><small>Resultados, minutos e acontecimentos dos jogos.</small>
+        <b>ABRIR EM DIRETO <em>↗</em></b>
+      </a>
+      <a class="command-card command-picks" href="#predictions">
+        <span class="command-index">02 / PICKS</span><span class="command-icon">⌁</span>
+        <strong>Prognósticos</strong><small>Consulta as seleções publicadas e acompanha os estados.</small>
+        <b>VER PROGNÓSTICOS <em>↗</em></b>
+      </a>
+      <a class="command-card command-data" href="#stats">
+        <span class="command-index">03 / DATA</span><span class="command-icon">▥</span>
+        <strong>Desempenho</strong><small>Analisa os resultados e as estatísticas registadas.</small>
+        <b>VER ESTATÍSTICAS <em>↗</em></b>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="predictions"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Seleções publicadas</div><h2>Prognósticos gratuitos</h2><p class="sub">As novas previsões aparecem automaticamente nesta área.</p></div></div>
 <div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL">TODAS</button><button class="filter-btn" type="button" data-filter="PENDING">PENDENTES</button><button class="filter-btn" type="button" data-filter="WON">GANHAS</button><button class="filter-btn" type="button" data-filter="LOST">PERDIDAS</button></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div>
@@ -1493,5 +1516,27 @@ footer{font-size:10px!important;letter-spacing:.03em!important}
 @media(max-width:900px){.hero-signature{min-height:0!important}.hero-layout{grid-template-columns:1fr 1fr!important;gap:28px!important}}
 @media(max-width:680px){.hero-signature{padding:42px 0 48px!important}.hero-layout{grid-template-columns:1fr!important;gap:25px!important}.hero-copy h1{font-size:clamp(48px,14vw,68px)!important}.hero-visual{padding:19px!important}.hero-trust{gap:8px 13px!important}.section-head{margin-bottom:18px!important}#predictions .filter-bar{width:100%!important;overflow-x:auto!important;flex-wrap:nowrap!important}#predictions .filter-btn{flex:0 0 auto!important}#stats .stat{min-height:96px!important;padding:13px!important}#news .news-portal-top{align-items:flex-start!important;flex-direction:column!important}}
 @media(prefers-reduced-motion:reduce){.visual-feature,.news-card-image img{transition:none!important}}
+</style>
+
+<style id="super-bets-command-experience-v20">
+/* A new, tangible platform entry point */
+.sb-command{padding:0 0 clamp(42px,6vw,76px)!important;margin-top:-1px!important;background:linear-gradient(180deg,#080b07 0%,#0b1009 100%)!important}
+.sb-command .wrap{max-width:1280px!important}
+.command-heading{display:flex!important;align-items:center!important;gap:13px!important;margin:0 0 13px!important;color:#b7f34a!important;font-size:9px!important;font-weight:950!important;letter-spacing:.18em!important}
+.command-heading i{height:1px!important;flex:1!important;background:linear-gradient(90deg,#526b37,transparent)!important}
+.command-heading small{font-size:8px!important;color:#84917b!important;font-weight:750!important;letter-spacing:.12em!important}
+.command-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.command-card{position:relative!important;min-height:180px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;overflow:hidden!important;padding:21px 23px 18px!important;border:1px solid #2c3928!important;border-radius:8px!important;background:linear-gradient(145deg,#141c11,#0d120b 75%)!important;text-decoration:none!important;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.command-card:before{content:"";position:absolute!important;inset:0!important;opacity:.5!important;pointer-events:none!important;background:radial-gradient(ellipse at 100% 0%,#b7f34a13,transparent 58%)!important}
+.command-card:hover{transform:translateY(-5px)!important;border-color:#78964a!important;box-shadow:0 22px 45px #0008,0 0 28px #b7f34a12!important}
+.command-index{font-size:8px!important;font-weight:950!important;letter-spacing:.16em!important;color:#93a486!important}
+.command-icon{position:absolute!important;right:21px!important;top:17px!important;width:36px!important;height:36px!important;display:grid!important;place-items:center!important;border:1px solid #526b37!important;border-radius:7px!important;color:#d7ff83!important;background:#b7f34a0d!important;font-size:18px!important}
+.command-card strong{position:relative!important;margin-top:22px!important;font-size:20px!important;letter-spacing:-.05em!important;color:#f1f6ed!important}
+.command-card small{position:relative!important;margin-top:6px!important;max-width:310px!important;color:#aab6a2!important;font-size:11px!important;line-height:1.55!important}
+.command-card>b{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;margin-top:auto!important;padding-top:16px!important;color:#d7ff83!important;font-size:8px!important;letter-spacing:.13em!important}
+.command-card>b em{font-size:14px!important;font-style:normal!important;transition:transform .2s!important}
+.command-card:hover>b em{transform:translate(3px,-2px)!important}
+.command-live{background:radial-gradient(ellipse at 100% 0%,#b7f34a18,transparent 55%),linear-gradient(145deg,#172213,#0d120b 75%)!important}
+@media(max-width:760px){.sb-command{padding-bottom:42px!important}.command-grid{grid-template-columns:1fr!important;gap:9px!important}.command-card{min-height:148px!important;padding:17px 18px!important}.command-card strong{margin-top:15px!important;font-size:18px!important}.command-card>b{padding-top:12px!important}.command-heading small{display:none!important}}
 </style>
 </body></html>
