@@ -283,20 +283,30 @@ export default {
       if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
       if ((!id && !slug) || (id && !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) || (slug && !/^[a-zA-Z0-9_-]{1,160}$/.test(slug))) return json({ error: "Identificador do jogo inválido." }, 400);
       const cache = caches.default;
-      const keyValue = id ? "id=" + id : "slug=" + slug;
+      const keyValue = (id ? "id=" + id : "") + (id && slug ? "&" : "") + (slug ? "slug=" + slug : "");
       const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue, url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
-        const upstream = new URL("https://sportscore.com/api/widget/match/");
-        upstream.searchParams.set("sport", sport);
-        if (id) upstream.searchParams.set("id", id); else upstream.searchParams.set("slug", slug);
-        const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
-        if (!response.ok) throw new Error("SportScore HTTP " + response.status);
-        const data = await response.json();
-        const result = json(data, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
-        await cache.put(cacheKey, result.clone());
-        return result;
+        const candidates = [];
+        if (id) candidates.push({ key: "id", value: id });
+        if (slug) candidates.push({ key: "slug", value: slug });
+        let lastError = "A SportScore não encontrou os detalhes desta partida.";
+        for (const candidate of candidates) {
+          const upstream = new URL("https://sportscore.com/api/widget/match/");
+          upstream.searchParams.set("sport", sport);
+          upstream.searchParams.set(candidate.key, candidate.value);
+          const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
+          if (!response.ok) { lastError = "SportScore HTTP " + response.status + " (" + candidate.key + ")"; continue; }
+          const data = await response.json();
+          if (data && !data.error && data.success !== false) {
+            const result = json(data, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
+            await cache.put(cacheKey, result.clone());
+            return result;
+          }
+          lastError = (data && (data.message || data.error)) || "Resposta sem detalhes (" + candidate.key + ").";
+        }
+        throw new Error(lastError);
       } catch (error) {
         return json({ error: "Não foi possível carregar os detalhes deste jogo.", detail: error.message }, 502, { "Cache-Control": "no-store" });
       }
