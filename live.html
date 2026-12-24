@@ -121,11 +121,121 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 @media(max-width:650px){.match-hero{padding:22px 10px 18px;min-height:0}.match-hero-team img{width:51px;height:51px;padding:5px;border-radius:13px}.match-hero-team{gap:7px}.match-hero-score{font-size:25px;padding:8px 9px}.detail-tabs{top:0}.stat-compare-head{font-size:11px}}
 
 </style>
+
+<style id="n1-inspired-live">
+/* Clean live-score layout inspired by the information hierarchy of N1Tips */
+body{background:#f3f6fa;color:#172235}
+body:before{display:none}
+header{background:#fff;border-bottom:1px solid #e1e7ef;box-shadow:0 2px 10px #14243a0a}
+.brand{color:#172235}.brand b{color:#1685ed}.mark{box-shadow:none}
+nav{color:#66758a}nav a:hover,nav a.active{color:#147fe5}nav a.active:after{background:#1685ed;box-shadow:none}
+main{padding-top:27px}
+.hero{min-height:0;padding:0 0 20px;border:0;border-radius:0;background:transparent;box-shadow:none;display:block}
+.hero:before,.hero:after{display:none}
+.hero-content{max-width:none}
+.eyebrow{color:#64758c;font-size:10px;letter-spacing:1.4px}
+.eyebrow:before{background:#1685ed;box-shadow:none}
+h1{color:#142239;font-size:clamp(29px,4vw,42px);letter-spacing:-1.6px;margin:8px 0}
+h1 span{background:none;color:#1685ed}
+.intro{color:#65758a;font-size:13px;max-width:680px}
+.hero-bottom{margin-top:13px}
+.live-pill{background:#fff0f2;border:1px solid #ffd2d9;color:#d83350;box-shadow:none;padding:6px 10px}
+.pulse{box-shadow:none}
+.stats-strip{margin:0 0 16px;gap:8px}
+.stat-tile{background:#fff;border:1px solid #e2e8f0;box-shadow:0 2px 7px #182b4308;padding:10px 14px;border-radius:10px}
+.stat-tile:after{display:none}
+.stat-label{color:#7b899b}
+.stat-value{color:#1b2b42;font-size:20px}
+.stat-value.blue{color:#1685ed}.stat-value.red{color:#df3d57}
+.stat-sub{color:#9aa6b5}
+.section-kicker{display:none}
+.control-panel{background:#fff;border:1px solid #e0e6ee;border-radius:11px;padding:12px;box-shadow:0 2px 8px #172b4508}
+.toolbar{gap:10px}
+.tabs,.filters{gap:5px}
+.tab,.filter{background:#f5f7fa;border:1px solid #e0e6ee;color:#526176;border-radius:7px;padding:9px 13px;box-shadow:none;font-size:11px}
+.tab.active{background:#e8f3ff;border-color:#a9d2ff;color:#0876d9;box-shadow:inset 0 0 0 1px #d1e8ff}
+.filter.active{background:#eaf4ff;border-color:#acd4ff;color:#0876d9;box-shadow:none}
+.datebar{padding-top:10px}
+.date{background:#fff;border:1px solid #e0e6ee;color:#69788c;border-radius:7px;padding:8px 12px}
+.date.active{background:#eaf4ff;border-color:#9fcaff;color:#0876d9;box-shadow:none}
+.panel{margin-top:13px;background:#fff;border:1px solid #dfe6ee;border-radius:11px;box-shadow:0 3px 12px #172b4508}
+.panel-head{background:#fff;border-bottom:1px solid #e8edf3;padding:13px 16px}
+.panel-head strong{color:#1d2c41;font-size:13px}
+.panel-head small{color:#8491a2}
+.panel-head small:before{background:#22b878;box-shadow:none}
+.live-section{padding:0 13px 10px}
+.live-section-title{display:flex;align-items:center;gap:9px;padding:15px 3px 9px;color:#25364d;font-size:14px;font-weight:900;border-bottom:1px solid #e8edf3}
+.live-section-title b{margin-left:auto;background:#edf2f7;color:#718096;border-radius:20px;padding:2px 8px;font-size:10px}
+.section-dot{width:8px;height:8px;border-radius:50%;background:#1685ed}
+.section-dot.is-live{background:#e6425d;box-shadow:0 0 0 3px #ffe8ec}
+.section-dot.is-finished{background:#9aa6b5}
+.competition-block{margin:0}
+.group-title{margin:0;padding:10px 4px 6px;background:transparent;border-radius:0;color:#6b7b90;font-size:10px;letter-spacing:.5px;border-bottom:1px solid #edf1f5}
+.group-title:before{width:0;height:0;display:none}
+.competition-country{font-weight:500;color:#9aa6b5;text-transform:none;letter-spacing:0}
+.competition-count{margin-left:auto;background:#f0f3f7;color:#8996a6;padding:1px 6px;border-radius:10px;font-size:9px}
+.match{grid-template-columns:minmax(0,1fr) 76px 105px;gap:10px;margin:0;padding:10px 5px;border:0!important;border-bottom:1px solid #edf1f5!important;border-radius:0;background:#fff;box-shadow:none}
+.match-open:hover{background:#f7fbff;box-shadow:inset 3px 0 #1685ed;transform:none}
+.match-open:after{display:none}
+.teams{gap:5px;font-size:12px}
+.team-line{gap:8px}
+.team-line span{font-size:12px;color:#27364a}
+.team-logo,.team-placeholder{width:21px;height:21px;flex-basis:21px}
+.score{font-size:14px;color:#1c2b40;text-shadow:none}
+.match-meta{font-size:9px;color:#78879a}
+.match-meta .ver{font-size:8px;color:#1685ed;margin-top:3px}
+.match-meta .live-minute{background:#fff0f2;color:#d83b55;border:0;border-radius:4px;padding:2px 5px}
+.match-meta .live-minute:before{box-shadow:none}
+.match-meta .finished-minute{color:#8b97a6}
+.match-meta .kickoff-time{color:#52657e;font-weight:900}
+.empty{padding:42px 18px}
+.empty strong{color:#27364a}
+.empty p,.footnote{color:#7e8da0}
+.powered{border-color:#e1e7ef;color:#8996a6}
+.powered a{color:#1685ed}
+.detail-overlay{background:#152238a8}
+.detail-card{background:#fff;border:1px solid #dce4ed;box-shadow:0 25px 90px #15223855}
+.detail-head{background:#fff;border-bottom:1px solid #e5ebf2}
+.detail-head strong{color:#24364e}
+.detail-close{background:#f3f6f9;color:#526176;border-color:#dfe6ee}
+.detail-content{background:#f8fafc}
+.match-hero{background:#fff;border:1px solid #e0e7ef;box-shadow:none}
+.match-hero:after{display:none}
+.match-hero-top{color:#75849a}
+.match-status{background:#edf6ff;color:#0876d9;border-color:#cfe6ff}
+.match-status.live{background:#fff0f2;color:#d83b55;border-color:#ffd5dc}
+.match-hero-team{color:#26364b}
+.match-hero-score{color:#1c2d45;text-shadow:none}
+.match-hero-bottom{color:#8290a2}
+.detail-tabs{background:#f8fafc;border-color:#e0e7ef}
+.detail-tab{background:#fff;border-color:#dfe6ee;color:#65758a}
+.detail-tab.active{background:#e8f3ff;border-color:#acd4ff;color:#0876d9;box-shadow:none}
+.detail-section,.detail-item{background:#fff;border:1px solid #e3e9f0;box-shadow:none}
+.detail-section h3{color:#24364e}
+.detail-section h3:before{background:#1685ed;box-shadow:none}
+.detail-row{border-color:#edf1f5}
+.detail-row span:first-child{color:#7b899b}
+.detail-row span:last-child{color:#27364a}
+.detail-empty{background:#fff;border-color:#e0e7ef;color:#8190a3}
+@media(max-width:760px){
+ main{padding-top:18px}
+ .hero{padding-bottom:14px}
+ .stats-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat-tile{padding:9px 8px}
+ .stat-value{font-size:18px}
+ .toolbar{flex-direction:column}
+ .match{grid-template-columns:minmax(0,1fr) 52px 78px;padding:10px 3px;gap:5px}
+ .teams{font-size:10px}
+ .team-line span{font-size:10px}
+ .score{font-size:13px}
+ .live-section{padding:0 9px 8px}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · LIVE CENTRE</div><h1>EM <span>DIRETO</span></h1><p class="intro">O teu centro de jogos em tempo real. Acompanha resultados, minutos, ocorrências, estatísticas e informação disponível de cada partida.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> LIVE MATCHES</span><span class="hero-chip">⚽ Futebol</span><span class="hero-chip">🏀 Basquetebol</span><span class="hero-chip">↻ Atualização automática</span></div></div></section><div class="stats-strip" aria-label="Resumo dos jogos">
+<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div></section><div class="stats-strip" aria-label="Resumo dos jogos">
 <div class="stat-tile"><div class="stat-label">Jogos encontrados</div><div class="stat-value blue" id="totalGames">—</div><div class="stat-sub">Na data e modalidade selecionadas</div></div>
 <div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value red" id="liveGames">—</div><div class="stat-sub">Partidas assinaladas como live</div></div>
 <div class="stat-tile"><div class="stat-label">Atualização</div><div class="stat-value" id="syncState">LIVE</div><div class="stat-sub" id="syncSub">A sincronizar dados</div></div>
@@ -153,22 +263,44 @@ if(liveGames)liveGames.textContent=String(games.filter(g=>String(field(g,["statu
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
 if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">🏟️</div><strong>Não há jogos para mostrar</strong><p>Não foram encontrados jogos para esta modalidade, estado e data. Experimenta outro filtro ou dia.</p></div>';return;}
+const statusOf=g=>String(field(g,["status"],"")).toLowerCase();
+const sections=status==="all"?[
+{key:"live",title:"A decorrer",games:games.filter(g=>statusOf(g)==="live")},
+{key:"upcoming",title:"A seguir",games:games.filter(g=>statusOf(g)==="upcoming")},
+{key:"finished",title:"Terminados",games:games.filter(g=>statusOf(g)==="finished")}
+].filter(x=>x.games.length):[{key:status,title:status==="live"?"A decorrer":status==="upcoming"?"A seguir":status==="finished"?"Resultados finais":"Jogos",games}];
+const sectionHtml=sections.map(section=>{
 const groups=new Map();
-games.forEach(g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");if(!groups.has(c))groups.set(c,[]);groups.get(c).push(g);});
-box.innerHTML=[...groups].map(([league,items])=>'<div class="group"><div class="group-title">'+esc(league)+'</div>'+items.map(g=>{
+section.games.forEach(g=>{
+let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");
+if(typeof c==="object")c=field(c,["name","title"],"Outras competições");
+const country=field(g,["country","country_name"],"");
+const groupKey=String(c)+"|"+String(country);
+if(!groups.has(groupKey))groups.set(groupKey,{name:String(c),country:String(country),items:[]});
+groups.get(groupKey).items.push(g);
+});
+const groupsHtml=[...groups.values()].map(group=>'<div class="competition-block"><div class="group-title"><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">'+esc(group.country)+'</span>':'')+'<span class="competition-count">'+group.items.length+'</span></div>'+group.items.map(g=>{
 const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
 const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
-const score=hs!==""&&as!==""?esc(hs)+" : "+esc(as):"—";
-const minute=field(g,["minute","time_elapsed","elapsed","status_text","time"],field(g,["status"],""));
+const hasScore=hs!==""&&as!=="",score=hasScore?esc(hs)+" : "+esc(as):"—";
+const statusText=field(g,["status_text","live_minute","minute"],"");
+const kickoff=field(g,["time","start_time","date"],"");
+let timeLabel=statusText||"";
+if(!timeLabel&&kickoff){const parsed=new Date(kickoff);timeLabel=Number.isNaN(parsed.getTime())?String(kickoff):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
 const matchPath=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
-const urlId=matchPath.length?matchPath[matchPath.length-1]:"";
-const urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
+const urlId=matchPath.length?matchPath[matchPath.length-1]:"",urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
 const matchId=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId));
 const rawSlug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug));
-const slugify=v=>String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const matchSlug=rawSlug||urlSlug||((slugify(home)&&slugify(away))?slugify(home)+"-vs-"+slugify(away):"");
-const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);const liveNow=String(field(g,["status"],"")).toLowerCase()==="live";const metaClass=liveNow?'live-minute':'';return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(league)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'">'+esc(minute)+'</span><br><span class="ver">VER JOGO ↗</span></div></button>';
+const matchSlug=rawSlug||urlSlug||"";
+const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);
+const liveNow=statusOf(g)==="live",finished=statusOf(g)==="finished";
+const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
+const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");
+return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'">'+esc(stateLabel)+'</span><br><span class="ver">DETALHES ↗</span></div></button>';
 }).join("")+'</div>').join("");
+return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div>'+groupsHtml+'</section>';
+}).join("");
+box.innerHTML=sectionHtml;
 }
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
