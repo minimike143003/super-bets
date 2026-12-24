@@ -179,6 +179,85 @@ footer{background:linear-gradient(180deg,#060d18,#040810);border-top-color:#203a
 }
 @keyframes sbPulse{50%{box-shadow:0 0 0 5px #39d98a18,0 0 18px #39d98a}}
 
+
+/* SUPER BETS — signature experience v3 */
+:root{--sb-blue:#43b5ff;--sb-ice:#b7edff;--sb-line:#294968}
+html{scroll-padding-top:105px}
+body{background-image:radial-gradient(ellipse at 50% -8%,#1d4b78 0,transparent 34%),radial-gradient(ellipse at 100% 32%,#0b3c6818 0,transparent 30%),linear-gradient(180deg,#050a13 0%,#070e1a 48%,#050912 100%)}
+.hero{min-height:660px;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#123c65a8 0,transparent 54%),linear-gradient(180deg,#0b1c30 0%,#07111e 72%,#050a13 100%)}
+.hero:before{content:"";position:absolute;inset:8% 12% 0;width:auto;height:auto;left:auto;top:auto;border:1px solid #61bfff12;border-radius:48% 52% 42% 58%;background:radial-gradient(ellipse at 50% 50%,#268fff18,transparent 66%);filter:none;transform:rotate(-8deg);z-index:-1}
+.hero:after{opacity:.22;background-image:linear-gradient(#8bcfff0b 1px,transparent 1px),linear-gradient(90deg,#8bcfff0b 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse at 50% 42%,#000 0%,transparent 72%)}
+.hero .wrap{padding:18px 0}
+.hero .live{font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
+.hero h1{margin-top:30px;text-shadow:0 12px 55px #000b}
+.hero p{margin-top:25px;margin-bottom:32px}
+.hero .actions .btn{min-width:190px}
+main>section:not(.hero):not(.news-section){overflow:hidden}
+main>section:not(.hero):not(.news-section):after{content:"";position:absolute;width:420px;height:420px;right:-300px;top:10%;border-radius:50%;background:#167dff0b;filter:blur(70px);pointer-events:none}
+.section-head{position:relative;padding-left:17px}
+.section-head:before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:4px;background:linear-gradient(180deg,#8de2ff,#2677ed);box-shadow:0 0 16px #36a5ff66}
+.section-head h2{font-weight:950}
+.kicker{font-size:10px;font-weight:950;letter-spacing:2.8px}
+.grid{gap:20px}
+.card{border-radius:20px;padding:23px;background:linear-gradient(145deg,#172e49 0%,#0e1d31 48%,#091422 100%);box-shadow:0 18px 46px #0005,inset 0 1px #ffffff0d;isolation:isolate}
+.card:before{height:2px;opacity:.8;background:linear-gradient(90deg,transparent,#8bdcffaa 35%,#348cff88 65%,transparent)}
+.card:after{content:"";position:absolute;z-index:-1;right:-35px;top:-50px;width:150px;height:150px;border-radius:50%;background:#268fff0d;filter:blur(2px);pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:#65bfff;box-shadow:0 24px 55px #0007,0 0 32px #168cff1c}
+.tag{font-size:9px;letter-spacing:1.35px;padding:6px 10px}
+.match{font-size:22px;line-height:1.3;margin:18px 0 6px}
+.league{font-size:11px;letter-spacing:.3px}
+.pick{margin-top:19px;padding-top:16px}
+.odds{padding:5px 10px;border:1px solid #b9944b55;border-radius:9px;background:#d4a84b12}
+.stats{gap:18px}
+.stat{border-radius:18px;background:linear-gradient(145deg,#142b45,#0a1728);box-shadow:0 16px 40px #0004,inset 0 1px #ffffff0c}
+.stat strong{font-size:clamp(32px,3.8vw,43px);background:linear-gradient(100deg,#f3fbff,#6dcbff 65%,#398aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{letter-spacing:.8px}
+.news-section{position:relative;background:radial-gradient(ellipse at 50% 0,#102d4a 0,transparent 58%),linear-gradient(180deg,#080f1c,#050a13);border-top:1px solid #28425f;border-bottom:1px solid #203955}
+.news-portal-top{align-items:center}
+.news-search{border-radius:14px;border-color:#355575;background:linear-gradient(145deg,#14263d,#0b1728);box-shadow:0 12px 32px #0004,inset 0 1px #ffffff09}
+.news-search:focus-within{border-color:#65bfff;box-shadow:0 0 0 3px #36a5ff1c,0 12px 32px #0004}
+.news-card{border-radius:18px;background:linear-gradient(160deg,#172b43,#0a1626);border-color:#2b4967;box-shadow:0 16px 38px #0004}
+.news-card:hover{border-color:#55a9e5;box-shadow:0 22px 48px #0006,0 0 26px #168cff16}
+.news-card-image{background:#10233a}
+.news-card-body{padding:19px}
+.news-card h3{font-size:17px;letter-spacing:-.3px}
+.news-open{color:#8edcff;letter-spacing:.5px}
+.news-filter.active{border-color:#76d8ff;background:linear-gradient(110deg,#83ddff,#3189f4);color:#061326;box-shadow:0 5px 18px #238cff35}
+.vip{padding:clamp(24px,4vw,40px);border-radius:22px}
+.vip:after{content:"VIP";position:absolute;right:3%;bottom:-27px;font-size:clamp(90px,15vw,190px);font-weight:1000;letter-spacing:-12px;color:#bcecff08;pointer-events:none}
+.vip>*{position:relative;z-index:1}
+.community{border-radius:22px;padding:clamp(25px,4vw,42px)}
+.table-wrap{border-radius:18px}
+table{border-collapse:separate;border-spacing:0}
+thead th:first-child{border-top-left-radius:14px}
+thead th:last-child{border-top-right-radius:14px}
+tbody tr:last-child td:first-child{border-bottom-left-radius:14px}
+tbody tr:last-child td:last-child{border-bottom-right-radius:14px}
+footer .wrap{width:min(1220px,92%)}
+.notification-panel,.user-menu-panel{border-color:#47759b;background:linear-gradient(145deg,#142a43,#081321);box-shadow:0 24px 70px #000c}
+.notification-toast{border-color:#5a9ac9;background:linear-gradient(145deg,#173654,#091525);box-shadow:0 22px 60px #000c}
+:focus-visible{outline:2px solid #9be4ff;outline-offset:4px}
+@media(min-width:1100px){
+ .hero .wrap{transform:translateY(-4px)}
+ #predictions .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #stats .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hero{padding:76px 0 70px}
+ .hero:before{inset:10% -30% 0}
+ .hero .actions .btn{min-width:0}
+ .section-head{padding-left:13px}
+ .card{padding:19px;border-radius:17px}
+ .match{font-size:20px}
+ .news-card{min-height:0}
+ .vip:after{font-size:110px;right:1%;bottom:-12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .live{animation:sbLiveGlow 3.2s ease-in-out infinite}
+ .news-card,.card,.stat,.vip-advanced-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+}
+@keyframes sbLiveGlow{50%{box-shadow:0 0 0 5px #36a5ff0a,0 0 34px #168cff32}}
+
 </style>
 </head>
 <body>
