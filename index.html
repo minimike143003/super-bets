@@ -407,14 +407,17 @@ card.append(avatar,name,username,bio,joined);grid.append(card);
 }
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 loadPublicCommunity();
-const sportsNewsFeeds={
- all:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
- football:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
- basketball:['https://news.google.com/rss/search?q='+encodeURIComponent('(basquetebol OR NBA OR EuroLeague OR Liga Betclic)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT','https://www.rtp.pt/noticias/rss/desporto'],
- tennis:['https://news.google.com/rss/search?q='+encodeURIComponent('(ténis OR tenis OR ATP OR WTA OR Wimbledon OR Roland Garros OR Nuno Borges OR Francisco Cabral)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT','https://www.rtp.pt/noticias/rss/desporto'],
- formula1:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
- other:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml']
+const sportsNewsQueries={
+ all:['desporto Portugal futebol basquetebol ténis notícias','notícias desportivas Portugal hoje'],
+ football:['futebol português Liga Portugal notícias','futebol Portugal seleção Benfica Sporting Porto notícias'],
+ basketball:['basquetebol Portugal NBA EuroLeague Liga Betclic notícias','basquetebol notícias hoje Portugal'],
+ tennis:['ténis Portugal ATP WTA Nuno Borges Francisco Cabral notícias','ténis notícias hoje Portugal torneios ATP WTA'],
+ formula1:['Fórmula 1 F1 notícias Portugal','Grande Prémio Fórmula 1 notícias'],
+ other:['andebol voleibol ciclismo atletismo rugby Portugal notícias','outras modalidades desporto Portugal']
 };
+function sportsNewsFeedUrl(query){
+ return 'https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT';
+}
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
  activeSportsNewsCategory=sportsNewsFeeds[category]?category:'all';
@@ -461,17 +464,16 @@ function renderCachedSportsNews(items,category){
  filterSportsNewsSearch();
 }
 async function fetchSportsNewsCache(category){
- const feeds=sportsNewsFeeds[category]||sportsNewsFeeds.all;
+ const queries=sportsNewsQueries[category]||sportsNewsQueries.all;
  const collected=[];
- const clean=value=>(value||'').replace(/<!\[CDATA\[/gi,'').replace(/\]\]>/g,'').replace(/\s+/g,' ').trim();
- for(const feed of feeds){
+ const clean=value=>(value||'').replace(/<!\\[CDATA\\[/gi,'').replace(/\\]\\]>/g,'').replace(/\\s+/g,' ').trim();
+ for(const query of queries){
+  const feed=sportsNewsFeedUrl(query);
   try{
    let response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed),{cache:'no-store',credentials:'omit'});
    if(!response.ok)response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
    if(!response.ok)continue;
-   const bytes=await response.arrayBuffer();
-   let xml=new TextDecoder('utf-8').decode(bytes);
-   if(xml.includes('�'))xml=new TextDecoder('windows-1252').decode(bytes);
+   const xml=await response.text();
    const doc=new DOMParser().parseFromString(xml,'text/xml');
    if(doc.querySelector('parsererror'))continue;
    Array.from(doc.querySelectorAll('item')).forEach(item=>{
@@ -481,27 +483,21 @@ async function fetchSportsNewsCache(category){
     let image='';try{const candidate=media?.getAttribute('url')||new DOMParser().parseFromString(description,'text/html').querySelector('img')?.src||'';const imageUrl=new URL(candidate);if(imageUrl.protocol==='https:')image=imageUrl.href;}catch{}
     const parsed=new Date(get('pubDate'));let link='';
     try{const u=new URL(get('link'));if(u.protocol==='https:')link=u.href;}catch{}
-    const summaryDoc=new DOMParser().parseFromString(description,'text/html');
-    const summary=clean(summaryDoc.body.textContent||'').slice(0,180);
-    let source='Notícias desportivas';
-    try{const host=new URL(link).hostname.replace(/^www\./,'');source=host==='rtp.pt'?'RTP':host==='record.pt'?'Record':host==='abola.pt'?'A Bola':host;}catch{}
+    const summary=clean(new DOMParser().parseFromString(description,'text/html').body.textContent||'').slice(0,180);
+    let source='Google Notícias';
+    try{const host=new URL(link).hostname.replace(/^www\\./,'');source=host;}catch{}
     if(title&&link)collected.push({title,summary,image,source,date:Number.isNaN(parsed.getTime())?'Recente':parsed.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
    });
+   if(collected.length>=8)break;
   }catch(e){}
  }
- const unique=[...new Map(collected.map(item=>[item.link,item])).values()];
- const filters={
-  football:/futebol|liga portugal|champions|benfica|sporting|fc porto|taça|seleção|árbitro|golo|golos/i,
-  basketball:/basquetebol|nba|euroleague|eurocup|fiba|liga betclic|basket/i,
-  tennis:/ténis|tenis|atp|wta|wimbledon|roland garros|us open|open da austrália/i,
-  formula1:/fórmula 1|formula 1|\bf1\b|grande prémio|grand prix/i,
-  other:/andebol|voleibol|ciclismo|atletismo|rugby|surf|natação/i
- };
- const filtered=filters[category]?unique.filter(item=>filters[category].test(item.title+' '+item.summary)):unique;
- const items=(filtered.length?filtered:category==='all'?unique:[]).slice(0,12);
- if(!items.length&&collected.length===0)throw new Error('Não foi possível obter notícias dos feeds portugueses.');
- try{localStorage.setItem('superBetsSportsNews:v2:'+category,JSON.stringify(items));}catch(e){}
- return items;
+ const unique=[...new Map(collected.map(item=>[item.link,item])).values()].slice(0,18);
+ if(!unique.length)throw new Error('O serviço de notícias está temporariamente indisponível.');
+ try{
+  localStorage.setItem('superBetsSportsNews:v3:'+category,JSON.stringify(unique));
+  localStorage.setItem('superBetsSportsNews:v3:time:'+category,String(Date.now()));
+ }catch(e){}
+ return unique.slice(0,12);
 }
 async function loadSportsNews(manual=false){
  const grid=document.getElementById('sportsNewsGrid'),status=document.getElementById('newsUpdatedAt'),button=document.getElementById('refreshNewsButton');
@@ -510,7 +506,7 @@ async function loadSportsNews(manual=false){
  if(manual&&button){button.disabled=true;button.textContent='A ATUALIZAR...';}
  let hasCache=false;
  try{
-  const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v2:'+category)||'null');
+  const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v3:'+category)||'null');
   if(Array.isArray(cached)&&cached.length){renderCachedSportsNews(cached,category);hasCache=true;status.textContent='A mostrar notícias guardadas · a procurar atualizações...';}
   else{grid.replaceChildren();const loading=document.createElement('div');loading.className='empty';loading.textContent='A carregar notícias...';grid.append(loading);status.textContent='A procurar notícias...';}
  }catch(e){}
@@ -535,8 +531,8 @@ loadSportsNews();
   if(index>=categories.length)return;
   const category=categories[index++];
   try{
-   const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v2:'+category)||'null');
-   if(Array.isArray(cached)&&cached.length){setTimeout(next,250);return;}
+   const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v3:'+category)||'null');
+   const savedAt=Number(localStorage.getItem('superBetsSportsNews:v3:time:'+category)||0);\n   if(Array.isArray(cached)&&cached.length&&Date.now()-savedAt<5*60*1000){setTimeout(next,250);return;}
   }catch(e){}
   fetchSportsNewsCache(category).catch(()=>{}).finally(()=>setTimeout(next,700));
  }
