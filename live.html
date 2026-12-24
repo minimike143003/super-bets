@@ -17,6 +17,71 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 .powered{margin-top:25px;padding-top:17px;border-top:1px solid #1c3554;font-size:10px;color:#8298b8}.powered a{color:var(--cyan);text-decoration:underline}
 @media(max-width:760px){.nav{height:auto;min-height:65px;flex-wrap:wrap;padding:10px 0}nav{order:3;width:100%;overflow:auto;padding:5px 0 10px;gap:18px}nav a{flex:0 0 auto}nav a.active:after{bottom:-13px}main{padding-top:25px}.hero{padding:25px 20px;border-radius:19px}.toolbar{align-items:flex-start;flex-direction:column}.control-panel{padding:12px}.match{grid-template-columns:minmax(0,1fr) 65px 72px;gap:8px;padding:13px 11px}.teams{font-size:11px;gap:8px}.team-logo,.team-placeholder{width:21px;height:21px;flex-basis:21px}.score{font-size:15px}.match-meta{font-size:9px}.match-meta .ver{font-size:8px}.detail-content{padding:12px}.detail-score{gap:9px;padding:18px 8px}.detail-team{font-size:11px}.detail-logo{width:30px;height:30px}.detail-result{font-size:22px}.detail-section{padding:12px}}
 @media(max-width:420px){.tab{padding:10px 12px}.filter{padding:8px 9px;font-size:9px}.match{grid-template-columns:minmax(0,1fr) 54px 63px}.team-line{gap:7px}.score{font-size:14px}.hero-chip{font-size:10px}}
+
+/* SUPER BETS — match page redesign */
+.detail-overlay{padding:18px 12px;align-items:center}
+.detail-card{width:min(1120px,100%);max-height:96vh;display:flex;flex-direction:column;border:1px solid #3b78ad;border-radius:22px;background:#071321;box-shadow:0 35px 140px #000e,0 0 55px #167de522}
+.detail-head{flex:0 0 auto;padding:13px 20px;background:linear-gradient(100deg,#153b62,#0a1a2e);border-bottom:1px solid #2b5278}
+.detail-head strong{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:1.4px}
+.detail-head strong:before{content:"";width:8px;height:8px;border-radius:50%;background:#56d7ff;box-shadow:0 0 13px #56d7ff}
+.detail-close{border-color:#4779a5;background:#102a46;color:#d9efff}
+.detail-content{overflow:auto;padding:20px 22px 26px;scrollbar-color:#2b5b86 #081626}
+.match-hero{padding:24px 28px 20px;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#23639a 0,transparent 58%),linear-gradient(115deg,#102d4d,#091629 68%,#0d2037);border-color:#3a75a7}
+.match-hero-top{gap:10px;font-size:10px}
+.match-hero-top>span:first-child{color:#c4e7ff}
+.match-status{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;font-size:9px;letter-spacing:.8px}
+.match-status.live:before{content:"";width:6px;height:6px;border-radius:50%;background:#ff617f;box-shadow:0 0 10px #ff617f}
+.match-hero-teams{max-width:850px;margin:25px auto 18px;gap:26px}
+.match-hero-team{flex-direction:column;justify-content:center!important;gap:10px;text-align:center!important;font-size:clamp(12px,1.8vw,17px);line-height:1.25}
+.match-hero-team img{width:76px;height:76px;padding:9px;border:1px solid #4a78a1;border-radius:20px;background:linear-gradient(145deg,#173b60,#0b1c31);box-shadow:0 9px 24px #0005}
+.match-hero-score{padding:13px 22px;border:1px solid #4779a3;border-radius:16px;background:#061426b8;font-size:clamp(32px,5vw,50px);box-shadow:inset 0 1px #ffffff18,0 10px 24px #0004}
+.match-hero-bottom{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:10px;color:#a8c6e4}
+.match-hero-bottom span{padding:5px 9px;border:1px solid #2a4d70;border-radius:7px;background:#081a2d}
+.detail-tabs{position:sticky;top:-20px;z-index:4;margin:0 -2px;padding:15px 2px 12px;background:linear-gradient(#071321 82%,transparent);border-bottom:1px solid #24415f}
+.detail-tab{padding:11px 16px;font-size:9px;letter-spacing:.8px}
+.detail-tab.active{box-shadow:0 5px 22px #268cff55}
+.detail-pane{padding-top:17px;min-height:180px}
+.detail-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-bottom:13px}
+.detail-kpi{padding:14px 15px;border:1px solid #254a6e;border-radius:13px;background:linear-gradient(135deg,#102944,#09182a);min-width:0}
+.detail-kpi small{display:block;color:#86a8ca;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.detail-kpi b{display:block;margin-top:5px;color:#e9f6ff;font-size:14px;overflow-wrap:anywhere}
+.detail-section{padding:18px;border:1px solid #24486b;background:linear-gradient(145deg,#10243c,#091727);border-radius:15px;box-shadow:0 8px 25px #0003}
+.detail-section h3{margin-bottom:13px;color:#8bdfff;font-size:10px;letter-spacing:1.4px}
+.detail-row{gap:20px;padding:11px 2px;font-size:11px}
+.detail-row span:first-child{color:#9bb4d0}
+.detail-row span:last-child{color:#eff7ff}
+.detail-data{display:grid;gap:0}
+.event-card{position:relative;grid-template-columns:62px minmax(0,1fr);gap:13px;margin:10px 0;padding:13px 15px;border-color:#294b6d;background:linear-gradient(100deg,#102944,#0a192b)}
+.event-time{border:1px solid #31628c;background:#123657;color:#8ce2ff}
+.event-info{font-size:12px}
+.event-sub{font-size:10px;line-height:1.5}
+.stat-compare{padding:13px 14px;margin:9px 0;border:1px solid #294968;border-radius:12px;background:#0a1b2e}
+.stat-compare-head{display:grid;grid-template-columns:45px 1fr 45px;align-items:center;gap:8px}
+.stat-compare-head span:first-child{text-align:left}.stat-compare-head span:last-child{text-align:right}
+.stat-compare-head span:nth-child(2){text-align:center}
+.stat-track{height:9px;margin:9px 0}
+.stat-values{font-size:9px}
+.odds-card{padding:15px;border-color:#2c5276;background:linear-gradient(120deg,#102944,#091829)}
+.odds-book{font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.odds-value{border-color:#315476;background:#071727}
+.detail-empty{padding:28px 18px;font-size:11px;line-height:1.6}
+@media(max-width:650px){
+.detail-overlay{padding:0;align-items:stretch}
+.detail-card{max-height:100vh;min-height:100vh;border-radius:0;border-left:0;border-right:0}
+.detail-content{padding:12px 12px 24px}
+.match-hero{padding:19px 10px 16px;border-radius:15px}
+.match-hero-teams{gap:8px;margin:20px auto 14px}
+.match-hero-team img{width:52px;height:52px;padding:6px;border-radius:14px}
+.match-hero-team{font-size:11px}
+.match-hero-score{padding:9px 10px;border-radius:11px;font-size:25px}
+.detail-tabs{top:-12px;padding:12px 0 10px;gap:6px}
+.detail-tab{padding:10px 12px;font-size:8px}
+.detail-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.detail-kpi{padding:11px}
+.detail-kpi b{font-size:12px}
+.detail-section{padding:13px}
+}
+@media(max-width:370px){.detail-overview-grid{grid-template-columns:1fr}.match-hero-team img{width:44px;height:44px}}
 </style><style>
 /* SUPER BETS LIVE — high-impact visual layer */
 .hero{min-height:290px;display:flex;align-items:center;padding:38px 42px;background:radial-gradient(ellipse at 82% 50%,#1d68b655 0,transparent 36%),linear-gradient(115deg,#102d50 0%,#09182c 55%,#07111f 100%);border-color:#3472a8;box-shadow:0 28px 85px #0008,0 0 38px #147de51c,inset 0 1px #ffffff20}
@@ -251,6 +316,8 @@ const awayLogo=field(root,["away_logo","away_team_logo"],btn.dataset.awayLogo||"
 const statusText=field(root,["status_text","live_minute","status"],"Informação da partida");
 const competition=field(root,["competition_name","competition","league_name"],btn.dataset.competition||"Partida");
 const time=field(root,["time","date","start_time"],"");
+const country=field(root,["country","country_name"],"");
+const live=String(field(root,["status"],"")).toLowerCase()==="live";
 const groups=[
 {keys:["events","incidents","timeline"],title:"Ocorrências",tab:"OCORRÊNCIAS"},
 {keys:["statistics","stats","team_statistics","match_statistics"],title:"Estatísticas",tab:"ESTATÍSTICAS"},
@@ -258,21 +325,23 @@ const groups=[
 {keys:["odds","markets","betting_odds"],title:"Odds",tab:"ODDS"}
 ];
 const used=new Set();
-let panes={overview:""};
-let overviewKeys=["venue","referee","round","stage","season","attendance","weather","period","home_ht_score","away_ht_score"];
+const overviewKeys=["venue","referee","round","stage","season","attendance","weather","period","home_ht_score","away_ht_score"];
 const overview=Object.entries(root||{}).filter(([k,v])=>overviewKeys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
-let overviewHtml='<section class="detail-section"><h3>Resumo da partida</h3><div class="detail-row"><span>Competição</span><span>'+esc(competition)+'</span></div><div class="detail-row"><span>Estado</span><span>'+esc(statusText)+'</span></div>'+(time?'<div class="detail-row"><span>Data / hora</span><span>'+esc(time)+'</span></div>':'')+renderDetailData(Object.fromEntries(overview))+'</section>';
-panes.overview=overviewHtml;
+const kpi=(label,value)=>'<div class="detail-kpi"><small>'+esc(label)+'</small><b>'+esc(value||"—")+'</b></div>';
+let overviewHtml='<div class="detail-overview-grid">'+kpi("Estado",statusText)+kpi("Competição",competition)+kpi("Data / hora",time||"Por confirmar")+'</div><section class="detail-section"><h3>INFORMAÇÃO DA PARTIDA</h3>'+renderDetailData(Object.fromEntries(overview))+'</section>';
+let panes={overview:overviewHtml};
 groups.forEach((group,index)=>{
 const found=Object.entries(root||{}).filter(([k,v])=>group.keys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
-found.forEach(([k,v])=>{used.add(k);});
-panes["tab"+index]=found.length?found.map(([k,v])=>'<section class="detail-section"><h3>'+esc(group.title)+'</h3>'+renderDetailData(v)+'</section>').join(""):'<div class="detail-empty">Ainda não existem dados disponíveis nesta secção para esta partida.</div>';
+found.forEach(([k])=>used.add(k));
+const count=found.reduce((n,[,v])=>n+(Array.isArray(v)?v.length:typeof v==="object"?Object.keys(v||{}).length:1),0);
+panes["tab"+index]=found.length?found.map(([k,v])=>'<section class="detail-section"><h3>'+esc(group.title.toUpperCase())+(count?' · '+count:'')+'</h3>'+renderDetailData(v)+'</section>').join(""):'<div class="detail-empty">Ainda não existem dados disponíveis nesta secção para esta partida. A informação aparece quando a SportScore a disponibiliza.</div>';
 });
-const metadata=new Set(["home","away","home_name","away_name","home_team_name","away_team_name","home_team","away_team","team_home","team_away","home_score","away_score","score_home","score_away","home_goals","away_goals","home_points","away_points","score","result","home_logo","away_logo","home_team_logo","away_team_logo","status","status_text","live_minute","time","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id"]);
+const metadata=new Set(["home","away","home_name","away_name","home_team_name","away_team_name","home_team","away_team","team_home","team_away","home_score","away_score","score_home","score_away","home_goals","away_goals","home_points","away_points","score","result","home_logo","away_logo","home_team_logo","away_team_logo","status","status_text","live_minute","time","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id","events","incidents","timeline","statistics","stats","team_statistics","match_statistics","lineups","formations","players","odds","markets","betting_odds"]);
 const info=Object.entries(root||{}).filter(([k,v])=>!metadata.has(k.toLowerCase())&&!used.has(k)&&!overviewKeys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
-if(info.length)panes.overview+='<section class="detail-section"><h3>Mais informação</h3>'+renderDetailData(Object.fromEntries(info))+'</section>';
-const live=String(field(root,["status"],"")).toLowerCase()==="live";
-let html='<section class="match-hero"><div class="match-hero-top"><span>'+esc(competition)+'</span><span class="match-status '+(live?'live':'')+'">'+esc(statusText)+'</span></div><div class="match-hero-teams"><div class="match-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(home)+'</span></div><div class="match-hero-score">'+esc(result)+'</div><div class="match-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(away)+'</span></div></div><div class="match-hero-bottom">'+(time?esc(time):"SUPER BETS · MATCH CENTRE")+'</div></section><div class="detail-tabs"><button class="detail-tab active" data-detail-tab="overview">VISÃO GERAL</button>'+groups.map((g,i)=>'<button class="detail-tab" data-detail-tab="tab'+i+'">'+g.tab+'</button>').join("")+'</div><div class="detail-pane" id="detailPane">'+panes.overview+'</div>';
+if(info.length)panes.overview+='<section class="detail-section" style="margin-top:12px"><h3>OUTROS DADOS</h3>'+renderDetailData(Object.fromEntries(info))+'</section>';
+const matchTime=time?new Date(time):null;
+const niceTime=matchTime&&!Number.isNaN(matchTime.getTime())?matchTime.toLocaleString("pt-PT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):time;
+let html='<section class="match-hero"><div class="match-hero-top"><span>'+esc(country?country+" · ":"")+esc(competition)+'</span><span class="match-status '+(live?'live':'')+'">'+esc(statusText)+'</span></div><div class="match-hero-teams"><div class="match-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(home)+'</span></div><div class="match-hero-score">'+esc(result)+'</div><div class="match-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(away)+'</span></div></div><div class="match-hero-bottom"><span>'+esc(niceTime||"SUPER BETS · MATCH CENTRE")+'</span><span>SUPER BETS MATCH CENTRE</span></div></section><div class="detail-tabs"><button class="detail-tab active" data-detail-tab="overview">VISÃO GERAL</button>'+groups.map((g,i)=>'<button class="detail-tab" data-detail-tab="tab'+i+'">'+g.tab+'</button>').join("")+'</div><div class="detail-pane" id="detailPane">'+panes.overview+'</div>';
 detailContent.innerHTML=html;
 detailContent.querySelectorAll("[data-detail-tab]").forEach(tab=>tab.addEventListener("click",()=>{
 detailContent.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));
