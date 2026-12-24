@@ -170,15 +170,15 @@ async function fetchArticleImage(articleUrl) {
     const response = await fetch(articleUrl, {
       headers: { "Accept": "text/html,application/xhtml+xml" },
       redirect: "follow",
-      signal: AbortSignal.timeout(4500)
+      signal: AbortSignal.timeout(6000)
     });
     if (!response.ok) return "";
-    const html = (await response.text()).slice(0, 500000);
-    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
+    const html = (await response.text()).slice(0, 700000);
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
     for (const tag of metaTags) {
-      const property = tag.match(/(?:property|name)=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      const property = tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
       if (!["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(property)) continue;
-      const content = tag.match(/content=["']([^"']+)["']/i)?.[1];
+      const content = tag.match(/content\s*=\s*["']([^"']+)["']/i)?.[1];
       if (!content) continue;
       const imageUrl = new URL(decodeEntities(content), response.url);
       if (imageUrl.protocol === "https:") return imageUrl.href;
