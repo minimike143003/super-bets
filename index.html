@@ -510,6 +510,33 @@ svg [fill]:not([fill="none"]){fill:#b7f34a!important}
  box-shadow:0 12px 34px #0008!important
 }
 </style>
+
+<style id="super-bets-homepage-no-blue-panels-v12">
+/* Neutralização final dos fundos azulados na homepage */
+:root{
+ --bg:#050605!important;--panel:#111411!important;--panel2:#181d18!important;
+ --line:#303a2e!important;--blue:#b7f34a!important;--cyan:#d7ff83!important;
+}
+html,body{background:#050605!important;background-image:none!important}
+main,section:not(.hero),.hero-visual,.visual-panel,.visual-card,.visual-feature,
+.stat-card,.stat-box,.feature-card,.prediction-card,.prediction-item,.vip-card,
+.community-card,.news-card,.news-item,.news-section,.table-wrap,.table-container,
+.results-card,.comments-panel,.notification-panel,.user-menu,.account-panel,
+.modal-content,.dropdown-menu,.menu-panel,.dashboard-card,
+[class*="card"],[class*="panel"],[class*="widget"],[class*="tile"],
+[class*="stat"],[class*="feature"],[class*="prediction"],[class*="result"],
+[class*="news"],[class*="vip"],[class*="community"],[class*="comment"]{
+ background-color:#111411!important;
+ background-image:linear-gradient(145deg,#151a15 0%,#0b0e0c 100%)!important;
+ border-color:#303a2e!important;
+}
+.hero{background:radial-gradient(ellipse at 50% 35%,#172313 0,transparent 58%),linear-gradient(180deg,#090d09 0%,#050605 100%)!important}
+button,.btn,.mark,.news-open,.filter-btn.active,.news-filter.active{
+ background-image:linear-gradient(110deg,#b7f34a,#91d52d)!important;
+ color:#10170b!important;border-color:#b7f34a!important
+}
+h1,h2,h3,.brand,.kicker,.accent,.highlight,a:not(.btn){text-shadow:none}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
