@@ -410,6 +410,15 @@ hr{border-color:#2b3a2b}
 ::selection{background:#b7f34a;color:#10170b}
 @media(prefers-reduced-motion:no-preference){.hero-visual{animation:limeFloat 7s ease-in-out infinite}@keyframes limeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
 </style>
+
+<style id="super-bets-pure-black-background-v7">
+html{background:#050605!important}
+body{background:#050605!important;background-image:none!important}
+.hero{background:radial-gradient(ellipse at 50% 35%,#172313 0,transparent 58%),linear-gradient(180deg,#090d09 0%,#050605 100%)!important}
+section:not(.news-section){background-color:transparent}
+section:not(.hero):not(.news-section):nth-of-type(even){background:linear-gradient(180deg,#090d09 0%,#050605 100%)!important}
+.news-section{background:linear-gradient(180deg,#090d09,#050605)!important}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
