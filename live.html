@@ -46,8 +46,13 @@ const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),a
 const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
 const score=hs!==""&&as!==""?esc(hs)+" : "+esc(as):"—";
 const minute=field(g,["minute","time_elapsed","elapsed","status_text","time"],field(g,["status"],""));
-const matchId=field(g,["id","match_id","fixture_id"]);const matchSlug=field(g,["slug","match_slug"]);const clickable=matchId||matchSlug;
-return '<button type="button" class="match match-open" '+(clickable?'data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'"':'disabled')+'><div class="teams"><span>'+esc(home)+'</span><span>'+esc(away)+'</span></div><div class="score">'+score+'</div><div class="match-meta">'+esc(minute)+(clickable?'<br><span style="color:var(--cyan)">VER JOGO ↗</span>':'')+'</div></button>';
+const matchId=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"]));
+const rawSlug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"]));
+const urlValue=field(g,["url","match_url","matchUrl"],"");
+const urlSlug=String(urlValue).split("/").filter(Boolean).pop()||"";
+const slugify=v=>String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const matchSlug=rawSlug||urlSlug||((slugify(home)&&slugify(away))?slugify(home)+"-vs-"+slugify(away):"");
+return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'"><div class="teams"><span>'+esc(home)+'</span><span>'+esc(away)+'</span></div><div class="score">'+score+'</div><div class="match-meta">'+esc(minute)+'<br><span style="color:var(--cyan)">VER JOGO ↗</span></div></button>';
 }).join("")+'</div>').join("");
 }
 async function load(){
@@ -77,7 +82,7 @@ detailContent.innerHTML=html;
 }
 async function openDetail(btn){
 detailOverlay.classList.add("open");document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-empty">A obter eventos e estatísticas…</div>';
-try{const id=btn.dataset.matchId,slug=btn.dataset.matchSlug;const query=id?"id="+encodeURIComponent(id):"slug="+encodeURIComponent(slug);const r=await fetch("/api/live-detail?sport="+encodeURIComponent(btn.dataset.matchSport)+"&"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");detailTitle.textContent=field(data.match||data,["competition_name","competition","league_name"],"Detalhes do jogo");showDetail(data);}
+try{const id=btn.dataset.matchId,slug=btn.dataset.matchSlug;if(!id&&!slug)throw new Error("A partida não tem identificador disponível na fonte de dados.");const query=id?"id="+encodeURIComponent(id):"slug="+encodeURIComponent(slug);const r=await fetch("/api/live-detail?sport="+encodeURIComponent(btn.dataset.matchSport)+"&"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");detailTitle.textContent=field(data.match||data,["competition_name","competition","league_name"],"Detalhes do jogo");showDetail(data);}
 catch(e){detailTitle.textContent="Detalhes indisponíveis";detailContent.innerHTML='<div class="detail-empty">'+esc(e.message)+'</div>';}
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
