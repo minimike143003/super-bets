@@ -16,6 +16,7 @@
 </section>
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
+<div class="card"><div class="topline"><div><h2>Cópia de segurança</h2><p class="hint">Descarrega uma cópia dos prognósticos grátis, VIP e publicações agendadas em formato JSON.</p></div><button class="secondary" id="backupButton" onclick="downloadPredictionsBackup()">DESCARREGAR BACKUP</button></div><p id="backupMessage" class="hint" role="status">Guarda este ficheiro num local seguro. Esta opção exporta os dados; não restaura automaticamente previsões apagadas.</p></div>
 <div class="card"><div class="topline"><div><h2>Agendar publicação</h2><p class="hint">Prepara uma previsão grátis ou VIP para ser publicada automaticamente na data e hora escolhidas.</p></div><button class="secondary" onclick="loadScheduledPredictions()">ATUALIZAR AGENDA</button></div>
 <div class="formgrid">
 <div><label for="scheduleType">Tipo de previsão</label><select id="scheduleType"><option value="FREE">Grátis</option><option value="VIP">VIP</option></select></div>
@@ -419,6 +420,39 @@ const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão ex
 const {error}=await db.from('scheduled_predictions').update({status:'CANCELLED',updated_at:new Date().toISOString()}).eq('id',id).eq('status','SCHEDULED');if(error)throw error;
 say('scheduledListMessage','Agendamento cancelado.');await loadScheduledPredictions();
 }catch(error){say('scheduledListMessage','Não foi possível cancelar: '+error.message);button.disabled=false;}
+}
+
+async function fetchAllRows(table){
+ const pageSize=1000,rows=[];
+ for(let from=0;;from+=pageSize){
+  const {data,error}=await db.from(table).select('*').order('created_at',{ascending:true}).range(from,from+pageSize-1);
+  if(error)throw error;
+  rows.push(...(data||[]));
+  if(!data||data.length<pageSize)break;
+ }
+ return rows;
+}
+async function downloadPredictionsBackup(){
+ const button=document.getElementById('backupButton');
+ const message=document.getElementById('backupMessage');
+ button.disabled=true;message.textContent='A preparar a cópia de segurança...';
+ try{
+  const {data:{user}}=await db.auth.getUser();
+  if(!user)throw new Error('Sessão expirada. Entra novamente.');
+  await verifyAdmin(user);
+  const [free,vip,scheduled]=await Promise.all([
+   fetchAllRows('predictions'),
+   fetchAllRows('vip_predictions'),
+   fetchAllRows('scheduled_predictions')
+  ]);
+  const backup={app:'SUPER BETS',backup_created_at:new Date().toISOString(),format_version:1,counts:{free_predictions:free.length,vip_predictions:vip.length,scheduled_predictions:scheduled.length},data:{predictions:free,vip_predictions:vip,scheduled_predictions:scheduled}};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='super-bets-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  message.textContent='✓ Backup descarregado: '+free.length+' grátis, '+vip.length+' VIP e '+scheduled.length+' agendadas.';
+ }catch(error){message.textContent='Não foi possível criar o backup: '+error.message;}
+ finally{button.disabled=false;}
 }
 
 function auditStatus(data){const s=data&&data.status;return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':s==='PENDING'?'PENDENTE':s||'—'}
