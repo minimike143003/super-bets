@@ -217,6 +217,36 @@ main{position:relative;padding:46px 0 76px}.hero{position:relative;overflow:hidd
 .odds-pick{min-width:0;padding:10px 5px;border:1px solid #2b4e70;border-radius:9px;background:linear-gradient(145deg,#0a1c30,#071321);text-align:center}
 .odds-pick small{display:block;color:#91a9c5;font-size:8px;line-height:1.3;overflow-wrap:anywhere}.odds-pick strong{display:block;margin-top:5px;color:#8ee1ff;font-size:16px;font-weight:1000;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 @media(max-width:650px){.overview-banner{align-items:flex-start;flex-direction:column;padding:16px}.overview-info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview-info-card{padding:11px}.overview-info-card b{font-size:11px}.odds-grid{grid-template-columns:1fr}.odds-picks{grid-template-columns:repeat(3,minmax(0,1fr))}.event-heading{align-items:flex-start;flex-direction:column;gap:5px}}
+</style><style id="premium-lineups">
+.lineups-premium{display:grid;gap:13px}
+.lineups-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid #2e5b82;border-radius:13px;background:linear-gradient(100deg,#12385a,#091a2d)}
+.lineups-intro b{display:block;color:#a8e7ff;font-size:10px;letter-spacing:1.2px}.lineups-intro small{display:block;margin-top:4px;color:#8daac8;font-size:9px}
+.lineups-intro>span{padding:6px 8px;border:1px solid #3475a3;border-radius:7px;color:#80d9ff;font-size:8px;font-weight:1000;letter-spacing:1px}
+.lineups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.lineup-side{min-width:0;overflow:hidden;border:1px solid #2c5276;border-radius:15px;background:linear-gradient(145deg,#102641,#081727);box-shadow:0 10px 28px #0003}
+.lineup-side-head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:13px 14px;background:linear-gradient(100deg,#17436a,#0c2036);border-bottom:1px solid #315779}
+.lineup-side-head small{display:block;color:#80cfff;font-size:8px;font-weight:950;letter-spacing:1px}.lineup-side-head b{display:block;margin-top:3px;color:#f0f8ff;font-size:12px}
+.formation-chip{flex:0 0 auto;padding:6px 8px;border:1px solid #3976a3;border-radius:7px;background:#092039;color:#91e1ff;font-size:9px;font-weight:950}
+.lineup-pitch{position:relative;margin:10px;padding:11px;border:1px solid #286044;border-radius:11px;background:repeating-linear-gradient(0deg,#0d503d 0,#0d503d 30px,#105b43 30px,#105b43 60px);overflow:hidden}
+.pitch-lines{position:absolute;inset:7px;border:1px solid #b5e9d333;border-radius:7px;pointer-events:none}
+.pitch-lines:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #b5e9d333}
+.pitch-lines:after{content:"";position:absolute;width:66px;height:66px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #b5e9d333;border-radius:50%}
+.pitch-label{position:relative;margin-bottom:8px;color:#c5f4dd;font-size:8px;font-weight:1000;letter-spacing:1.2px;text-align:center}
+.lineup-roster{position:relative;display:grid;grid-template-columns:1fr;gap:5px}
+.lineup-player-card{display:grid;grid-template-columns:25px minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:6px 8px;border:1px solid #ffffff18;border-radius:8px;background:#061b28d9}
+.lineup-shirt{width:23px;height:23px;display:grid;place-items:center;border:1px solid #8ce2ff55;border-radius:7px;background:#17466a;color:#a9eaff;font-size:9px;font-weight:1000}
+.lineup-player-name{overflow:hidden;color:#f0f8ff;font-size:9px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}
+.lineup-player-name i{display:inline-grid;place-items:center;width:13px;height:13px;margin-left:4px;border-radius:50%;background:#ffc96b;color:#1b2634;font-size:8px;font-style:normal}
+.lineup-position{color:#c0d8cf;font-size:8px;text-align:right}
+.lineup-rating{padding:3px 5px;border-radius:5px;background:#174d3c;color:#a7f2ce;font-size:8px}
+.lineup-bench{padding:0 12px 10px}
+.lineup-subhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;color:#9bdfff;font-size:9px;letter-spacing:.8px}
+.lineup-subhead span{color:#7899b8;font-size:8px;font-weight:800;letter-spacing:0}
+.lineup-bench .lineup-player-card,.lineup-single .lineup-player-card{margin:4px 0;background:#0b1c2e;border-color:#1d3b59}
+.lineup-coach{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-top:1px solid #203e5c;background:#0a1a2a}
+.lineup-coach small{color:#7899b8;font-size:8px;font-weight:950;letter-spacing:1px}.lineup-coach b{color:#dceeff;font-size:9px}
+.lineup-single{padding:12px;border:1px solid #2b5276;border-radius:13px;background:#0b1b2d}
+@media(max-width:650px){.lineups-grid{grid-template-columns:1fr}.lineup-pitch{margin:8px}.lineup-player-card{padding:7px 8px}.lineups-intro{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">S</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
@@ -409,24 +439,39 @@ const team=pick(item,["team","team_name","side"],"");
 return '<div class="timeline-event"><div class="timeline-minute">'+esc(minute)+'</div><div class="timeline-symbol">'+eventIcon(item)+'</div><div class="timeline-copy"><b>'+esc(title)+'</b>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></div>';
 }).join("")+'</div>';
 }
-function playerList(v){
-const list=Array.isArray(v)?v:Array.isArray(v?.players)?v.players:Array.isArray(v?.lineup)?v.lineup:[];
-if(!list.length)return genericRows(v);
-return '<div class="lineup-player-list">'+list.map((p,i)=>{
-const name=typeof p==="string"?p:pick(p,["name","player","player_name","full_name"],"Jogador "+(i+1));
-const number=typeof p==="object"?pick(p,["number","shirt_number","jersey","shirt"],""):"";
-const position=typeof p==="object"?pick(p,["position","role","pos"],""):"";
-return '<div class="lineup-player"><b>'+(number?esc(number):String(i+1).padStart(2,"0"))+'</b><span>'+esc(name)+'</span><small>'+esc(position)+'</small></div>';
-}).join("")+'</div>';
+function lineupArray(team,keys){
+for(const key of keys){if(Array.isArray(team?.[key]))return team[key];}
+return Array.isArray(team)?team:[];
+}
+function lineupPlayer(p,i){
+const obj=p&&typeof p==="object"?p:{name:p};
+const name=pick(obj,["name","player","player_name","full_name","short_name"],"Jogador "+(i+1));
+const number=pick(obj,["number","shirt_number","jersey","shirt","shirt_number"],"");
+const position=pick(obj,["position_name","position","role","pos","line"],"");
+const captain=pick(obj,["captain","is_captain"],false);
+const rating=pick(obj,["rating","score"],"");
+const sub=pick(obj,["substitute","is_substitute"],false);
+return '<div class="lineup-player-card"><span class="lineup-shirt">'+(number?esc(number):"—")+'</span><span class="lineup-player-name">'+esc(name)+(captain?'<i>C</i>':'')+'</span><span class="lineup-position">'+esc(position||"—")+'</span>'+(rating!==""?'<b class="lineup-rating">'+esc(rating)+'</b>':'')+'</div>';
+}
+function lineupSide(team,teamName,side){
+const obj=team&&typeof team==="object"&&!Array.isArray(team)?team:{players:team};
+const starters=lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
+const bench=lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
+const coach=pick(obj,["coach","manager","trainer"],"");
+const formation=pick(obj,["formation","system","tactic"],"");
+const normalized=starters.filter(Boolean);
+return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+side.toUpperCase()==="HOME"?"EQUIPA DA CASA":"EQUIPA VISITANTE"+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"ALINHAMENTO")+'</span></header><div class="lineup-pitch"><div class="pitch-lines"></div><div class="pitch-label">11 INICIAL</div><div class="lineup-roster">'+(normalized.length?normalized.map(lineupPlayer).join(""):'<div class="detail-empty">Onze inicial ainda não disponível.</div>')+'</div></div>'+(bench.length?'<div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+bench.map(lineupPlayer).join("")+'</div>':'')+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?pick(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
 }
 function renderLineups(v,home,away){
 if(!v||typeof v!=="object")return genericRows(v);
-const homeData=pick(v,["home","home_team","home_lineup","local","team1"],null);
-const awayData=pick(v,["away","away_team","away_lineup","visitor","team2"],null);
-const formationH=typeof homeData==="object"?pick(homeData,["formation","system"],""):pick(v,["home_formation","formation_home"],"");
-const formationA=typeof awayData==="object"?pick(awayData,["formation","system"],""):pick(v,["away_formation","formation_away"],"");
-if(!homeData&&!awayData)return genericRows(v);
-return '<div class="lineups-grid"><section class="lineup-team"><header><b>'+esc(home)+'</b><span>'+esc(formationH||"CASA")+'</span></header>'+playerList(typeof homeData==="object"?pick(homeData,["players","lineup","starting_xi"],homeData):homeData)+'</section><section class="lineup-team"><header><b>'+esc(away)+'</b><span>'+esc(formationA||"FORA")+'</span></header>'+playerList(typeof awayData==="object"?pick(awayData,["players","lineup","starting_xi"],awayData):awayData)+'</section></div>';
+const homeData=pick(v,["home","home_team","home_lineup","local","team1","home_players"],null);
+const awayData=pick(v,["away","away_team","away_lineup","visitor","team2","away_players"],null);
+if(!homeData&&!awayData){
+const flat=lineupArray(v,["players","lineup","starting_xi"]);
+if(flat.length)return '<div class="lineup-single"><div class="lineup-subhead"><b>JOGADORES</b><span>'+flat.length+' atletas</span></div>'+flat.map(lineupPlayer).join("")+'</div>';
+return genericRows(v);
+}
+return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>Onze inicial, suplentes e organização das equipas, quando disponíveis.</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(homeData?lineupSide(homeData,home,"home"):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(awayData?lineupSide(awayData,away,"away"):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
 }
 function renderOdds(v){
 const records=flattenRecords(v);
