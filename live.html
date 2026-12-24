@@ -335,6 +335,7 @@ const entries=Object.entries(value).filter(([k,v])=>!hiddenDetailKeys.has(k.toLo
 if(!entries.length)return '<div class="detail-empty">Sem informação adicional.</div>';
 return '<div class="detail-data">'+entries.map(([k,v])=>'<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+genericRows(v,depth+1)+'</span></div>').join("")+'</div>';
 }
+function renderDetailData(value,depth=0){return genericRows(value,depth);}
 function flattenRecords(v){
 if(Array.isArray(v))return v;
 if(!v||typeof v!=="object")return [];
