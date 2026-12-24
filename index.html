@@ -1152,6 +1152,38 @@ header nav{gap:clamp(10px,1.35vw,20px)}
  #vipMessage{margin-left:14px!important;margin-right:14px!important}
 }
 </style>
+
+<style id="super-bets-account-layout-v32">
+/* Account dropdown: clean single-column flow and clearer action priority */
+.user-menu-panel{width:min(340px,calc(100vw - 28px))!important}
+.user-menu-heading{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;align-items:center!important;padding:14px 16px!important;gap:11px!important}
+.account-heading-mark{width:40px!important;height:40px!important;flex-basis:40px!important}
+.account-heading-copy strong{font-size:13px!important}
+.account-heading-copy span{max-width:230px!important}
+#vipLoggedOut{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:15px 16px 13px!important}
+#vipLoggedOut .account-form-intro{margin:0 0 12px!important;padding:0 0 11px!important}
+#vipLoggedOut label{margin:9px 0 5px!important;line-height:1.2!important}
+#vipLoggedOut input{display:block!important;width:100%!important;min-height:40px!important;margin:0!important;box-sizing:border-box!important}
+#vipLoggedOut .actions{display:flex!important;flex-direction:column!important;gap:7px!important;margin:14px 0 0!important}
+#vipLoggedOut .actions .btn{width:100%!important;min-height:39px!important;margin:0!important}
+#vipLoggedOut .actions .btn:first-child{order:0!important}
+#vipLoggedOut .actions .btn:nth-child(2){order:1!important}
+#vipLoggedOut>button.btn.secondary{width:100%!important;min-height:30px!important;margin:7px 0 0!important;padding:5px!important;border:0!important;background:transparent!important;text-align:center!important}
+#vipLoggedIn{padding:14px 16px!important}
+#vipLoggedIn .actions{display:flex!important;flex-direction:column!important;gap:7px!important}
+#vipLoggedIn .actions>*{width:100%!important;min-height:38px!important;margin:0!important}
+#vipLoggedIn .actions>*:first-child{order:0!important}
+#vipLoggedIn .actions>*:nth-child(2){order:1!important}
+#vipLoggedIn .actions>*:nth-child(3){order:2!important}
+#vipMessage{margin:0 16px 10px!important}
+.account-panel-foot{justify-content:center!important}
+@media(max-width:600px){
+ .user-menu-panel{width:min(340px,calc(100vw - 24px))!important}
+ .user-menu-heading{padding:13px 14px!important}
+ #vipLoggedOut,#vipLoggedIn{padding:13px 14px!important}
+ #vipMessage{margin-left:14px!important;margin-right:14px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
