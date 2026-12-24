@@ -114,7 +114,8 @@ async function fetchFreshNews(category, cache, cacheKey) {
     "https://www.rtp.pt/noticias/rss/desporto"
   ];
   const keywords = {
-    basketball: /basquetebol|basketball|nba|euroleague|liga betclic/i,
+    // "Liga Betclic" isolado também aparece em futebol; exigir sinal explícito de basquetebol.
+    basketball: /basquetebol|basketball|nba|euroleague|euroliga|liga de basquetebol|liga betclic.*basquetebol|basquetebol.*liga betclic/i,
     tennis: /t[eé]nis|tennis|tenistas?|atp|wta|grand slam|roland garros|wimbledon|raquete|davis cup|billie jean king cup/i,
     formula1: /f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
     other: /andebol|voleibol|ciclismo|atletismo|rugby|surf|nata[cç][aã]o|motogp/i
@@ -174,14 +175,44 @@ async function fetchArticleImage(articleUrl) {
     });
     if (!response.ok) return "";
     const html = (await response.text()).slice(0, 700000);
-    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+    const candidates = [];
+    const metaTags = html.match(/<meta\\b[^>]*>/gi) || [];
     for (const tag of metaTags) {
-      const property = tag.match(/(?:property|name)\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
-      if (!["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(property)) continue;
-      const content = tag.match(/content\s*=\s*["']([^"']+)["']/i)?.[1];
-      if (!content) continue;
-      const imageUrl = new URL(decodeEntities(content), response.url);
-      if (imageUrl.protocol === "https:") return imageUrl.href;
+      const property = tag.match(/(?:property|name)\\s*=\\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      if (["og:image", "og:image:url", "twitter:image", "twitter:image:src"].includes(property)) {
+        const content = tag.match(/content\\s*=\\s*["']([^"']+)["']/i)?.[1];
+        if (content) candidates.push(content);
+      }
+    }
+    const imageLinks = html.match(/<link\\b[^>]*>/gi) || [];
+    for (const tag of imageLinks) {
+      if (/rel=["'][^"']*image_src/i.test(tag)) {
+        const href = tag.match(/href=["']([^"']+)["']/i)?.[1];
+        if (href) candidates.push(href);
+      }
+    }
+    const jsonLdBlocks = html.match(/<script[^>]+type=["']application\\/ld\\+json["'][^>]*>[\\s\\S]*?<\\/script>/gi) || [];
+    for (const block of jsonLdBlocks) {
+      const raw = block.replace(/^<script[^>]*>|<\\/script>$/gi, "");
+      try {
+        const data = JSON.parse(raw);
+        const collect = value => {
+          if (typeof value === "string") candidates.push(value);
+          else if (Array.isArray(value)) value.forEach(collect);
+          else if (value && typeof value === "object") {
+            if (value.url) collect(value.url);
+            if (value.contentUrl) collect(value.contentUrl);
+          }
+        };
+        collect(data.image);
+        collect(data.thumbnailUrl);
+      } catch (_) {}
+    }
+    for (const candidate of candidates) {
+      try {
+        const imageUrl = new URL(decodeEntities(candidate), response.url);
+        if (imageUrl.protocol === "https:" && !/\\.(?:svg|gif)(?:[?#]|$)/i.test(imageUrl.href)) return imageUrl.href;
+      } catch (_) {}
     }
   } catch (_) {}
   return "";
