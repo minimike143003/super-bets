@@ -377,12 +377,12 @@ card.append(avatar,name,username,bio,joined);grid.append(card);
 (async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
 loadPublicCommunity();
 const sportsNewsFeeds={
- all:'https://news.google.com/rss/search?q='+encodeURIComponent('(desporto OR futebol OR basquetebol OR ténis) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:observador.pt OR site:publico.pt OR site:maisfutebol.iol.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- football:'https://news.google.com/rss/search?q='+encodeURIComponent('(futebol OR Liga Portugal OR Champions League) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:maisfutebol.iol.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- basketball:'https://news.google.com/rss/search?q='+encodeURIComponent('(basquetebol OR NBA OR EuroLeague OR EuroCup OR FIBA OR Liga Betclic) (site:fpb.pt OR site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:nba.com/pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- tennis:'https://news.google.com/rss/search?q='+encodeURIComponent('(ténis OR tenis OR ATP OR WTA OR Grand Slam OR Wimbledon OR Roland Garros) (site:fptenis.pt OR site:record.pt OR site:abola.pt OR site:rtp.pt OR site:eurosport.pt OR site:publico.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- formula1:'https://news.google.com/rss/search?q='+encodeURIComponent('(Fórmula 1 OR F1) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:observador.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT',
- other:'https://news.google.com/rss/search?q='+encodeURIComponent('(andebol OR voleibol OR ciclismo OR atletismo OR rugby) (site:record.pt OR site:abola.pt OR site:ojogo.pt OR site:rtp.pt OR site:eurosport.pt OR site:publico.pt)')+'&hl=pt-PT&gl=PT&ceid=PT:pt-PT'
+ all:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
+ football:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
+ basketball:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
+ tennis:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
+ formula1:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml'],
+ other:['https://www.rtp.pt/noticias/rss/desporto','https://www.record.pt/rss/','https://www.abola.pt/rss-articles.xml']
 };
 let activeSportsNewsCategory='all';
 function selectSportsNewsCategory(category){
@@ -411,18 +411,39 @@ function renderCachedSportsNews(items,category){
  if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não há notícias nesta modalidade.';grid.append(empty);}
 }
 async function fetchSportsNewsCache(category){
- const feed=sportsNewsFeeds[category]||sportsNewsFeeds.all;
- let response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed),{cache:'no-store',credentials:'omit'});
- if(!response.ok)response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
- if(!response.ok)throw new Error('HTTP '+response.status);
- const doc=new DOMParser().parseFromString(await response.text(),'text/xml');
- if(doc.querySelector('parsererror'))throw new Error('RSS inválido');
- const items=Array.from(doc.querySelectorAll('item')).slice(0,12).map(item=>{
-  const get=s=>item.querySelector(s)?.textContent?.trim()||'';
-  const parsed=new Date(get('pubDate'));let link='';
-  try{const u=new URL(get('link'));if(u.protocol==='https:')link=u.href;}catch{}
-  return {title:get('title'),summary:get('description').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\\s+/g,' ').trim().slice(0,180),source:get('author')||'Google News',date:Number.isNaN(parsed.getTime())?'Recente':parsed.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link};
- });
+ const feeds=sportsNewsFeeds[category]||sportsNewsFeeds.all;
+ const collected=[];
+ for(const feed of feeds){
+  try{
+   let response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feed),{cache:'no-store',credentials:'omit'});
+   if(!response.ok)response=await fetch('https://proxy.cors.dev/'+feed,{cache:'no-store',credentials:'omit'});
+   if(!response.ok)continue;
+   const doc=new DOMParser().parseFromString(await response.text(),'text/xml');
+   if(doc.querySelector('parsererror'))continue;
+   Array.from(doc.querySelectorAll('item')).forEach(item=>{
+    const get=tag=>item.getElementsByTagName(tag)[0]?.textContent?.trim()||'';
+    const title=get('title'),description=get('description');
+    const parsed=new Date(get('pubDate'));let link='';
+    try{const u=new URL(get('link'));if(u.protocol==='https:')link=u.href;}catch{}
+    const summaryDoc=new DOMParser().parseFromString(description,'text/html');
+    const summary=(summaryDoc.body.textContent||'').replace(/\\s+/g,' ').trim().slice(0,180);
+    let source='Notícias desportivas';
+    try{const host=new URL(link).hostname.replace(/^www\\./,'');source=host==='rtp.pt'?'RTP':host==='record.pt'?'Record':host==='abola.pt'?'A Bola':host;}catch{}
+    if(title&&link)collected.push({title,summary,source,date:Number.isNaN(parsed.getTime())?'Recente':parsed.toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),link});
+   });
+  }catch(e){}
+ }
+ const unique=[...new Map(collected.map(item=>[item.link,item])).values()];
+ const filters={
+  football:/futebol|liga portugal|champions|benfica|sporting|fc porto|taça|seleção|árbitro|golo|golos/i,
+  basketball:/basquetebol|nba|euroleague|eurocup|fiba|liga betclic|basket/i,
+  tennis:/ténis|tenis|atp|wta|wimbledon|roland garros|us open|open da austrália/i,
+  formula1:/fórmula 1|formula 1|\\bf1\\b|grande prémio|grand prix/i,
+  other:/andebol|voleibol|ciclismo|atletismo|rugby|surf|natação/i
+ };
+ const filtered=filters[category]?unique.filter(item=>filters[category].test(item.title+' '+item.summary)):unique;
+ const items=(filtered.length?filtered:category==='all'?unique:[]).slice(0,12);
+ if(!items.length&&collected.length===0)throw new Error('Não foi possível obter notícias dos feeds portugueses.');
  try{localStorage.setItem('superBetsSportsNews:'+category,JSON.stringify(items));}catch(e){}
  return items;
 }
