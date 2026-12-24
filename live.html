@@ -82,7 +82,7 @@ detailContent.innerHTML=html;
 }
 async function openDetail(btn){
 detailOverlay.classList.add("open");document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-empty">A obter eventos e estatísticas…</div>';
-try{const id=btn.dataset.matchId,slug=btn.dataset.matchSlug;if(!id&&!slug)throw new Error("A partida não tem identificador disponível na fonte de dados.");const query=id?"id="+encodeURIComponent(id):"slug="+encodeURIComponent(slug);const r=await fetch("/api/live-detail?sport="+encodeURIComponent(btn.dataset.matchSport)+"&"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");detailTitle.textContent=field(data.match||data,["competition_name","competition","league_name"],"Detalhes do jogo");showDetail(data);}
+try{const id=btn.dataset.matchId,slug=btn.dataset.matchSlug;if(!id&&!slug)throw new Error("A partida não tem identificador disponível na fonte de dados.");const query=(id?"id="+encodeURIComponent(id):"")+(id&&slug?"&":"")+(slug?"slug="+encodeURIComponent(slug):"");const r=await fetch("/api/live-detail?sport="+encodeURIComponent(btn.dataset.matchSport)+"&"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");detailTitle.textContent=field(data.match||data,["competition_name","competition","league_name"],"Detalhes do jogo");showDetail(data);}
 catch(e){detailTitle.textContent="Detalhes indisponíveis";detailContent.innerHTML='<div class="detail-empty">'+esc(e.message)+'</div>';}
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
