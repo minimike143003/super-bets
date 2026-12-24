@@ -208,6 +208,26 @@ async function fetchArticleImage(articleUrl) {
         collect(data.thumbnailUrl);
       } catch (_) {}
     }
+    // Alguns sites não publicam og:image: a fotografia principal está apenas num <img>.
+    const imageTags = html.match(/<img\\b[^>]*>/gi) || [];
+    const articleImages = [];
+    for (const tag of imageTags) {
+      const className = tag.match(/class=["']([^"']+)["']/i)?.[1] || "";
+      const values = [
+        tag.match(/data-src=["']([^"']+)["']/i)?.[1],
+        tag.match(/data-lazy-src=["']([^"']+)["']/i)?.[1],
+        tag.match(/data-original=["']([^"']+)["']/i)?.[1],
+        tag.match(/src=["']([^"']+)["']/i)?.[1],
+        tag.match(/srcset=["']([^"']+)["']/i)?.[1]?.split(",").pop()?.trim().split(/\\s+/)[0]
+      ].filter(Boolean);
+      for (const value of values) {
+        if (/^(data:|blob:)/i.test(value)) continue;
+        if (/logo|icon|avatar|author|emoji|banner/i.test(className + " " + value)) continue;
+        articleImages.push({ value, priority: /wp-post-image|featured|attachment|article|entry/i.test(className) ? 0 : 1 });
+      }
+    }
+    articleImages.sort((a, b) => a.priority - b.priority);
+    candidates.push(...articleImages.map(entry => entry.value));
     for (const candidate of candidates) {
       try {
         const imageUrl = new URL(decodeEntities(candidate), response.url);
