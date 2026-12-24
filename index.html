@@ -1088,6 +1088,34 @@ header nav{gap:clamp(10px,1.35vw,20px)}
 }
 @media(max-width:390px){#vipLoggedOut .actions{grid-template-columns:1fr!important}}
 </style>
+
+<style id="super-bets-account-compact-v30">
+/* Keep the premium account panel, but restore a compact footprint */
+.user-menu-panel{width:min(365px,calc(100vw - 28px))!important;border-radius:16px!important}
+.user-menu-heading{gap:11px!important;padding:16px 17px 14px!important}
+.account-heading-mark{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:12px!important;font-size:14px!important}
+.account-heading-copy strong{font-size:14px!important}
+.account-heading-copy span{font-size:10px!important}
+.account-heading-copy small{font-size:8px!important;letter-spacing:1.5px!important}
+#vipLoggedOut,#vipLoggedIn{padding:15px 17px 16px!important}
+.account-form-intro{margin-bottom:13px!important;padding-bottom:11px!important}
+.account-form-intro strong{font-size:13px!important}
+.account-form-intro span{font-size:10px!important}
+#vipLoggedOut label{margin:10px 0 5px!important;font-size:8px!important}
+#vipLoggedOut input{min-height:41px!important;padding:0 11px!important;font-size:12px!important;border-radius:9px!important}
+#vipLoggedOut .actions{gap:7px!important;margin-top:13px!important}
+#vipLoggedOut .actions .btn{min-height:39px!important;padding:8px!important;font-size:9px!important}
+#vipLoggedOut>button.btn.secondary{min-height:32px!important;margin-top:6px!important;font-size:8px!important}
+#vipLoggedIn #vipAccount{padding:11px 11px 11px 39px!important;font-size:12px!important}
+#vipLoggedIn #vipStatus{padding:9px 11px!important;margin-bottom:12px!important;font-size:10px!important}
+#vipLoggedIn .actions>*{min-height:37px!important;font-size:8px!important}
+.account-panel-foot{padding:10px 14px!important;font-size:7px!important}
+@media(max-width:600px){
+ .user-menu-panel{top:70px!important;max-height:calc(100dvh - 82px)!important;width:min(365px,calc(100vw - 24px))!important}
+ .user-menu-heading{padding:14px 15px 12px!important}
+ #vipLoggedOut,#vipLoggedIn{padding:13px 15px 14px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
