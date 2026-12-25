@@ -5358,5 +5358,66 @@ main.sb-home-page #communityMembers #publicProfilesGrid>.empty{
 }
 </style>
 
+
+<style id="sb-results-section-header-pass-2">
+/* Resultados públicos — cabeçalho editorial, apresentação apenas */
+main.sb-home-page #results{
+  position:relative!important;
+  padding-top:74px!important;
+  padding-bottom:76px!important;
+  background:
+    radial-gradient(ellipse at 92% 10%,rgba(145,82,184,.085),transparent 40%),
+    linear-gradient(180deg,#0b080f 0%,#100b15 100%)!important;
+}
+main.sb-home-page #results .section-head{
+  position:relative!important;
+  align-items:flex-end!important;
+  margin-bottom:26px!important;
+  padding:0 0 19px!important;
+  border-bottom:1px solid rgba(178,135,205,.18)!important;
+}
+main.sb-home-page #results .section-head:after{
+  content:"RESULTS"!important;
+  position:absolute!important;
+  right:0!important;
+  bottom:9px!important;
+  color:rgba(207,169,231,.045)!important;
+  font-size:clamp(38px,6.5vw,82px)!important;
+  line-height:1!important;
+  font-weight:1000!important;
+  letter-spacing:-.08em!important;
+  pointer-events:none!important;
+}
+main.sb-home-page #results .section-head .kicker{
+  margin-bottom:9px!important;
+  color:#c28be5!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.22em!important;
+  text-transform:uppercase!important;
+}
+main.sb-home-page #results .section-head h2{
+  margin:0!important;
+  color:#fbf7ff!important;
+  font-size:clamp(28px,3.5vw,41px)!important;
+  font-weight:950!important;
+  letter-spacing:-.065em!important;
+  line-height:1.04!important;
+}
+main.sb-home-page #results .section-head .sub{
+  max-width:570px!important;
+  margin:10px 0 0!important;
+  color:#a99ab5!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+@media(max-width:650px){
+  main.sb-home-page #results{padding-top:52px!important;padding-bottom:54px!important}
+  main.sb-home-page #results .section-head{margin-bottom:20px!important;padding-bottom:15px!important}
+  main.sb-home-page #results .section-head:after{font-size:38px!important;bottom:8px!important}
+  main.sb-home-page #results .section-head .sub{font-size:11px!important;max-width:95%!important}
+}
+</style>
+
 </body>
 </html>
