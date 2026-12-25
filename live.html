@@ -3943,7 +3943,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-width:560px){.sbx-league-list{display:flex!important;flex-direction:column!important;gap:4px!important}.sbx-league-row{min-height:51px!important}.sbx-sidebar-top>div>b{font-size:18px!important}}
 
 /* Major sidebar UX: live/upcoming competition modes */
-.sbx-sidebar-modes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;margin:0 0 15px!important;padding:4px!important;border:1px solid #34432f!important;border-radius:11px!important;background:#080e08!important}
+.sbx-sidebar-modes{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:0 0 15px!important;padding:4px!important;border:1px solid #34432f!important;border-radius:11px!important;background:#080e08!important}
 .sbx-sidebar-modes button{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;min-height:36px!important;padding:5px 4px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#aab7a2!important;font-size:9px!important;font-weight:800!important;white-space:nowrap!important;cursor:pointer!important;transition:all .16s ease!important}
 .sbx-sidebar-modes button b{display:grid!important;place-items:center!important;min-width:17px!important;height:17px!important;padding:0 4px!important;border-radius:5px!important;background:#1a2417!important;color:#dce8d3!important;font-size:9px!important;font-variant-numeric:tabular-nums!important}
 .sbx-sidebar-modes button i{width:6px!important;height:6px!important;border-radius:50%!important;background:#b7f34a!important;box-shadow:0 0 9px rgba(183,243,74,.45)!important}
@@ -3952,6 +3952,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
 .sbx-sidebar-modes button.active b{background:#b7f34a!important;color:#14200d!important}
 .sbx-sidebar-modes button[data-sidebar-mode="live"].active i{background:#d7ff83!important}
 @media(max-width:560px){.sbx-sidebar-modes{margin-bottom:12px!important}.sbx-sidebar-modes button{min-height:39px!important;font-size:10px!important}}
+
+/* Favorites mode as a first-class competition view */
+.sbx-sidebar-modes button[data-sidebar-mode="favorites"]{color:#c4d2b8!important}
+.sbx-sidebar-modes button[data-sidebar-mode="favorites"]>span{font-size:11px!important;color:#d7ff83!important}
+.sbx-sidebar-modes button[data-sidebar-mode="favorites"].active{border-color:#6d8145!important;background:linear-gradient(180deg,#2b3219,#1c2513)!important;color:#f5f8ef!important}
+.sbx-sidebar-modes button[data-sidebar-mode="favorites"].active b{background:#d7ff83!important;color:#18210e!important}
+.sbx-sidebar-modes button[data-sidebar-mode="favorites"] b{min-width:17px!important}
+@media(max-width:560px){.sbx-sidebar-modes{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}.sbx-sidebar-modes button{gap:3px!important;padding:4px 2px!important;font-size:9px!important}}
 </style>
 </head>
 <body>
@@ -4196,21 +4204,23 @@ const leagueRow=({key,item,keys=[]})=>{
   return '<div class="sbx-league-entry"><button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button><button type="button" class="sbx-league-save'+(isSaved?' is-saved':'')+'" data-save-league="'+esc(key)+'" aria-pressed="'+(isSaved?'true':'false')+'" aria-label="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'" title="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'">'+(isSaved?'★':'☆')+'</button></div>';
 };
 const mode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();
-const inMode=x=>mode==="live"?(x.item.live||0)>0:mode==="upcoming"?(x.item.upcoming||0)>0:true;
-const modeMain=mainLeagues.filter(inMode),modeOthers=others.filter(inMode),modeDisplay=display.filter(inMode);
+const inMode=x=>mode==="live"?(x.item.live||0)>0:mode==="upcoming"?(x.item.upcoming||0)>0:mode==="favorites"?savedLeagues.has(x.key):true;
+const modeMain=mode==="favorites"?[]:mainLeagues.filter(inMode),modeOthers=mode==="favorites"?[]:others.filter(inMode),modeDisplay=display.filter(inMode);
 const mainRows=modeMain.map(leagueRow).join("");
 const otherRows=modeOthers.map(leagueRow).join("");
 const savedRows=modeDisplay.filter(x=>savedLeagues.has(x.key)).map(leagueRow).join("");
 const liveInSidebar=display.reduce((n,x)=>n+(x.item.live||0),0);
 const upcomingInSidebar=display.reduce((n,x)=>n+(x.item.upcoming||0),0);
+const favoriteCount=display.filter(x=>savedLeagues.has(x.key)).length;
 sidebar.innerHTML='<div class="sbx-sidebar-modes" role="group" aria-label="Filtrar competições">'+
 '<button type="button" data-sidebar-mode="all" class="'+(mode==="all"?'active':'')+'"><span>Todas</span><b>'+display.length+'</b></button>'+
 '<button type="button" data-sidebar-mode="live" class="'+(mode==="live"?'active':'')+'"><i></i><span>Ao vivo</span><b>'+liveInSidebar+'</b></button>'+
-'<button type="button" data-sidebar-mode="upcoming" class="'+(mode==="upcoming"?'active':'')+'"><span>Próximos</span><b>'+upcomingInSidebar+'</b></button></div>'+
+'<button type="button" data-sidebar-mode="upcoming" class="'+(mode==="upcoming"?'active':'')+'"><span>Próximos</span><b>'+upcomingInSidebar+'</b></button>'+
+'<button type="button" data-sidebar-mode="favorites" class="'+(mode==="favorites"?'active':'')+'"><span>★</span><b>'+favoriteCount+'</b></button></div>'+
 (savedRows?'<div class="sbx-sidebar-section"><span>AS MINHAS FAVORITAS</span><i></i></div>'+savedRows:'')+
 (modeMain.length?'<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows:'')+
 (modeOthers.length?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'')+
-(modeDisplay.length?'':'<div class="sbx-search-empty"><b>Sem competições neste filtro</b><span>Experimenta outra opção para ver mais jogos.</span></div>');
+(modeDisplay.length?'':'<div class="sbx-search-empty"><b>'+(mode==="favorites"?'Ainda não tens ligas favoritas':'Sem competições neste filtro')+'</b><span>'+(mode==="favorites"?'Guarda uma liga tocando na estrela ao lado do nome.':'Experimenta outra opção para ver mais jogos.')+'</span></div>');
 const leagueSearch=document.getElementById("liveLeagueSearch");
 if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});const visible=[...sidebar.querySelectorAll(".sbx-league-entry")].some(el=>!el.hidden);if(q&&!visible){const empty=document.createElement("div");empty.className="sbx-search-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';sidebar.append(empty);}}
 const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
