@@ -1626,7 +1626,7 @@ function competitionBadgeHtml(game,name,country){
  }
  return '<span class="league-badge">'+fallbackLabel+'</span>';
 }
-function normaliseLiveCompetition(v){return String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function normaliseLiveCompetition(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
 function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
