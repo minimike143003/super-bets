@@ -1539,7 +1539,7 @@ function addDaysISO(value,amount){const d=new Date(value+"T12:00:00");d.setDate(
 function renderLiveRadar(games){
 const root=document.getElementById("liveRadar"),track=document.getElementById("liveRadarTrack"),count=document.getElementById("radarCount");
 if(!root||!track)return;
-const live=(Array.isArray(games)?games:[]).filter(g=>String(field(g,["status"],"")).toLowerCase()==="live");
+const live=(Array.isArray(games)?games:[]).filter(g=>statusOf(g)==="live");
 if(count)count.textContent=String(live.length).padStart(2,"0");
 if(!live.length){track.innerHTML='<div class="live-radar-empty"><span>◌</span><div><b>Sem jogos em direto neste momento</b><small>O radar atualiza automaticamente e mostra aqui os encontros assim que começarem.</small></div></div>';return;}
 track.innerHTML=live.slice(0,12).map(g=>{
