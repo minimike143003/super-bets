@@ -5421,3 +5421,62 @@ main.sb-home-page #results .section-head .sub{
 
 </body>
 </html>
+
+<style id="sb-results-section-editorial-pass-2">
+/* Resultados públicos — cabeçalho editorial */
+main.sb-home-page #results{
+  position:relative!important;
+  padding-top:72px!important;
+  padding-bottom:76px!important;
+  background:radial-gradient(ellipse at 92% 8%,rgba(144,83,183,.09),transparent 42%),linear-gradient(180deg,#100b15 0%,#0b080e 100%)!important;
+  border-top:1px solid rgba(171,121,202,.12)!important;
+}
+main.sb-home-page #results .section-head{
+  position:relative!important;
+  align-items:flex-end!important;
+  margin-bottom:27px!important;
+  padding-bottom:20px!important;
+  border-bottom:1px solid rgba(178,135,205,.18)!important;
+}
+main.sb-home-page #results .section-head:after{
+  content:"TRACK RECORD"!important;
+  position:absolute!important;
+  right:0!important;
+  bottom:9px!important;
+  color:rgba(207,169,231,.045)!important;
+  font-size:clamp(28px,5.5vw,68px)!important;
+  line-height:1!important;
+  font-weight:1000!important;
+  letter-spacing:-.075em!important;
+  pointer-events:none!important;
+}
+main.sb-home-page #results .section-head .kicker{
+  color:#c28be5!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.22em!important;
+  text-transform:uppercase!important;
+  margin-bottom:9px!important;
+}
+main.sb-home-page #results .section-head h2{
+  color:#fbf7ff!important;
+  font-size:clamp(28px,3.5vw,41px)!important;
+  font-weight:950!important;
+  letter-spacing:-.065em!important;
+  line-height:1.04!important;
+  margin:0!important;
+}
+main.sb-home-page #results .section-head .sub{
+  max-width:620px!important;
+  margin:10px 0 0!important;
+  color:#a99ab5!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+@media(max-width:650px){
+  main.sb-home-page #results{padding-top:52px!important;padding-bottom:56px!important}
+  main.sb-home-page #results .section-head{margin-bottom:20px!important;padding-bottom:16px!important}
+  main.sb-home-page #results .section-head:after{font-size:30px!important;bottom:8px!important}
+  main.sb-home-page #results .section-head .sub{font-size:11px!important;max-width:95%!important}
+}
+</style>
