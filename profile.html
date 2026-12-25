@@ -178,6 +178,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:760px){main{padding-top:25px}main .hero,main .sb-hero-rebuilt,.hero{border-radius:18px!important}main .card,main .stat,main .prediction-card,main .news-card{border-radius:14px!important}}
 
 </style>
+
+<style id="sb-matchday-sitewide-final">
+
+/* SUPER BETS — MATCHDAY DESIGN SYSTEM / FINAL SITE-WIDE PASS */
+:root{color-scheme:dark;--sb-bg:#090711;--sb-surface:#171020;--sb-surface-2:#21152e;--sb-line:#49305f;--sb-line-soft:#39264e;--sb-purple:#a855f7;--sb-lilac:#d8b4fe;--sb-text:#f6f1ff;--sb-muted:#b5a2c9}
+html{background:#090711!important}
+body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#090711!important;color:var(--sb-text)!important}
+body:before{opacity:.055!important;background-image:linear-gradient(#a855f710 1px,transparent 1px),linear-gradient(90deg,#a855f710 1px,transparent 1px)!important}
+header,.topbar,.site-header{background:rgba(9,7,17,.94)!important;border-bottom:1px solid #39264e!important;backdrop-filter:blur(18px)}
+header .nav{min-height:76px}
+header nav{gap:7px!important}
+header nav a{border-radius:10px;padding:10px 12px;color:#cdbbdd!important;transition:background .18s,color .18s}
+header nav a:hover,header nav a.active{background:#281936!important;color:#f5eaff!important}
+main{color:var(--sb-text)!important}
+main.wrap,.wrap,main.container,.container{max-width:1240px}
+main>section,main>div.section,main section.section{scroll-margin-top:100px}
+main .hero,main .sb-hero-rebuilt,.hero{position:relative;overflow:hidden;border:1px solid #654184!important;border-radius:24px!important;background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%)!important;box-shadow:0 24px 70px #0007!important}
+main .hero:after,main .sb-hero-rebuilt:after{content:"";position:absolute;inset:auto -10% -70% 40%;height:230px;background:radial-gradient(ellipse,#a855f72a,transparent 68%);pointer-events:none}
+main .hero h1,main .sb-hero-rebuilt h1,.hero h1{color:#fff!important;letter-spacing:-.035em}
+main .hero p,main .sb-hero-rebuilt p,.hero .intro{color:#c4b1d6!important}
+main h1,main h2,main h3,main h4{color:#fff!important;letter-spacing:-.02em}
+main .section-head,main .section-heading,.section-head{margin-bottom:22px}
+main .section-head h2,main .section-heading h2{font-size:clamp(25px,3vw,34px)!important}
+main .section-head p,main .section-heading p,main .sub,main .hint,main .note,main .muted{color:var(--sb-muted)!important}
+main .section-head .kicker,main .kicker,main .eyebrow,main .section-kicker{color:#c99aff!important;letter-spacing:1.6px!important;font-weight:800}
+main .card,main .stat,main .table-wrap,main .prediction-card,main .news-card,main .vip-advanced-card,main .panel,main .content-card,main .stat-card,main .metric-card,main .vip,main .vip-content,main .vip-advanced,main .profile-card,main .profile-preview-card,main .profile-progress,main .achievement,.container>.card,.container section.card{background:linear-gradient(145deg,#21152e,#130e1c)!important;border:1px solid #49305f!important;border-radius:17px!important;box-shadow:0 14px 36px #0005!important;color:var(--sb-text)!important}
+main .card:hover,main .content-card:hover,main .news-card:hover{border-color:#76509a!important}
+main .control-panel,main .toolbar-wrap,main .filters-wrap{background:#15101e!important;border:1px solid #39264e!important;border-radius:16px!important;padding:16px}
+main .tabs,main .filters,main .datebar{gap:8px!important}
+main .tab,main .filter,main .filter-btn,main .date,main .news-filter,main .prediction-filter{border:1px solid #49305f!important;background:#21162e!important;color:#cdbbdd!important;border-radius:10px!important;transition:.18s}
+main .tab.active,main .filter.active,main .filter-btn.active,main .date.active,main .news-filter.active,main .prediction-filter.active{background:linear-gradient(120deg,#c59aff,#8745ed)!important;border-color:#c59aff!important;color:#170c24!important;font-weight:900!important}
+main button:not(.secondary):not(.user-menu-wrap button),main .btn:not(.secondary),main .primary,main .button-primary{background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;border:1px solid #a855f7!important;color:#fff!important;border-radius:10px!important;box-shadow:0 6px 20px #8b2bd033!important}
+main button.secondary,main .btn.secondary,main .secondary{background:#21162e!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:10px!important;box-shadow:none!important}
+main input,main select,main textarea{background:#0e0a15!important;border:1px solid #443057!important;border-radius:10px!important;color:#f5edff!important}
+main input:focus,main select:focus,main textarea:focus{border-color:#b987f2!important;box-shadow:0 0 0 3px #a855f722!important}
+main table{background:#130e1c!important;border-color:#39264e!important;border-radius:12px;overflow:hidden}
+main table thead,main table th{background:#1c1328!important;color:#d8b4fe!important}
+main table td,main table th{border-color:#39264e!important;color:#eee7f6!important}
+main .tag,main .badge,main .status-tag,main .prediction-status{background:#2b193d!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:99px}
+main hr{border-color:#39264e!important}
+main a:not(.btn):hover{color:#e6cfff}
+main .grid,main .stats-grid,main .features-grid,main .cards-grid{gap:16px}
+main .stat-card,main .metric-card{min-height:112px}
+main .stat-value,main .metric-value{color:#d2a9ff!important}
+main .progress-track,main .profile-progress-track{background:#281735!important}
+main .progress-fill,main .profile-progress-fill{background:linear-gradient(90deg,#7e22ce,#d8b4fe)!important}
+footer{border-color:#39264e!important;color:#a995bd!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
+::selection{background:#8b2bd055;color:#fff}
+@media(max-width:760px){header .nav{min-height:64px}header nav{overflow-x:auto;max-width:100%;padding:7px 0}main{padding-top:22px}main .hero,main .sb-hero-rebuilt,.hero{border-radius:18px!important}main .card,main .stat,main .prediction-card,main .news-card{border-radius:14px!important}}
+
+</style>
 </head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html" aria-label="SUPER BETS início"><b>SB</b><span>SUPER BETS</span></a><nav><a href="index.html">Início</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a></nav></div></header>
 <main class="wrap"><div class="kicker">A tua identidade na comunidade</div><h1>O MEU PERFIL</h1><p class="sub">Edita a tua fotografia, nome, username e biografia. As alterações aparecem no diretório público da comunidade.</p>
