@@ -3840,5 +3840,113 @@ main.sb-home-page .empty{font-size:14px!important;line-height:1.7!important;text
 }
 </style>
 
+
+<style id="sb-prediction-controls-premium-pass-1">
+/* Prognósticos: filtros e pesquisa com acabamento premium */
+#predictions #predictionFilters{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  margin:0 0 15px!important;
+  padding:7px!important;
+  width:max-content!important;
+  max-width:100%!important;
+  border:1px solid #392944!important;
+  border-radius:12px!important;
+  background:linear-gradient(145deg,#130d18,#0c080f)!important;
+  box-shadow:0 10px 26px #0005,inset 0 1px 0 #ffffff08!important;
+}
+#predictions #predictionFilters .filter-btn{
+  min-height:40px!important;
+  padding:9px 15px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#cdbed8!important;
+  font-size:10px!important;
+  font-weight:900!important;
+  letter-spacing:.07em!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;
+}
+#predictions #predictionFilters .filter-btn:hover{
+  border-color:#563b67!important;
+  background:#21152a!important;
+  color:#fff!important;
+  transform:translateY(-1px)!important;
+}
+#predictions #predictionFilters .filter-btn.active{
+  border-color:#8051a0!important;
+  background:linear-gradient(135deg,#b66be0,#75409a)!important;
+  color:#fff!important;
+  box-shadow:0 5px 16px #8d4db744,inset 0 1px 0 #ffffff30!important;
+}
+#predictions .prediction-tools{
+  grid-template-columns:minmax(220px,1.7fr) minmax(190px,1fr) auto!important;
+  gap:11px!important;
+  align-items:center!important;
+  margin:0 0 22px!important;
+  padding:13px!important;
+  border:1px solid #392944!important;
+  border-radius:13px!important;
+  background:linear-gradient(115deg,#17101d,#0e0912)!important;
+  box-shadow:0 12px 30px #0004,inset 0 1px 0 #ffffff08!important;
+}
+#predictions .prediction-search{
+  min-height:46px!important;
+  padding:0 13px!important;
+  gap:10px!important;
+  border:1px solid #493456!important;
+  border-radius:9px!important;
+  background:#09060c!important;
+  transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+#predictions .prediction-search:focus-within{
+  border-color:#9c61bd!important;
+  box-shadow:0 0 0 3px #a855f722!important;
+}
+#predictions .prediction-search>span{color:#c17be7!important;font-size:23px!important}
+#predictions .prediction-search input{
+  color:#f6effa!important;
+  font-size:13px!important;
+}
+#predictions .prediction-search input::placeholder{color:#9e91a8!important}
+#predictions .prediction-competition>span{
+  color:#c5a6d8!important;
+  font-size:9px!important;
+  letter-spacing:.12em!important;
+}
+#predictions .prediction-competition select{
+  min-height:46px!important;
+  padding:0 12px!important;
+  border:1px solid #493456!important;
+  border-radius:9px!important;
+  background:#09060c!important;
+  color:#f1e8f7!important;
+  font-size:12px!important;
+}
+#predictions .prediction-competition select:focus{
+  outline:2px solid #a855f755!important;
+  outline-offset:1px!important;
+}
+#predictions .prediction-count{
+  align-self:center!important;
+  padding:0 7px!important;
+  color:#d5a5ef!important;
+  font-size:11px!important;
+  font-weight:900!important;
+  letter-spacing:.04em!important;
+  text-align:right!important;
+}
+@media(max-width:700px){
+  #predictions #predictionFilters{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #predictions #predictionFilters .filter-btn{width:100%!important}
+  #predictions .prediction-tools{grid-template-columns:1fr!important;gap:10px!important;padding:11px!important}
+  #predictions .prediction-count{text-align:left!important;padding:2px 3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #predictions #predictionFilters .filter-btn{transition:none!important}
+}
+</style>
+
 </body>
 </html>
