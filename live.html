@@ -4097,7 +4097,7 @@ const otherRows=others.map(leagueRow).join("");
 const savedRows=display.filter(x=>savedLeagues.has(x.key)).map(leagueRow).join("");
 sidebar.innerHTML=(savedRows?'<div class="sbx-sidebar-section"><span>AS MINHAS FAVORITAS</span><i></i></div>'+savedRows:'')+'<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows+(otherRows?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'');
 const leagueSearch=document.getElementById("liveLeagueSearch");
-if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-row,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});}
+if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});}
 const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
 set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
