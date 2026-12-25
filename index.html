@@ -823,6 +823,41 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 }
 </style>
 
+
+<style id="super-bets-prediction-badges-micro-v30">
+/* Emblemas em tamanho de apoio, sem dominar os cartões */
+#predictionGrid .prediction-teams .prediction-team img,
+#predictionGrid .prediction-team img{
+ width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;
+ max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;
+ object-fit:contain!important;display:block!important;
+}
+#predictionGrid .prediction-teams{
+ min-height:40px!important;height:auto!important;padding:5px 7px!important;
+ margin:6px 0 4px!important;gap:6px!important;
+}
+#predictionGrid .prediction-team{gap:5px!important;min-width:0!important}
+#predictionGrid .prediction-team b{font-size:10px!important;line-height:1.1!important}
+#predictionGrid .prediction-teams:before{
+ width:17px!important;height:17px!important;min-width:17px!important;
+ flex:0 0 17px!important;font-size:6px!important;
+}
+#predictionGrid .prediction-league-meta{gap:4px!important;margin:0 0 7px!important;font-size:8px!important;line-height:1.2!important}
+#predictionGrid .prediction-league-meta img{
+ width:12px!important;height:12px!important;min-width:12px!important;min-height:12px!important;
+ max-width:12px!important;max-height:12px!important;flex:0 0 12px!important;
+ object-fit:contain!important;display:block!important;
+}
+#predictionGrid .prediction-country-flag{font-size:10px!important}
+#predictionGrid .prediction-league-meta small{font-size:7px!important}
+@media(max-width:520px){
+ #predictionGrid .prediction-teams .prediction-team img,
+ #predictionGrid .prediction-team img{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;max-width:14px!important;max-height:14px!important;flex-basis:14px!important}
+ #predictionGrid .prediction-team b{font-size:9px!important}
+ #predictionGrid .prediction-league-meta img{width:11px!important;height:11px!important;min-width:11px!important;min-height:11px!important;max-width:11px!important;max-height:11px!important;flex-basis:11px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
