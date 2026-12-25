@@ -1676,7 +1676,7 @@ if(sidebar){
   const found=matching[0];
   const key=found?found[0]:league.name+"|"+league.country;
   const item=found?{...found[1],count:matching.reduce((n,[,v])=>n+v.count,0),live:matching.reduce((n,[,v])=>n+v.live,0),upcoming:matching.reduce((n,[,v])=>n+v.upcoming,0),finished:matching.reduce((n,[,v])=>n+v.finished,0)}:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
-  return {key,item,fixed:true,keys:matching.map(([matchKey])=>matchKey)};
+  return {key,item,fixed:true,keys:matching.map(([matchKey])=>matchKey),league};
  });
  const fixedKeys=new Set(fixed.flatMap(x=>x.keys.length?x.keys:[x.key]));
  const mainLeagues=fixed;
