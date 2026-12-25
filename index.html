@@ -3060,6 +3060,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  function render(){
   const comps=[...new Set(games.map(compName))].sort((a,b)=>a.localeCompare(b,"pt"));
   if(leagueRoot)leagueRoot.innerHTML='<button type="button" class="home-live-league active" data-home-league="ALL"><span>Todas as competições</span><b>'+games.length+'</b></button>'+comps.map(c=>'<button type="button" class="home-live-league '+(activeLeague===c?'active':'')+'" data-home-league="'+esc(c)+'"><span>'+esc(c)+'</span><b>'+games.filter(x=>compName(x)===c).length+'</b></button>').join("");
+  if(leagueRoot){const allBtn=leagueRoot.querySelector("[data-home-league=ALL]");if(allBtn)allBtn.classList.toggle("active",activeLeague==="ALL");}
   const filtered=activeLeague==="ALL"?games:games.filter(x=>compName(x)===activeLeague);
   if(!filtered.length){root.innerHTML='<div class="home-live-empty">Neste momento não há jogos com cobertura em direto. Consulta os próximos encontros no Centro Live.</div>';return;}
   root.innerHTML=filtered.slice(0,8).map(card).join("");
