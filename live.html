@@ -1472,7 +1472,7 @@ if(totalGames)totalGames.textContent=String(allGames.length);
 if(liveGames)liveGames.textContent=String(allGames.filter(g=>String(field(g,["status"],"")).toLowerCase()==="live").length);
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
-if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>'+(searchTerm||competitionFilter?'Nenhum jogo corresponde à pesquisa':'Não há jogos para mostrar')+'</strong><p>Experimenta alterar a pesquisa, a competição, o estado ou a data selecionada.</p></div>';return;}}
+if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>'+(searchTerm||competitionFilter?'Nenhum jogo corresponde à pesquisa':'Não há jogos para mostrar')+'</strong><p>Experimenta alterar a pesquisa, a competição, o estado ou a data selecionada.</p></div>';return;}
 const statusOf=g=>String(field(g,["status"],"")).toLowerCase();
 const sections=status==="all"?[
 {key:"live",title:"A decorrer",games:games.filter(g=>statusOf(g)==="live")},
