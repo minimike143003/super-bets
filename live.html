@@ -1535,6 +1535,7 @@ function tickLiveClocks(){
 }
 
 function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDaysISO(value,amount){const d=new Date(value+"T12:00:00");d.setDate(d.getDate()+amount);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function renderLiveRadar(games){
 const root=document.getElementById("liveRadar"),track=document.getElementById("liveRadarTrack"),count=document.getElementById("radarCount");
 if(!root||!track)return;
@@ -1667,7 +1668,8 @@ if(sidebar){
  const entries=[...options.entries()];
  const fixed=fixedLeagues.map(league=>{
   const aliases=league.aliases.map(normaliseLeague);
-  const found=entries.find(([key,item])=>aliases.includes(normaliseLeague(item.name)));
+  const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:["europa"];
+  const found=entries.find(([key,item])=>aliases.includes(normaliseLeague(item.name))&&countryAliases.includes(normaliseLeague(item.country)));
   const key=found?found[0]:league.name+"|"+league.country;
   const item=found?found[1]:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
   return {key,item,fixed:true};
@@ -1701,9 +1703,11 @@ if(coverageCount)coverageCount.textContent=String(covered).padStart(2,"0");
 const games=allGames.filter(g=>{
  const hay=[field(g,["home","home_name","home_team","team_home"],""),field(g,["away","away_name","away_team","team_away"],""),compName(g),compCountry(g)].join(" ").toLocaleLowerCase("pt");
  const selectedEntry=competitionFilter?Array.from(document.querySelectorAll("#liveLeagueSidebar [data-league-filter]")).find(b=>b.dataset.leagueFilter===competitionFilter):null;
- const selectedName=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".league-link-copy b")?.textContent||""):"";
+ const selectedLeague=fixedLeagues.find(league=>league.name+"|"+league.country===competitionFilter);
  const actualName=normaliseLiveCompetition(compName(g));
- const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(selectedName==="premier league"&&/(premier league|english premier league|england premier league|premiership|epl)/.test(actualName));
+ const actualCountry=normaliseLiveCompetition(compCountry(g));
+ const countryMatches=league=>{const c=normaliseLiveCompetition(league.country);const allowed=c==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:c==="espanha"?["espanha","spain"]:c==="alemanha"?["alemanha","germany"]:c==="italia"?["italia","italy"]:c==="franca"?["franca","france"]:c==="portugal"?["portugal"]:["europa"];return allowed.includes(actualCountry);};
+ const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(selectedLeague&&selectedLeague.aliases.map(normaliseLiveCompetition).includes(actualName)&&countryMatches(selectedLeague));
  return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
@@ -1766,7 +1770,7 @@ box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
 }
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
-try{const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date="+date(),{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar jogos");render(data);label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+try{const from=date(),to=addDaysISO(from,6);const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+to,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar jogos");render(data);label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
 catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
 }
 function prettyLabel(k){
