@@ -1598,9 +1598,27 @@ function competitionInitials(name){
  return (useful.length?useful:words).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"LG";
 }
 function competitionBadgeHtml(game,name,country){
- const logo=field(game,["competition_logo","league_logo","tournament_logo","competition_image","league_image"],"");
- if(logo&&/^https?:\/\//i.test(String(logo)))return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.parentElement.classList.remove(\'has-logo\');this.remove()"></span>';
- return '<span class="league-badge">'+esc(competitionFlag(country))+'</span>';
+ const supplied=field(game,["competition_logo","league_logo","tournament_logo","competition_image","league_image"],"");
+ const normal=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").replace(/[^a-z0-9]+/g," ").trim();
+ const leagueLogos=[
+  {id:39,names:["premier league","english premier league"]},
+  {id:140,names:["la liga","laliga","primera division","spanish la liga"]},
+  {id:78,names:["bundesliga","german bundesliga"]},
+  {id:135,names:["serie a","italian serie a"]},
+  {id:61,names:["ligue 1","french ligue 1"]},
+  {id:94,names:["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]},
+  {id:2,names:["liga dos campeoes","uefa champions league","champions league"]},
+  {id:3,names:["liga europa","uefa europa league","europa league"]},
+  {id:848,names:["liga conferencia","uefa conference league","conference league"]},
+  {id:45,names:["fa cup","english fa cup"]},
+  {id:143,names:["taca de espanha","copa del rey"]},
+  {id:96,names:["taca de portugal","portuguese cup"]}
+ ];
+ const known=leagueLogos.find(x=>x.names.some(n=>normal===n||normal.includes(n)||n.includes(normal)));
+ const logo=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):(known?"https://media.api-sports.io/football/leagues/"+known.id+".png":"");
+ const fallback=esc(competitionFlag(country));
+ if(logo)return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\'has-logo\');this.parentElement.textContent=\''+fallback+'\'"></span>';
+ return '<span class="league-badge">'+fallback+'</span>';
 }
 function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
 function render(data){
@@ -3287,5 +3305,13 @@ mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)!important}
 .live-league-link .league-link-count{font-variant-numeric:tabular-nums}
 .live-league-link .league-link-count:not(:has(i)){color:#8e9b86}
 .live-league-link .league-link-copy small{color:#9eaa96}
+</style>
+
+<style id="super-bets-league-crest-v1">
+.live-league-link .league-badge{width:34px!important;height:34px!important;flex:0 0 34px!important;display:grid!important;place-items:center!important;overflow:hidden!important;border:1px solid #344331!important;border-radius:8px!important;background:#11180f!important;color:#dce8d4!important;font-size:15px!important}
+.live-league-link .league-badge.has-logo{padding:4px!important;background:#f4f6f1!important;border-color:#d9e1d3!important}
+.live-league-link .league-badge img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+.live-league-link .league-badge.all{background:#b7f34a!important;border-color:#b7f34a!important;color:#10170c!important;font-size:12px!important;font-weight:950!important}
+@media(max-width:680px){.live-league-link .league-badge{width:31px!important;height:31px!important;flex-basis:31px!important}}
 </style>
 </body></html>
