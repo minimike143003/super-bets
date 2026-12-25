@@ -1633,7 +1633,7 @@ function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 lastMatches=allGames;
 const compName=g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");return String(c);};
-const compCountry=g=>String(field(g,["country","country_name"],""));
+const compCountry=g=>{let c=field(g,["country","country_name","competition_country","league_country"],"");if(c&&typeof c==="object")c=field(c,["name","title"],"");return String(c||"");};
 const options=new Map();allGames.forEach(g=>{const name=compName(g),country=compCountry(g),key=name+"|"+country,old=options.get(key)||{name,country,count:0,live:0,upcoming:0,finished:0};old.count++;const st=statusOf(g);if(st==="live")old.live++;else if(st==="upcoming")old.upcoming++;else if(st==="finished")old.finished++;options.set(key,old);});
 if(competitionSelect){
  const selected=competitionFilter;
@@ -1669,7 +1669,7 @@ if(sidebar){
  const fixed=fixedLeagues.map(league=>{
   const aliases=league.aliases.map(normaliseLeague);
   const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:["europa","europe"];
-  const matching=entries.filter(([key,item])=>aliases.includes(normaliseLeague(item.name))&&countryAliases.some(country=>normaliseLeague(item.country).includes(country)));
+  const matching=entries.filter(([key,item])=>{const actual=normaliseLeague(item.name),country=normaliseLeague(item.country);const nameMatch=aliases.some(alias=>actual===alias||actual.includes(alias));const countryMatch=country?countryAliases.some(alias=>country===alias||country.includes(alias)):league.name!=="Premier League";return nameMatch&&countryMatch;});
   const found=matching[0];
   const key=found?found[0]:league.name+"|"+league.country;
   const item=found?{...found[1],count:matching.reduce((n,[,v])=>n+v.count,0),live:matching.reduce((n,[,v])=>n+v.live,0),upcoming:matching.reduce((n,[,v])=>n+v.upcoming,0),finished:matching.reduce((n,[,v])=>n+v.finished,0)}:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
@@ -1711,7 +1711,9 @@ const games=allGames.filter(g=>{
  const leagueAliases={"premier league":["premier league","english premier league","england premier league","premiership","epl"],"la liga":["la liga","laliga","primera division","spanish la liga"],"bundesliga":["bundesliga","german bundesliga"],"serie a":["serie a","italian serie a"],"ligue 1":["ligue 1","french ligue 1"],"primeira liga":["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]};
  const selectedAliases=leagueAliases[selectedName]||[selectedName];
  const allowedCountries=selectedCountry==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:selectedCountry==="espanha"?["espanha","spain"]:selectedCountry==="alemanha"?["alemanha","germany"]:selectedCountry==="italia"?["italia","italy"]:selectedCountry==="franca"?["franca","france"]:selectedCountry==="portugal"?["portugal"]:selectedCountry==="europa"?["europa","europe"]:[selectedCountry];
- const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&selectedAliases.includes(actualName)&&allowedCountries.includes(actualCountry));
+ const nameMatches=selectedAliases.some(alias=>actualName===normaliseLiveCompetition(alias)||actualName.includes(normaliseLiveCompetition(alias)));
+ const countryMatches=actualCountry?allowedCountries.some(country=>actualCountry===country||actualCountry.includes(country)):selectedName!=="premier league";
+ const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&nameMatches&&countryMatches);
  return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
