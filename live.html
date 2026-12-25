@@ -1569,15 +1569,14 @@ const records=flattenRecords(v);
 const cards=records.map((item,i)=>{
 if(!item||typeof item!=="object")return "";
 const label=pick(item,["name","label","stat","type","title","key"],"Indicador "+(i+1));
-const h=num(pick(item,["home","home_value","value_home","team1","local","homeValue","value1"],null));
-const a=num(pick(item,["away","away_value","value_away","team2","visitor","awayValue","value2"],null));
 const rawH=pick(item,["home","home_value","value_home","team1","local","homeValue","value1"],"—");
 const rawA=pick(item,["away","away_value","value_away","team2","visitor","awayValue","value2"],"—");
-if(h===null||a===null)return '<div class="detail-stat-simple"><span>'+esc(label)+'</span><b>'+esc(rawH)+' · '+esc(rawA)+'</b></div>';
-const max=Math.max(Math.abs(h),Math.abs(a),1),hp=Math.max(0,Math.min(100,h/max*100)),ap=Math.max(0,Math.min(100,a/max*100));
-return '<div class="stat-row"><div class="stat-row-values"><b>'+esc(rawH)+'</b><span>'+esc(label)+'</span><b>'+esc(rawA)+'</b></div><div class="stat-dual"><i class="home-fill" style="width:'+hp+'%"></i><i class="away-fill" style="width:'+ap+'%"></i></div></div>';
+const h=num(rawH),a=num(rawA);
+if(h===null||a===null)return '<div class="sb-stat-row sb-stat-simple"><span>'+esc(label)+'</span><b>'+esc(rawH)+' <i>—</i> '+esc(rawA)+'</b></div>';
+const total=Math.abs(h)+Math.abs(a),hp=total?Math.abs(h)/total*100:50,ap=100-hp;
+return '<article class="sb-stat-row"><div class="sb-stat-values"><b>'+esc(rawH)+'</b><span>'+esc(label)+'</span><b>'+esc(rawA)+'</b></div><div class="sb-stat-bars"><div class="sb-stat-track sb-home-track"><i style="width:'+hp.toFixed(1)+'%"></i></div><div class="sb-stat-track sb-away-track"><i style="width:'+ap.toFixed(1)+'%"></i></div></div></article>';
 }).filter(Boolean).join("");
-return cards?'<div class="stats-heading"><span>'+esc(home)+'</span><span>COMPARAÇÃO</span><span>'+esc(away)+'</span></div><div class="stats-list">'+cards+'</div>':genericRows(v);
+return cards?'<div class="sb-stats"><div class="sb-stats-head"><span>'+esc(home)+'</span><small>COMPARAÇÃO</small><span>'+esc(away)+'</span></div>'+cards+'</div>':genericRows(v);
 }
 function eventIcon(item){
 const t=normKey(pick(item,["type","event_type","incident","name","label"],""));
@@ -1593,13 +1592,15 @@ return "•";
 function renderEvents(v){
 const records=flattenRecords(v);
 if(!records.length)return genericRows(v);
-return '<div class="timeline-list">'+records.map((item,i)=>{
-if(!item||typeof item!=="object")return '<div class="timeline-event"><div class="timeline-minute">'+(i+1)+'</div><div class="timeline-symbol">•</div><div class="timeline-copy">'+esc(item)+'</div></div>';
+return '<div class="sb-events">'+records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<article class="sb-event-row"><time class="sb-event-time">'+(i+1)+'</time><span class="sb-event-icon">•</span><div class="sb-event-main"><b>'+esc(item)+'</b></div></article>';
 const minute=pick(item,["minute","time","elapsed","clock","match_time"],"—");
-const title=pick(item,["player","player_name","name","type","event_type","label","title"],"Ocorrência");
+const player=pick(item,["player","player_name","athlete","person"],"");
+const type=pick(item,["type","event_type","incident","name","label","title"],"Ocorrência");
 const detail=pick(item,["description","detail","assist","reason","outcome","comment"],"");
 const team=pick(item,["team","team_name","side"],"");
-return '<div class="timeline-event"><div class="timeline-minute">'+esc(minute)+'</div><div class="timeline-symbol">'+eventIcon(item)+'</div><div class="timeline-copy"><b>'+esc(title)+'</b>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></div>';
+const title=player||type;
+return '<article class="sb-event-row"><time class="sb-event-time">'+esc(minute)+'</time><span class="sb-event-icon">'+eventIcon(item)+'</span><div class="sb-event-main"><div class="sb-event-title"><b>'+esc(title)+'</b><span>'+esc(type)+'</span></div>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></article>';
 }).join("")+'</div>';
 }
 function lineupRead(o,keys,def=""){
@@ -2167,4 +2168,91 @@ header .nav{max-width:1280px!important}
 .matchday-panel-head button:hover{border-color:#b7f34a;background:#1a2812}
 @media(max-width:760px){.matchday-dashboard{grid-template-columns:1fr}.matchday-panel{padding:12px}.matchday-panel-head{margin:-12px -12px 11px;padding:11px 12px}}
 @media(max-width:420px){.matchday-panel-head h3{font-size:12px}.matchday-panel-head button{padding:7px 7px;font-size:6px}}
+</style><style id="super-bets-match-centre-clean-v18">
+/* Clean broadcast hierarchy: restrained surfaces, consistent spacing, readable data */
+.detail-card{width:min(1080px,96vw)!important;border:1px solid #293626!important;border-radius:14px!important;background:#080b07!important;box-shadow:0 28px 90px #000b!important}
+.detail-head{min-height:48px!important;padding:10px 18px!important;background:#0b1009!important;border-bottom:1px solid #263322!important}
+.detail-head strong{font-size:10px!important;letter-spacing:.14em!important;color:#dce8d4!important}
+.detail-content{padding:16px 18px 22px!important}
+.match-hero{padding:18px 22px!important;border:1px solid #2e3d28!important;border-radius:11px!important;background:linear-gradient(120deg,#11180e,#090d08 58%,#11180e)!important;box-shadow:none!important}
+.match-hero-top{padding-bottom:10px!important;color:#9da991!important;font-size:8px!important;letter-spacing:.1em!important}
+.match-hero-team img{width:48px!important;height:48px!important}
+.match-hero-team span{font-size:13px!important}
+.match-hero-score{min-height:60px!important;border:1px solid #3a4d30!important;border-radius:8px!important;background:#080d07!important;font-size:34px!important;box-shadow:none!important}
+.match-hero-bottom{padding-top:9px!important;color:#8e9b84!important;font-size:8px!important}
+.match-pulse{gap:7px!important;margin:9px 0 11px!important}
+.match-pulse-cell{padding:9px 11px!important;border:1px solid #263322!important;border-radius:7px!important;background:#0d120b!important}
+.match-pulse-icon{width:25px!important;height:25px!important;flex-basis:25px!important;border:1px solid #35472b!important;border-radius:5px!important;background:#131d0f!important;font-size:12px!important}
+.match-pulse-cell small{font-size:6px!important;letter-spacing:.12em!important;color:#84917b!important}
+.match-pulse-cell b{font-size:9px!important}
+.detail-tabs{gap:3px!important;margin:10px 0 12px!important;padding:4px!important;border:1px solid #263322!important;border-radius:7px!important;background:#0b1009f5!important}
+.detail-tab{padding:10px 13px!important;border-radius:5px!important;color:#9ca994!important;font-size:8px!important;letter-spacing:.08em!important}
+.detail-tab.active{border-color:#b7f34a!important;background:#b7f34a!important;color:#10170b!important;box-shadow:none!important}
+.detail-section{margin:9px 0!important;padding:14px!important;border:1px solid #263322!important;border-radius:8px!important;background:#0d120b!important;box-shadow:none!important}
+.detail-section-top{margin:-14px -14px 12px!important;padding:11px 14px!important;border-bottom:1px solid #263322!important;background:#0b1009!important}
+.detail-section-top h3{font-size:8px!important;letter-spacing:.13em!important;color:#c8d8bc!important}
+.detail-section-top>span{font-size:7px!important;color:#829177!important}
+.overview-banner{min-height:0!important;padding:15px 17px!important;border:1px solid #2b3a25!important;border-radius:8px!important;background:#0e140c!important}
+.overview-kicker{font-size:7px!important;letter-spacing:.15em!important;color:#a8d875!important}
+.overview-banner h2{margin:5px 0 3px!important;font-size:17px!important;letter-spacing:-.03em!important}
+.overview-banner p{font-size:9px!important;color:#929f88!important}
+.overview-live{padding:6px 8px!important;border:1px solid #405532!important;border-radius:4px!important;background:#121b0e!important;font-size:7px!important}
+.overview-info-grid{gap:7px!important;margin:8px 0!important}
+.overview-info-card{min-height:58px!important;padding:10px 12px!important;border:1px solid #263322!important;border-radius:6px!important;background:#0d120b!important}
+.overview-info-card small{margin-bottom:5px!important;font-size:7px!important;letter-spacing:.1em!important;color:#87947d!important}
+.overview-info-card b{font-size:10px!important;color:#e3ecdc!important}
+.matchday-dashboard{gap:9px!important;margin:9px 0!important}
+.matchday-panel{padding:13px!important;border:1px solid #263322!important;border-radius:8px!important;background:#0d120b!important}
+.matchday-panel-head{margin:-13px -13px 10px!important;padding:11px 13px!important;border-bottom:1px solid #263322!important;background:#0b1009!important}
+.matchday-panel-head small{font-size:6px!important;letter-spacing:.14em!important;color:#9ecb70!important}
+.matchday-panel-head h3{font-size:12px!important;color:#e7eee2!important}
+.matchday-panel-head button{padding:6px 8px!important;border:1px solid #34452b!important;border-radius:4px!important;background:#11190e!important;color:#c9ec9e!important;font-size:6px!important}
+.sb-stats{display:grid;gap:0}
+.sb-stats-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:8px 10px;margin-bottom:4px;border:1px solid #263322;border-radius:5px;background:#0a0f08;color:#b9c9ae;font-size:8px;font-weight:850}
+.sb-stats-head span:last-child{text-align:right}
+.sb-stats-head small{color:#7f8d75;font-size:6px;letter-spacing:.12em}
+.sb-stat-row{padding:10px 3px;border-bottom:1px solid #202a1d}
+.sb-stat-row:last-child{border-bottom:0}
+.sb-stat-values{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;margin-bottom:7px}
+.sb-stat-values b{color:#edf3e9;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums}
+.sb-stat-values b:last-child{text-align:right}
+.sb-stat-values span{text-align:center;color:#a6b29c;font-size:8px;font-weight:750}
+.sb-stat-bars{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.sb-stat-track{height:5px;overflow:hidden;border-radius:99px;background:#20291d}
+.sb-stat-track i{display:block;height:100%;border-radius:99px}
+.sb-home-track i{margin-left:auto;background:#a9df68}
+.sb-away-track i{margin-right:auto;background:#718b59}
+.sb-stat-simple{display:flex;justify-content:space-between;gap:12px;padding:9px 3px;border-bottom:1px solid #202a1d;color:#a6b29c;font-size:9px}
+.sb-stat-simple b{color:#edf3e9;font-size:10px}
+.sb-stat-simple i{color:#697661;font-style:normal}
+.sb-events{display:grid}
+.sb-event-row{display:grid;grid-template-columns:43px 25px minmax(0,1fr);align-items:start;gap:10px;padding:10px 2px;border-bottom:1px solid #202a1d}
+.sb-event-row:last-child{border-bottom:0}
+.sb-event-time{padding-top:3px;color:#c5e99a;font-size:9px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}
+.sb-event-icon{display:grid;place-items:center;width:25px;height:25px;border:1px solid #34452b;border-radius:6px;background:#121a0f;font-size:11px}
+.sb-event-main{min-width:0;padding:2px 0}
+.sb-event-title{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.sb-event-title b{color:#edf3e9;font-size:10px;font-weight:850}
+.sb-event-title span{padding:3px 6px;border:1px solid #2b3925;border-radius:3px;background:#10170d;color:#a5b494;font-size:6px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.sb-event-main>small{display:block;margin-top:4px;color:#a6d17b;font-size:8px}
+.sb-event-main p{margin:4px 0 0;color:#929f88;font-size:8px;line-height:1.45}
+.matchday-no-data{min-height:110px!important;border:1px dashed #303e29!important;border-radius:6px!important;background:#0a0f08!important}
+.matchday-no-data>span{width:27px!important;height:27px!important;border:1px solid #34452b!important;border-radius:5px!important;background:#121a0f!important}
+.matchday-no-data b{font-size:9px!important;color:#dce6d5!important}
+.matchday-no-data small{font-size:7px!important;color:#87947d!important}
+.detail-empty{border:1px dashed #303e29!important;border-radius:6px!important;background:#0a0f08!important;color:#98a58e!important}
+@media(max-width:760px){
+.detail-content{padding:11px 11px 20px!important}
+.match-hero{padding:13px 11px!important}
+.match-hero-team img{width:38px!important;height:38px!important}
+.match-hero-team span{font-size:10px!important}
+.match-hero-score{min-height:49px!important;font-size:24px!important}
+.match-pulse-cell{padding:8px!important}
+.detail-section{padding:11px!important}
+.detail-section-top{margin:-11px -11px 10px!important;padding:9px 11px!important}
+.overview-info-card{min-height:55px!important;padding:9px!important}
+.matchday-panel{padding:11px!important}
+.matchday-panel-head{margin:-11px -11px 9px!important;padding:9px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){.detail-tab,.matchday-panel-head button{transition:none!important}}
 </style></body></html>
