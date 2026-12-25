@@ -1313,11 +1313,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">SB</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div><aside class="live-hero-console" aria-label="Áreas do centro em direto">
-  <div class="live-console-head"><span class="live-console-mark">SB</span><span><b>MATCH CENTRE</b><small>SUPER BETS / LIVE SYSTEM</small></span><i>● ONLINE</i></div>
-  <div class="live-console-feature"><span>01</span><div><b>FUTEBOL</b><small>Resultados, minutos e acontecimentos</small></div><em>↗</em></div>
-  <div class="live-console-feature"><span>02</span><div><b>BASQUETEBOL</b><small>Jogos e dados disponíveis por partida</small></div><em>↗</em></div>
-  <div class="live-console-foot"><span>LIVE TRACKING</span><span>·</span><span>MATCH DETAILS</span><span>·</span><span>STATS</span></div>
+<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
+  <div class="live-console-head"><span class="live-console-mark">SB</span><span><b>AGORA EM DESTAQUE</b><small>JOGO SELECIONADO AUTOMATICAMENTE</small></span><i>● LIVE</i></div>
+  <div id="liveHeroSpotlight" class="live-hero-spotlight"><div class="live-hero-placeholder"><span class="live-hero-spinner"></span><b>A procurar jogos...</b><small>Os encontros disponíveis aparecem aqui.</small></div></div>
+  <div class="live-console-foot"><span>RESULTADO REAL</span><span>·</span><span>MINUTO</span><span>·</span><span>ABRIR JOGO</span></div>
 </aside></section><div class="stats-strip" aria-label="Resumo dos jogos">
 <div class="stat-tile"><div class="stat-label">Jogos na lista</div><div class="stat-value" id="totalGames">—</div><div class="stat-sub">Encontros no filtro selecionado</div></div>
 <div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value" id="liveGames">—</div><div class="stat-sub">Partidas a decorrer agora</div></div>
@@ -1472,6 +1471,37 @@ const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_l
 return '<button type="button" class="live-radar-card match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-radar-card-top"><i></i><b>EM DIRETO</b><small>'+esc(minute)+'</small></span><span class="live-radar-comp">'+esc(comp)+'</span><span class="live-radar-teams"><span>'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span>'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-radar-open">ABRIR CENTRO DO JOGO <em>↗</em></span></button>';
 }).join("");
 }
+function renderLiveHeroSpotlight(games){
+ const root=document.getElementById("liveHeroSpotlight");
+ if(!root)return;
+ const list=Array.isArray(games)?games:[];
+ const rank={live:0,upcoming:1,finished:2};
+ const chosen=[...list].sort((a,b)=>{
+  const sa=String(field(a,["status"],"")).toLowerCase(),sb=String(field(b,["status"],"")).toLowerCase();
+  if((rank[sa]??3)!==(rank[sb]??3))return (rank[sa]??3)-(rank[sb]??3);
+  return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
+ })[0];
+ if(!chosen){
+  root.innerHTML='<div class="live-hero-placeholder"><span class="live-hero-empty-mark">—</span><b>Sem jogos para destacar</b><small>Altera o estado ou a data para consultar outros encontros.</small></div>';
+  return;
+ }
+ const home=field(chosen,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(chosen,["away","away_name","away_team","team_away"],"Equipa visitante");
+ const hs=field(chosen,["home_score","score_home","home_goals","home_points"]),as=field(chosen,["away_score","score_away","away_goals","away_points"]);
+ const hasScore=hs!==""&&as!=="",score=hasScore?String(hs)+" : "+String(as):"VS";
+ const state=String(field(chosen,["status"],"")).toLowerCase(),clock=liveClockInfo(chosen);
+ const stateText=state==="live"?(clock.label||"EM DIRETO"):state==="finished"?"TERMINADO":"PRÓXIMO JOGO";
+ const comp=field(chosen,["competition_name","competition","league_name","league"],"Competição");
+ const path=String(field(chosen,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
+ const urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
+ const matchId=field(chosen,["id","match_id","fixture_id","event_id","matchId"],field(chosen.match||chosen.fixture||{},["id","match_id","fixture_id"],urlId));
+ const slug=field(chosen,["slug","match_slug","matchSlug"],field(chosen.match||chosen.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+ const homeLogo=field(chosen,["home_logo","home_team_logo"]),awayLogo=field(chosen,["away_logo","away_team_logo"]);
+ const rawTime=field(chosen,["time","start_time","date"],"");
+ let time=stateText;
+ if(state==="live")time=stateText;
+ else if(state==="upcoming"&&rawTime){const parsed=new Date(rawTime);time=Number.isNaN(parsed.getTime())?String(rawTime):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+ root.innerHTML='<button type="button" class="live-hero-match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-hero-match-meta"><b class="'+(state==="live"?"is-live":state==="finished"?"is-finished":"")+'">'+esc(stateText)+'</b><small>'+esc(comp)+'</small></span><span class="live-hero-scoreline"><span class="live-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span class="live-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-hero-match-foot"><small>'+esc(time)+'</small><b>VER CENTRO DO JOGO <i>↗</i></b></span></button>';
+}
 function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 lastMatches=allGames;
@@ -1499,6 +1529,7 @@ const games=allGames.filter(g=>{
  return (!searchTerm||hay.includes(searchTerm))&&(!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter);
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
+renderLiveHeroSpotlight(allGames);
 renderLiveRadar(allGames);
 if(liveGames)liveGames.textContent=String(allGames.filter(g=>String(field(g,["status"],"")).toLowerCase()==="live").length);
 if(syncState)syncState.textContent="OK";
@@ -2318,5 +2349,37 @@ header .nav{max-width:1280px!important}
 @media(max-width:700px){.hero{grid-template-columns:1fr!important;gap:17px!important}.live-hero-console{max-width:none!important;justify-self:stretch!important}.stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}.stats-strip .stat-tile{min-height:82px!important;padding:11px!important}.stats-strip .stat-value{font-size:24px!important}.live-radar{padding:13px!important}.live-radar-track{grid-auto-columns:minmax(225px,82vw)!important}.toolbar{align-items:stretch!important}.live-competition-rail{align-items:flex-start!important;flex-direction:column!important;gap:7px!important}.live-competition-chips{width:100%!important}.panel-head{align-items:flex-start!important}.panel-head-actions{align-items:flex-end!important;flex-direction:column!important;gap:5px!important}}
 @media(max-width:390px){.stats-strip .stat-label{font-size:7px!important}.stats-strip .stat-sub{font-size:8px!important}.panel-head strong{font-size:9px!important}.live-manual-refresh{font-size:6px!important}}
 @media(prefers-reduced-motion:reduce){.live-competition-chip{transition:none!important}}
+</style>
+
+<style id="super-bets-live-hero-spotlight-v20">
+.live-hero-console{padding:16px!important;border:1px solid #35452d!important;border-radius:8px!important;background:linear-gradient(145deg,#121a0f,#090e08)!important}
+.live-console-head{padding-bottom:12px!important}
+.live-console-head i{font-size:7px!important}
+.live-hero-spotlight{min-height:145px;display:flex;align-items:stretch;padding:13px 0 10px}
+.live-hero-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:7px;color:#e8f0e2}
+.live-hero-placeholder b{font-size:12px;letter-spacing:.02em}
+.live-hero-placeholder small{max-width:250px;color:#8f9c86;font-size:9px;line-height:1.5}
+.live-hero-spinner{width:17px;height:17px;border:2px solid #35452d;border-top-color:#b7f34a;border-radius:50%;animation:sb-hero-spin .8s linear infinite}
+@keyframes sb-hero-spin{to{transform:rotate(360deg)}}
+.live-hero-empty-mark{color:#b7f34a;font-size:23px;font-weight:900}
+.live-hero-match{display:flex;width:100%;flex-direction:column;justify-content:center;gap:13px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.live-hero-match-meta,.live-hero-match-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.live-hero-match-meta>b{padding:5px 7px;border:1px solid #4b6436;border-radius:3px;background:#b7f34a12;color:#d7ff83;font-size:7px;font-weight:950;letter-spacing:.1em}
+.live-hero-match-meta>b.is-live{border-color:#b7f34a;background:#b7f34a;color:#10170b}
+.live-hero-match-meta>b.is-finished{border-color:#53634a;background:#182016;color:#aab79f}
+.live-hero-match-meta>small{max-width:62%;overflow:hidden;color:#8e9b85;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.live-hero-scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px}
+.live-hero-team{display:flex;min-width:0;align-items:center;gap:8px}
+.live-hero-team:last-child{flex-direction:row-reverse;text-align:right}
+.live-hero-team img,.live-hero-team i{width:27px;height:27px;flex:0 0 27px;object-fit:contain}
+.live-hero-team i{display:grid;place-items:center;border-radius:50%;background:#1b2815;color:#b7f34a;font-size:9px;font-style:normal;font-weight:900}
+.live-hero-team b{overflow:hidden;color:#eef4e9;font-size:10px;font-weight:850;text-overflow:ellipsis;white-space:nowrap}
+.live-hero-scoreline>strong{color:#d7ff83;font-size:21px;font-weight:1000;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.live-hero-match-foot{padding-top:10px;border-top:1px solid #293625}
+.live-hero-match-foot small{color:#9aa790;font-size:8px;font-weight:800}
+.live-hero-match-foot>b{color:#b7f34a;font-size:7px;font-weight:950;letter-spacing:.1em}
+.live-hero-match-foot>b i{padding-left:4px;font-size:11px;font-style:normal}
+.live-hero-match:hover .live-hero-match-foot>b{color:#d7ff83}
+@media(max-width:700px){.live-hero-spotlight{min-height:130px}.live-hero-scoreline{gap:6px}.live-hero-team img,.live-hero-team i{width:24px;height:24px;flex-basis:24px}.live-hero-team b{font-size:9px}.live-hero-scoreline>strong{font-size:19px}}
 </style>
 </body></html>
