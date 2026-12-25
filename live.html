@@ -1615,11 +1615,18 @@ function competitionBadgeHtml(game,name,country){
   {id:96,names:["taca de portugal","portuguese cup"]}
  ];
  const known=leagueLogos.find(x=>x.names.some(n=>normal===n||normal.includes(n)||n.includes(normal)));
- const logo=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):(known?"https://media.api-sports.io/football/leagues/"+known.id+".png":"");
+ const mapped=known?"https://media.api-sports.io/football/leagues/"+known.id+".png":"";
+ const suppliedUrl=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):"";
+ const logo=suppliedUrl||mapped;
  const fallback=esc(competitionFlag(country));
- if(logo)return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove();this.parentElement.classList.remove(\'has-logo\');this.parentElement.textContent=\''+fallback+'\'"></span>';
- return '<span class="league-badge">'+fallback+'</span>';
+ const fallbackLabel=normal.includes("premier league")?"PL":(known?esc(nameInitials(name)) : fallback);
+ if(logo){
+  const second=mapped&&mapped!==logo?mapped:"";
+  return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" data-fallback="'+esc(second)+'" data-final="'+fallbackLabel+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.remove();this.parentElement.classList.remove(\'has-logo\');this.parentElement.textContent=this.dataset.final||\'🏆\';}"></span>';
+ }
+ return '<span class="league-badge">'+fallbackLabel+'</span>';
 }
+function normaliseLiveCompetition(v){return String(v||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
 function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
@@ -1643,7 +1650,7 @@ if(rail){
 const sidebar=document.getElementById("liveLeagueSidebar");
 if(sidebar){
  const fixedLeagues=[
-  {name:"Premier League",country:"Inglaterra",aliases:["premier league","english premier league"]},
+  {name:"Premier League",country:"Inglaterra",aliases:["premier league","english premier league","england premier league","premiership","epl"]},
   {name:"La Liga",country:"Espanha",aliases:["la liga","laliga","primera division","spanish la liga"]},
   {name:"Bundesliga",country:"Alemanha",aliases:["bundesliga","german bundesliga"]},
   {name:"Serie A",country:"Itália",aliases:["serie a","italian serie a"]},
@@ -1692,7 +1699,11 @@ const covered=allGames.filter(g=>{const v=field(g,["coverage_mlive"],false);retu
 if(coverageCount)coverageCount.textContent=String(covered).padStart(2,"0");
 const games=allGames.filter(g=>{
  const hay=[field(g,["home","home_name","home_team","team_home"],""),field(g,["away","away_name","away_team","team_away"],""),compName(g),compCountry(g)].join(" ").toLocaleLowerCase("pt");
- return (!searchTerm||hay.includes(searchTerm))&&(!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter);
+ const selectedEntry=competitionFilter?Array.from(document.querySelectorAll("#liveLeagueSidebar [data-league-filter]")).find(b=>b.dataset.leagueFilter===competitionFilter):null;
+ const selectedName=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".league-link-copy b")?.textContent||""):"";
+ const actualName=normaliseLiveCompetition(compName(g));
+ const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(selectedName==="premier league"&&/(premier league|english premier league|england premier league|premiership|epl)/.test(actualName));
+ return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
 renderLiveHeroSpotlight(allGames);
