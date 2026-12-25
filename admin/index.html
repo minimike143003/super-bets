@@ -624,4 +624,22 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();await loadPredictions();await loadVipOverview();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
-</script></body></html>
+</script><style id="sb-clean-global-v1">
+:root{--bg:#070907;--blue:#b7f34a;--cyan:#d7ff83;--muted:#a1ad9b;--line:#283326;--white:#f4f7ef;--green:#b7f34a;--red:#ff8585;--gold:#d8e6a8;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 0,rgba(113,163,53,.12),transparent 48%),#070907;color:#f4f7ef}
+.brand .mark{background:linear-gradient(145deg,#d7ff83,#8fca35);color:#10170a;box-shadow:0 5px 22px rgba(183,243,74,.15)}
+.brand span:last-child{color:#b7f34a}
+.card{background:linear-gradient(145deg,#111a10,#0b100b);border:1px solid #2b3826;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+input,select{background:#090e09;border:1px solid #2b3826;color:#f4f7ef;border-radius:11px}
+input:focus,select:focus{border-color:#b7f34a;box-shadow:0 0 0 3px rgba(183,243,74,.10);outline:none}
+button{background:linear-gradient(120deg,#d7ff83,#a9e743);color:#10170a;border-radius:11px;box-shadow:0 6px 18px rgba(183,243,74,.10)}
+.secondary{background:#111a10;color:#eaf2e3;border:1px solid #34432d;box-shadow:none}
+.danger{background:#35191d;color:#ffdce1;border:1px solid #744047;box-shadow:none}
+.tablewrap{border-color:#2b3826;border-radius:13px}
+#message,#loginMessage{color:#d7ff83}
+h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b7f34a;outline-offset:3px}
+::selection{background:rgba(183,243,74,.28);color:#fff}
+</style>
+</body>
+</html>
