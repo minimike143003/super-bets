@@ -1540,7 +1540,7 @@ const tag=document.createElement("span");tag.className="tag status-tag status-"+
 const match=document.createElement("h3");match.className="match";match.textContent=p.match||"Jogo";
 const league=document.createElement("div");league.className="league";league.textContent=p.league||"Competição";
 const market=document.createElement("span");market.className="prediction-market";market.textContent=p.market||"";
-const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const odds=document.createElement("span");odds.className="odds";odds.textContent="ODD "+(p.odds??"—");pick.append(selection,odds);card.append(tag,match,league,pick);
+const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const odds=document.createElement("span");odds.className="odds";odds.textContent="ODD "+(p.odds??"—");pick.append(selection,odds);card.append(tag,match,league,market,pick);
 const comments=document.createElement("div");comments.className="prediction-comments";comments.dataset.predictionId=String(p.id);
 const toggle=document.createElement("button");toggle.type="button";toggle.className="comments-toggle";toggle.textContent="💬 Comentários";toggle.setAttribute("aria-expanded","false");
 const panel=document.createElement("div");panel.className="comments-panel";panel.hidden=true;
