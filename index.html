@@ -828,9 +828,9 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 #predictionGrid>.card:hover,#vipPredictionGrid>.card:hover{transform:translateY(-3px)!important;border-color:#789d4c!important;box-shadow:0 18px 38px #0007!important}
 #predictionGrid>.card>.tag,#vipPredictionGrid>.card>.tag{align-self:flex-start!important;margin:0 0 12px!important;padding:6px 9px!important;border:1px solid #536c3d!important;border-radius:4px!important;background:#202d19!important;color:#d7ff83!important;font-size:9px!important;font-weight:950!important;letter-spacing:.08em!important}
 #predictionGrid .match,#vipPredictionGrid .match{display:block!important;margin:0 0 8px!important;padding:0!important;background:transparent!important;color:#f2f7ed!important;font-size:18px!important;line-height:1.25!important}
-#predictionGrid .prediction-league-meta,#vipPredictionGrid .prediction-league-meta{position:relative!important;z-index:1!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;min-height:25px!important;margin:0 0 8px!important;padding:0 0 8px!important;border-bottom:1px solid #293626!important;background:transparent!important;color:#aab6a2!important;font-size:10px!important;line-height:1.2!important}
-#predictionGrid .prediction-league-meta img,#vipPredictionGrid .prediction-league-meta img{display:block!important;width:15px!important;height:15px!important;max-width:15px!important;max-height:15px!important;object-fit:contain!important;flex:0 0 15px!important}
-#predictionGrid .prediction-league-name,#vipPredictionGrid .prediction-league-name{color:#d5dfce!important;font-size:10px!important;font-weight:850!important}
+#predictionGrid .prediction-league-meta,#vipPredictionGrid .prediction-league-meta{position:relative!important;z-index:1!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:7px!important;min-height:30px!important;margin:0 0 10px!important;padding:0 0 9px!important;border-bottom:1px solid #293626!important;background:transparent!important;color:#aab6a2!important;font-size:10px!important;line-height:1.2!important}
+#predictionGrid .prediction-league-meta img,#vipPredictionGrid .prediction-league-meta img{display:block!important;width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;min-height:19px!important;max-height:19px!important;object-fit:contain!important;flex:0 0 19px!important;filter:drop-shadow(0 1px 3px #0008)!important}
+#predictionGrid .prediction-league-name,#vipPredictionGrid .prediction-league-name{color:#d5dfce!important;font-size:11px!important;font-weight:900!important;letter-spacing:.01em!important}
 #predictionGrid .prediction-country,#vipPredictionGrid .prediction-country{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-left:auto!important;color:#9eae93!important;font-size:9px!important}
 #predictionGrid .prediction-country-flag,#vipPredictionGrid .prediction-country-flag{font-size:11px!important;line-height:1!important}
 #predictionGrid .prediction-teams,#vipPredictionGrid .prediction-teams{position:relative!important;z-index:1!important;display:grid!important;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)!important;align-items:center!important;gap:8px!important;width:100%!important;min-height:62px!important;margin:0 0 9px!important;padding:10px 8px!important;border:1px solid #293626!important;border-radius:8px!important;background:linear-gradient(110deg,#111a0e,#0e150c)!important;box-sizing:border-box!important}
@@ -1417,6 +1417,21 @@ const clean=String(match||"").replace(/\s+/g," ").trim();
 const parts=clean.split(/\s+(?:vs?\.?|v\.?|x|[-–—])\s+/i).map(x=>x.trim()).filter(Boolean);
 return parts.length===2?parts:null;
 }
+function predictionLeagueId(league){
+const value=predictionNameKey(league);
+if(/primeira liga|liga portugal|liga betclic|portuguese primeira liga/.test(value))return "4344";
+if(/la liga|laliga/.test(value))return "4335";
+if(/premier league|english premier/.test(value))return "4328";
+if(/bundesliga|german bundesliga/.test(value))return "4331";
+if(/serie a|italian serie/.test(value))return "4332";
+if(/ligue 1|french ligue/.test(value))return "4334";
+if(/eredivisie|dutch eredivisie/.test(value))return "4337";
+if(/belgian pro league|jupiler|pro league/.test(value))return "4338";
+if(/super lig|turkish super/.test(value))return "4339";
+if(/scottish premiership|scottish premier/.test(value))return "4330";
+if(/mls|major league soccer/.test(value))return "4346";
+return "";
+}
 function predictionCountryFromLeague(league){
 const value=predictionNameKey(league);
 if(/primeira liga|liga portugal|liga betclic/.test(value))return "Portugal";
@@ -1490,6 +1505,17 @@ const leagues=Array.isArray(payload.countries)?payload.countries:Array.isArray(p
 const wanted=predictionNameKey(leagueName);
 const found=leagues.find(item=>{const name=predictionNameKey(item.strLeague||item.strLeagueAlternate);return name===wanted||name.includes(wanted)||wanted.includes(name);});
 data={home:"",away:"",homeBadge:"",awayBadge:"",leagueBadge:found?.strBadge||"",country};
+}catch(e){}
+}
+}
+if(data&&!data.leagueBadge){
+const leagueId=predictionLeagueId(leagueName);
+if(leagueId){
+try{
+const leaguePayload=await predictionFetchJson("https://www.thesportsdb.com/api/v1/json/123/lookupleague.php?id="+leagueId);
+const leagueRecord=(Array.isArray(leaguePayload.leagues)?leaguePayload.leagues[0]:null)||(Array.isArray(leaguePayload.league)?leaguePayload.league[0]:null);
+data.leagueBadge=leagueRecord?.strBadge||leagueRecord?.strLogo||"";
+if(!data.country)data.country=leagueRecord?.strCountry||predictionCountryFromLeague(leagueName);
 }catch(e){}
 }
 }
