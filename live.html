@@ -1673,7 +1673,7 @@ if(sidebar){
   return {key,item,fixed:true};
  });
  const fixedKeys=new Set(fixed.map(x=>x.key));
- const excludedSidebarCountries=new Set(["libya","libia","mauritania","mauritania"]);\n const others=entries.filter(([key,item])=>{if(fixedKeys.has(key))return false;const country=normaliseLeague(item.country);return !excludedSidebarCountries.has(country);}).sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt")).map(([key,item])=>({key,item,fixed:false}));
+ const mainLeagues=fixed.filter(({item})=>!["libya","libia","mauritania"].includes(normaliseLeague(item.country)));\n const others=entries.filter(([key])=>!fixedKeys.has(key)).sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt")).map(([key,item])=>({key,item,fixed:false}));
  const display=[...fixed,...others];
  const total=allGames.length;
  const allCount=document.getElementById("liveAllLeagueCount");
