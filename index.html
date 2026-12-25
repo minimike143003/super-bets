@@ -4455,5 +4455,128 @@ main.sb-home-page #news .news-open:hover{
 }
 </style>
 
+
+<style id="sb-newsroom-header-hierarchy-pass-4">
+/* Newsroom — cabeçalho com hierarquia editorial e toolbar equilibrada */
+main.sb-home-page #news .news-portal-top{
+  position:relative!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:28px!important;
+  min-height:190px!important;
+  padding:30px 34px!important;
+  overflow:hidden!important;
+  border-radius:20px!important;
+  background:
+    radial-gradient(ellipse at 82% 0%,rgba(166,107,215,.22),transparent 42%),
+    linear-gradient(115deg,#21152e 0%,#171020 58%,#100b17 100%)!important;
+}
+main.sb-home-page #news .news-portal-top:after{
+  content:"NEWS" !important;
+  position:absolute!important;
+  right:26px!important;
+  bottom:-25px!important;
+  color:rgba(226,198,247,.045)!important;
+  font-size:clamp(76px,12vw,138px)!important;
+  font-weight:1000!important;
+  letter-spacing:-.09em!important;
+  line-height:1!important;
+  pointer-events:none!important;
+}
+main.sb-home-page #news .news-portal-top>div:first-child{
+  position:relative!important;
+  z-index:1!important;
+  max-width:650px!important;
+}
+main.sb-home-page #news .news-portal-top .kicker{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin-bottom:13px!important;
+  color:#d5a5ef!important;
+  font-size:10px!important;
+  font-weight:950!important;
+  letter-spacing:.2em!important;
+}
+main.sb-home-page #news .news-portal-top .kicker:before{
+  content:""!important;
+  width:22px!important;
+  height:2px!important;
+  border-radius:3px!important;
+  background:#bd83e5!important;
+  box-shadow:0 0 12px rgba(189,131,229,.5)!important;
+}
+main.sb-home-page #news .news-portal-top h2{
+  margin:0 0 10px!important;
+  color:#fff!important;
+  font-size:clamp(32px,4.2vw,46px)!important;
+  font-weight:950!important;
+  letter-spacing:-.065em!important;
+  line-height:1.02!important;
+  text-wrap:balance!important;
+}
+main.sb-home-page #news .news-portal-top .sub{
+  max-width:520px!important;
+  margin:0!important;
+  color:#c2b3ce!important;
+  font-size:13px!important;
+  line-height:1.7!important;
+}
+main.sb-home-page #news .news-toolbar{
+  position:relative!important;
+  z-index:2!important;
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  flex-wrap:wrap!important;
+}
+main.sb-home-page #news .news-toolbar .news-live{
+  min-height:34px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:0 12px!important;
+  border-radius:999px!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.1em!important;
+}
+main.sb-home-page #news #refreshNewsButton{
+  min-height:36px!important;
+  border:1px solid #79539a!important;
+  border-radius:9px!important;
+  background:linear-gradient(120deg,#38234a,#241532)!important;
+  color:#f4e7ff!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.12em!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.2)!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease!important;
+}
+main.sb-home-page #news #refreshNewsButton:hover{
+  transform:translateY(-2px)!important;
+  border-color:#c49ae4!important;
+  background:linear-gradient(120deg,#56336e,#342044)!important;
+}
+@media(max-width:700px){
+  main.sb-home-page #news .news-portal-top{
+    min-height:0!important;
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    gap:20px!important;
+    padding:25px 20px!important;
+  }
+  main.sb-home-page #news .news-portal-top h2{font-size:34px!important}
+  main.sb-home-page #news .news-toolbar{justify-content:flex-start!important}
+  main.sb-home-page #news .news-portal-top:after{right:12px!important;bottom:-12px!important;font-size:76px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  main.sb-home-page #news #refreshNewsButton{transition:none!important}
+}
+</style>
+
 </body>
 </html>
