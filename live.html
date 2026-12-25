@@ -1330,7 +1330,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 </aside>
 <div class="live-main-column">
 <div class="section-kicker">ESCOLHE O TEU JOGO</div>
-<div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
+<div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter active" data-status="all">TODOS</button></div></div>
 <div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div><div class="live-search-tools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa, jogo ou país..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>COMPETIÇÃO</span><select id="liveCompetitionFilter" aria-label="Filtrar por competição"><option value="">Todas as competições</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div><div class="live-competition-rail" id="liveCompetitionRail" aria-label="Atalhos de competições"><span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips"><button type="button" class="live-competition-chip active" data-comp-filter="">Todas</button></div></div></div>
 <section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button" aria-label="Atualizar jogos">↻ ATUALIZAR</button></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
 </div></div>
@@ -1427,7 +1427,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
 (()=>{
-let sport="football",status="live",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[];
+let sport="football",status="all",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[];
 const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
 const totalGames=document.getElementById("totalGames"),liveGames=document.getElementById("liveGames"),competitionCount=document.getElementById("competitionCount"),coverageCount=document.getElementById("coverageCount"),syncState=document.getElementById("syncState"),syncSub=document.getElementById("syncSub");
 const searchInput=document.getElementById("liveMatchSearch"),competitionSelect=document.getElementById("liveCompetitionFilter"),clearFilters=document.getElementById("clearLiveFilters");
@@ -2920,5 +2920,23 @@ main.wrap{max-width:1180px!important}
 .competition-block .match-meta{color:#a6b99a!important}
 @media(max-width:900px){.live-competition-layout{grid-template-columns:190px minmax(0,1fr);gap:14px}.live-league-sidebar{top:78px}}
 @media(max-width:680px){.live-competition-layout{grid-template-columns:1fr;gap:12px}.live-league-sidebar{position:relative;top:auto;max-height:none;padding:12px}.live-sidebar-heading{padding-bottom:8px}.live-league-list{display:flex;overflow-x:auto;gap:7px;padding-bottom:4px}.live-league-link{flex:0 0 190px;min-height:52px}.live-main-column .toolbar{gap:9px}.live-main-column .filters{overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}.live-main-column .live-search-tools{display:grid;grid-template-columns:1fr auto}.live-main-column .live-search-box{grid-column:1/-1}.live-main-column .live-competition-select{max-width:none}.live-main-column .match{grid-template-columns:minmax(0,1fr) 64px 75px;gap:8px;padding:13px 10px}.live-main-column .teams{font-size:11px}.live-main-column .team-logo{width:21px;height:21px;flex-basis:21px}.live-main-column .score{font-size:16px}}
+</style>
+<style id="super-bets-live-competition-page-finish-v2">
+.hero{display:block!important;min-height:0!important;margin:22px 0 8px!important;padding:20px 24px!important;border-radius:12px!important;background:linear-gradient(110deg,#0d150d,#0a0e0a)!important;border:1px solid #293729!important;box-shadow:none!important}
+.hero-content{max-width:760px!important}
+.hero h1{margin:0 0 7px!important;font-size:clamp(28px,3vw,38px)!important;letter-spacing:-.04em!important}
+.hero .intro{max-width:680px!important;margin:0!important;font-size:13px!important;line-height:1.6!important;color:#aab6a2!important}
+.hero .eyebrow{margin-bottom:8px!important;font-size:9px!important;letter-spacing:.13em!important}
+.hero .hero-bottom,.hero .live-hero-console{display:none!important}
+.stats-strip,.live-radar{display:none!important}
+.live-competition-layout{margin-top:14px!important}
+.live-main-column .control-panel{background:#0d130d!important;border-color:#283629!important;box-shadow:none!important;border-radius:11px!important}
+.live-main-column .datebar{padding:10px 0 13px!important;border-bottom:1px solid #273326!important}
+.live-main-column .date{min-width:76px!important;min-height:55px!important;border-radius:9px!important;background:#111911!important;border-color:#2b3828!important;color:#d4dfcc!important;font-size:10px!important}
+.live-main-column .date.active{background:#b7f34a!important;border-color:#b7f34a!important;color:#17220e!important;box-shadow:none!important}
+.live-main-column .tabs .tab,.live-main-column .filters .filter{border-radius:8px!important}
+.live-main-column .filters .filter.active{background:#b7f34a!important;border-color:#b7f34a!important;color:#17220e!important;box-shadow:none!important}
+.live-main-column .panel{border-radius:11px!important;border-color:#283629!important;background:#0b100b!important;box-shadow:none!important}
+@media(max-width:680px){.hero{margin:14px 0 8px!important;padding:16px!important}.hero h1{font-size:29px!important}}
 </style>
 </body></html>
