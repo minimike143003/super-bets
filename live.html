@@ -1624,21 +1624,49 @@ if(rail){
 }
 const sidebar=document.getElementById("liveLeagueSidebar");
 if(sidebar){
- const ranked=[...options.entries()].sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt"));
+ const fixedLeagues=[
+  {name:"Premier League",country:"Inglaterra",aliases:["premier league","english premier league"]},
+  {name:"La Liga",country:"Espanha",aliases:["la liga","laliga","primera division","spanish la liga"]},
+  {name:"Bundesliga",country:"Alemanha",aliases:["bundesliga","german bundesliga"]},
+  {name:"Serie A",country:"Itália",aliases:["serie a","italian serie a"]},
+  {name:"Ligue 1",country:"França",aliases:["ligue 1","french ligue 1"]},
+  {name:"Primeira Liga",country:"Portugal",aliases:["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]},
+  {name:"Liga dos Campeões",country:"Europa",aliases:["uefa champions league","champions league","liga dos campeoes"]},
+  {name:"Liga Europa",country:"Europa",aliases:["uefa europa league","europa league","liga europa"]},
+  {name:"Liga Conferência",country:"Europa",aliases:["uefa conference league","conference league","liga conferencia"]},
+  {name:"FA Cup",country:"Inglaterra",aliases:["fa cup","english fa cup"]},
+  {name:"Taça de Espanha",country:"Espanha",aliases:["copa del rey","copa de su majestad el rey"]},
+  {name:"Taça de Portugal",country:"Portugal",aliases:["taça de portugal","taca de portugal","portuguese cup"]}
+ ];
+ const normaliseLeague=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").replace(/[^a-z0-9]+/g," ").trim();
+ const entries=[...options.entries()];
+ const fixed=fixedLeagues.map(league=>{
+  const aliases=league.aliases.map(normaliseLeague);
+  const found=entries.find(([key,item])=>aliases.includes(normaliseLeague(item.name))||aliases.some(a=>normaliseLeague(item.name).includes(a)||a.includes(normaliseLeague(item.name))));
+  const key=found?found[0]:league.name+"|"+league.country;
+  const item=found?found[1]:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
+  return {key,item,fixed:true};
+ });
+ const fixedKeys=new Set(fixed.map(x=>x.key));
+ const others=entries.filter(([key])=>!fixedKeys.has(key)).sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt")).map(([key,item])=>({key,item,fixed:false}));
+ const display=[...fixed,...others];
  const total=allGames.length;
  const allCount=document.getElementById("liveAllLeagueCount");
  const totalLabel=document.getElementById("liveLeagueTotal");
  if(allCount)allCount.textContent=String(total);
- if(totalLabel)totalLabel.textContent=String(options.size).padStart(2,"0");
- sidebar.innerHTML=ranked.map(([key,item])=>{
+ if(totalLabel)totalLabel.textContent=String(display.length).padStart(2,"0");
+ sidebar.innerHTML='<div class="live-league-category">LIGAS PRINCIPAIS</div>'+fixed.slice(0,6).map(({key,item})=>{
+  const sample=allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
+  return '<button type="button" class="live-league-link'+(competitionFilter===key?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+(item.live?'<i>'+item.live+'</i>':'')+String(item.count).padStart(2,"0")+'</span></button>';
+ }).join("")+'<div class="live-league-category">TAÇAS E OUTRAS</div>'+[...fixed.slice(6),...others].map(({key,item})=>{
   const sample=allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
   return '<button type="button" class="live-league-link'+(competitionFilter===key?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="league-link-count">'+(item.live?'<i>'+item.live+'</i>':'')+String(item.count).padStart(2,"0")+'</span></button>';
- }).join("")||'<div class="live-league-loading">Sem competições disponíveis.</div>';
+ }).join("");
  const leagueSearch=document.getElementById("liveLeagueSearch");
- if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".live-league-link[data-league-filter]").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});}
+ if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".live-league-link[data-league-filter],.live-league-category").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});}
  const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
- set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",options.size);
+ set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
 }
 document.querySelectorAll("[data-league-filter]").forEach(b=>b.classList.toggle("active",(b.dataset.leagueFilter||"")===competitionFilter));
 if(competitionCount)competitionCount.textContent=String(options.size).padStart(2,"0");
@@ -3251,4 +3279,13 @@ mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)!important}
 
 
 
+
+<style id="super-bets-fixed-league-sidebar-v1">
+.live-league-category{padding:15px 11px 7px;color:#b7f34a;font-size:9px;font-weight:900;letter-spacing:1.15px;text-transform:uppercase;border-top:1px solid #263326;margin-top:7px}
+.live-league-category:first-child{border-top:0;margin-top:0}
+.live-league-link{min-height:54px}
+.live-league-link .league-link-count{font-variant-numeric:tabular-nums}
+.live-league-link .league-link-count:not(:has(i)){color:#8e9b86}
+.live-league-link .league-link-copy small{color:#9eaa96}
+</style>
 </body></html>
