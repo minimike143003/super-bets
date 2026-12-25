@@ -4310,6 +4310,8 @@ document.querySelectorAll("[data-league-filter]").forEach(b=>b.classList.toggle(
 if(competitionCount)competitionCount.textContent=String(options.size).padStart(2,"0");
 const covered=allGames.filter(g=>{const v=field(g,["coverage_mlive"],false);return v===true||v===1||String(v).toLowerCase()==="true";}).length;
 if(coverageCount)coverageCount.textContent=String(covered).padStart(2,"0");
+const selectedMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();
+const favoriteCompetitionKeys=(()=>{try{return new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(e){return new Set();}})();
 const games=allGames.filter(g=>{
  const hay=[field(g,["home","home_name","home_team","team_home"],""),field(g,["away","away_name","away_team","team_away"],""),compName(g),compCountry(g)].join(" ").toLocaleLowerCase("pt");
  const selectedEntry=competitionFilter?Array.from(document.querySelectorAll("#liveLeagueSidebar [data-league-filter]")).find(b=>b.dataset.leagueFilter===competitionFilter):null;
@@ -4323,7 +4325,8 @@ const games=allGames.filter(g=>{
  const nameMatches=selectedAliases.some(alias=>actualName===normaliseLiveCompetition(alias));
  const countryMatches=actualCountry?allowedCountries.some(country=>actualCountry===country||actualCountry.includes(country))||(selectedName==="premier league"&&!["libya","libia","mauritania"].some(blocked=>actualCountry.includes(blocked))):true;
  const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&nameMatches&&countryMatches);
- return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
+ const modeMatches=selectedMode==="live"?statusOf(g)==="live":selectedMode==="upcoming"?statusOf(g)==="upcoming":selectedMode==="favorites"?favoriteCompetitionKeys.has(compName(g)+"|"+compCountry(g)):true;
+ return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition&&modeMatches;
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
 renderLiveHeroSpotlight(allGames);
