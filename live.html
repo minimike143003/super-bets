@@ -1687,14 +1687,46 @@ if(sidebar){
  const totalLabel=document.getElementById("liveLeagueTotal");
  if(allCount)allCount.textContent=String(total);
  if(totalLabel)totalLabel.textContent=String(display.length).padStart(2,"0");
- sidebar.innerHTML='<div class="live-league-category">LIGAS</div>'+mainLeagues.map(({key,item,keys})=>{
-  const sample=allGames.find(g=>keys.includes(compName(g)+"|"+compCountry(g)))||allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
-  return '<button type="button" class="live-league-link'+(competitionFilter===key||keys.includes(competitionFilter)?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+String(item.count).padStart(2,"0")+'</span></button>';
+ sidebar.innerHTML='<div class="live-league-category">LIGAS</div>'+mainLeagues.map(({key,item,keys,league})=>{
+  const aliases=league.aliases.map(normaliseLeague);
+  const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:league.country==="Países Baixos"?["paises baixos","netherlands","holland"]:["europa","europe"];
+  const leagueGames=allGames.filter(g=>{
+   const actual=normaliseLeague(compName(g)),country=normaliseLeague(compCountry(g));
+   const nameMatch=aliases.includes(actual);
+   const countryMatch=!country||countryAliases.some(alias=>country===alias||country.includes(alias))||(league.name==="Premier League"&&!["libya","libia","mauritania"].some(blocked=>country.includes(blocked)));
+   return nameMatch&&countryMatch;
+  }).sort((a,b)=>{
+   const rank={live:0,upcoming:1,finished:2},sa=statusOf(a),sb=statusOf(b);
+   if((rank[sa]??3)!==(rank[sb]??3))return (rank[sa]??3)-(rank[sb]??3);
+   return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
+  });
+  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).slice(0,3);
+  const fixtures=upcoming.map(g=>{
+   const home=field(g,["home","home_name","home_team","team_home"],"Casa"),away=field(g,["away","away_name","away_team","team_away"],"Visitante");
+   const kickoff=field(g,["time","start_time","date"],"");
+   const clock=liveClockInfo(g);let when=clock.label||"A seguir";
+   if(statusOf(g)!=="live"&&kickoff){const d=new Date(kickoff);when=Number.isNaN(d.getTime())?String(kickoff):d.toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+   const path=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean),urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
+   const id=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId));
+   const slug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+   const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]),score=statusOf(g)==="live"&&hs!==""&&as!==""?String(hs)+"–"+String(as):"VS";
+   return '<button type="button" class="live-sidebar-fixture match-open" data-match-id="'+esc(id)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(field(g,["home_logo","home_team_logo"],""))+'" data-away-logo="'+esc(field(g,["away_logo","away_team_logo"],""))+'" data-competition="'+esc(compName(g))+'"><span>'+esc(home)+' <i>vs</i> '+esc(away)+'</span><small>'+esc(when)+'</small></button>';
+  }).join("");
+  const count=leagueGames.length;
+  const sample=leagueGames[0]||allGames.find(g=>keys.includes(compName(g)+"|"+compCountry(g)))||allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
+  return '<div class="live-sidebar-league"><button type="button" class="live-league-link'+(competitionFilter===key||keys.includes(competitionFilter)?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+String(count).padStart(2,"0")+'</span></button>'+(fixtures?'<div class="live-sidebar-fixtures">'+fixtures+'</div>':'<div class="live-sidebar-fixtures is-empty"><small>Sem próximos jogos nesta semana</small></div>')+'</div>';
  }).join("")+(others.length?'<div class="live-league-category">OUTRAS COMPETIÇÕES</div>'+others.map(({key,item})=>{
-  const sample=allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
-  return '<button type="button" class="live-league-link'+(competitionFilter===key?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="league-link-count">'+String(item.count).padStart(2,"0")+'</span></button>';
- }).join(""):"");
- const leagueSearch=document.getElementById("liveLeagueSearch");
+  const leagueGames=allGames.filter(g=>compName(g)+"|"+compCountry(g)===key).sort((a,b)=>String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],""))));
+  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).slice(0,2);
+  const fixtures=upcoming.map(g=>{
+   const home=field(g,["home","home_name","home_team","team_home"],"Casa"),away=field(g,["away","away_name","away_team","team_away"],"Visitante"),kickoff=field(g,["time","start_time","date"],"");
+   const path=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean),urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
+   const id=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId)),slug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+   const d=new Date(kickoff),when=statusOf(g)==="live"?(liveClockInfo(g).label||"Em direto"):kickoff?(Number.isNaN(d.getTime())?String(kickoff):d.toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"})):"A seguir";
+   return '<button type="button" class="live-sidebar-fixture match-open" data-match-id="'+esc(id)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="VS" data-home-logo="'+esc(field(g,["home_logo","home_team_logo"],""))+'" data-away-logo="'+esc(field(g,["away_logo","away_team_logo"],""))+'" data-competition="'+esc(item.name)+'"><span>'+esc(home)+' <i>vs</i> '+esc(away)+'</span><small>'+esc(when)+'</small></button>';
+  }).join("");
+  return '<div class="live-sidebar-league"><button type="button" class="live-league-link'+(competitionFilter===key?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(leagueGames[0],item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="league-link-count">'+String(leagueGames.length).padStart(2,"0")+'</span></button>'+(fixtures?'<div class="live-sidebar-fixtures">'+fixtures+'</div>':'')+'</div>';
+ }).join(""):""); const leagueSearch=document.getElementById("liveLeagueSearch");
  if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".live-league-link[data-league-filter],.live-league-category").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});}
  const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
@@ -3360,4 +3392,15 @@ mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)!important}
 @media(max-width:900px){.live-competition-layout{grid-template-columns:205px minmax(0,1fr)!important;gap:13px!important}}
 @media(max-width:680px){.live-competition-layout{grid-template-columns:1fr!important}.live-league-sidebar{position:relative!important;top:auto!important;max-height:none!important;border-right:0!important;border-bottom:1px solid #293326!important;padding:12px 10px!important}.live-league-list{display:flex!important;gap:6px!important;overflow-x:auto!important;padding:2px 0 7px!important}.live-league-category{display:none!important}.live-league-link{flex:0 0 auto!important;grid-template-columns:22px auto!important;min-height:36px!important;padding:5px 8px!important;border:1px solid #293326!important;border-radius:6px!important}.live-league-link .league-badge{width:20px!important;height:20px!important;flex-basis:20px!important}.live-league-link .league-link-copy b{font-size:10px!important}.live-league-link .league-link-count{display:none!important}}
 </style>
-</body></html>
+<style id="super-bets-sidebar-fixtures-auto-v1">
+.live-sidebar-league{margin:0 0 5px}
+.live-sidebar-fixtures{display:grid;gap:2px;padding:2px 5px 7px 39px}
+.live-sidebar-fixture{display:grid;gap:3px;width:100%;min-width:0;padding:6px 7px;text-align:left;border:0;border-left:1px solid #293526;background:transparent;color:#bdc8b7;border-radius:0 5px 5px 0;cursor:pointer}
+.live-sidebar-fixture:hover{background:#121a10;border-left-color:#b7f34a;color:#f1f7e9}
+.live-sidebar-fixture span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:650;line-height:1.35}
+.live-sidebar-fixture span i{color:#84917c;font-style:normal;font-weight:500;padding:0 2px}
+.live-sidebar-fixture small{font-size:8px;color:#879481;letter-spacing:.02em}
+.live-sidebar-fixtures.is-empty{padding-top:0;padding-bottom:7px}
+.live-sidebar-fixtures.is-empty small{font-size:8px;color:#667361}
+@media(max-width:680px){.live-sidebar-fixtures{display:none}}
+</style></body></html>
