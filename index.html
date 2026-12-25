@@ -4714,5 +4714,123 @@ main.sb-home-page #news .news-status{
 }
 </style>
 
+
+<style id="sb-community-members-premium-pass-1">
+/* Comunidade — cartões de membros com acabamento alinhado à identidade SUPER BETS */
+main.sb-home-page #communityMembers .grid{
+  align-items:stretch!important;
+  gap:18px!important;
+}
+main.sb-home-page #communityMembers .card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  min-height:285px!important;
+  padding:25px 20px 20px!important;
+  overflow:hidden!important;
+  border:1px solid #392749!important;
+  border-radius:17px!important;
+  background:linear-gradient(155deg,#1d1528 0%,#100b17 78%)!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.26)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+main.sb-home-page #communityMembers .card:before{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  left:20px!important;
+  right:20px!important;
+  height:2px!important;
+  border-radius:0 0 4px 4px!important;
+  background:linear-gradient(90deg,transparent,#b77be8,#d8b4fe,#8d4db8,transparent)!important;
+  opacity:.75!important;
+}
+main.sb-home-page #communityMembers .card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#9663bd!important;
+  box-shadow:0 22px 42px rgba(0,0,0,.38),0 0 22px rgba(151,91,197,.08)!important;
+}
+main.sb-home-page #communityMembers .card img{
+  width:88px!important;
+  height:88px!important;
+  margin:0 auto 13px!important;
+  border:2px solid #a66bd7!important;
+  background:#171020!important;
+  box-shadow:0 0 0 5px rgba(166,107,215,.09),0 9px 22px rgba(0,0,0,.28)!important;
+}
+main.sb-home-page #communityMembers .card h3{
+  margin:5px 0 3px!important;
+  color:#fbf7ff!important;
+  font-size:17px!important;
+  font-weight:900!important;
+  letter-spacing:-.025em!important;
+  line-height:1.25!important;
+}
+main.sb-home-page #communityMembers .card>div:not(.community-earned-badges):not(.league){
+  color:#d5a5ef!important;
+  font-size:11px!important;
+  font-weight:800!important;
+}
+main.sb-home-page #communityMembers .community-level-badge{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:23px!important;
+  margin:10px 0 8px!important;
+  padding:0 10px!important;
+  border:1px solid rgba(192,132,252,.35)!important;
+  border-radius:999px!important;
+  background:rgba(132,75,171,.18)!important;
+  color:#e0c3f6!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.1em!important;
+}
+main.sb-home-page #communityMembers .community-earned-badges{
+  display:flex!important;
+  justify-content:center!important;
+  flex-wrap:wrap!important;
+  gap:5px!important;
+  margin:2px 0 9px!important;
+}
+main.sb-home-page #communityMembers .community-earned-badges span{
+  padding:4px 7px!important;
+  border:1px solid #443052!important;
+  border-radius:5px!important;
+  background:#171020!important;
+  color:#cbb5dc!important;
+  font-size:8px!important;
+  font-weight:850!important;
+  letter-spacing:.06em!important;
+}
+main.sb-home-page #communityMembers .card .note{
+  width:100%!important;
+  min-height:38px!important;
+  margin:8px 0 12px!important;
+  color:#b9adc7!important;
+  font-size:11px!important;
+  line-height:1.6!important;
+  text-align:center!important;
+}
+main.sb-home-page #communityMembers .card .league{
+  width:100%!important;
+  margin-top:auto!important;
+  padding-top:11px!important;
+  border-top:1px solid rgba(164,126,190,.18)!important;
+  color:#9585a4!important;
+  font-size:9px!important;
+  font-weight:750!important;
+  text-align:center!important;
+}
+@media(max-width:650px){
+  main.sb-home-page #communityMembers .grid{gap:12px!important}
+  main.sb-home-page #communityMembers .card{min-height:0!important;padding:21px 16px 17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  main.sb-home-page #communityMembers .card{transition:none!important}
+}
+</style>
+
 </body>
 </html>
