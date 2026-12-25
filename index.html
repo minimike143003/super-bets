@@ -1131,6 +1131,43 @@ footer{background:#08060e!important;border-color:#39264e!important}
 @media(max-width:1050px){.sb-home-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.sb-home-matchday-hero{min-height:220px!important;padding:27px 5%!important}.sb-home-matchday-hero:after{right:-48px;width:145px;height:145px;opacity:.65}.sb-home-matchday-hero .hero-content{max-width:100%!important}.sb-home-matchday-hero h1{font-size:clamp(42px,12vw,64px)!important}.sb-home-matchday-hero .intro{max-width:75%;font-size:9px!important}.sb-home-mode-grid{grid-template-columns:1fr 1fr}.sb-home-mode-grid .live-mode-tile{min-height:92px;padding:11px 9px;gap:8px}.sb-home-mode-grid .live-mode-icon{flex-basis:32px;width:32px;height:32px}.sb-home-mode-grid .live-mode-icon svg{width:29px;height:29px}.sb-home-mode-grid .live-mode-copy b{font-size:10px}.sb-home-mode-grid .live-mode-copy small{font-size:9px}.home-live-heading{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}.home-live-heading>a{width:100%;justify-content:center}.home-live-grid{grid-template-columns:1fr 1fr!important}}
 @media(max-width:480px){.sb-home-mode-grid{grid-template-columns:1fr}.home-live-grid{grid-template-columns:1fr!important}.sb-home-matchday-hero .intro{max-width:100%}}
+
+/* HOME — remover os últimos vestígios visuais do tema antigo */
+#predictions,#vip,#communityMembers,#results,#stats,#news{position:relative!important;isolation:isolate!important;padding:58px 0!important;border-top:1px solid #241832!important;background:#090711!important}
+#predictions:before,#vip:before,#communityMembers:before,#results:before,#stats:before,#news:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 0%,#7424a51b,transparent 42%)}
+#vip:before,#stats:before{background:radial-gradient(ellipse at 88% 0%,#7424a51b,transparent 43%)}
+#predictions .wrap,#vip>.wrap,#communityMembers>.wrap,#results>.wrap,#stats>.wrap,#news>.wrap{position:relative;max-width:1240px!important}
+#predictions .section-head,#vip .section-head,#communityMembers .section-head,#results .section-head,#stats .section-head,#news .section-head{display:flex!important;align-items:flex-end!important;justify-content:space-between!important;gap:18px!important;margin:0 0 22px!important;padding:0 0 15px!important;border-bottom:1px solid #30213f!important}
+#predictions .section-head .kicker,#vip .section-head .kicker,#communityMembers .section-head .kicker,#results .section-head .kicker,#stats .section-head .kicker,#news .section-head .kicker{color:#c084fc!important;font-size:9px!important;font-weight:950!important;letter-spacing:.17em!important;text-transform:uppercase!important}
+#predictions .section-head h2,#vip .section-head h2,#communityMembers .section-head h2,#results .section-head h2,#stats .section-head h2,#news .section-head h2{margin:5px 0!important;color:#fff!important;font-size:clamp(25px,3vw,36px)!important;font-weight:950!important;letter-spacing:-.045em!important}
+#predictions .section-head .sub,#vip .section-head .sub,#communityMembers .section-head .sub,#results .section-head .sub,#stats .section-head .sub,#news .section-head .sub{color:#a99bb8!important;font-size:12px!important}
+#predictions .filter-bar,#predictions .prediction-tools,#vip .vip-filter-controls,#news .news-filters,#news .news-filter-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;margin:0 0 16px!important;padding:12px!important;border:1px solid #30213f!important;border-radius:12px!important;background:#100b19!important}
+#predictions .filter-btn,#vip .vip-filter-controls button,#news .news-filter{min-height:36px!important;padding:9px 13px!important;border:1px solid #443052!important;border-radius:8px!important;background:#1a1125!important;color:#c9bad8!important;font-size:10px!important;font-weight:850!important;letter-spacing:.04em!important}
+#predictions .filter-btn.active,#vip .vip-filter-controls button.active,#news .news-filter.active{border-color:#b56bea!important;background:linear-gradient(110deg,#8b35c9,#54218a)!important;color:#fff!important;box-shadow:0 4px 16px #842ac833!important}
+#predictions .prediction-search,#predictions .prediction-competition{display:flex!important;align-items:center!important;gap:9px!important;min-height:40px!important;padding:0 12px!important;border:1px solid #39264d!important;border-radius:8px!important;background:#0b0811!important;color:#aa98bc!important}
+#predictions .prediction-search input,#predictions .prediction-competition select{min-width:120px!important;border:0!important;outline:0!important;background:transparent!important;color:#f5edff!important;box-shadow:none!important}
+#predictions .prediction-count{margin-left:auto!important;color:#bda9d1!important;font-size:10px!important;font-weight:850!important}
+#predictionGrid,#vipPredictionGrid{gap:14px!important}
+#predictionGrid>.card,#vipPredictionGrid>.card{background:linear-gradient(145deg,#171020,#0e0a17)!important;border:1px solid #39264d!important;border-radius:13px!important;box-shadow:0 10px 28px #0005!important}
+#vip .vip.card,#vip>.wrap>.card.vip{padding:24px!important;border:1px solid #593779!important;border-radius:14px!important;background:radial-gradient(ellipse at 95% 0%,#8b35c933,transparent 48%),linear-gradient(145deg,#1b1128,#0e0a17)!important}
+#vip .vip.card .tag{border:1px solid #8050a5!important;background:#2a173d!important;color:#e3c7ff!important}
+#vip .vip-advanced{gap:14px!important}
+#vip .vip-advanced-card,#vip .stat,#stats .stat,#communityMembers .card,#results .table-wrap,#stats .stats-chart-panel{border:1px solid #39264d!important;border-radius:13px!important;background:linear-gradient(145deg,#171020,#0e0a17)!important;box-shadow:0 10px 28px #0005!important}
+#vip .stat strong,#stats .stat strong,#stats .big{color:#d8b4fe!important}
+#communityMembers .member-card,#communityMembers .community-card{border:1px solid #39264d!important;border-radius:13px!important;background:linear-gradient(145deg,#171020,#0e0a17)!important}
+#results table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;background:#100b19!important;border:1px solid #39264d!important;border-radius:12px!important;overflow:hidden!important}
+#results th{padding:13px!important;background:#21152e!important;color:#d8b4fe!important;border-color:#39264e!important;font-size:9px!important;letter-spacing:.1em!important}
+#results td{padding:12px!important;color:#e9e1f1!important;border-color:#30213f!important}
+#news .news-card{overflow:hidden!important;border:1px solid #39264d!important;border-radius:13px!important;background:linear-gradient(145deg,#171020,#0e0a17)!important;box-shadow:0 10px 28px #0005!important}
+#news .news-card img{border-radius:9px!important}
+#news .news-card h3{color:#fff!important}
+#news .news-card p,#news .news-card .sub{color:#b6a8c4!important}
+#news .news-card a,#news .news-open{color:#d8b4fe!important}
+#predictions .empty,#vip .empty,#news .empty,#communityMembers .empty{padding:22px!important;border:1px dashed #49305f!important;border-radius:12px!important;background:#100b19!important;color:#b6a8c4!important}
+#predictions button,#vip button,#communityMembers button,#results button,#stats button,#news button{font-family:inherit}
+#predictions .btn,#vip .btn,#communityMembers .btn,#results .btn,#stats .btn,#news .btn{border-radius:9px!important}
+#predictions a:not(.btn),#vip a:not(.btn),#communityMembers a:not(.btn),#results a:not(.btn),#stats a:not(.btn),#news a:not(.btn){color:#d8b4fe}
+@media(max-width:760px){#predictions,#vip,#communityMembers,#results,#stats,#news{padding:40px 0!important}#predictions .section-head,#vip .section-head,#communityMembers .section-head,#results .section-head,#stats .section-head,#news .section-head{align-items:flex-start!important}#predictions .filter-bar,#predictions .prediction-tools{padding:9px!important}#predictions .prediction-count{width:100%;margin-left:0}}
 </style>
 </head>
 <body>
