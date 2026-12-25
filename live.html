@@ -1668,10 +1668,11 @@ if(sidebar){
  const entries=[...options.entries()];
  const fixed=fixedLeagues.map(league=>{
   const aliases=league.aliases.map(normaliseLeague);
-  const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:["europa"];
-  const found=entries.find(([key,item])=>aliases.includes(normaliseLeague(item.name))&&countryAliases.includes(normaliseLeague(item.country)));
+  const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:["europa","europe"];
+  const matching=entries.filter(([key,item])=>aliases.includes(normaliseLeague(item.name))&&countryAliases.some(country=>normaliseLeague(item.country).includes(country)));
+  const found=matching[0];
   const key=found?found[0]:league.name+"|"+league.country;
-  const item=found?found[1]:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
+  const item=found?{...found[1],count:matching.reduce((n,[,v])=>n+v.count,0),live:matching.reduce((n,[,v])=>n+v.live,0),upcoming:matching.reduce((n,[,v])=>n+v.upcoming,0),finished:matching.reduce((n,[,v])=>n+v.finished,0)}:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
   return {key,item,fixed:true};
  });
  const fixedKeys=new Set(fixed.map(x=>x.key));
@@ -1683,7 +1684,7 @@ if(sidebar){
  const totalLabel=document.getElementById("liveLeagueTotal");
  if(allCount)allCount.textContent=String(total);
  if(totalLabel)totalLabel.textContent=String(display.length).padStart(2,"0");
- sidebar.innerHTML='<div class="live-league-category">LIGAS PRINCIPAIS</div>'+fixed.slice(0,6).map(({key,item})=>{
+ sidebar.innerHTML='<div class="live-league-category">LIGAS PRINCIPAIS</div>'+mainLeagues.slice(0,6).map(({key,item})=>{
   const sample=allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
   return '<button type="button" class="live-league-link'+(competitionFilter===key?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+(item.live?'<i>'+item.live+'</i>':'')+String(item.count).padStart(2,"0")+'</span></button>';
  }).join("")+'<div class="live-league-category">TAÇAS E OUTRAS</div>'+[...fixed.slice(6),...others].map(({key,item})=>{
