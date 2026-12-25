@@ -923,6 +923,61 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 }
 </style>
 
+
+<style id="super-bets-prediction-match-clean-v32">
+/* Cartão de jogo: uma linha limpa, sem caixas dentro de caixas */
+#predictionGrid .prediction-teams{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;min-height:0!important;height:auto!important;
+ margin:12px 0 8px!important;padding:8px 2px!important;
+ border:0!important;border-top:1px solid #263323!important;border-bottom:1px solid #263323!important;
+ border-radius:0!important;background:transparent!important;
+}
+#predictionGrid .prediction-team{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:1 1 0!important;min-width:0!important;gap:7px!important;flex-direction:row!important;
+}
+#predictionGrid .prediction-team img{
+ display:block!important;width:20px!important;height:20px!important;
+ min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;
+ flex:0 0 20px!important;object-fit:contain!important;filter:none!important;
+}
+#predictionGrid .prediction-team b{
+ display:block!important;min-width:0!important;color:#f1f5ed!important;
+ font-size:12px!important;font-weight:800!important;line-height:1.2!important;
+ text-align:left!important;overflow-wrap:anywhere!important;
+}
+#predictionGrid .prediction-teams:before{
+ content:"VS"!important;display:grid!important;place-items:center!important;
+ flex:0 0 24px!important;width:24px!important;height:24px!important;
+ border:1px solid #34432d!important;border-radius:50%!important;
+ background:#121a0f!important;color:#b7f34a!important;font-size:8px!important;font-weight:900!important;
+}
+#predictionGrid .prediction-league-meta{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:7px!important;margin:0 0 10px!important;padding:0!important;border:0!important;
+ color:#aab5a3!important;font-size:10px!important;font-weight:750!important;line-height:1.2!important;
+}
+#predictionGrid .prediction-league-meta img{
+ display:block!important;width:16px!important;height:16px!important;
+ min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;
+ flex:0 0 16px!important;object-fit:contain!important;filter:none!important;
+}
+#predictionGrid .prediction-country-flag{font-size:12px!important;line-height:1!important}
+#predictionGrid .prediction-league-meta small{
+ margin-left:auto!important;padding:0!important;border:0!important;
+ color:#84917c!important;font-size:9px!important;font-weight:700!important;
+}
+@media(max-width:520px){
+ #predictionGrid .prediction-teams{gap:6px!important;padding:8px 0!important}
+ #predictionGrid .prediction-team{gap:5px!important}
+ #predictionGrid .prediction-team img{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;flex-basis:16px!important}
+ #predictionGrid .prediction-team b{font-size:10px!important}
+ #predictionGrid .prediction-teams:before{flex-basis:20px!important;width:20px!important;height:20px!important;font-size:7px!important}
+ #predictionGrid .prediction-league-meta{font-size:9px!important}
+ #predictionGrid .prediction-league-meta img{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;max-width:14px!important;max-height:14px!important;flex-basis:14px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
