@@ -4995,5 +4995,122 @@ main.sb-home-page #stats #publicStatsNote{
 }
 @media(prefers-reduced-motion:reduce){main.sb-home-page #stats .stat{transition:none!important}}
 </style>
+
+<style id="sb-vip-invitation-gate-premium-pass-1">
+/* VIP invitation gate — tornar o acesso exclusivo mais claro e premium */
+main.sb-home-page #vip>.wrap>.card.vip{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:310px!important;
+  margin:20px auto 8px!important;
+  padding:clamp(30px,5vw,52px) clamp(22px,6vw,70px)!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  text-align:center!important;
+  border:1px solid #765096!important;
+  border-radius:22px!important;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(190,132,238,.25),transparent 52%),
+    radial-gradient(ellipse at 100% 100%,rgba(119,65,158,.16),transparent 42%),
+    linear-gradient(145deg,#21152e 0%,#120c1b 58%,#0d0914 100%)!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip:before{
+  content:"VIP"!important;
+  position:absolute!important;
+  z-index:-1!important;
+  top:50%!important;
+  left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  color:rgba(222,190,248,.035)!important;
+  font-size:clamp(130px,24vw,245px)!important;
+  font-weight:1000!important;
+  letter-spacing:-.1em!important;
+  line-height:1!important;
+  pointer-events:none!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip:after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;
+  left:16%!important;
+  right:16%!important;
+  height:2px!important;
+  border-radius:0 0 8px 8px!important;
+  background:linear-gradient(90deg,transparent,#9c64c5,#e0b9ff,#9c64c5,transparent)!important;
+  box-shadow:0 0 22px rgba(190,132,238,.3)!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip>.tag{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:31px!important;
+  margin:0 0 19px!important;
+  padding:0 14px!important;
+  border:1px solid rgba(198,151,235,.48)!important;
+  border-radius:999px!important;
+  background:rgba(142,82,184,.2)!important;
+  color:#e4c8fa!important;
+  font-size:9px!important;
+  font-weight:950!important;
+  letter-spacing:.16em!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.18)!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip h3{
+  margin:0 0 12px!important;
+  color:#fff!important;
+  font-size:clamp(25px,4vw,36px)!important;
+  font-weight:950!important;
+  letter-spacing:-.055em!important;
+  line-height:1.12!important;
+  text-wrap:balance!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip>p.sub{
+  max-width:650px!important;
+  margin:0 auto 23px!important;
+  color:#c4b5d1!important;
+  font-size:13px!important;
+  line-height:1.8!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip>p.sub strong{
+  color:#f0d9ff!important;
+  font-weight:850!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip>.btn{
+  min-height:48px!important;
+  padding:0 23px!important;
+  border:1px solid #c59aff!important;
+  border-radius:11px!important;
+  background:linear-gradient(120deg,#a66bd7,#683b91)!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:950!important;
+  letter-spacing:.1em!important;
+  box-shadow:0 10px 26px rgba(115,61,153,.3),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease!important;
+}
+main.sb-home-page #vip>.wrap>.card.vip>.btn:hover{
+  transform:translateY(-2px)!important;
+  filter:brightness(1.12)!important;
+  box-shadow:0 14px 30px rgba(145,82,188,.38)!important;
+}
+@media(max-width:600px){
+  main.sb-home-page #vip>.wrap>.card.vip{
+    min-height:0!important;
+    margin-top:14px!important;
+    padding:31px 20px 26px!important;
+    border-radius:17px!important;
+  }
+  main.sb-home-page #vip>.wrap>.card.vip>p.sub{font-size:12px!important;line-height:1.72!important}
+  main.sb-home-page #vip>.wrap>.card.vip>.btn{width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  main.sb-home-page #vip>.wrap>.card.vip>.btn{transition:none!important}
+}
+</style>
+
 </body>
 </html>
