@@ -1555,7 +1555,7 @@ const orderedGroups=[...groups.values()].sort((a,b)=>{
 const liveA=a.items.filter(g=>statusOf(g)==="live").length,liveB=b.items.filter(g=>statusOf(g)==="live").length;
 return liveB-liveA||b.items.length-a.items.length||a.name.localeCompare(b.name,"pt");
 });
-const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title"><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">· '+esc(group.country)+'</span>':'')+'<span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div>'+[...group.items].sort((a,b)=>{
+const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title"><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">· '+esc(group.country)+'</span>':'')+'<span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div><div class="fixture-list">'+[...group.items].sort((a,b)=>{
 const order={live:0,upcoming:1,finished:2};const sa=statusOf(a),sb=statusOf(b);
 if((order[sa]??3)!==(order[sb]??3))return (order[sa]??3)-(order[sb]??3);
 return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
@@ -1579,11 +1579,11 @@ const hasLiveCoverage=coverageValue===true||coverageValue===1||String(coverageVa
 const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
 const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");
 const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live-clock="true" data-live-base="'+clockInfo.minute+'" data-live-start="'+Date.now()+'"':"";
-return '<button type="button" class="match match-open'+(liveNow?' is-live-match':finished?' is-finished-match':' is-upcoming-match')+'" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="match-scoreboard"><span class="score">'+score+'</span></div><div class="match-meta"><span class="match-state '+metaClass+'"'+clockAttrs+'><i></i>'+esc(stateLabel)+'</span>'+(hasLiveCoverage?'<span class="coverage-pill">Dados live</span>':'')+'<span class="ver">VER JOGO <b>↗</b></span></div></button>';
-}).join("")+'</div>').join("");
+return '<button type="button" class="match fixture-card match-open'+(liveNow?' is-live-match':finished?' is-finished-match':' is-upcoming-match')+'" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><span class="fixture-time">'+(liveNow?'<i class="fixture-live-dot"></i><b>'+esc(stateLabel)+'</b>':finished?'<b class="fixture-final">FINAL</b>':'<b>'+esc(stateLabel)+'</b>')+'</span><span class="fixture-teams"><span class="fixture-team">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<b>'+esc(home)+'</b>'+(liveNow||finished?'<strong>'+esc(hs===""?"–":hs)+'</strong>':'')+'</span><span class="fixture-team">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<b>'+esc(away)+'</b>'+(liveNow||finished?'<strong>'+esc(as===""?"–":as)+'</strong>':'')+'</span></span><span class="fixture-arrow">›</span></button>';
+}).join("")+'</div></div>').join("");
 return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div>'+groupsHtml+'</section>';
 }).join("");
-box.innerHTML=sectionHtml;
+box.innerHTML='<div class="live-content-layout"><div class="live-main-column">'+sectionHtml+'</div><aside class="live-side-card"><div class="live-side-icon">✦</div><h3>Os teus jogos à mão</h3><p>Abre qualquer partida para acompanhar o resultado, consultar ocorrências, estatísticas e alinhamentos disponíveis.</p><div class="live-side-legend"><span><i class="legend-live"></i> Em direto</span><span><i class="legend-upcoming"></i> A seguir</span><span><i class="legend-finished"></i> Terminado</span></div><div class="live-side-foot">SUPER BETS <b>·</b> CENTRO DE JOGOS</div></aside></div>';
 }
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
@@ -2494,4 +2494,54 @@ main.wrap{max-width:1180px!important}
 @media(max-width:430px){.match{grid-template-columns:minmax(0,1fr) 60px 82px!important;gap:5px!important;padding:8px 7px!important}.team-line{grid-template-columns:19px minmax(0,1fr)!important;gap:5px!important}.team-line .team-logo,.team-line .team-placeholder{width:18px!important;height:18px!important;min-width:18px!important;flex-basis:18px!important}.team-line span{font-size:10px!important}.match-scoreboard .score{font-size:15px!important}.match-meta{font-size:8px!important}.match-meta .ver{font-size:7px!important}.competition-block{border-radius:8px!important}}
 </style>
 
+
+<style id="super-bets-n1tips-fixture-layout-v24">
+/* Competition tiles and fixture rows inspired by the reference layout */
+body{background:#090906!important;color:#f5f2e9!important}
+main.wrap{width:min(1200px,94%)!important;max-width:1200px!important}
+#matches{margin-top:14px!important}
+.live-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}
+.live-main-column{min-width:0}
+.live-section{padding:0!important;margin:0 0 25px!important}
+.live-section-title{display:flex!important;align-items:center!important;gap:10px!important;padding:4px 0 14px!important;color:#f7f4ec!important;font-size:25px!important;font-weight:900!important;letter-spacing:-.8px!important;text-transform:none!important}
+.live-section-title b{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:#aaa493!important;font-size:12px!important;font-weight:600!important}
+.section-dot{width:8px!important;height:8px!important;flex:0 0 8px!important}
+.live-section-title .section-dot.is-live{background:#b7f34a!important;box-shadow:0 0 12px #b7f34a88!important}
+.live-competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.competition-block{min-width:0;margin:0!important;overflow:hidden!important;border:1px solid #39362b!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1a12,#12110d)!important;box-shadow:0 8px 24px #0003!important}
+.group-title{min-height:47px!important;padding:10px 14px!important;gap:8px!important;background:linear-gradient(90deg,#282316,#1b1912)!important;border-bottom:1px solid #3a3528!important;color:#f5f0e5!important}
+.group-title:before{display:none!important}
+.competition-name{color:#f5f0e5!important;font-size:12px!important;font-weight:850!important;letter-spacing:0!important;text-transform:none!important}
+.competition-country{color:#b4ad9c!important;font-size:10px!important;font-weight:500!important}
+.competition-count{margin-left:auto!important;padding:3px 7px!important;border:1px solid #49422f!important;border-radius:20px!important;color:#d9cfb8!important;background:#282316!important;font-size:9px!important;white-space:nowrap!important}
+.fixture-list{padding:0 12px!important}
+.fixture-card{display:grid!important;grid-template-columns:68px minmax(0,1fr) 15px!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:76px!important;margin:0!important;padding:10px 3px!important;border:0!important;border-bottom:1px solid #302c22!important;border-radius:0!important;background:transparent!important;color:#f4f0e7!important;text-align:left!important;box-shadow:none!important}
+.fixture-card:last-child{border-bottom:0!important}
+.fixture-card:hover{background:#ffffff06!important;box-shadow:none!important}
+.fixture-time{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-height:48px!important;padding-right:10px!important;border-right:1px solid #393426!important;color:#e5d7b5!important;font-size:13px!important;font-weight:850!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+.fixture-time b{font-size:12px!important;font-weight:850!important}
+.fixture-time .fixture-live-dot{width:7px;height:7px;border-radius:50%;background:#b7f34a;box-shadow:0 0 8px #b7f34a;display:inline-block}
+.fixture-time .live-minute{color:#c8f58d!important}
+.fixture-time .fixture-final{color:#a7a18f!important;font-size:9px!important;letter-spacing:.08em!important}
+.fixture-teams{display:grid!important;gap:7px!important;min-width:0}
+.fixture-team{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
+.fixture-team .team-logo,.fixture-team .team-placeholder{width:21px!important;height:21px!important;flex:0 0 21px!important;object-fit:contain!important}
+.fixture-team b{overflow:hidden!important;color:#f2eee5!important;font-size:12px!important;font-weight:700!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.fixture-team strong{margin-left:auto!important;color:#f7f3e9!important;font-size:14px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+.fixture-arrow{color:#a89f89!important;font-size:24px!important;font-weight:300!important;text-align:right!important}
+.live-side-card{position:sticky;top:105px;margin-top:0;padding:22px 20px!important;border:1px solid #39362b!important;border-radius:17px!important;background:linear-gradient(145deg,#211e15,#15130e)!important;box-shadow:0 12px 30px #0004!important}
+.live-side-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:14px;border:1px solid #5b5033;border-radius:50%;background:#302817;color:#e6c77a;font-size:21px}
+.live-side-card h3{margin:0 0 9px!important;color:#f6f1e7!important;font-size:17px!important;font-weight:850!important;letter-spacing:-.3px!important}
+.live-side-card p{margin:0!important;color:#b5ad9b!important;font-size:12px!important;line-height:1.65!important}
+.live-side-legend{display:grid;gap:11px;margin-top:20px;padding-top:16px;border-top:1px solid #393426}
+.live-side-legend span{display:flex;align-items:center;gap:9px;color:#ded6c6;font-size:11px;font-weight:650}
+.live-side-legend i{width:7px;height:7px;border-radius:50%;background:#b7f34a}
+.live-side-legend .legend-upcoming{background:#d6b66e}
+.live-side-legend .legend-finished{background:#888477}
+.live-side-foot{margin-top:22px;color:#8f8775;font-size:9px;font-weight:850;letter-spacing:.12em}
+.live-side-foot b{color:#c6a85e}
+@media(max-width:900px){.live-content-layout{grid-template-columns:minmax(0,1fr) 230px;gap:14px}.live-competition-grid{grid-template-columns:1fr}.live-section-title{font-size:22px!important}}
+@media(max-width:680px){.live-content-layout{grid-template-columns:1fr}.live-side-card{position:static;order:-1;padding:16px!important}.live-side-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.live-side-foot{margin-top:14px}.live-section-title{font-size:21px!important}.competition-block{border-radius:13px!important}}
+@media(max-width:420px){.fixture-card{grid-template-columns:58px minmax(0,1fr) 12px;gap:8px;min-height:70px}.fixture-time{font-size:11px!important}.fixture-team b{font-size:11px!important}.fixture-team .team-logo,.fixture-team .team-placeholder{width:19px!important;height:19px!important;flex-basis:19px!important}}
+</style>
 </body></html>
