@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b16">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070510">
 <title>SUPER BETS | Administração</title>
 <style>
 :root{--bg:#070b16;--blue:#36a5ff;--cyan:#78d5ff;--muted:#91a2bc;--line:#263c5c;--white:#f4f8ff;--green:#49dfa0;--red:#ff8585;--gold:#e7c56d}
@@ -101,4 +101,19 @@ say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await
 try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
 })();
-</script></body></html>
+</script><style id="sb-purple-admin-v1">
+:root{--bg:#070510;--blue:#a855f7;--cyan:#d8b4fe;--muted:#a99bb9;--line:#30213f;--white:#faf7ff;--green:#c084fc;--red:#ff668f;--gold:#f2c879;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 0,rgba(124,35,210,.2),transparent 48%),#070510!important;color:#faf7ff!important}
+.brand .mark{background:linear-gradient(145deg,#e9d5ff,#9333ea)!important;color:#160923!important;box-shadow:0 0 22px #9333ea55!important}
+.brand span:last-child{color:#d8b4fe!important}.eyebrow{color:#b99acb!important}
+.card{border-color:#49305d!important;background:linear-gradient(145deg,#171020,#0e0a17)!important;box-shadow:0 15px 40px #0005!important}
+h1,h2,h3{color:#fff!important}.hint{color:#a99bb9!important}
+button.primary,.primary{border-color:#a855f7!important;background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;color:#fff!important}
+button.secondary,.secondary{border-color:#49305d!important;background:#171023!important;color:#e8d9f6!important}
+input,select,textarea{border-color:#49305d!important;background:#090611!important;color:#faf7ff!important}
+input:focus,select:focus,textarea:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px #a855f722!important}
+table th{color:#d8b4fe!important}table td,table th{border-color:#30213f!important}
+.badge,.tag{border-color:#69418a!important;background:#261239!important;color:#e9d5ff!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
+::selection{background:rgba(168,85,247,.35);color:#fff}
+</style></body></html>
