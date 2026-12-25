@@ -1518,7 +1518,7 @@ if(match&&data.home&&data.away){
 const row=document.createElement("div");row.className="prediction-teams";
 [[data.home,data.homeBadge,"home"],[data.away,data.awayBadge,"away"]].forEach(([name,badge,side])=>{
 const team=document.createElement("span");team.className="prediction-team";
-if(badge){const img=document.createElement("img");img.src=badge;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();team.append(img);}
+if(badge){const img=document.createElement("img");img.src=badge;img.alt="";img.loading="lazy";img.decoding="async";img.style.setProperty("width","12px","important");img.style.setProperty("height","12px","important");img.style.setProperty("min-width","12px","important");img.style.setProperty("min-height","12px","important");img.style.setProperty("max-width","12px","important");img.style.setProperty("max-height","12px","important");img.style.setProperty("flex","0 0 12px","important");img.style.setProperty("object-fit","contain","important");img.onerror=()=>img.remove();team.append(img);}
 const label=document.createElement("b");label.textContent=name;team.append(label);row.append(team);
 });
 match.replaceWith(row);
@@ -1526,7 +1526,7 @@ match.replaceWith(row);
 const league=card.querySelector(".league");
 if(league){
 const meta=document.createElement("div");meta.className="prediction-league-meta";
-if(data.leagueBadge){const img=document.createElement("img");img.src=data.leagueBadge;img.alt="";img.loading="lazy";img.onerror=()=>img.remove();meta.append(img);}
+if(data.leagueBadge){const img=document.createElement("img");img.src=data.leagueBadge;img.alt="";img.loading="lazy";img.decoding="async";img.style.setProperty("width","10px","important");img.style.setProperty("height","10px","important");img.style.setProperty("min-width","10px","important");img.style.setProperty("min-height","10px","important");img.style.setProperty("max-width","10px","important");img.style.setProperty("max-height","10px","important");img.style.setProperty("flex","0 0 10px","important");img.style.setProperty("object-fit","contain","important");img.onerror=()=>img.remove();meta.append(img);}
 if(data.country){const flag=document.createElement("span");flag.className="prediction-country-flag";flag.textContent=predictionFlagEmoji(data.country);flag.setAttribute("aria-label",data.country);meta.append(flag);}
 const name=document.createElement("span");name.textContent=league.textContent;meta.append(name);
 if(data.country){const country=document.createElement("small");country.textContent=data.country;meta.append(country);}
