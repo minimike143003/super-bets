@@ -1632,8 +1632,9 @@ function competitionBadgeHtml(game,name,country){
 }
 function normaliseLiveCompetition(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
-function render(data){
+function render(data,sidebarMatches){
 const allGames=Array.isArray(data.matches)?data.matches:[];
+const sidebarGames=Array.isArray(sidebarMatches)?sidebarMatches:allGames;
 lastMatches=allGames;
 const compName=g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");return String(c);};
 const compCountry=g=>{let c=field(g,["country","country_name","competition_country","league_country"],"");if(c&&typeof c==="object")c=field(c,["name","title"],"");return String(c||"");};
@@ -1682,7 +1683,7 @@ if(sidebar){
  const mainLeagues=fixed;
  const others=entries.filter(([key])=>!fixedKeys.has(key)&&!["libya","libia","mauritania"].includes(normaliseLeague(entries.find(([k])=>k===key)?.[1]?.country||""))).sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt")).map(([key,item])=>({key,item,fixed:false}));
  const display=[...fixed,...others];
- const total=allGames.length;
+ const total=sidebarGames.length;
  const allCount=document.getElementById("liveAllLeagueCount");
  const totalLabel=document.getElementById("liveLeagueTotal");
  if(allCount)allCount.textContent=String(total);
@@ -1690,7 +1691,7 @@ if(sidebar){
  sidebar.innerHTML='<div class="live-league-category">LIGAS</div>'+mainLeagues.map(({key,item,keys,league})=>{
   const aliases=league.aliases.map(normaliseLeague);
   const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:league.country==="Países Baixos"?["paises baixos","netherlands","holland"]:["europa","europe"];
-  const leagueGames=allGames.filter(g=>{
+  const leagueGames=sidebarGames.filter(g=>{
    const actual=normaliseLeague(compName(g)),country=normaliseLeague(compCountry(g));
    const nameMatch=aliases.includes(actual);
    const countryMatch=!country||countryAliases.some(alias=>country===alias||country.includes(alias))||(league.name==="Premier League"&&!["libya","libia","mauritania"].some(blocked=>country.includes(blocked)));
@@ -1713,10 +1714,10 @@ if(sidebar){
    return '<button type="button" class="live-sidebar-fixture match-open" data-match-id="'+esc(id)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(field(g,["home_logo","home_team_logo"],""))+'" data-away-logo="'+esc(field(g,["away_logo","away_team_logo"],""))+'" data-competition="'+esc(compName(g))+'"><span>'+esc(home)+' <i>vs</i> '+esc(away)+'</span><small>'+esc(when)+'</small></button>';
   }).join("");
   const count=leagueGames.length;
-  const sample=leagueGames[0]||allGames.find(g=>keys.includes(compName(g)+"|"+compCountry(g)))||allGames.find(g=>compName(g)+"|"+compCountry(g)===key);
+  const sample=leagueGames[0]||sidebarGames.find(g=>keys.includes(compName(g)+"|"+compCountry(g)))||sidebarGames.find(g=>compName(g)+"|"+compCountry(g)===key);
   return '<div class="live-sidebar-league"><button type="button" class="live-league-link'+(competitionFilter===key||keys.includes(competitionFilter)?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+String(count).padStart(2,"0")+'</span></button>'+(fixtures?'<div class="live-sidebar-fixtures">'+fixtures+'</div>':'<div class="live-sidebar-fixtures is-empty"><small>Sem próximos jogos nesta semana</small></div>')+'</div>';
  }).join("")+(others.length?'<div class="live-league-category">OUTRAS COMPETIÇÕES</div>'+others.map(({key,item})=>{
-  const leagueGames=allGames.filter(g=>compName(g)+"|"+compCountry(g)===key).sort((a,b)=>String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],""))));
+  const leagueGames=sidebarGames.filter(g=>compName(g)+"|"+compCountry(g)===key).sort((a,b)=>String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],""))));
   const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).slice(0,2);
   const fixtures=upcoming.map(g=>{
    const home=field(g,["home","home_name","home_team","team_home"],"Casa"),away=field(g,["away","away_name","away_team","team_away"],"Visitante"),kickoff=field(g,["time","start_time","date"],"");
@@ -1811,8 +1812,20 @@ box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
 }
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
-try{const from=date(),to=addDaysISO(from,6);const r=await fetch("/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+to,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar jogos");render(data);label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
-catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
+try{
+ const from=date(),to=addDaysISO(from,6),today=new Date().toISOString().slice(0,10),futureEnd=addDaysISO(today,13);
+ const requests=await Promise.all([
+  fetch("/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+to,{cache:"no-store"}),
+  fetch("/api/live?sport=football&status=upcoming&date_from="+today+"&date_to="+addDaysISO(today,6),{cache:"no-store"}),
+  fetch("/api/live?sport=football&status=upcoming&date_from="+addDaysISO(today,7)+"&date_to="+futureEnd,{cache:"no-store"})
+ ]);
+ const results=await Promise.all(requests.map(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||"Erro ao carregar jogos");return data;}));
+ const data=results[0],future=[...(results[1].matches||[]),...(results[2].matches||[])];
+ const liveNow=(data.matches||[]).filter(g=>statusOf(g)==="live");
+ const sidebarMatches=[...new Map([...liveNow,...future].map((g,i)=>[g.id||g.slug||[field(g,["home","home_name"],""),field(g,["away","away_name"],""),field(g,["date","time"],"")].join("|")||String(i),g])).values()];
+ render(data,sidebarMatches);
+ label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+}catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
 }
 function prettyLabel(k){
 const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Intervalo · casa",away_ht_score:"Intervalo · visitante",home_score:"Golos casa",away_score:"Golos visitante",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Visitante",draw:"Empate",yellow_cards:"Cartões amarelos",red_cards:"Cartões vermelhos",corners:"Cantos",shots:"Remates",shots_on_target:"Remates à baliza",possession:"Posse de bola",fouls:"Faltas",offsides:"Fora de jogo"};
@@ -3403,4 +3416,9 @@ mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)!important}
 .live-sidebar-fixtures.is-empty{padding-top:0;padding-bottom:7px}
 .live-sidebar-fixtures.is-empty small{font-size:8px;color:#667361}
 @media(max-width:680px){.live-sidebar-fixtures{display:none}}
+</style><style id="super-bets-sidebar-fixtures-upcoming-v2">
+.live-sidebar-fixtures{padding-top:4px}
+.live-sidebar-fixture small{color:#a5b197;font-size:9px}
+.live-sidebar-fixture span{font-size:10px}
+.live-sidebar-fixtures.is-empty small{color:#829078}
 </style></body></html>
