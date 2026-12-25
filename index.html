@@ -952,6 +952,7 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#050805;color:#eef4e9;border:1px solid #334923;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
 <div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos no período</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div><div class="stat"><strong id="averageOddsStat">—</strong><span>Odd média · resolvidos</span></div><div class="stat"><strong id="winsLossesStat">—</strong><span>Ganhos / perdas</span></div></div>
+<div class="stats-chart-panel"><div class="stats-chart-heading"><div><span class="kicker">EVOLUÇÃO</span><strong>Desempenho por período</strong><small>Saldo simulado dos prognósticos concluídos</small></div><span class="stats-chart-legend"><i></i> Lucro líquido</span></div><div class="stats-chart" id="publicStatsChart" aria-label="Gráfico de evolução do lucro líquido"></div></div>
 <p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
 </div></section>
 <section id="news" class="news-section"><div class="wrap news-portal">
@@ -1620,6 +1621,14 @@ document.querySelectorAll("#predictionFilters .filter-btn").forEach(b=>{const se
 renderPredictionCards();
 }));
 let publicStatsPeriod='all';
+function renderPublicStatsChart(rows){
+ const host=document.getElementById('publicStatsChart');if(!host)return;
+ const now=Date.now(),days=publicStatsPeriod==='all'?90:Number(publicStatsPeriod),count=7,span=days*86400000/count;
+ const buckets=Array.from({length:count},(_,i)=>({start:now-days*86400000+i*span,profit:0,wins:0,losses:0}));
+ rows.forEach(p=>{const status=safeStatus(p.status);if(!['WON','LOST'].includes(status))return;const stamp=new Date(p.created_at).getTime();if(!Number.isFinite(stamp))return;const index=Math.min(count-1,Math.floor((stamp-(now-days*86400000))/span));if(index<0)return;const stake=Math.max(0,Number(p.stake_eur)||0),odds=Math.max(0,Number(p.odds)||0);buckets[index].profit+=status==='WON'?stake*(odds-1):-stake;if(status==='WON')buckets[index].wins++;else buckets[index].losses++;});
+ const max=Math.max(1,...buckets.map(b=>Math.abs(b.profit)));host.replaceChildren();
+ buckets.forEach(b=>{const item=document.createElement('div');item.className='stats-chart-column';const value=document.createElement('strong');value.className='stats-chart-value';value.textContent=(b.profit>0?'+':'')+b.profit.toFixed(0)+'€';const track=document.createElement('div');track.className='stats-chart-track';const bar=document.createElement('span');bar.className='stats-chart-bar '+(b.profit>=0?'positive':'negative');bar.style.height=Math.max(4,Math.abs(b.profit)/max*100)+'%';track.append(bar);const label=document.createElement('small');label.textContent=new Date(b.start).toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit'});const meta=document.createElement('em');meta.textContent=b.wins+'G · '+b.losses+'P';item.append(value,track,label,meta);host.append(item);});
+}
 function renderPublicStats(rows){
  const now=Date.now();
  const filtered=publicStatsPeriod==='all'?rows:rows.filter(p=>{
@@ -1639,6 +1648,7 @@ function renderPublicStats(rows){
  document.getElementById('rateStat').textContent=settled.length?Math.round(won/settled.length*100)+'%':'—';
  document.getElementById('averageOddsStat').textContent=odds.length?(odds.reduce((a,b)=>a+b,0)/odds.length).toFixed(2).replace('.',','):'—';
  document.getElementById('winsLossesStat').textContent=won+' / '+lost;
+ renderPublicStatsChart(filtered);
  const periodLabel=publicStatsPeriod==='all'?'todo o histórico':'os últimos '+publicStatsPeriod+' dias';
  document.getElementById('publicStatsNote').textContent='A mostrar '+periodLabel+'. A taxa de acerto considera apenas previsões ganhas ou perdidas. Lucro e ROI são simulações calculadas pelo valor de aposta e odd registados; não representam ganhos garantidos.';
 }
@@ -2027,5 +2037,35 @@ footer{font-size:10px!important;letter-spacing:.03em!important}
 .command-card:hover>b em{transform:translate(3px,-2px)!important}
 .command-live{background:radial-gradient(ellipse at 100% 0%,#b7f34a18,transparent 55%),linear-gradient(145deg,#172213,#0d120b 75%)!important}
 @media(max-width:760px){.sb-command{padding-bottom:42px!important}.command-grid{grid-template-columns:1fr!important;gap:9px!important}.command-card{min-height:148px!important;padding:17px 18px!important}.command-card strong{margin-top:15px!important;font-size:18px!important}.command-card>b{padding-top:12px!important}.command-heading small{display:none!important}}
+</style>
+<style id="super-bets-statistics-control-room-v1">
+#stats{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 12% 0%,#1a281233,transparent 42%),linear-gradient(180deg,#080b07,#050605)!important}
+#stats .section-head h2{font-size:clamp(28px,4vw,40px)!important;letter-spacing:-.045em!important}
+#stats .stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:11px!important;margin:0 0 14px!important}
+#stats .stats .stat{position:relative!important;min-width:0!important;min-height:112px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:13px!important;padding:15px!important;border:1px solid #2d3b28!important;border-radius:11px!important;background:linear-gradient(145deg,#141c11,#0c110a)!important;box-shadow:inset 0 1px 0 #ffffff08,0 8px 20px #0004!important}
+#stats .stats .stat:first-child,#stats .stats .stat:nth-child(2){border-top:2px solid #b7f34a!important}
+#stats .stats .stat strong{font-size:clamp(22px,2.7vw,31px)!important;line-height:1!important;letter-spacing:-.045em!important;color:#f3f8ed!important;font-variant-numeric:tabular-nums!important}
+#stats .stats .stat:nth-child(4) strong,#stats .stats .stat:nth-child(5) strong{color:#d7ff83!important}
+#stats .stats .stat span{color:#9eac95!important;font-size:10px!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+#stats .stats-chart-panel{margin:0 0 15px!important;padding:18px!important;border:1px solid #2d3b28!important;border-radius:12px!important;background:radial-gradient(ellipse at 50% 0%,#26351b33,transparent 65%),linear-gradient(145deg,#121a10,#0a0f09)!important;box-shadow:0 12px 26px #0005!important}
+#stats .stats-chart-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin-bottom:17px!important}
+#stats .stats-chart-heading>div{display:flex!important;flex-direction:column!important;gap:4px!important}
+#stats .stats-chart-heading .kicker{font-size:8px!important;letter-spacing:.16em!important}
+#stats .stats-chart-heading strong{color:#f0f5e9!important;font-size:15px!important}
+#stats .stats-chart-heading small{color:#93a18a!important;font-size:10px!important}
+#stats .stats-chart-legend{display:flex!important;align-items:center!important;gap:6px!important;color:#aab79f!important;font-size:9px!important}
+#stats .stats-chart-legend i{width:7px!important;height:7px!important;border-radius:50%!important;background:#b7f34a!important;box-shadow:0 0 10px #b7f34a66!important}
+#stats .stats-chart{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:10px!important;min-height:150px!important;align-items:end!important;padding-top:5px!important}
+#stats .stats-chart-column{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;min-width:0!important;height:145px!important}
+#stats .stats-chart-value{color:#c8d6bd!important;font-size:9px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+#stats .stats-chart-track{display:flex!important;align-items:flex-end!important;justify-content:center!important;width:min(100%,36px)!important;height:88px!important;padding:2px!important;border:1px solid #293725!important;border-radius:6px!important;background:#080d07!important;overflow:hidden!important}
+#stats .stats-chart-bar{display:block!important;width:100%!important;min-height:3px!important;border-radius:3px!important;transition:height .25s ease!important}
+#stats .stats-chart-bar.positive{background:linear-gradient(180deg,#d7ff83,#78b932)!important;box-shadow:0 0 14px #b7f34a30!important}
+#stats .stats-chart-bar.negative{background:linear-gradient(180deg,#b87968,#704238)!important}
+#stats .stats-chart-column small{color:#a7b49d!important;font-size:9px!important;font-weight:800!important}
+#stats .stats-chart-column em{color:#71806a!important;font-size:8px!important;font-style:normal!important;white-space:nowrap!important}
+#stats #publicStatsNote{margin-top:12px!important;padding:12px 14px!important;border:1px solid #293725!important;border-left:2px solid #b7f34a!important;border-radius:8px!important;background:#0c110a!important;color:#9eac95!important;font-size:10px!important;line-height:1.6!important}
+@media(max-width:800px){#stats .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){#stats .stats-chart-panel{padding:13px!important}#stats .stats-chart{gap:5px!important}#stats .stats-chart-value{font-size:8px!important}#stats .stats-chart-track{width:min(100%,27px)!important;height:75px!important}#stats .stats-chart-column{height:130px!important}#stats .stats-chart-column em{font-size:7px!important}}
 </style>
 </body></html>
