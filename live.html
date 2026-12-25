@@ -1313,19 +1313,14 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark">SB</span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#results">Resultados</a><a href="index.html#news">Última hora</a></nav></div></header>
 <main class="wrap">
-<section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>Jogos <span>em direto</span></h1><p class="intro">Acompanha os resultados, o minuto e os principais dados de cada partida. Abre qualquer jogo para consultar os detalhes disponíveis.</p><div class="hero-bottom"><span class="live-pill"><i class="pulse"></i> ATUALIZAÇÃO AUTOMÁTICA</span></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
-  <div class="live-console-head"><span class="live-console-mark">SB</span><span><b>AGORA EM DESTAQUE</b><small>JOGO SELECIONADO AUTOMATICAMENTE</small></span><i>● LIVE</i></div>
-  <div id="liveHeroSpotlight" class="live-hero-spotlight"><div class="live-hero-placeholder"><span class="live-hero-spinner"></span><b>A procurar jogos...</b><small>Os encontros disponíveis aparecem aqui.</small></div></div>
-  <div class="live-console-foot"><span>RESULTADO REAL</span><span>·</span><span>MINUTO</span><span>·</span><span>ABRIR JOGO</span></div>
-</aside></section><div class="stats-strip" aria-label="Resumo dos jogos">
-<div class="stat-tile"><div class="stat-label">Jogos na lista</div><div class="stat-value" id="totalGames">—</div><div class="stat-sub">Encontros no filtro selecionado</div></div>
-<div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value" id="liveGames">—</div><div class="stat-sub">Partidas a decorrer agora</div></div>
-<div class="stat-tile"><div class="stat-label">Competições</div><div class="stat-value" id="competitionCount">—</div><div class="stat-sub">Torneios disponíveis na lista</div></div>
-<div class="stat-tile"><div class="stat-label">Cobertura live</div><div class="stat-value" id="coverageCount">—</div><div class="stat-sub">Jogos com acompanhamento live</div></div>
-</div><section class="live-radar" id="liveRadar" aria-label="Radar de jogos em direto"><div class="live-radar-head"><div><span class="live-radar-kicker">SUPER BETS · LIVE RADAR</span><h2>O jogo está a acontecer<span>.</span></h2><p>Segue os encontros em direto e entra no centro de jogo com um toque.</p></div><div class="live-radar-count"><b id="radarCount">0</b><span>JOGOS LIVE</span></div></div><div class="live-radar-track" id="liveRadarTrack"><div class="live-radar-empty">A preparar o radar de jogos…</div></div></section><div class="section-kicker">ESCOLHE O TEU JOGO</div>
-<div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
-<div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div><div class="live-search-tools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa, jogo ou país..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>COMPETIÇÃO</span><select id="liveCompetitionFilter" aria-label="Filtrar por competição"><option value="">Todas as competições</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div><div class="live-competition-rail" id="liveCompetitionRail" aria-label="Atalhos de competições"><span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips"><button type="button" class="live-competition-chip active" data-comp-filter="">Todas</button></div></div></div>
-<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button" aria-label="Atualizar jogos">↻ ATUALIZAR</button></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
+<section class="live-page-heading">
+  <div><div class="live-page-eyebrow"><span></span> SUPER BETS · CENTRO DE JOGOS</div><h1>Em direto</h1><p>Resultados, horários e acompanhamento das partidas num só lugar.</p></div>
+  <div class="live-page-updated"><span class="live-page-live-dot"></span><span id="updateLabel">A carregar jogos…</span><button class="live-manual-refresh" id="refreshLiveButton" type="button" aria-label="Atualizar jogos">↻ Atualizar</button></div>
+</section>
+
+<div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter" data-status="live">A DECORRER</button><button class="filter" data-status="upcoming">A SEGUIR</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter active" data-status="all">TODOS</button></div></div>
+<div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div><div class="live-search-tools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa, jogo ou país..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>COMPETIÇÃO</span><select id="liveCompetitionFilter" aria-label="Filtrar por competição"><option value="">Todas as competições</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div></div>
+<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">Futebol · Todos os jogos</strong><span class="panel-head-note">Seleciona uma partida para ver os detalhes</span></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
 <p class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</p>
 <div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </main>
@@ -1419,7 +1414,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
 (()=>{
-let sport="football",status="live",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[];
+let sport="football",status="all",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[];
 const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
 const totalGames=document.getElementById("totalGames"),liveGames=document.getElementById("liveGames"),competitionCount=document.getElementById("competitionCount"),coverageCount=document.getElementById("coverageCount"),syncState=document.getElementById("syncState"),syncSub=document.getElementById("syncSub");
 const searchInput=document.getElementById("liveMatchSearch"),competitionSelect=document.getElementById("liveCompetitionFilter"),clearFilters=document.getElementById("clearLiveFilters");
@@ -2390,75 +2385,67 @@ header .nav{max-width:1280px!important}
 .live-hero-match:hover .live-hero-match-foot>b{color:#d7ff83}
 @media(max-width:700px){.live-hero-spotlight{min-height:130px}.live-hero-scoreline{gap:6px}.live-hero-team img,.live-hero-team i{width:24px;height:24px;flex-basis:24px}.live-hero-team b{font-size:9px}.live-hero-scoreline>strong{font-size:19px}}
 </style>
-<style id="super-bets-live-readability-v21">
-/* Simple, editorial match list: restrained surfaces and readable type */
-body{color:#eef2e9!important;background:#080b08!important;line-height:1.5!important}
-main.wrap{max-width:1180px!important}
-.hero .intro,.live-radar-head p,.stats-strip .stat-sub{color:#b4beb0!important}
-.eyebrow,.section-kicker,.live-radar-kicker{color:#b7f34a!important}
-.stats-strip .stat-label{color:#c1cbbd!important;font-size:10px!important}
-.stats-strip .stat-value{color:#f3f6ef!important;font-size:clamp(24px,3vw,32px)!important}
-.stats-strip .stat-sub{font-size:10px!important}
-.control-panel{background:#101510!important;border:1px solid #293329!important}
-.tab,.filter,.date{color:#d5ddd1!important;background:#151b15!important;border-color:#354035!important;font-size:11px!important}
-.tab.active,.filter.active,.date.active{color:#10170d!important;background:#b7f34a!important;border-color:#b7f34a!important}
-.live-search-box input,.live-competition-select select{color:#f0f4ed!important;background:#0d120e!important;border-color:#3a4639!important;font-size:13px!important}
-.live-search-box input::placeholder{color:#a6b0a2!important;opacity:1}
-.live-search-box>span,.live-competition-select>span,.live-competition-caption{color:#b5c0b0!important}
-.live-search-clear{color:#d8e0d4!important;border-color:#3a4639!important}
-.live-competition-chip{color:#d6ded2!important;background:#141a14!important;border-color:#354035!important;font-size:10px!important}
-.live-competition-chip b{color:#b8c4b3!important}
-.panel{border:1px solid #303a30!important;background:#0c100d!important}
-.panel-head{background:#111711!important;border-bottom:1px solid #303a30!important}
-.panel-head strong{color:#f0f4ed!important;font-size:13px!important}
-.panel-head small{color:#b5c0b0!important;font-size:10px!important}
-.live-manual-refresh{color:#e1e9dc!important;background:#171f16!important;border-color:#465541!important}
-.live-section{padding:5px 0 12px!important}
-.live-section-title{padding:13px 16px 9px!important;color:#f0f4ed!important;font-size:13px!important;font-weight:800!important;letter-spacing:0!important}
-.live-section-title b{color:#b7f34a!important;background:transparent!important;border:0!important;font-size:12px!important}
-.section-dot{width:7px!important;height:7px!important}
-.competition-block{margin:0 12px 14px!important;border:0!important;border-radius:0!important;border-top:1px solid #354035!important;background:transparent!important}
-.group-title{min-height:39px!important;padding:10px 8px!important;background:transparent!important;color:#e9eee5!important}
+<style id="super-bets-live-clean-centre-v23">
+/* Compact live centre: fixtures first, controls second */
+body{background:#080b08!important;color:#edf2e9!important}
+main.wrap{width:min(1160px,94%)!important;max-width:1160px!important;padding-top:30px!important}
+.live-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;padding:8px 0 23px;margin-bottom:18px;border-bottom:1px solid #293329}
+.live-page-eyebrow{display:flex;align-items:center;gap:9px;color:#aab7a5;font-size:10px;font-weight:800;letter-spacing:.13em}
+.live-page-eyebrow>span,.live-page-live-dot{width:7px;height:7px;border-radius:50%;background:#b7f34a;box-shadow:0 0 0 4px #b7f34a18}
+.live-page-heading h1{margin:9px 0 4px;color:#f4f7f1;font-size:clamp(29px,4vw,39px);line-height:1.08;letter-spacing:-.045em;font-weight:850}
+.live-page-heading p{margin:0;color:#aeb9a8;font-size:13px}
+.live-page-updated{display:flex;align-items:center;gap:10px;color:#aeb9a8;font-size:11px;white-space:nowrap}
+.live-page-updated .live-manual-refresh{margin-left:7px}
+.control-panel{margin:0 0 16px;padding:14px 16px!important;background:#0d120e!important;border:1px solid #293329!important;border-radius:12px!important;box-shadow:none!important}
+.toolbar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
+.tabs,.filters{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap}
+.tab,.filter,.date{min-height:34px!important;padding:0 12px!important;border:1px solid #303b30!important;border-radius:7px!important;background:#131913!important;color:#cbd4c6!important;font-size:10px!important;font-weight:800!important;letter-spacing:.035em!important;box-shadow:none!important}
+.tab.active,.filter.active,.date.active{background:#b7f34a!important;border-color:#b7f34a!important;color:#11170c!important}
+.datebar{display:flex!important;gap:6px!important;margin-top:12px!important}
+.date{min-height:29px!important;padding:0 10px!important;font-size:9px!important}
+.live-search-tools{display:grid!important;grid-template-columns:minmax(220px,1fr) minmax(190px,260px) auto!important;gap:9px!important;margin-top:13px!important}
+.live-search-box,.live-competition-select{min-height:39px!important;background:#080d09!important;border:1px solid #303b30!important;border-radius:7px!important}
+.live-search-box input,.live-competition-select select{background:transparent!important;color:#edf2e9!important;font-size:12px!important}
+.live-search-box input::placeholder{color:#879384!important;opacity:1}
+.live-search-box>span,.live-competition-select>span{color:#aab6a5!important}
+.live-search-clear{border:1px solid #303b30!important;border-radius:7px!important;background:#131913!important;color:#d4ddcf!important;font-size:10px!important;font-weight:800!important}
+.panel{overflow:hidden!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding:13px 0!important;background:transparent!important;border-bottom:1px solid #303b30!important}
+.panel-head strong{color:#f0f4ed!important;font-size:14px!important;font-weight:850!important}
+.panel-head-note{color:#879384!important;font-size:10px!important}
+.live-section{padding:4px 0 12px!important}
+.live-section-title{display:flex!important;align-items:center!important;gap:9px!important;padding:17px 0 11px!important;color:#f2f5ef!important;font-size:15px!important;font-weight:850!important;letter-spacing:-.01em!important}
+.live-section-title b{margin-left:2px!important;padding:2px 7px!important;border:1px solid #34412f!important;border-radius:5px!important;background:#121912!important;color:#b7f34a!important;font-size:10px!important}
+.section-dot{width:7px!important;height:7px!important;flex:0 0 7px!important}
+.competition-block{margin:0 0 15px!important;padding:0!important;overflow:hidden!important;border:1px solid #293329!important;border-radius:9px!important;background:#0c110d!important}
+.group-title{display:flex!important;align-items:center!important;gap:8px!important;min-height:43px!important;padding:9px 13px!important;background:#111711!important;border-bottom:1px solid #293329!important}
 .group-title:before{display:none!important}
-.competition-name{color:#eef3ea!important;font-size:13px!important;font-weight:800!important;letter-spacing:0!important}
-.competition-country{color:#aeb9a8!important;font-size:11px!important;font-weight:500!important}
-.competition-count{margin-left:auto!important;color:#aeb9a8!important;font-size:10px!important;font-weight:600!important}
-.match{display:grid!important;grid-template-columns:minmax(0,1fr) 100px 130px!important;align-items:center!important;gap:14px!important;min-height:76px!important;margin:0!important;padding:10px 9px!important;border:0!important;border-top:1px solid #202920!important;border-radius:0!important;background:transparent!important;text-align:left!important}
-.match:hover,.match-open:hover{background:#121912!important;box-shadow:none!important}
+.competition-name{color:#edf2e9!important;font-size:12px!important;font-weight:850!important;letter-spacing:0!important}
+.competition-country{color:#929e8d!important;font-size:10px!important;font-weight:500!important}
+.competition-count{margin-left:auto!important;color:#9eaa98!important;font-size:9px!important;font-weight:700!important}
+.match{display:grid!important;grid-template-columns:minmax(0,1fr) 92px 118px!important;align-items:center!important;gap:12px!important;min-height:66px!important;margin:0!important;padding:9px 13px!important;border:0!important;border-bottom:1px solid #202920!important;border-radius:0!important;background:#0c110d!important;text-align:left!important}
+.match:last-child{border-bottom:0!important}
+.match:hover,.match-open:hover{background:#141b14!important;box-shadow:none!important}
 .match:focus-visible{outline:2px solid #b7f34a!important;outline-offset:-2px!important}
-.teams{gap:6px!important;color:#f0f4ed!important;font-size:13px!important;font-weight:650!important}
-.team-line{gap:10px!important;min-height:25px!important}
-.team-line span{color:#eef2e9!important;font-size:13px!important;line-height:1.3!important}
-.team-logo,.team-placeholder{width:24px!important;height:24px!important;flex-basis:24px!important}
-.team-placeholder{color:#dce8d2!important;background:#202a1e!important;border-color:#394b32!important}
-.match .score{color:#f5f7f2!important;font-size:20px!important;font-weight:800!important;letter-spacing:.02em!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
-.match-meta{display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:4px!important;color:#c0cabb!important;font-size:10px!important;text-align:right!important}
-.match-meta .live-minute{color:#c9f28f!important;font-weight:800!important}
-.match-meta .finished-minute{color:#aeb8a9!important;font-weight:650!important}
-.match-meta .kickoff-time{color:#e1e9dc!important;font-weight:700!important}
-.match-meta .coverage-pill{color:#a9d77c!important;font-size:9px!important}
-.match-meta .ver{margin:0!important;color:#aeb9a8!important;font-size:9px!important;font-weight:650!important}
+.teams{display:grid!important;gap:5px!important;color:#f0f4ed!important;font-size:12px!important;font-weight:650!important}
+.team-line{display:flex!important;align-items:center!important;gap:9px!important;min-height:22px!important}
+.team-line span{overflow:hidden!important;color:#e9eee5!important;font-size:12px!important;font-weight:650!important;line-height:1.25!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.team-logo,.team-placeholder{width:21px!important;height:21px!important;flex:0 0 21px!important;object-fit:contain!important}
+.team-placeholder{display:grid!important;place-items:center!important;border:1px solid #34412f!important;border-radius:50%!important;background:#182117!important;color:#b9c9ae!important;font-size:9px!important;font-style:normal!important}
+.match .score{color:#f6f8f3!important;font-size:18px!important;font-weight:850!important;letter-spacing:.015em!important;text-align:center!important;font-variant-numeric:tabular-nums!important}
+.match-meta{display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:3px!important;color:#aab5a5!important;font-size:10px!important;text-align:right!important}
+.match-meta .live-minute{color:#c7f18a!important;font-weight:850!important}
+.match-meta .finished-minute{color:#aab5a5!important;font-weight:700!important}
+.match-meta .kickoff-time{color:#e2e9dc!important;font-weight:800!important}
+.match-meta .coverage-pill{color:#a8ca88!important;font-size:8px!important}
+.match-meta .ver{margin:0!important;color:#7f8c7a!important;font-size:8px!important;font-weight:750!important;letter-spacing:.06em!important}
 .match-meta .ver:hover{color:#d7ff83!important}
-.empty strong{color:#f0f4ed!important;font-size:16px!important}
-.empty p{color:#b5c0b0!important;font-size:12px!important;line-height:1.6!important}
-.footnote,.powered{color:#aab5a5!important;font-size:10px!important}
+.empty{margin:16px 0!important;padding:42px 18px!important;border:1px solid #293329!important;border-radius:9px!important;background:#0c110d!important}
+.empty strong{color:#f0f4ed!important;font-size:15px!important}
+.empty p{color:#aab5a5!important;font-size:12px!important;line-height:1.6!important}
+.footnote,.powered{color:#8f9b89!important;font-size:10px!important}
 .powered a{color:#c8ed9c!important}
-@media(max-width:700px){
- .match{grid-template-columns:minmax(0,1fr) 76px 105px!important;gap:8px!important;min-height:70px!important;padding:9px 5px!important}
- .team-line{gap:7px!important}
- .team-line span{font-size:11px!important}
- .team-logo,.team-placeholder{width:21px!important;height:21px!important;flex-basis:21px!important}
- .match .score{font-size:17px!important}
- .match-meta{font-size:9px!important}
- .competition-block{margin:0 7px 12px!important}
-}
-@media(max-width:420px){
- .match{grid-template-columns:minmax(0,1fr) 60px 85px!important;gap:5px!important}
- .team-line span{font-size:10px!important}
- .team-logo,.team-placeholder{width:19px!important;height:19px!important;flex-basis:19px!important}
- .match .score{font-size:15px!important}
- .match-meta .ver,.match-meta .coverage-pill{font-size:8px!important}
- .competition-name{font-size:12px!important}
-}
+@media(max-width:760px){main.wrap{padding-top:22px!important}.live-page-heading{align-items:flex-start;flex-direction:column;gap:12px}.live-page-updated{width:100%;justify-content:space-between}.toolbar{align-items:flex-start!important;flex-direction:column!important}.live-search-tools{grid-template-columns:1fr!important}.live-search-clear{min-height:35px!important}}
+@media(max-width:520px){.match{grid-template-columns:minmax(0,1fr) 62px 83px!important;gap:5px!important;min-height:63px!important;padding:8px 9px!important}.team-line{gap:6px!important}.team-line span{font-size:10px!important}.team-logo,.team-placeholder{width:18px!important;height:18px!important;flex-basis:18px!important}.match .score{font-size:15px!important}.match-meta{font-size:9px!important}.match-meta .ver,.match-meta .coverage-pill{font-size:7px!important}.competition-block{border-radius:7px!important}.competition-name{font-size:11px!important}.panel-head-note{display:none}}
 </style>
 </body></html>
