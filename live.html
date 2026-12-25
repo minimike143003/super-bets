@@ -1502,12 +1502,6 @@ function renderLiveHeroSpotlight(games){
  else if(state==="upcoming"&&rawTime){const parsed=new Date(rawTime);time=Number.isNaN(parsed.getTime())?String(rawTime):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
  root.innerHTML='<button type="button" class="live-hero-match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-hero-match-meta"><b class="'+(state==="live"?"is-live":state==="finished"?"is-finished":"")+'">'+esc(stateText)+'</b><small>'+esc(comp)+'</small></span><span class="live-hero-scoreline"><span class="live-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span class="live-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-hero-match-foot"><small>'+esc(time)+'</small><b>VER CENTRO DO JOGO <i>↗</i></b></span></button>';
 }
-function competitionMark(name){
- const words=String(name||"").replace(/[^A-Za-z0-9À-ÿ ]/g," ").trim().split(/\s+/).filter(Boolean);
- const stop=new Set(["league","liga","premier","division","championship","cup","de","the"]);
- const useful=words.filter(w=>!stop.has(w.toLowerCase()));
- return (useful.length?useful:words).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"LG";
-}
 function competitionFlag(country){
  const c=String(country||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
  const flags={"algeria":"🇩🇿","argelia":"🇩🇿","bahrain":"🇧🇭","bahrein":"🇧🇭","ghana":"🇬🇭","iraq":"🇮🇶","iraque":"🇮🇶","jordan":"🇯🇴","jordania":"🇯🇴","libya":"🇱🇾","libia":"🇱🇾","oman":"🇴🇲","saudi arabia":"🇸🇦","arabia saudita":"🇸🇦","united arab emirates":"🇦🇪","uae":"🇦🇪","emirados arabes unidos":"🇦🇪","portugal":"🇵🇹","spain":"🇪🇸","espanha":"🇪🇸","england":"🏴","italy":"🇮🇹","italia":"🇮🇹","germany":"🇩🇪","alemanha":"🇩🇪","france":"🇫🇷","franca":"🇫🇷","netherlands":"🇳🇱","holanda":"🇳🇱","turkey":"🇹🇷","turquia":"🇹🇷","brazil":"🇧🇷","brasil":"🇧🇷","argentina":"🇦🇷","usa":"🇺🇸","united states":"🇺🇸","mexico":"🇲🇽","japan":"🇯🇵","japao":"🇯🇵","south korea":"🇰🇷","coreia do sul":"🇰🇷","scotland":"🏴","belgium":"🇧🇪","belgica":"🇧🇪","switzerland":"🇨🇭","suica":"🇨🇭","austria":"🇦🇹","greece":"🇬🇷","grecia":"🇬🇷","cyprus":"🇨🇾","chipre":"🇨🇾","morocco":"🇲🇦","marrocos":"🇲🇦","egypt":"🇪🇬","egito":"🇪🇬","south africa":"🇿🇦","africa do sul":"🇿🇦"};
@@ -1523,14 +1517,14 @@ if(competitionSelect){
  const selected=competitionFilter;
  competitionSelect.replaceChildren();
  const allOption=document.createElement("option");allOption.value="";allOption.textContent="Todas as competições";competitionSelect.append(allOption);
- [...options.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,"pt")).forEach(([key,item])=>{const option=document.createElement("option");option.value=key;option.textContent=item.name+(item.country?" · "+item.country:"");competitionSelect.append(option);});
+ [...options.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,"pt")).forEach(([key,item])=>{const option=document.createElement("option");option.value=key;option.textContent=competitionFlag(item.country)+"  🏆  "+item.name+(item.country?" · "+item.country:"");competitionSelect.append(option);});
  competitionSelect.value=selected;
 }
 const rail=document.getElementById("liveCompetitionRail");
 if(rail){
  const ranked=[...options.entries()].sort((a,b)=>b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt"));
  const chips=[["","Todas",allGames.length],...ranked.slice(0,6).map(([key,item])=>[key,item.name,item.count])];
- rail.innerHTML='<span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips">'+chips.map(([key,name,count])=>{const item=key?options.get(key):null;const flag=item?competitionFlag(item.country):"";const mark=item?competitionMark(item.name):"ALL";return '<button type="button" class="live-competition-chip'+(competitionFilter===key?' active':'')+'" data-comp-filter="'+esc(key)+'"><span class="chip-symbol">'+mark+'</span><span class="chip-name">'+esc(name)+'</span><span class="chip-country">'+(flag||"")+(item&&item.country?" "+esc(item.country):"")+'</span><b>'+String(count).padStart(2,"0")+'</b></button>';}).join("")+'</div>';
+ rail.innerHTML='<span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips">'+chips.map(([key,name,count])=>{const item=key?options.get(key):null;const flag=item?competitionFlag(item.country):"🌐";return '<button type="button" class="live-competition-chip'+(competitionFilter===key?' active':'')+'" data-comp-filter="'+esc(key)+'"><span class="chip-symbol">'+flag+'</span><span class="chip-name">'+esc(name)+'</span><b>'+String(count).padStart(2,"0")+'</b></button>';}).join("")+'</div>';
 }
 if(competitionCount)competitionCount.textContent=String(options.size).padStart(2,"0");
 const covered=allGames.filter(g=>{const v=field(g,["coverage_mlive"],false);return v===true||v===1||String(v).toLowerCase()==="true";}).length;
@@ -1566,7 +1560,7 @@ const orderedGroups=[...groups.values()].sort((a,b)=>{
 const liveA=a.items.filter(g=>statusOf(g)==="live").length,liveB=b.items.filter(g=>statusOf(g)==="live").length;
 return liveB-liveA||b.items.length-a.items.length||a.name.localeCompare(b.name,"pt");
 });
-const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title"><span class="competition-mark">'+competitionMark(group.name)+'</span><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">· '+esc(group.country)+'</span>':'')+'<span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div><div class="fixture-list">'+[...group.items].sort((a,b)=>{
+const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title"><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">· '+esc(group.country)+'</span>':'')+'<span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div><div class="fixture-list">'+[...group.items].sort((a,b)=>{
 const order={live:0,upcoming:1,finished:2};const sa=statusOf(a),sb=statusOf(b);
 if((order[sa]??3)!==(order[sb]??3))return (order[sa]??3)-(order[sb]??3);
 return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
@@ -2840,30 +2834,17 @@ main.wrap{max-width:1180px!important}
 .fixture-list .fixture-card.match .fixture-card-head,
 .fixture-list .fixture-card.match .fixture-card-foot{background:transparent!important}
 </style>
-
-<style id="super-bets-competition-navigation-premium-v35">
-.live-search-tools{align-items:stretch!important;gap:10px!important}
-.live-competition-select{display:flex!important;align-items:center!important;gap:12px!important;min-height:46px!important;padding:0 12px!important;border:1px solid #344231!important;border-radius:9px!important;background:#0d140d!important}
-.live-competition-select>span{flex:0 0 auto!important;color:#a8b69e!important;font-size:9px!important;font-weight:850!important;letter-spacing:.11em!important}
-.live-competition-select select{min-width:0!important;min-height:42px!important;flex:1!important;padding:0 28px 0 2px!important;border:0!important;outline:0!important;background:transparent!important;color:#f0f5eb!important;font-size:12px!important;font-weight:700!important}
-.live-competition-select select option{background:#101710!important;color:#eef3e9!important}
-.live-search-clear{border-radius:9px!important;font-size:10px!important;font-weight:850!important;letter-spacing:.06em!important}
-.live-competition-rail{display:flex!important;align-items:center!important;gap:14px!important;padding:13px 2px 3px!important;border-top:1px solid #253025!important}
-.live-competition-caption{flex:0 0 auto!important;color:#899782!important;font-size:9px!important;font-weight:900!important;letter-spacing:.13em!important}
-.live-competition-chips{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
-.live-competition-chip{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;column-gap:9px!important;row-gap:2px!important;align-items:center!important;min-height:47px!important;padding:6px 11px!important;border:1px solid #2b3829!important;border-radius:8px!important;background:#0e150e!important;color:#e4ebdf!important;text-align:left!important}
-.live-competition-chip:hover{border-color:#526b40!important;background:#121b11!important}
-.live-competition-chip .chip-symbol{grid-row:1/3!important;display:grid!important;place-items:center!important;width:29px!important;height:29px!important;border:1px solid #3a4b34!important;border-radius:7px!important;background:#172116!important;color:#d5e8c5!important;font-size:10px!important;font-weight:900!important}
-.live-competition-chip .chip-name{grid-column:2!important;grid-row:1!important;max-width:175px!important;overflow:hidden!important;color:#e6ede1!important;font-size:10px!important;font-weight:800!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-.live-competition-chip .chip-country{grid-column:2!important;grid-row:2!important;color:#91a188!important;font-size:9px!important;font-weight:600!important;white-space:nowrap!important}
-.live-competition-chip>b{grid-column:3!important;grid-row:1/3!important;align-self:center!important;margin:0!important;padding-left:8px!important;border-left:1px solid #344130!important;color:#a9c987!important;font-size:10px!important;font-weight:850!important}
-.live-competition-chip.active{border-color:#769b4d!important;background:#172313!important}
-.live-competition-chip.active .chip-symbol{border-color:#9acb61!important;background:#b7f34a!important;color:#14200d!important}
-.group-title{display:flex!important;align-items:center!important;gap:10px!important;min-height:48px!important}
-.competition-mark{display:grid!important;place-items:center!important;width:30px!important;height:30px!important;flex:0 0 30px!important;border:1px solid #3b4b34!important;border-radius:7px!important;background:#172116!important;color:#d5e8c5!important;font-size:10px!important;font-weight:900!important}
-.competition-name{font-size:13px!important;font-weight:850!important;color:#edf3e8!important}
-.competition-country{font-size:11px!important;color:#9eae95!important}
-.competition-count{margin-left:auto!important;color:#a9bd99!important;font-size:10px!important;font-weight:750!important}
-@media(max-width:700px){.live-competition-rail{align-items:flex-start!important;flex-direction:column!important;gap:9px!important}.live-competition-chips{width:100%!important;overflow-x:auto!important;padding-bottom:5px!important}.live-competition-chip{flex:0 0 auto!important}.live-competition-select{gap:7px!important}.live-competition-select>span{font-size:8px!important}}
+<style id="super-bets-competition-menu-v34">
+.live-competition-select select{min-height:44px!important;padding:0 38px 0 13px!important;border:1px solid #354631!important;border-radius:8px!important;background:#101810!important;color:#f0f5eb!important;font-size:13px!important;font-weight:700!important}
+.live-competition-select select option{padding:10px!important;background:#101810!important;color:#edf3e8!important;font-size:13px!important}
+.live-competition-select select option:checked{background:#263b1d!important;color:#dfff9c!important}
+.live-competition-chips{display:flex!important;gap:8px!important;align-items:center!important}
+.live-competition-chip{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:39px!important;padding:7px 11px!important;border:1px solid #34432f!important;border-radius:8px!important;background:#101710!important;color:#dce7d4!important}
+.live-competition-chip .chip-symbol{display:grid!important;place-items:center!important;width:23px!important;height:23px!important;flex:0 0 23px!important;border:1px solid #3b4b34!important;border-radius:6px!important;background:#1a2615!important;font-size:13px!important}
+.live-competition-chip .chip-name{font-size:11px!important;font-weight:750!important;white-space:nowrap!important}
+.live-competition-chip>b{margin-left:3px!important;color:#b7d88e!important;font-size:10px!important;font-weight:850!important}
+.live-competition-chip.active{border-color:#9acb57!important;background:#1a2814!important;color:#e8f6d8!important}
+.live-competition-chip.active .chip-symbol{border-color:#83ae49!important;background:#b7f34a!important}
+@media(max-width:600px){.live-competition-chip{min-height:36px!important;padding:6px 8px!important;gap:6px!important}.live-competition-chip .chip-name{font-size:10px!important}}
 </style>
 </body></html>
