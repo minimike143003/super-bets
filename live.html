@@ -1504,10 +1504,12 @@ const rawSlug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture
 const matchSlug=rawSlug||urlSlug||"";
 const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);
 const liveNow=statusOf(g)==="live",finished=statusOf(g)==="finished";
+const coverageValue=field(g,["coverage_mlive"],false);
+const hasLiveCoverage=coverageValue===true||coverageValue===1||String(coverageValue).toLowerCase()==="true";
 const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
 const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");
 const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live-clock="true" data-live-base="'+clockInfo.minute+'" data-live-start="'+Date.now()+'"':"";
-return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'"'+clockAttrs+'>'+esc(stateLabel)+'</span><br><span class="ver">DETALHES ↗</span></div></button>';
+return '<button type="button" class="match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><div class="teams"><div class="team-line">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<span>'+esc(home)+'</span></div><div class="team-line">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<span>'+esc(away)+'</span></div></div><div class="score">'+score+'</div><div class="match-meta"><span class="'+metaClass+'"'+clockAttrs+'>'+esc(stateLabel)+'</span><br>${hasLiveCoverage?'<span class="coverage-pill">● STATS LIVE</span>':''}<span class="ver">DETALHES ↗</span></div></button>';
 }).join("")+'</div>').join("");
 return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div>'+groupsHtml+'</section>';
 }).join("");
@@ -2022,5 +2024,10 @@ header .nav{max-width:1280px!important}
 .live-search-clear:hover{border-color:#b7f34a;background:#b7f34a12}
 @media(max-width:760px){.live-search-tools{grid-template-columns:minmax(0,1fr) auto;gap:8px}.live-search-box{grid-column:1/-1}.live-competition-select{min-height:40px}.live-search-clear{min-height:40px}}
 @media(max-width:390px){.live-search-tools{grid-template-columns:1fr}.live-search-box{grid-column:auto}.live-search-clear{width:100%}}
+</style>
+<style id="super-bets-live-coverage-indicator-v13">
+.coverage-pill{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:5px!important;padding:3px 5px!important;border:1px solid #607d3e!important;border-radius:3px!important;background:#b7f34a10!important;color:#d7ff83!important;font-size:7px!important;font-weight:950!important;letter-spacing:.08em!important;white-space:nowrap!important}
+.match-meta .ver{display:block!important}
+@media(max-width:760px){.coverage-pill{font-size:6px!important;padding:2px 3px!important}}
 </style>
 </body></html>
