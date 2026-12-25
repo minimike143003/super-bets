@@ -4460,7 +4460,7 @@ if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.
 if(competitionSelect)competitionSelect.addEventListener("change",()=>{competitionFilter=competitionSelect.value;render({matches:lastMatches},lastSidebarMatches);});const leagueSidebar=document.getElementById("liveLeagueSidebar");
 if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
  const save=e.target.closest("[data-save-league]");
- if(save){const key=save.dataset.saveLeague||"",saved=getSavedLeagues();if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
+ if(save){const key=save.dataset.saveLeague||"";let saved;try{saved=new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(err){saved=new Set();}if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
  const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);
 });
 const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(leagueSidebar)leagueSidebar.querySelectorAll(".sbx-league-entry").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});});
