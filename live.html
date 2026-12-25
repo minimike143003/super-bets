@@ -1608,7 +1608,7 @@ function competitionBadgeHtml(game,name,country){
   {id:135,names:["serie a","italian serie a"]},
   {id:61,names:["ligue 1","french ligue 1"]},
   {id:94,names:["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]},
-  {id:97,names:["taca da liga","taça da liga","portuguese league cup","league cup portugal"]},
+  {id:95,names:["taca da liga","taça da liga","portuguese league cup","league cup portugal"]},
   {id:2,names:["liga dos campeoes","uefa champions league","champions league"]},
   {id:3,names:["liga europa","uefa europa league","europa league"]},
   {id:848,names:["liga conferencia","uefa conference league","conference league"]},
@@ -1621,7 +1621,7 @@ function competitionBadgeHtml(game,name,country){
  const known=leagueLogos.find(x=>x.names.some(n=>normal===n||normal.includes(n)||n.includes(normal)));
  const mapped=known?"https://media.api-sports.io/football/leagues/"+known.id+".png":"";
  const suppliedUrl=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):"";
- const logo=suppliedUrl||mapped;
+ const logo=mapped||suppliedUrl;
  const fallback=esc(competitionFlag(country));
  const fallbackLabel=normal.includes("premier league")?"PL":(known?esc(competitionInitials(name)) : fallback);
  if(logo){
@@ -1672,7 +1672,7 @@ if(sidebar){
  const fixed=fixedLeagues.map(league=>{
   const aliases=league.aliases.map(normaliseLeague);
   const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:league.country==="Países Baixos"?["paises baixos","netherlands","holland"]:["europa","europe"];
-  const matching=entries.filter(([key,item])=>{const actual=normaliseLeague(item.name),country=normaliseLeague(item.country);const nameMatch=aliases.some(alias=>actual===alias||actual.includes(alias));const countryMatch=country?countryAliases.some(alias=>country===alias||country.includes(alias))||(league.name==="Premier League"&&!["libya","libia","mauritania"].some(blocked=>country.includes(blocked))):true;return nameMatch&&countryMatch;});
+  const matching=entries.filter(([key,item])=>{const actual=normaliseLeague(item.name),country=normaliseLeague(item.country);const nameMatch=aliases.includes(actual);const countryMatch=country?countryAliases.some(alias=>country===alias||country.includes(alias))||(league.name==="Premier League"&&!["libya","libia","mauritania"].some(blocked=>country.includes(blocked))):true;return nameMatch&&countryMatch;});
   const found=matching[0];
   const key=found?found[0]:league.name+"|"+league.country;
   const item=found?{...found[1],count:matching.reduce((n,[,v])=>n+v.count,0),live:matching.reduce((n,[,v])=>n+v.live,0),upcoming:matching.reduce((n,[,v])=>n+v.upcoming,0),finished:matching.reduce((n,[,v])=>n+v.finished,0)}:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
@@ -1711,10 +1711,10 @@ const games=allGames.filter(g=>{
  const selectedCountry=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".league-link-copy small")?.textContent||""):"";
  const actualName=normaliseLiveCompetition(compName(g));
  const actualCountry=normaliseLiveCompetition(compCountry(g));
- const leagueAliases={"premier league":["premier league","english premier league","england premier league","premiership","epl"],"la liga":["la liga","laliga","primera division","spanish la liga"],"bundesliga":["bundesliga","german bundesliga"],"serie a":["serie a","italian serie a"],"ligue 1":["ligue 1","french ligue 1"],"primeira liga":["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]};
+ const leagueAliases={"liga portugal betclic":["liga portugal betclic","primeira liga","liga portugal","portuguese primeira liga"],"taca da liga":["taca da liga","portuguese league cup","league cup portugal"],"liga dos campeoes":["uefa champions league","champions league","liga dos campeoes"],"liga europa":["uefa europa league","europa league","liga europa"],"liga conferencia":["uefa conference league","conference league","liga conferencia"],"liga das nacoes":["uefa nations league","nations league","liga das nacoes"],"premier league":["premier league","english premier league","england premier league","premiership","epl"],"la liga":["la liga","laliga","primera division","spanish la liga"],"serie a":["serie a","italian serie a"],"bundesliga":["bundesliga","german bundesliga"],"ligue 1":["ligue 1","french ligue 1"],"eredivisie":["eredivisie","dutch eredivisie","netherlands eredivisie"]};
  const selectedAliases=leagueAliases[selectedName]||[selectedName];
  const allowedCountries=selectedCountry==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:selectedCountry==="espanha"?["espanha","spain"]:selectedCountry==="alemanha"?["alemanha","germany"]:selectedCountry==="italia"?["italia","italy"]:selectedCountry==="franca"?["franca","france"]:selectedCountry==="portugal"?["portugal"]:selectedCountry==="europa"?["europa","europe"]:selectedCountry==="paises baixos"?["paises baixos","netherlands","holland"]:[selectedCountry];
- const nameMatches=selectedAliases.some(alias=>actualName===normaliseLiveCompetition(alias)||actualName.includes(normaliseLiveCompetition(alias)));
+ const nameMatches=selectedAliases.some(alias=>actualName===normaliseLiveCompetition(alias));
  const countryMatches=actualCountry?allowedCountries.some(country=>actualCountry===country||actualCountry.includes(country))||(selectedName==="premier league"&&!["libya","libia","mauritania"].some(blocked=>actualCountry.includes(blocked))):true;
  const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&nameMatches&&countryMatches);
  return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
