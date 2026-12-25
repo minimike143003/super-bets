@@ -3084,4 +3084,95 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(max-width:820px){.live-main-column .fixture-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.live-main-column .fixture-card.match{padding:11px 11px 9px!important}.live-main-column .fixture-main{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)!important;gap:6px!important}.live-main-column .fixture-side{gap:6px!important}.live-main-column .fixture-side .team-logo,.live-main-column .fixture-side .team-placeholder{width:23px!important;height:23px!important;flex-basis:23px!important}.live-main-column .fixture-side b{font-size:11px!important}.live-main-column .fixture-score{min-width:56px!important;font-size:21px!important}}
 @media(max-width:560px){.live-main-column .fixture-list{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}.live-main-column .fixture-card.match{min-height:136px!important;padding:10px 12px 9px!important}.live-main-column .fixture-main{grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr)!important;min-height:70px!important}.live-main-column .fixture-side .team-logo,.live-main-column .fixture-side .team-placeholder{width:25px!important;height:25px!important;flex-basis:25px!important}.live-main-column .fixture-side b{font-size:12px!important}.live-main-column .fixture-score{min-width:62px!important;font-size:23px!important}.live-main-column .fixture-card-open{font-size:9px!important}}
 </style>
+
+<style id="super-bets-match-centre-stadium-v36">
+/* Match centre: stadium-style scoreboard, clear information hierarchy */
+.detail-overlay{padding:20px!important;background:rgba(0,0,0,.9)!important}
+.detail-card{width:min(1180px,100%)!important;max-height:96vh!important;border:1px solid #344331!important;border-radius:16px!important;background:#080c08!important;box-shadow:0 30px 110px #000e!important}
+.detail-head{padding:13px 20px!important;background:#090e09!important;border-bottom:1px solid #263326!important}
+.detail-head strong{font-size:11px!important;letter-spacing:1.6px!important}
+.detail-close{border:1px solid #344331!important;border-radius:7px!important;background:#101710!important;color:#dce8d4!important}
+.detail-content{padding:18px 20px 24px!important;background:#080c08!important}
+.match-hero{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:260px!important;padding:20px 28px 17px!important;border:1px solid #344a2d!important;border-radius:13px!important;background:
+radial-gradient(ellipse at 50% 0%,#b7f34a25 0,transparent 45%),
+linear-gradient(180deg,#121c11 0%,#0b110b 54%,#080c08 100%)!important}
+.match-hero:before{content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;opacity:.36!important;background:
+linear-gradient(180deg,transparent 0 42%,#050805 100%),
+repeating-linear-gradient(165deg,transparent 0 42px,#d9f6b4 43px,transparent 44px 85px)!important;
+mask-image:linear-gradient(to bottom,#000 0%,transparent 85%)!important}
+.match-hero:after{content:""!important;position:absolute!important;z-index:-1!important;left:0!important;right:0!important;bottom:0!important;height:38%!important;background:linear-gradient(90deg,#b7f34a08,transparent 35%,#b7f34a08)!important;border-top:1px solid #b7f34a17!important}
+.match-hero-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;color:#c5d5bc!important;font-size:10px!important;font-weight:800!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+.match-status{padding:7px 12px!important;border:1px solid #3c5730!important;border-radius:6px!important;background:#0a1009!important;color:#dcebd3!important;font-size:10px!important;font-weight:900!important}
+.match-status.live{border-color:#638d3c!important;background:#17240f!important;color:#c8f58b!important}
+.match-hero-teams{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(150px,auto) minmax(0,1fr)!important;align-items:center!important;gap:22px!important;max-width:900px!important;margin:27px auto 19px!important}
+.match-hero-team{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:11px!important;min-width:0!important;color:#f2f6ee!important;font-size:clamp(13px,1.8vw,18px)!important;font-weight:850!important;text-align:center!important}
+.match-hero-team img{width:72px!important;height:72px!important;object-fit:contain!important;padding:8px!important;border:1px solid #415a35!important;border-radius:13px!important;background:#080d08!important;box-shadow:0 9px 22px #0008!important}
+.match-hero-score{display:flex!important;align-items:center!important;justify-content:center!important;min-width:190px!important;padding:17px 22px!important;border:1px solid #5b7d43!important;border-radius:12px!important;background:linear-gradient(145deg,#050805,#10180d)!important;color:#b7f34a!important;font-size:clamp(34px,5vw,52px)!important;font-weight:950!important;letter-spacing:.02em!important;font-variant-numeric:tabular-nums!important;box-shadow:0 12px 30px #0008,inset 0 1px #ffffff18,0 0 28px #b7f34a12!important}
+.match-hero-bottom{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;color:#aab8a1!important;font-size:9px!important;font-weight:750!important;letter-spacing:.06em!important}
+.match-hero-bottom span{padding:5px 9px!important;border:1px solid #2c3b29!important;border-radius:5px!important;background:#080d08cc!important}
+.match-pulse{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin:12px 0 0!important;border:1px solid #293729!important;border-radius:9px!important;background:#0c120c!important;overflow:hidden!important}
+.match-pulse-cell{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;padding:11px 14px!important;border-right:1px solid #293729!important}
+.match-pulse-cell:last-child{border-right:0!important}
+.match-pulse-icon{display:grid!important;place-items:center!important;width:29px!important;height:29px!important;flex:0 0 29px!important;border:1px solid #344b2c!important;border-radius:7px!important;background:#111b0e!important;color:#b7f34a!important;font-size:14px!important}
+.match-pulse-cell small{display:block!important;color:#98a891!important;font-size:8px!important;font-weight:850!important;letter-spacing:.08em!important}
+.match-pulse-cell b{display:block!important;margin-top:3px!important;color:#e8f0e2!important;font-size:10px!important;font-weight:850!important;overflow-wrap:anywhere!important}
+.match-pulse-cell b i{color:#a1b198!important;font-style:normal!important;font-weight:550!important}
+.detail-tabs{position:sticky!important;top:-18px!important;z-index:5!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin:13px 0 0!important;padding:8px!important;border:1px solid #2b3a28!important;border-radius:9px!important;background:#0b100b!important}
+.detail-tab{min-height:39px!important;padding:9px 10px!important;border:1px solid transparent!important;border-radius:6px!important;background:transparent!important;color:#aebba6!important;font-size:10px!important;font-weight:850!important;letter-spacing:.04em!important}
+.detail-tab:hover{background:#121b10!important;color:#eff6e9!important}
+.detail-tab.active{border-color:#53763a!important;background:#182511!important;color:#c8f58b!important;box-shadow:inset 0 -2px #b7f34a!important}
+.detail-pane{padding-top:13px!important}
+.overview-banner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:15px!important;padding:16px 18px!important;border:1px solid #2d3d29!important;border-radius:9px!important;background:#0d140c!important}
+.overview-banner h2{margin:3px 0!important;color:#f0f5ec!important;font-size:17px!important;font-weight:850!important;letter-spacing:-.02em!important}
+.overview-banner p{margin:0!important;color:#a5b29d!important;font-size:11px!important}
+.overview-kicker{color:#b7f34a!important;font-size:8px!important;font-weight:900!important;letter-spacing:.14em!important}
+.overview-live{flex:0 0 auto!important;padding:7px 10px!important;border:1px solid #415c32!important;border-radius:6px!important;background:#111b0e!important;color:#c8f58b!important;font-size:9px!important;font-weight:900!important}
+.overview-info-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0!important}
+.overview-info-card{min-width:0!important;padding:12px 13px!important;border:1px solid #293729!important;border-radius:8px!important;background:#0b110b!important}
+.overview-info-card small{display:block!important;color:#91a18a!important;font-size:8px!important;font-weight:850!important;letter-spacing:.08em!important}
+.overview-info-card b{display:block!important;margin-top:5px!important;color:#e7efe1!important;font-size:11px!important;font-weight:800!important;overflow-wrap:anywhere!important}
+.matchday-dashboard{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:10px 0!important}
+.matchday-panel{min-width:0!important;border:1px solid #2b3a28!important;border-radius:9px!important;background:#0b110b!important;overflow:hidden!important}
+.matchday-panel-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:13px 14px!important;border-bottom:1px solid #293729!important;background:#101710!important}
+.matchday-panel-head small{color:#a2b396!important;font-size:8px!important;font-weight:900!important;letter-spacing:.1em!important}
+.matchday-panel-head h3{margin:3px 0 0!important;color:#edf4e8!important;font-size:12px!important;font-weight:850!important}
+.matchday-panel-head button{padding:6px 8px!important;border:1px solid #3c5331!important;border-radius:5px!important;background:#0b1209!important;color:#c8f58b!important;font-size:8px!important;font-weight:900!important;white-space:nowrap!important}
+.matchday-panel>.sb-events,.matchday-panel>.sb-stats,.matchday-panel>.matchday-no-data{padding:9px 12px!important}
+.detail-section{margin:10px 0!important;padding:15px!important;border:1px solid #2b3a28!important;border-radius:9px!important;background:#0b110b!important;box-shadow:none!important}
+.detail-section h3{color:#c8f58b!important;font-size:9px!important;letter-spacing:.12em!important}
+.detail-section-top{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:10px!important}
+.detail-section-top>span{color:#879681!important;font-size:8px!important;font-weight:800!important}
+.sb-stat-row{padding:10px 0!important;border-bottom:1px solid #263226!important}
+.sb-stat-values{color:#eaf1e5!important;font-size:10px!important}
+.sb-stat-values span{color:#a9b69f!important;font-size:10px!important;font-weight:650!important}
+.sb-stat-track{height:6px!important;border-radius:99px!important;background:#202b1e!important}
+.sb-stat-track i{border-radius:99px!important;background:#b7f34a!important}
+.sb-home-track i{background:#7d9d65!important}
+.sb-away-track i{background:#b7f34a!important}
+.sb-event-row{display:grid!important;grid-template-columns:40px 25px minmax(0,1fr)!important;align-items:center!important;gap:9px!important;padding:10px 0!important;border-bottom:1px solid #263226!important}
+.sb-event-time{color:#c8f58b!important;font-size:10px!important;font-weight:900!important}
+.sb-event-icon{display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border:1px solid #354a2c!important;border-radius:6px!important;background:#111a0e!important}
+.sb-event-main b{color:#eaf1e5!important;font-size:10px!important}
+.sb-event-title span{color:#a7b49e!important;font-size:8px!important}
+.sb-event-main small,.sb-event-main p{color:#9aa994!important;font-size:9px!important}
+.detail-empty,.matchday-no-data{color:#a2b09a!important;font-size:10px!important}
+@media(max-width:680px){
+.detail-overlay{padding:0!important}.detail-card{max-height:100vh!important;min-height:100vh!important;border-radius:0!important}
+.detail-content{padding:10px 10px 22px!important}
+.match-hero{min-height:215px!important;padding:15px 10px 13px!important}
+.match-hero-teams{grid-template-columns:minmax(0,1fr) minmax(94px,auto) minmax(0,1fr)!important;gap:7px!important;margin:22px auto 15px!important}
+.match-hero-team{font-size:11px!important;gap:8px!important}
+.match-hero-team img{width:49px!important;height:49px!important;padding:5px!important}
+.match-hero-score{min-width:104px!important;padding:11px 8px!important;font-size:27px!important}
+.match-pulse{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.match-pulse-cell{padding:9px!important;border-bottom:1px solid #293729!important}
+.match-pulse-cell:nth-child(2){border-right:0!important}
+.match-pulse-cell:nth-child(3),.match-pulse-cell:nth-child(4){border-bottom:0!important}
+.detail-tabs{top:-10px!important;gap:3px!important;padding:5px!important}
+.detail-tab{min-height:37px!important;padding:8px 4px!important;font-size:8px!important;letter-spacing:0!important}
+.overview-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.matchday-dashboard{grid-template-columns:1fr!important}
+.overview-banner{align-items:flex-start!important;flex-direction:column!important}
+}
+</style>
 </body></html>
