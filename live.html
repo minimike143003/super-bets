@@ -1503,7 +1503,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
 (()=>{
-let sport="football",status="all",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[];
+let sport="football",status="all",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[],lastSidebarMatches=[];
 const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
 const totalGames=document.getElementById("totalGames"),liveGames=document.getElementById("liveGames"),competitionCount=document.getElementById("competitionCount"),coverageCount=document.getElementById("coverageCount"),syncState=document.getElementById("syncState"),syncSub=document.getElementById("syncSub");
 const searchInput=document.getElementById("liveMatchSearch"),competitionSelect=document.getElementById("liveCompetitionFilter"),clearFilters=document.getElementById("clearLiveFilters");
@@ -1519,7 +1519,7 @@ function liveClockInfo(g){
  let minute=numeric?Number(numeric[1]):null;
  if(paused&&minute===null)minute=45;
  if(minute===null&&!paused){
-  const kickoff=field(g,["time","start_time","date"],"");
+  const kickoff=matchKickoff(g);
   const started=kickoff?new Date(kickoff).getTime():NaN;
   if(Number.isFinite(started)){const elapsed=Math.max(0,Math.floor((Date.now()-started)/60000));minute=/second|2nd|segunda/i.test(text)?45+Math.max(0,elapsed-60):Math.min(45,elapsed);}
  }
@@ -1631,10 +1631,20 @@ function competitionBadgeHtml(game,name,country){
  return '<span class="league-badge">'+fallbackLabel+'</span>';
 }
 function normaliseLiveCompetition(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
-function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
+function matchKickoff(g){return field(g,["time","start_time","date","kickoff","kickoff_at","scheduled_at","starting_at"],"");}
+function statusOf(g){
+ const raw=String(field(g,["status","status_type","state","fixture_status","status_text","status_label"],"")).toLowerCase().trim().replace(/[ -]+/g,"_");
+ if(["live","inplay","in_play","in_progress","1h","2h","ht","halftime","half_time","extra_time","penalties","live_now"].includes(raw))return "live";
+ if(["finished","ft","ended","complete","completed","after_extra_time","after_penalties","aet","full_time"].includes(raw))return "finished";
+ if(["upcoming","scheduled","not_started","notstarted","ns","timed","fixture","pending","to_start","pre_match"].includes(raw))return "upcoming";
+ const kickoff=matchKickoff(g),stamp=kickoff?new Date(kickoff).getTime():NaN;
+ if(Number.isFinite(stamp)&&stamp>Date.now()-2*60*60*1000)return "upcoming";
+ return raw;
+}
 function render(data,sidebarMatches){
 const allGames=Array.isArray(data.matches)?data.matches:[];
-const sidebarGames=Array.isArray(sidebarMatches)?sidebarMatches:allGames;
+if(Array.isArray(sidebarMatches))lastSidebarMatches=sidebarMatches;
+const sidebarGames=lastSidebarMatches.length?lastSidebarMatches:allGames;
 lastMatches=allGames;
 const compName=g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");return String(c);};
 const compCountry=g=>{let c=field(g,["country","country_name","competition_country","league_country"],"");if(c&&typeof c==="object")c=field(c,["name","title"],"");return String(c||"");};
@@ -1701,10 +1711,10 @@ if(sidebar){
    if((rank[sa]??3)!==(rank[sb]??3))return (rank[sa]??3)-(rank[sb]??3);
    return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
   });
-  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).slice(0,3);
+  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).sort((a,b)=>{const rank={live:0,upcoming:1};const diff=(rank[statusOf(a)]??2)-(rank[statusOf(b)]??2);if(diff)return diff;return new Date(matchKickoff(a)||0)-new Date(matchKickoff(b)||0);}).slice(0,3);
   const fixtures=upcoming.map(g=>{
    const home=field(g,["home","home_name","home_team","team_home"],"Casa"),away=field(g,["away","away_name","away_team","team_away"],"Visitante");
-   const kickoff=field(g,["time","start_time","date"],"");
+   const kickoff=matchKickoff(g);
    const clock=liveClockInfo(g);let when=clock.label||"A seguir";
    if(statusOf(g)!=="live"&&kickoff){const d=new Date(kickoff);when=Number.isNaN(d.getTime())?String(kickoff):d.toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
    const path=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean),urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
@@ -1715,10 +1725,10 @@ if(sidebar){
   }).join("");
   const count=leagueGames.length;
   const sample=leagueGames[0]||sidebarGames.find(g=>keys.includes(compName(g)+"|"+compCountry(g)))||sidebarGames.find(g=>compName(g)+"|"+compCountry(g)===key);
-  return '<div class="live-sidebar-league"><button type="button" class="live-league-link'+(competitionFilter===key||keys.includes(competitionFilter)?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+String(count).padStart(2,"0")+'</span></button>'+(fixtures?'<div class="live-sidebar-fixtures">'+fixtures+'</div>':'<div class="live-sidebar-fixtures is-empty"><small>Sem próximos jogos nesta semana</small></div>')+'</div>';
+  return '<div class="live-sidebar-league"><button type="button" class="live-league-link'+(competitionFilter===key||keys.includes(competitionFilter)?' active':'')+'" data-league-filter="'+esc(key)+'">'+competitionBadgeHtml(sample,item.name,item.country)+'<span class="league-link-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country)+'</small></span><span class="league-link-count">'+String(count).padStart(2,"0")+'</span></button>'+(fixtures?'<div class="live-sidebar-fixtures">'+fixtures+'</div>':'<div class="live-sidebar-fixtures is-empty"><small>Sem jogos agendados nos próximos 14 dias</small></div>')+'</div>';
  }).join("")+(others.length?'<div class="live-league-category">OUTRAS COMPETIÇÕES</div>'+others.map(({key,item})=>{
   const leagueGames=sidebarGames.filter(g=>compName(g)+"|"+compCountry(g)===key).sort((a,b)=>String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],""))));
-  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).slice(0,2);
+  const upcoming=leagueGames.filter(g=>["live","upcoming"].includes(statusOf(g))).sort((a,b)=>new Date(matchKickoff(a)||0)-new Date(matchKickoff(b)||0)).slice(0,2);
   const fixtures=upcoming.map(g=>{
    const home=field(g,["home","home_name","home_team","team_home"],"Casa"),away=field(g,["away","away_name","away_team","team_away"],"Visitante"),kickoff=field(g,["time","start_time","date"],"");
    const path=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean),urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
@@ -1813,7 +1823,7 @@ box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
 try{
- const from=date(),to=addDaysISO(from,6),today=new Date().toISOString().slice(0,10),futureEnd=addDaysISO(today,13);
+ const from=date(),to=addDaysISO(from,6),today=date(),futureEnd=addDaysISO(today,13);
  const requests=await Promise.all([
   fetch("/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+to,{cache:"no-store"}),
   fetch("/api/live?sport=football&status=upcoming&date_from="+today+"&date_to="+addDaysISO(today,6),{cache:"no-store"}),
@@ -2087,7 +2097,7 @@ const radarTrack=document.getElementById("liveRadarTrack");if(radarTrack)radarTr
 document.getElementById("detailClose").addEventListener("click",()=>{detailOverlay.classList.remove("open");document.body.style.overflow="";});
 detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
-if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.value.trim().toLocaleLowerCase("pt");render({matches:lastMatches});});
+if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.value.trim().toLocaleLowerCase("pt");render({matches:lastMatches},lastSidebarMatches);});
 if(competitionSelect)competitionSelect.addEventListener("change",()=>{competitionFilter=competitionSelect.value;render({matches:lastMatches});});const leagueSidebar=document.getElementById("liveLeagueSidebar");
 if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches});});
 const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(leagueSidebar)leagueSidebar.querySelectorAll(".live-league-link[data-league-filter]").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});});
