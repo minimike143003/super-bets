@@ -1529,6 +1529,7 @@ function competitionBadgeHtml(game,name,country){
  if(logo&&/^https?:\/\//i.test(String(logo)))return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.parentElement.classList.remove(\'has-logo\');this.remove()"></span>';
  return '<span class="league-badge">'+esc(competitionFlag(country))+'</span>';
 }
+function statusOf(g){return String(field(g,["status"],"")).toLowerCase();}
 function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 lastMatches=allGames;
@@ -1581,7 +1582,6 @@ if(liveGames)liveGames.textContent=String(allGames.filter(g=>String(field(g,["st
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
 if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>'+(searchTerm||competitionFilter?'Nenhum jogo corresponde à pesquisa':'Não há jogos para mostrar')+'</strong><p>Experimenta alterar a pesquisa, a competição, o estado ou a data selecionada.</p></div>';return;}
-const statusOf=g=>String(field(g,["status"],"")).toLowerCase();
 const sections=status==="all"?[
 {key:"live",title:"A decorrer",games:games.filter(g=>statusOf(g)==="live")},
 {key:"upcoming",title:"A seguir",games:games.filter(g=>statusOf(g)==="upcoming")},
