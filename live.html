@@ -1703,11 +1703,14 @@ if(coverageCount)coverageCount.textContent=String(covered).padStart(2,"0");
 const games=allGames.filter(g=>{
  const hay=[field(g,["home","home_name","home_team","team_home"],""),field(g,["away","away_name","away_team","team_away"],""),compName(g),compCountry(g)].join(" ").toLocaleLowerCase("pt");
  const selectedEntry=competitionFilter?Array.from(document.querySelectorAll("#liveLeagueSidebar [data-league-filter]")).find(b=>b.dataset.leagueFilter===competitionFilter):null;
- const selectedLeague=fixedLeagues.find(league=>league.name+"|"+league.country===competitionFilter);
+ const selectedName=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".league-link-copy b")?.textContent||""):"";
+ const selectedCountry=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".league-link-copy small")?.textContent||""):"";
  const actualName=normaliseLiveCompetition(compName(g));
  const actualCountry=normaliseLiveCompetition(compCountry(g));
- const countryMatches=league=>{const c=normaliseLiveCompetition(league.country);const allowed=c==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:c==="espanha"?["espanha","spain"]:c==="alemanha"?["alemanha","germany"]:c==="italia"?["italia","italy"]:c==="franca"?["franca","france"]:c==="portugal"?["portugal"]:["europa"];return allowed.includes(actualCountry);};
- const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(selectedLeague&&selectedLeague.aliases.map(normaliseLiveCompetition).includes(actualName)&&countryMatches(selectedLeague));
+ const leagueAliases={"premier league":["premier league","english premier league","england premier league","premiership","epl"],"la liga":["la liga","laliga","primera division","spanish la liga"],"bundesliga":["bundesliga","german bundesliga"],"serie a":["serie a","italian serie a"],"ligue 1":["ligue 1","french ligue 1"],"primeira liga":["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]};
+ const selectedAliases=leagueAliases[selectedName]||[selectedName];
+ const allowedCountries=selectedCountry==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:selectedCountry==="espanha"?["espanha","spain"]:selectedCountry==="alemanha"?["alemanha","germany"]:selectedCountry==="italia"?["italia","italy"]:selectedCountry==="franca"?["franca","france"]:selectedCountry==="portugal"?["portugal"]:selectedCountry==="europa"?["europa","europe"]:[selectedCountry];
+ const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&selectedAliases.includes(actualName)&&allowedCountries.includes(actualCountry));
  return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition;
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
