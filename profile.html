@@ -148,4 +148,23 @@ async function loadProfile(user){el('profileMessage').textContent='A carregar pe
 el('profileAvatar').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>3*1024*1024){el('profileMessage').textContent='A fotografia deve ser JPG, PNG ou WEBP e ter no máximo 3 MB.';e.target.value='';return}el('profileAvatarPreview').src=URL.createObjectURL(file);el('profileAvatarPreview').style.display='block';updateProfileExtras()});
 async function saveVipProfile(){if(!currentUser){el('profileMessage').textContent='Inicia sessão primeiro.';return}const username=el('profileUsername').value.trim().toLowerCase(),display_name=el('profileDisplayName').value.trim(),bio=el('profileBio').value.trim();if(username&&!/^[a-z0-9_]{3,20}$/.test(username)){el('profileMessage').textContent='O username deve ter 3 a 20 caracteres: letras, números ou underscore.';return}if(display_name.length>40||bio.length>160){el('profileMessage').textContent='Verifica o limite de caracteres.';return}const button=el('saveProfileButton');button.disabled=true;el('profileMessage').textContent='A guardar perfil...';try{const file=el('profileAvatar').files?.[0];let avatar_url=currentAvatarUrl;if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg',path=currentUser.id+'/'+Date.now()+'-avatar.'+ext;const {error}=await db.storage.from('avatars').upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;avatar_url=db.storage.from('avatars').getPublicUrl(path).data.publicUrl}const {error}=await db.from('profiles').upsert({user_id:currentUser.id,username:username||null,display_name:display_name||null,bio:bio||null,avatar_url,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;currentAvatarUrl=avatar_url;el('profileAvatar').value='';el('profileMessage').textContent='✓ Perfil guardado com sucesso!';updateProfileExtras()}catch(e){el('profileMessage').textContent='Não foi possível guardar: '+(e.code==='23505'?'Este username já está ocupado.':e.message)}finally{button.disabled=false}}
 (async()=>{const {data:{session}}=await db.auth.getSession();if(session)await showUser(session.user);else showGuest();const params=new URLSearchParams(window.location.hash.slice(1));if(params.get('type')==='recovery'&&session){const password=prompt('Define a tua nova palavra-passe (mínimo 6 caracteres):');if(password&&password.length>=6){const {error}=await db.auth.updateUser({password});if(error)el('authMessage').textContent='Não foi possível alterar a palavra-passe: '+error.message;else{el('authMessage').textContent='Palavra-passe alterada com sucesso!';await db.auth.signOut();showGuest()}}else{el('authMessage').textContent='Recuperação não concluída. A palavra-passe deve ter pelo menos 6 caracteres.'}history.replaceState(null,'',window.location.pathname+window.location.search)}})();
-</script></body></html>
+</script><style id="sb-clean-global-v1">
+:root{--bg:#070907;--panel:#101610;--panel2:#151e14;--blue:#b7f34a;--cyan:#d7ff83;--muted:#a1ad9b;--line:#283326;--white:#f4f7ef;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -16%,rgba(113,163,53,.10),transparent 44%),#070907;color:#f4f7ef}
+header{background:rgba(7,10,7,.92);border-bottom:1px solid rgba(183,243,74,.14);backdrop-filter:blur(16px)}
+.brand span{color:#b7f34a}
+nav{color:#b9c5b0}nav a:hover{color:#d7ff83}
+.card{background:linear-gradient(145deg,#111a10,#0b100b);border:1px solid #2b3826;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+input[type=email],input[type=password],input[type=text],textarea{background:#090e09;border:1px solid #2b3826;color:#f4f7ef;border-radius:11px}
+input:focus,textarea:focus{border-color:#b7f34a;outline:none;box-shadow:0 0 0 3px rgba(183,243,74,.10)}
+.btn{background:linear-gradient(120deg,#d7ff83,#a9e743);color:#10170a;border-radius:11px;box-shadow:0 6px 18px rgba(183,243,74,.10)}
+.secondary{background:#111a10;color:#eaf2e3;border:1px solid #34432d;box-shadow:none}
+.empty{border-color:#34432d;color:#a1ad9b}
+#profileAvatarPreview{border-color:#b7f34a}
+#profileMessage,#authMessage{color:#d7ff83}
+h1,h2,h3{letter-spacing:-.025em;text-wrap:balance}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #b7f34a;outline-offset:3px}
+::selection{background:rgba(183,243,74,.28);color:#fff}
+</style>
+</body>
+</html>
