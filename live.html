@@ -1325,7 +1325,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 </div><div class="section-kicker">ESCOLHE O TEU JOGO</div>
 <div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
 <div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div><div class="live-search-tools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa, jogo ou país..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>COMPETIÇÃO</span><select id="liveCompetitionFilter" aria-label="Filtrar por competição"><option value="">Todas as competições</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div></div>
-<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><small id="updateLabel">A carregar jogos…</small></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
+<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button" aria-label="Atualizar jogos">↻ ATUALIZAR</button></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
 <p class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</p>
 <div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </main>
@@ -1768,6 +1768,8 @@ if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.
 if(competitionSelect)competitionSelect.addEventListener("change",()=>{competitionFilter=competitionSelect.value;render({matches:lastMatches});});
 if(clearFilters)clearFilters.addEventListener("click",()=>{searchTerm="";competitionFilter="";if(searchInput)searchInput.value="";if(competitionSelect)competitionSelect.value="";render({matches:lastMatches});});
 function refresh(){if(timer)clearInterval(timer);load();timer=setInterval(load,60000);}
+const refreshButton=document.getElementById("refreshLiveButton");
+if(refreshButton)refreshButton.addEventListener("click",()=>{refreshButton.classList.add("is-refreshing");refresh();setTimeout(()=>refreshButton.classList.remove("is-refreshing"),850);});
 setInterval(tickLiveClocks,10000);
 document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sport=b.dataset.sport;document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
 document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
@@ -2029,5 +2031,14 @@ header .nav{max-width:1280px!important}
 .coverage-pill{display:inline-flex!important;align-items:center!important;gap:4px!important;margin-top:5px!important;padding:3px 5px!important;border:1px solid #607d3e!important;border-radius:3px!important;background:#b7f34a10!important;color:#d7ff83!important;font-size:7px!important;font-weight:950!important;letter-spacing:.08em!important;white-space:nowrap!important}
 .match-meta .ver{display:block!important}
 @media(max-width:760px){.coverage-pill{font-size:6px!important;padding:2px 3px!important}}
+</style>
+<style id="super-bets-live-manual-refresh-v14">
+.panel-head-actions{display:flex!important;align-items:center!important;gap:12px!important}
+.live-manual-refresh{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:31px!important;padding:0 10px!important;border:1px solid #455b36!important;border-radius:4px!important;background:#b7f34a10!important;color:#d7ff83!important;font-size:7px!important;font-weight:950!important;letter-spacing:.1em!important;cursor:pointer!important;white-space:nowrap!important}
+.live-manual-refresh:hover{border-color:#b7f34a!important;background:#b7f34a1c!important}
+.live-manual-refresh.is-refreshing{opacity:.7!important}
+.live-manual-refresh.is-refreshing:first-letter{display:inline-block!important;animation:sb-live-spin .8s linear infinite!important}
+@keyframes sb-live-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.panel-head-actions{gap:7px!important}.live-manual-refresh{min-height:29px!important;padding:0 7px!important;font-size:6px!important}.panel-head small{font-size:7px!important}}
 </style>
 </body></html>
