@@ -1701,6 +1701,146 @@ main.sb-home-page .note{color:#91829f!important}
 @media(max-width:900px){main.sb-home-page>.sb-home-live-hero{min-height:340px!important}main.sb-home-page .sb-home-live-hero .hero-content{width:68%!important}main.sb-home-page .sb-home-live-hero .home-stadium-scene{width:60%!important;opacity:.72!important}main.sb-home-page .sb-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){main.sb-home-page{padding:12px 12px 44px!important}main.sb-home-page>.sb-home-live-hero{min-height:390px!important;padding:28px 22px!important;border-radius:19px!important}main.sb-home-page .sb-home-live-hero:before{background:linear-gradient(180deg,#0d0717ee 0%,#0d0717bb 48%,transparent 100%)!important}main.sb-home-page .sb-home-live-hero .hero-content{width:100%!important}main.sb-home-page .sb-home-live-hero h1{font-size:clamp(52px,15vw,76px)!important}main.sb-home-page .sb-home-live-hero .intro{max-width:340px!important;font-size:10px!important;letter-spacing:.1em!important}main.sb-home-page .sb-home-live-hero .home-stadium-scene{right:-16%!important;bottom:-3%!important;width:112%!important;height:68%!important;opacity:.62!important;mask-image:linear-gradient(180deg,transparent 0%,#000 30%)!important}main.sb-home-page .sb-home-shortcuts{grid-template-columns:1fr 1fr!important;gap:9px!important}main.sb-home-page .sb-home-shortcuts .live-mode-tile{min-height:108px!important;padding:12px!important;gap:9px!important;align-items:flex-start!important;flex-wrap:wrap!important}main.sb-home-page .sb-home-shortcuts .live-mode-icon{flex-basis:38px!important;width:38px!important;height:38px!important;border-radius:11px!important;font-size:20px!important}main.sb-home-page .sb-home-shortcuts .live-mode-copy{width:calc(100% - 48px)!important}main.sb-home-page .sb-home-shortcuts .live-mode-copy b{font-size:10px!important}main.sb-home-page .sb-home-shortcuts .live-mode-copy small{font-size:9px!important}main.sb-home-page .sb-home-shortcuts .live-mode-count{position:absolute!important;right:11px!important;bottom:8px!important;font-size:16px!important}main.sb-home-page>section:not(.sb-home-live-hero):not(.sb-home-modes){padding:38px 0!important}main.sb-home-page .section-head{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}main.sb-home-page #predictions .filter-bar{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}main.sb-home-page #predictions .filter-btn{padding:0 8px!important}main.sb-home-page #predictions .prediction-tools{padding:10px!important}main.sb-home-page #news.news-section{padding:38px 0!important}}
 </style>
+
+<style id="sb-home-boxes-premium-v3">
+/* HOME: complete premium card/box redesign. Scoped to HOME only. */
+main.sb-home-page .card,
+main.sb-home-page .stat,
+main.sb-home-page .vip-advanced-card,
+main.sb-home-page .news-card,
+main.sb-home-page .stats-chart-panel,
+main.sb-home-page .table-wrap,
+main.sb-home-page .prediction-tools,
+main.sb-home-page .filter-bar,
+main.sb-home-page .news-search,
+main.sb-home-page .news-results-head,
+main.sb-home-page .news-filters,
+main.sb-home-page .vip-filter-controls,
+main.sb-home-page .community{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ border:1px solid #49315f!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#21142f 0%,#171022 48%,#100b19 100%)!important;
+ box-shadow:0 16px 38px #0007,inset 0 1px 0 #ffffff12!important;
+}
+main.sb-home-page .card:before,
+main.sb-home-page .stat:before,
+main.sb-home-page .vip-advanced-card:before,
+main.sb-home-page .news-card:before,
+main.sb-home-page .stats-chart-panel:before,
+main.sb-home-page .table-wrap:before,
+main.sb-home-page .community:before{
+ content:""!important;position:absolute!important;z-index:-1!important;top:0!important;left:8%!important;right:8%!important;height:1px!important;
+ background:linear-gradient(90deg,transparent,#d8b4feaa,transparent)!important;pointer-events:none!important;
+}
+main.sb-home-page .card,
+main.sb-home-page .stat,
+main.sb-home-page .vip-advanced-card,
+main.sb-home-page .news-card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease,background .24s ease!important}
+main.sb-home-page .card:hover,
+main.sb-home-page .stat:hover,
+main.sb-home-page .vip-advanced-card:hover,
+main.sb-home-page .news-card:hover{
+ transform:translateY(-5px)!important;border-color:#a66ad4!important;
+ background:linear-gradient(145deg,#2b1940 0%,#1a1027 58%,#120c1c 100%)!important;
+ box-shadow:0 24px 48px #0009,0 0 28px #a855f72a!important;
+}
+main.sb-home-page #predictionGrid{gap:18px!important}
+main.sb-home-page #predictionGrid>.card{
+ min-height:250px!important;padding:21px!important;border-radius:20px!important;
+ background:radial-gradient(ellipse at 100% 0%,#9b59c52b,transparent 42%),linear-gradient(145deg,#21152f,#130d1d 75%)!important;
+}
+main.sb-home-page #predictionGrid>.card:after{
+ content:"SUPER BETS · PICK"!important;position:absolute!important;top:15px!important;right:17px!important;
+ color:#a98bbd!important;font-size:8px!important;font-weight:950!important;letter-spacing:.14em!important;opacity:.72!important;
+}
+main.sb-home-page #predictionGrid>.card h3,
+main.sb-home-page #predictionGrid>.card h4{color:#fff!important;font-weight:950!important;letter-spacing:-.025em!important}
+main.sb-home-page #predictionGrid>.card .match,
+main.sb-home-page #predictionGrid>.card .teams{color:#faf5ff!important}
+main.sb-home-page #predictionGrid>.card .tag,
+main.sb-home-page #predictionGrid>.card .badge,
+main.sb-home-page #predictionGrid>.card .status{border-radius:99px!important}
+main.sb-home-page #predictionGrid>.card .btn{border-radius:11px!important}
+main.sb-home-page #vip .card.vip{
+ min-height:245px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:12px!important;
+ border:1px solid #9863bd!important;border-radius:24px!important;
+ background:radial-gradient(ellipse at 88% 18%,#bb7bff44,transparent 34%),radial-gradient(ellipse at 4% 100%,#6e35a533,transparent 42%),linear-gradient(115deg,#29163b 0%,#1a1028 55%,#100b19 100%)!important;
+ box-shadow:0 24px 60px #0008,inset 0 1px 0 #ffffff1c!important;
+}
+main.sb-home-page #vip .card.vip:before{content:"✦  MEMBROS EXCLUSIVOS"!important;position:relative!important;inset:auto!important;display:inline-flex!important;width:max-content!important;padding:8px 12px!important;border:1px solid #9464b4!important;border-radius:99px!important;background:#3a2051!important;color:#efdfff!important;font-size:9px!important;font-weight:950!important;letter-spacing:.13em!important;z-index:2!important}
+main.sb-home-page #vip .card.vip:after{content:"VIP"!important;position:absolute!important;right:4%!important;bottom:-28%!important;color:#e5c7ff0b!important;font-size:clamp(120px,22vw,260px)!important;font-weight:1000!important;letter-spacing:-.1em!important;line-height:1!important;pointer-events:none!important}
+main.sb-home-page #vip .card.vip .tag{display:none!important}
+main.sb-home-page #vip .card.vip p{max-width:760px!important;color:#cbb9da!important;line-height:1.8!important}
+main.sb-home-page #vip .card.vip .btn{min-height:46px!important;padding:0 20px!important;border-radius:12px!important}
+main.sb-home-page #stats .stats,
+main.sb-home-page #vip-content .stats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;gap:14px!important}
+main.sb-home-page #stats .stat,
+main.sb-home-page #vip-content .stat{
+ min-height:132px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:12px!important;padding:20px!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 100% 0%,#a855f72a,transparent 52%),linear-gradient(145deg,#21152f,#120d1b)!important;
+}
+main.sb-home-page #stats .stat:after,
+main.sb-home-page #vip-content .stat:after{content:""!important;position:absolute!important;right:17px!important;top:18px!important;width:8px!important;height:8px!important;border-radius:50%!important;background:#c084fc!important;box-shadow:0 0 15px #c084fc!important}
+main.sb-home-page #stats .stat strong,
+main.sb-home-page #vip-content .stat strong{font-size:clamp(28px,3vw,39px)!important;line-height:1!important;font-weight:1000!important;letter-spacing:-.06em!important;color:#f0dcff!important}
+main.sb-home-page #stats .stat span,
+main.sb-home-page #vip-content .stat span{color:#b9a8c8!important;font-size:10px!important;font-weight:850!important;letter-spacing:.09em!important;text-transform:uppercase!important;line-height:1.5!important}
+main.sb-home-page #vip-content .vip-advanced{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+main.sb-home-page #vip-content .vip-advanced-card{padding:22px!important;min-height:190px!important}
+main.sb-home-page #vip-content .vip-advanced-card h3{margin:0 0 10px!important;color:#fff!important;font-size:16px!important;font-weight:950!important}
+main.sb-home-page #vip-content .vip-advanced-card .big{color:#e5c8ff!important;font-size:34px!important;font-weight:1000!important;letter-spacing:-.06em!important}
+main.sb-home-page #stats .stats-chart-panel{padding:24px!important;border-radius:21px!important;background:radial-gradient(ellipse at 50% 0%,#8c4eb52b,transparent 55%),linear-gradient(145deg,#21152f,#100b19)!important}
+main.sb-home-page #stats .stats-chart-heading{padding-bottom:15px!important;border-bottom:1px solid #49315f!important}
+main.sb-home-page #stats .stats-chart-heading strong{color:#fff!important;font-size:17px!important}
+main.sb-home-page #results .table-wrap{padding:18px!important;border-radius:20px!important;background:linear-gradient(145deg,#1d132b,#100b19)!important}
+main.sb-home-page #results .table-wrap:before{content:"HISTÓRICO · RESULTADOS"!important;display:block!important;padding:2px 4px 16px!important;color:#d8b4fe!important;font-size:9px!important;font-weight:950!important;letter-spacing:.16em!important}
+main.sb-home-page #results .table-wrap:after{display:none!important}
+main.sb-home-page #results table{border-collapse:separate!important;border-spacing:0 7px!important}
+main.sb-home-page #results thead th{padding:13px 15px!important;background:#2a1a3c!important;color:#e6d3f8!important;font-size:9px!important;letter-spacing:.12em!important}
+main.sb-home-page #results tbody tr{background:#21152f!important}
+main.sb-home-page #results tbody td{padding:15px!important;border-top:1px solid #39264e!important;border-bottom:1px solid #39264e!important}
+main.sb-home-page #results tbody td:first-child{border-left:1px solid #39264e!important;border-radius:11px 0 0 11px!important}
+main.sb-home-page #results tbody td:last-child{border-right:1px solid #39264e!important;border-radius:0 11px 11px 0!important}
+main.sb-home-page #communityMembers #publicProfilesGrid{gap:17px!important}
+main.sb-home-page #communityMembers #publicProfilesGrid>.card{
+ min-height:285px!important;padding:22px!important;border-radius:20px!important;
+ background:radial-gradient(ellipse at 50% 0%,#9b59c52b,transparent 48%),linear-gradient(155deg,#21152f,#110b1a)!important;
+}
+main.sb-home-page #communityMembers #publicProfilesGrid>.card img{
+ width:88px!important;height:88px!important;border:2px solid #b77be2!important;
+ box-shadow:0 0 0 7px #a855f71c,0 12px 25px #0008!important;
+}
+main.sb-home-page #communityMembers #publicProfilesGrid>.card h3{font-size:18px!important;color:#fff!important}
+main.sb-home-page #communityMembers .community-level-badge{background:#3a2051!important;border-color:#8655a9!important;color:#ead5ff!important}
+main.sb-home-page #communityMembers .community-earned-badges span{background:#171020!important;border-color:#49315f!important;color:#d0bddf!important}
+main.sb-home-page #news .news-portal{
+ border:1px solid #49315f!important;border-radius:24px!important;padding:clamp(18px,3vw,32px)!important;
+ background:radial-gradient(ellipse at 100% 0%,#8e4db52a,transparent 42%),linear-gradient(145deg,#1b1228,#0e0a17)!important;
+ box-shadow:0 22px 55px #0008,inset 0 1px 0 #ffffff10!important;
+}
+main.sb-home-page #news .news-card{min-height:270px!important;border-radius:18px!important;background:#1a1225!important}
+main.sb-home-page #news .news-card img{transition:transform .35s ease!important}
+main.sb-home-page #news .news-card:hover img{transform:scale(1.045)!important}
+main.sb-home-page #news .news-card h3{color:#fff!important;font-size:16px!important;font-weight:900!important;line-height:1.45!important}
+main.sb-home-page #news .news-search,
+main.sb-home-page #predictions .prediction-tools{padding:16px!important;border-radius:16px!important;background:#171020!important;border-color:#49315f!important;box-shadow:inset 0 1px #ffffff0b!important}
+main.sb-home-page #predictions .prediction-search,
+main.sb-home-page #predictions .prediction-competition{min-height:48px!important;border-radius:12px!important;border-color:#51376a!important;background:#0d0915!important}
+main.sb-home-page #predictions .filter-bar{padding:8px!important;border-radius:14px!important;background:#171020!important;border-color:#49315f!important}
+main.sb-home-page #predictions .filter-btn{border-radius:10px!important}
+main.sb-home-page .empty{padding:28px!important;border:1px dashed #65477d!important;border-radius:16px!important;background:linear-gradient(145deg,#1c1229,#100b19)!important;color:#c4b1d4!important;text-align:center!important}
+main.sb-home-page .note{padding:12px 15px!important;border-left:2px solid #9862bd!important;border-radius:0 10px 10px 0!important;background:#171020!important;color:#a997ba!important}
+@media(max-width:850px){main.sb-home-page #vip-content .vip-advanced{grid-template-columns:1fr!important}main.sb-home-page #stats .stats,main.sb-home-page #vip-content .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){
+ main.sb-home-page .card:hover,main.sb-home-page .stat:hover,main.sb-home-page .vip-advanced-card:hover,main.sb-home-page .news-card:hover{transform:none!important}
+ main.sb-home-page #predictionGrid>.card{padding:17px!important;min-height:0!important}
+ main.sb-home-page #stats .stat,main.sb-home-page #vip-content .stat{min-height:112px!important;padding:15px!important;border-radius:15px!important}
+ main.sb-home-page #stats .stat strong,main.sb-home-page #vip-content .stat strong{font-size:27px!important}
+ main.sb-home-page #vip-content .vip-advanced-card{padding:17px!important}
+ main.sb-home-page #results .table-wrap{padding:11px!important}
+ main.sb-home-page #news .news-portal{padding:13px!important;border-radius:17px!important}
+}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
