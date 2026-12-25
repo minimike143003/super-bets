@@ -912,6 +912,18 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
       </a>
     </div>
   </div>
+
+</section>
+
+<section id="home-live" class="home-live-section">
+  <div class="wrap">
+    <div class="home-live-heading">
+      <div><span class="home-live-kicker"><i></i> SUPER BETS · MATCH CENTRE</span><h2>Jogos em direto</h2><p>Resultados em tempo real de futebol e basquetebol.</p></div>
+      <a href="live.html">ABRIR CENTRO LIVE <b>↗</b></a>
+    </div>
+    <div id="homeLiveMatches" class="home-live-grid" aria-live="polite"><div class="home-live-empty">A carregar jogos em direto…</div></div>
+    <div class="home-live-foot"><span><i></i> ATUALIZAÇÃO AUTOMÁTICA</span><span id="homeLiveUpdated">A sincronizar dados</span></div>
+  </div>
 </section>
 
 <section id="predictions"><div class="wrap">
@@ -2234,5 +2246,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 ::selection{background:rgba(168,85,247,.35);color:#fff}
 @media(max-width:760px){nav{gap:9px!important}nav a{font-size:11px!important}}
 </style>
+
+<style id="sb-home-live-match-centre-v1">
+.home-live-section{padding:42px 0 48px;background:linear-gradient(180deg,rgba(18,9,29,.28),rgba(7,5,16,.92));border-top:1px solid #251632;border-bottom:1px solid #251632}
+.home-live-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.home-live-kicker{display:flex;align-items:center;gap:9px;color:#c084fc;font-size:10px;font-weight:950;letter-spacing:2px}
+.home-live-kicker i,.home-live-foot i{width:7px;height:7px;border-radius:50%;background:#d946ff;box-shadow:0 0 12px #d946ff;display:inline-block}
+.home-live-heading h2{margin:7px 0 2px;color:#fff;font-size:clamp(25px,3vw,36px);letter-spacing:-1px}
+.home-live-heading p{margin:0;color:#a99bb9;font-size:13px}
+.home-live-heading>a{display:inline-flex;align-items:center;gap:10px;padding:11px 15px;border:1px solid #70409a;border-radius:10px;background:linear-gradient(120deg,#241033,#12091d);color:#f4eaff;font-size:10px;font-weight:950;white-space:nowrap}
+.home-live-heading>a b{color:#d8b4fe;font-size:16px}
+.home-live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-live-card{min-width:0;padding:15px;border:1px solid #39264d;border-radius:13px;background:linear-gradient(145deg,#171020,#0e0a17);box-shadow:0 10px 28px #0004}
+.home-live-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:11px;border-bottom:1px solid #30213f;color:#a99bb9;font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.home-live-state{display:inline-flex;align-items:center;gap:6px;color:#f0d7ff}
+.home-live-state i{width:6px;height:6px;border-radius:50%;background:#d946ff;box-shadow:0 0 9px #d946ff}
+.home-live-teams{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;gap:8px;padding:15px 0 11px}
+.home-live-team{display:flex;align-items:center;gap:8px;min-width:0;color:#faf7ff;font-size:12px;font-weight:850}
+.home-live-team.away{justify-content:flex-end;text-align:right}
+.home-live-team img{width:27px;height:27px;object-fit:contain;flex:0 0 27px}
+.home-live-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-live-score{text-align:center;color:#fff;font-size:19px;font-weight:1000;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.home-live-minute{text-align:center;color:#d8b4fe;font-size:9px;font-weight:900;margin-top:3px}
+.home-live-card-foot{display:flex;justify-content:space-between;gap:8px;color:#8f809e;font-size:9px}
+.home-live-empty{grid-column:1/-1;padding:22px;border:1px dashed #49305d;border-radius:12px;color:#a99bb9;text-align:center;font-size:12px;background:#100b1b}
+.home-live-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#8f809e;font-size:9px;font-weight:800;letter-spacing:.08em}
+.home-live-foot>span:first-child{display:flex;align-items:center;gap:7px;color:#bda9ce}
+@media(max-width:900px){.home-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.home-live-section{padding:30px 0}.home-live-heading{align-items:flex-start;flex-direction:column}.home-live-heading>a{width:100%;justify-content:center}.home-live-grid{grid-template-columns:1fr}.home-live-card{padding:13px}.home-live-teams{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}}
+</style>
+
+
+<script id="sb-home-live-data-v1">
+(function(){
+ const root=document.getElementById("homeLiveMatches");
+ const updated=document.getElementById("homeLiveUpdated");
+ if(!root)return;
+ const esc=v=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ const val=(o,keys,fallback="")=>{for(const k of keys){const v=o?.[k];if(v!==undefined&&v!==null&&v!=="")return v;}return fallback;};
+ const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");};
+ function card(g,sport){
+  const home=val(g,["home","home_name","home_team","team_home"],"Casa");
+  const away=val(g,["away","away_name","away_team","team_away"],"Visitante");
+  const hs=val(g,["home_score","score_home","home_goals"],"—");
+  const as=val(g,["away_score","score_away","away_goals"],"—");
+  const minute=val(g,["live_minute","minute","elapsed","status_text"],"EM DIRETO");
+  const comp=val(g,["competition","league","competition_name"],sport==="football"?"Futebol":"Basquetebol");
+  const hl=val(g,["home_logo","home_team_logo","logo_home"],"");
+  const al=val(g,["away_logo","away_team_logo","logo_away"],"");
+  return '<a class="home-live-card" href="live.html"><div class="home-live-card-top"><span>'+esc(comp)+'</span><span class="home-live-state"><i></i>'+esc(minute)+'</span></div><div class="home-live-teams"><div class="home-live-team">'+(hl?'<img src="'+esc(hl)+'" alt="" loading="lazy">':"")+'<span>'+esc(home)+'</span></div><div><div class="home-live-score">'+esc(hs)+' – '+esc(as)+'</div><div class="home-live-minute">'+(sport==="football"?"FUTEBOL":"BASQUETEBOL")+'</div></div><div class="home-live-team away"><span>'+esc(away)+'</span>'+(al?'<img src="'+esc(al)+'" alt="" loading="lazy">':"")+'</div></div><div class="home-live-card-foot"><span>ACOMPANHAR JOGO</span><span>VER CENTRO ↗</span></div></a>';
+ }
+ async function load(){
+  try{
+   const day=today();
+   const sports=["football","basketball"];
+   const data=await Promise.all(sports.map(async sport=>{
+    const r=await fetch("/api/live?sport="+sport+"&status=live&date_from="+day+"&date_to="+day,{cache:"no-store"});
+    if(!r.ok)throw new Error("Falha na ligação");
+    return {sport,data:await r.json()};
+   }));
+   const games=data.flatMap(x=>(Array.isArray(x.data?.matches)?x.data.matches:[]).map(g=>({g,sport:x.sport})));
+   if(!games.length){root.innerHTML='<div class="home-live-empty">Neste momento não há jogos com cobertura em direto. Consulta os próximos encontros no Centro Live.</div>';}
+   else{root.innerHTML=games.slice(0,6).map(x=>card(x.g,x.sport)).join("");}
+   if(updated)updated.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){root.innerHTML='<div class="home-live-empty">Não foi possível sincronizar os jogos agora. Abre o Centro Live para tentar novamente.</div>';if(updated)updated.textContent="Ligação temporariamente indisponível";}
+ }
+ load();setInterval(load,60000);
+})();
+</script>
+
 </body>
 </html>
