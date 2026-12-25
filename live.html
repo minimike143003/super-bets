@@ -4038,6 +4038,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  .sbx-league-save svg{width:21px!important;height:21px!important}
 }
 </style>
+
+<style id="sb-purple-live-matchday-rebuild-v4">
+/* Matchday layout: strong hero, four mode tiles, competition rail + fixtures */
+html{background:#090711}
+body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#090711;color:#f6f1ff}
+.live-hero,.live-hero-section,.hero-live{background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%);border:1px solid #553474;border-radius:26px;box-shadow:0 24px 70px #0007}
+.live-mode-tile{min-height:112px;border:1px solid #49305f!important;border-radius:17px!important;background:linear-gradient(145deg,#21152e,#130e1c)!important;box-shadow:0 12px 30px #0004;transition:transform .18s,border-color .18s,background .18s}
+.live-mode-tile:hover{transform:translateY(-3px);border-color:#a66be3!important}
+.live-mode-tile.active{border-color:#b987f2!important;background:linear-gradient(135deg,#40205d,#21132f)!important;box-shadow:0 10px 28px #8e4dcc33}
+.live-mode-icon{background:#342047!important;border:1px solid #634184!important;color:#d4adff!important}
+.live-mode-copy b{color:#f5edff!important;letter-spacing:.8px}
+.live-mode-copy small{color:#b6a3ca!important}
+.live-mode-count{color:#d7b4ff!important}
+.stats-strip{gap:12px!important;margin:16px 0 24px!important}
+.stat-tile{background:#171020!important;border:1px solid #39264e!important;border-radius:15px!important;padding:16px 18px!important}
+.stat-value{color:#d2a9ff!important}
+.live-radar{border:1px solid #49305f!important;border-radius:21px!important;background:linear-gradient(145deg,#1d1329,#100b18)!important;box-shadow:0 18px 48px #0005;padding:24px!important;margin:0 0 26px!important}
+.live-radar-kicker,.section-kicker{color:#c99aff!important;letter-spacing:1.8px!important}
+.live-radar-head h2{color:#fff!important;font-size:clamp(25px,3.5vw,36px)!important}
+.live-radar-count{background:#2b1740!important;border:1px solid #65428a!important;border-radius:14px!important}
+.live-radar-count b{color:#d4adff!important}
+.live-radar-track{gap:12px!important}
+.live-radar-track>*{border:1px solid #49305f!important;background:#1a1225!important;border-radius:15px!important}
+.live-competition-layout{display:grid!important;grid-template-columns:minmax(245px,290px) minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
+.live-league-sidebar{position:sticky;top:18px;border:1px solid #3d2a50!important;border-radius:19px!important;background:linear-gradient(180deg,#191122,#100b18)!important;box-shadow:0 16px 42px #0005!important;padding:17px!important}
+.sbx-sidebar-kicker{color:#c99aff!important}
+.sbx-sidebar-top b{color:#f5edff!important}
+.sbx-sidebar-total{background:#2a193b!important;color:#d5b5ff!important;border:1px solid #563875!important}
+.sbx-sidebar-search,.live-search-box,.live-competition-select{background:#0e0a15!important;border:1px solid #443057!important;border-radius:11px!important}
+.sbx-sidebar-search input,.live-search-box input,.live-competition-select select{color:#f5edff!important}
+.sbx-sidebar-overview{color:#bba9cc!important}
+.sbx-all-leagues,.sbx-league-list button{border-radius:11px!important}
+.sbx-all-leagues{background:#20152c!important;border:1px solid #49305f!important;color:#f2eaff!important}
+.sbx-all-leagues.is-active{background:#39204f!important;border-color:#a36bdc!important}
+.live-main-column{min-width:0}
+.live-day-overview{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-bottom:15px!important}
+.live-day-overview>div{background:#171020!important;border:1px solid #39264e!important;border-radius:13px!important;padding:13px 15px!important}
+.live-day-overview span{color:#b5a2c9!important;letter-spacing:1px!important}
+.live-day-overview b{color:#d2a9ff!important;font-size:23px!important}
+.control-panel{background:#15101e!important;border:1px solid #39264e!important;border-radius:18px!important;padding:16px!important;margin-bottom:15px!important}
+.toolbar{gap:12px!important}
+.tabs,.filters,.datebar{gap:7px!important}
+.tab,.filter,.date{border:1px solid #49305f!important;background:#21162e!important;color:#cdbbdd!important;border-radius:10px!important;padding:10px 13px!important}
+.tab.active,.filter.active,.date.active{background:linear-gradient(120deg,#c59aff,#8745ed)!important;border-color:#c59aff!important;color:#170c24!important;font-weight:900!important}
+.live-search-tools{gap:10px!important;margin-top:13px!important}
+.live-search-clear,.live-manual-refresh{background:#2b193d!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:10px!important}
+.live-competition-rail{border-top:1px solid #38264b!important;margin-top:15px!important;padding-top:13px!important}
+.live-competition-caption{color:#bd9cda!important}
+.live-competition-chip{background:#21162e!important;border:1px solid #49305f!important;color:#d7c6e7!important;border-radius:99px!important}
+.live-competition-chip.active{background:#8c4ed0!important;color:#fff!important;border-color:#b98bea!important}
+.panel{background:#120d1b!important;border:1px solid #3c2950!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 18px 48px #0005!important}
+.panel-head{background:#1c1328!important;border-bottom:1px solid #39264e!important;padding:17px 19px!important}
+.panel-head strong{color:#f5edff!important}
+.panel-head small{color:#b5a2c9!important}
+#matches{padding:10px!important}
+#matches .match-card,#matches .fixture-card,#matches .game-card{background:linear-gradient(145deg,#1d1528,#130e1c)!important;border:1px solid #39264e!important;border-radius:14px!important;margin:9px 0!important}
+#matches .match-card:hover,#matches .fixture-card:hover,#matches .game-card:hover{border-color:#8759b1!important}
+.footnote,.powered{color:#a995bd!important}
+@media(max-width:850px){.live-competition-layout{grid-template-columns:1fr!important}.live-league-sidebar{position:relative;top:auto}.live-day-overview{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:560px){#liveModeTiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.live-mode-tile{min-height:100px!important;padding:12px!important}.live-day-overview>div{padding:10px!important}.live-day-overview b{font-size:19px!important}.live-radar{padding:17px!important}}
+</style>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="32" height="32" fill="currentColor"><path d="M14 5h20v6h8v8c0 7-4 12-11 13-1 2-3 3-5 4v5h9v5H13v-5h9v-5c-2-1-4-2-5-4C10 31 6 26 6 19v-8h8V5Zm-3 11v3c0 4 2 7 6 8a24 24 0 0 1-1-7v-4h-5Zm26 0v4a24 24 0 0 1-1 7c4-1 6-4 6-8v-3h-5Z"/></svg></span><span>SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html">Em Direto</a><a href="#matches" data-header-mode="upcoming">Próximos</a><a href="#matches" data-header-mode="favorites">Favoritas</a></nav><a class="live-account-link" href="profile.html">A Minha Conta⌄</a></div></header>
