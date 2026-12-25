@@ -4264,5 +4264,73 @@ main.sb-home-page #news .empty{
 }
 </style>
 
+
+<style id="sb-news-green-cleanup-pass-2">
+/* Eliminar os últimos tons verdes herdados especificamente da newsroom */
+main.sb-home-page #news,
+main.sb-home-page #news *{
+  --green:#c084fc!important;
+  --lime:#c084fc!important;
+  --sb-lime:#c084fc!important;
+  --sb-lime-soft:#d8b4fe!important;
+  --sb-lime-light:#d8b4fe!important;
+}
+main.sb-home-page #news .tag,
+main.sb-home-page #news .news-card .tag,
+main.sb-home-page #news .news-source{
+  color:#d8b4fe!important;
+  background:rgba(132,75,171,.17)!important;
+  border-color:rgba(192,132,252,.34)!important;
+}
+main.sb-home-page #news .news-card,
+main.sb-home-page #news .news-portal,
+main.sb-home-page #news .news-search,
+main.sb-home-page #news .news-results-head,
+main.sb-home-page #news .news-filters{
+  background-color:#120d19!important;
+}
+main.sb-home-page #news .news-card p,
+main.sb-home-page #news .news-card .news-meta,
+main.sb-home-page #news .news-status,
+main.sb-home-page #news .news-search input{
+  color:#c7bad2!important;
+}
+main.sb-home-page #news .news-card h3,
+main.sb-home-page #news .news-results-head strong{
+  color:#fbf7ff!important;
+}
+main.sb-home-page #news .news-open,
+main.sb-home-page #news .news-search button{
+  background:linear-gradient(120deg,#9b5acb,#63318b)!important;
+  border-color:#a66bd7!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px rgba(117,57,160,.2)!important;
+}
+main.sb-home-page #news .news-live{
+  color:#e4c9ff!important;
+  background:rgba(126,65,166,.16)!important;
+  border-color:rgba(192,132,252,.38)!important;
+}
+main.sb-home-page #news .news-live i,
+main.sb-home-page #news .news-card:before,
+main.sb-home-page #news .news-card:after{
+  background-color:#c084fc!important;
+  box-shadow:0 0 10px rgba(192,132,252,.45)!important;
+}
+main.sb-home-page #news a:not(.news-open),
+main.sb-home-page #news button:not(.news-filter):not(.news-search button){
+  color:#d8b4fe!important;
+}
+main.sb-home-page #news .news-filter.active{
+  background:linear-gradient(120deg,#c59aff,#8745ed)!important;
+  border-color:#d0a4f5!important;
+  color:#170c24!important;
+}
+main.sb-home-page #news .news-card:hover{
+  border-color:#a66be3!important;
+  box-shadow:0 20px 42px rgba(0,0,0,.42),0 0 22px rgba(151,91,197,.09)!important;
+}
+</style>
+
 </body>
 </html>
