@@ -3840,6 +3840,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  .filter,.date,.tab{font-size:10px!important}
 }
 
+
+/* Follow your competitions: persistent personal shortlist */
+.sbx-league-entry{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:center;gap:3px;min-width:0}
+.sbx-league-entry .sbx-league-row{width:100%;min-width:0}
+.sbx-league-save{display:grid;place-items:center;width:28px;height:34px;border:1px solid transparent;border-radius:8px;background:transparent;color:#899583;font-size:19px;line-height:1;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.sbx-league-save:hover{background:#1b2616;border-color:#435637;color:#e5f5d0}
+.sbx-league-save.is-saved{color:#c9f47b;background:rgba(183,243,74,.09);border-color:rgba(183,243,74,.25)}
+.sbx-sidebar-section:first-child{margin-top:5px}
+.sbx-league-entry[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -4073,16 +4082,20 @@ if(sidebar){
  const totalLabel=document.getElementById("liveLeagueTotal");
  if(allCount)allCount.textContent=String(total);
  if(totalLabel)totalLabel.textContent=String(display.length).padStart(2,"0");
- const leagueRow=({key,item,keys=[]})=>{
+ const getSavedLeagues=()=>{try{return new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(e){return new Set();}};
+const savedLeagues=getSavedLeagues();
+const leagueRow=({key,item,keys=[]})=>{
   const selected=competitionFilter===key||keys.includes(competitionFilter);
   const sample=sidebarGames.find(g=>compName(g)===item.name&&(!item.country||compCountry(g)===item.country))||{};
   const badge=competitionBadgeHtml(sample,item.name,item.country);
   const live=item.live||0,total=item.count||0;
-  return '<button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button>';
+  const isSaved=savedLeagues.has(key);
+  return '<div class="sbx-league-entry"><button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button><button type="button" class="sbx-league-save'+(isSaved?' is-saved':'')+'" data-save-league="'+esc(key)+'" aria-label="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'" title="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'">'+(isSaved?'★':'☆')+'</button></div>';
 };
 const mainRows=mainLeagues.map(leagueRow).join("");
 const otherRows=others.map(leagueRow).join("");
-sidebar.innerHTML='<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows+(otherRows?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'');
+const savedRows=display.filter(x=>savedLeagues.has(x.key)).map(leagueRow).join("");
+sidebar.innerHTML=(savedRows?'<div class="sbx-sidebar-section"><span>AS MINHAS FAVORITAS</span><i></i></div>'+savedRows:'')+'<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows+(otherRows?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'');
 const leagueSearch=document.getElementById("liveLeagueSearch");
 if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-row,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});}
 const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
@@ -4445,8 +4458,12 @@ detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay){detailOv
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
 if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.value.trim().toLocaleLowerCase("pt");render({matches:lastMatches},lastSidebarMatches);});
 if(competitionSelect)competitionSelect.addEventListener("change",()=>{competitionFilter=competitionSelect.value;render({matches:lastMatches},lastSidebarMatches);});const leagueSidebar=document.getElementById("liveLeagueSidebar");
-if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);});
-const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(leagueSidebar)leagueSidebar.querySelectorAll(".sbx-league-row[data-league-filter]").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});});
+if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
+ const save=e.target.closest("[data-save-league]");
+ if(save){const key=save.dataset.saveLeague||"",saved=getSavedLeagues();if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
+ const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);
+});
+const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(leagueSidebar)leagueSidebar.querySelectorAll(".sbx-league-entry").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});});
 const allLeagueButton=document.querySelector('[data-league-filter=""]');
 if(allLeagueButton)allLeagueButton.addEventListener("click",()=>{competitionFilter="";if(competitionSelect)competitionSelect.value="";render({matches:lastMatches},lastSidebarMatches);});
 
