@@ -1619,7 +1619,7 @@ function competitionBadgeHtml(game,name,country){
  const suppliedUrl=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):"";
  const logo=suppliedUrl||mapped;
  const fallback=esc(competitionFlag(country));
- const fallbackLabel=normal.includes("premier league")?"PL":(known?esc(nameInitials(name)) : fallback);
+ const fallbackLabel=normal.includes("premier league")?"PL":(known?esc(competitionInitials(name)) : fallback);
  if(logo){
   const second=mapped&&mapped!==logo?mapped:"";
   return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" data-fallback="'+esc(second)+'" data-final="'+fallbackLabel+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.remove();this.parentElement.classList.remove(\'has-logo\');this.parentElement.textContent=this.dataset.final||\'🏆\';}"></span>';
