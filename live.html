@@ -3741,6 +3741,105 @@ h1{font-size:clamp(42px,5.5vw,68px)!important;letter-spacing:-2px!important;line
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* SUPER BETS — final contrast, typography and visual consistency pass */
+:root{
+ --bg:#070907!important;--panel:#101510!important;--panel2:#151d15!important;
+ --blue:#b7f34a!important;--cyan:#d7ff83!important;--muted:#b3bdae!important;
+ --line:#293329!important;--white:#f5f8f2!important;--green:#b7f34a!important;
+ --red:#ff7180!important;--gold:#e4efb9!important;
+ color-scheme:dark;
+}
+html,body{background-color:#070907!important;color:#f5f8f2!important}
+body{
+ background:
+ radial-gradient(ellipse at 50% -18%,rgba(183,243,74,.075),transparent 42%),
+ linear-gradient(180deg,#090d09 0%,#070907 48%,#080b08 100%)!important;
+ font-size:15px!important;line-height:1.55!important;
+}
+body:before{display:none!important}
+header{background:rgba(7,11,7,.94)!important;border-bottom:1px solid #293329!important}
+nav{color:#c4cfbd!important}
+nav a:hover,nav a.active{color:#d7ff83!important}
+.mark{background:linear-gradient(145deg,#d7ff83,#b7f34a 70%,#719b2d)!important;box-shadow:0 6px 22px rgba(183,243,74,.17)!important}
+.hero,.live-hero-console,.stat-tile,.live-radar,.live-league-sidebar,.control-panel,
+.panel,.competition-block,.fixture-card,.detail-modal,.detail-panel,.matchday-panel,
+.overview-info-card,.overview-banner,.detail-section{
+ background-color:#101510!important;border-color:#293329!important;
+}
+.hero{background:linear-gradient(115deg,#121a11 0%,#0d130d 58%,#111811 100%)!important}
+.hero h1,.hero h1 span{color:#f5f8f2!important}
+.hero h1 span,.eyebrow,.live-radar-kicker,.sbx-sidebar-kicker{color:#c9f47b!important}
+.intro,.stat-sub,.live-radar-head p,.panel-head small,.footnote,.powered,
+.competition-country,.fixture-card-time,.detail-empty,.matchday-no-data,
+.overview-banner p,.overview-info-card small,.detail-row span:first-child{
+ color:#b8c2b1!important;
+}
+.stat-label,.section-kicker,.live-console-head small,.live-console-foot,
+.sbx-sidebar-overview,.sbx-sidebar-section,.live-competition-caption{
+ color:#c0cbb8!important;
+}
+.stat-value,.competition-name,.fixture-side b,.fixture-score,.panel-head strong,
+.sbx-league-copy b,.match-hero-team,.match-hero-score,.detail-row span:last-child{
+ color:#f5f8f2!important;
+}
+.stat-tile{box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.16)!important}
+.stat-tile:before,.stat-tile:after{background:#b7f34a!important}
+.live-radar{background:linear-gradient(145deg,#111811,#0c110c)!important}
+.live-radar-card,.live-hero-spotlight,.live-hero-placeholder{
+ background:#151d15!important;border-color:#303d2d!important;
+}
+.live-radar-count,.live-pill,.fixture-state.live,.filter.active,.date.active,
+.tab.active,.detail-tab.active,.sbx-all-leagues.is-active,.sbx-league-row.active{
+ color:#d7ff83!important;border-color:rgba(183,243,74,.55)!important;
+}
+.live-radar-count b,.fixture-card-open,.live-console-head i{color:#c9f47b!important}
+.sbx-sidebar-search,.live-search-box,.live-competition-select,.live-search-clear,
+.sbx-all-leagues,.sbx-league-row,.tab,.filter,.date,.live-competition-chip{
+ background:#0b100b!important;border-color:#303a2e!important;color:#e8eee3!important;
+}
+.sbx-sidebar-search input,.live-search-box input,.live-competition-select select{
+ color:#f5f8f2!important;background:transparent!important;
+}
+.sbx-sidebar-search input::placeholder,.live-search-box input::placeholder{
+ color:#9eaa98!important;opacity:1!important;
+}
+.sbx-league-copy small,.sbx-league-counts small{color:#aeb9a7!important}
+.sbx-league-row:hover,.live-competition-chip:hover,.fixture-card:hover{
+ border-color:rgba(183,243,74,.42)!important;background-color:#151d14!important;
+}
+.fixture-card{box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+.fixture-card-head,.fixture-card-foot,.group-title,.detail-section-top{
+ border-color:#2b3629!important;
+}
+.fixture-card.match{background:linear-gradient(145deg,#121912,#0e130e)!important}
+.fixture-score{letter-spacing:-.04em!important}
+input,select,button{font:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid #b7f34a!important;outline-offset:3px!important;
+}
+.empty{background:#101510!important;border-color:#303a2e!important}
+.empty strong{color:#f5f8f2!important}
+.empty p{color:#b8c2b1!important}
+.detail-overlay{background:rgba(0,0,0,.82)!important;backdrop-filter:blur(10px)!important}
+.detail-modal{background:#0d130d!important;border:1px solid #34412f!important}
+.detail-head,.detail-tabs{background:#0d130d!important;border-color:#293329!important}
+.detail-tab{color:#b8c2b1!important}
+.detail-tab.active{color:#d7ff83!important;border-bottom-color:#b7f34a!important}
+.detail-section,.matchday-panel,.overview-info-card{background:#111811!important;border-color:#2b3629!important}
+.detail-section h3,.matchday-panel-head h3{color:#eef4e9!important}
+.detail-row{border-color:#293329!important;color:#edf2e9!important}
+@media(max-width:680px){
+ body{font-size:14px!important}
+ .stat-label{font-size:10px!important}
+ .stat-sub{font-size:10px!important;line-height:1.45!important}
+ .sbx-league-copy b{font-size:12px!important}
+ .sbx-league-copy small{font-size:10px!important}
+ .live-main-column .fixture-side b{font-size:12px!important}
+ .live-main-column .fixture-card-time{font-size:11px!important}
+ .filter,.date,.tab{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
