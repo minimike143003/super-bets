@@ -802,57 +802,63 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 
 
 <style id="super-bets-prediction-match-clean-v32">
-/* Cartão de jogo: uma linha limpa, sem caixas dentro de caixas */
-#predictionGrid .prediction-teams{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:12px!important;min-height:0!important;height:auto!important;
- margin:12px 0 8px!important;padding:8px 2px!important;
- border:0!important;border-top:1px solid #263323!important;border-bottom:1px solid #263323!important;
- border-radius:0!important;background:transparent!important;
-}
-#predictionGrid .prediction-team{
- display:flex!important;align-items:center!important;justify-content:center!important;
- flex:1 1 0!important;min-width:0!important;gap:7px!important;flex-direction:row!important;
-}
-#predictionGrid .prediction-team img{
- display:block!important;width:20px!important;height:20px!important;
- min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;
- flex:0 0 20px!important;object-fit:contain!important;filter:none!important;
-}
-#predictionGrid .prediction-team b{
- display:block!important;min-width:0!important;color:#f1f5ed!important;
- font-size:12px!important;font-weight:800!important;line-height:1.2!important;
- text-align:left!important;overflow-wrap:anywhere!important;
-}
-#predictionGrid .prediction-teams:before{
- content:"VS"!important;display:grid!important;place-items:center!important;
- flex:0 0 24px!important;width:24px!important;height:24px!important;
- border:1px solid #34432d!important;border-radius:50%!important;
- background:#121a0f!important;color:#b7f34a!important;font-size:8px!important;font-weight:900!important;
-}
+/* Match card: competition identity first, teams as the main focal point */
 #predictionGrid .prediction-league-meta{
  display:flex!important;align-items:center!important;justify-content:flex-start!important;
- gap:7px!important;margin:0 0 10px!important;padding:0!important;border:0!important;
- color:#aab5a3!important;font-size:10px!important;font-weight:750!important;line-height:1.2!important;
+ gap:7px!important;min-height:24px!important;margin:2px 0 12px!important;padding:0 0 9px!important;
+ border-bottom:1px solid #293626!important;color:#aab6a2!important;
+ font-size:9px!important;font-weight:750!important;line-height:1.2!important;
 }
 #predictionGrid .prediction-league-meta img{
- display:block!important;width:16px!important;height:16px!important;
- min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;
- flex:0 0 16px!important;object-fit:contain!important;filter:none!important;
+ display:block!important;width:17px!important;height:17px!important;
+ min-width:17px!important;min-height:17px!important;max-width:17px!important;max-height:17px!important;
+ flex:0 0 17px!important;object-fit:contain!important;filter:none!important;
+}
+#predictionGrid .prediction-league-name{color:#d5dfce!important;font-size:10px!important;font-weight:800!important;letter-spacing:.015em!important}
+#predictionGrid .prediction-league-meta small{
+ margin-left:auto!important;padding:3px 7px!important;border:1px solid #34432d!important;
+ border-radius:99px!important;background:#10170e!important;color:#9eae93!important;
+ font-size:8px!important;font-weight:800!important;white-space:nowrap!important;
 }
 #predictionGrid .prediction-country-flag{font-size:12px!important;line-height:1!important}
-#predictionGrid .prediction-league-meta small{
- margin-left:auto!important;padding:0!important;border:0!important;
- color:#84917c!important;font-size:9px!important;font-weight:700!important;
+#predictionGrid .prediction-teams{
+ display:grid!important;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)!important;
+ align-items:center!important;gap:8px!important;min-height:78px!important;
+ margin:0 0 8px!important;padding:12px 8px!important;
+ border:1px solid #2c3928!important;border-radius:8px!important;
+ background:linear-gradient(145deg,#141c11,#0d120b)!important;
 }
+#predictionGrid .prediction-team{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:7px!important;min-width:0!important;
+ text-align:center!important;
+}
+#predictionGrid .prediction-team img{
+ display:block!important;width:25px!important;height:25px!important;
+ min-width:25px!important;min-height:25px!important;max-width:25px!important;max-height:25px!important;
+ flex:0 0 25px!important;object-fit:contain!important;filter:drop-shadow(0 3px 5px #0008)!important;
+}
+#predictionGrid .prediction-team b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#f1f5ed!important;font-size:11px!important;font-weight:850!important;
+ line-height:1.25!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+#predictionGrid .prediction-vs{
+ display:grid!important;place-items:center!important;width:30px!important;height:30px!important;
+ border:1px solid #3b4b32!important;border-radius:50%!important;
+ background:#0a1008!important;color:#b7f34a!important;
+ font-size:8px!important;font-weight:950!important;letter-spacing:.06em!important;
+ box-shadow:0 0 0 4px #b7f34a08!important;
+}
+#predictionGrid .prediction-teams:before{content:none!important;display:none!important}
+#predictionGrid .card .pick{margin-top:12px!important}
 @media(max-width:520px){
- #predictionGrid .prediction-teams{gap:6px!important;padding:8px 0!important}
- #predictionGrid .prediction-team{gap:5px!important}
- #predictionGrid .prediction-team img{width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;flex-basis:16px!important}
+ #predictionGrid .prediction-teams{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)!important;gap:5px!important;min-height:72px!important;padding:10px 5px!important}
+ #predictionGrid .prediction-team img{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important;flex-basis:22px!important}
  #predictionGrid .prediction-team b{font-size:10px!important}
- #predictionGrid .prediction-teams:before{flex-basis:20px!important;width:20px!important;height:20px!important;font-size:7px!important}
- #predictionGrid .prediction-league-meta{font-size:9px!important}
- #predictionGrid .prediction-league-meta img{width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;max-width:14px!important;max-height:14px!important;flex-basis:14px!important}
+ #predictionGrid .prediction-vs{width:25px!important;height:25px!important;font-size:7px!important}
+ #predictionGrid .prediction-league-meta{margin-bottom:10px!important}
+ #predictionGrid .prediction-league-name{font-size:9px!important}
 }
 </style>
 </head>
@@ -1511,23 +1517,34 @@ finally{predictionBadgeBusy=false;setTimeout(predictionProcessBadgeQueue,1200);}
 function predictionApplyBadges(card,data){
 if(!card||!card.isConnected)return;
 const match=card.querySelector(".match");
+let row=null;
 if(match&&data.home&&data.away){
-const row=document.createElement("div");row.className="prediction-teams";
-[[data.home,data.homeBadge,"home"],[data.away,data.awayBadge,"away"]].forEach(([name,badge,side])=>{
+row=document.createElement("div");row.className="prediction-teams";
+[[data.home,data.homeBadge],[data.away,data.awayBadge]].forEach(([name,badge])=>{
 const team=document.createElement("span");team.className="prediction-team";
-if(badge){const img=document.createElement("img");img.src=badge;img.alt="";img.loading="lazy";img.decoding="async";img.style.setProperty("width","12px","important");img.style.setProperty("height","12px","important");img.style.setProperty("min-width","12px","important");img.style.setProperty("min-height","12px","important");img.style.setProperty("max-width","12px","important");img.style.setProperty("max-height","12px","important");img.style.setProperty("flex","0 0 12px","important");img.style.setProperty("object-fit","contain","important");img.onerror=()=>img.remove();team.append(img);}
+if(badge){
+const img=document.createElement("img");img.src=badge;img.alt="";img.loading="lazy";img.decoding="async";
+img.onerror=()=>img.remove();team.append(img);
+}
 const label=document.createElement("b");label.textContent=name;team.append(label);row.append(team);
 });
+const vs=document.createElement("span");vs.className="prediction-vs";vs.textContent="VS";row.append(vs);
 match.replaceWith(row);
 }
 const league=card.querySelector(".league");
 if(league){
 const meta=document.createElement("div");meta.className="prediction-league-meta";
-if(data.leagueBadge){const img=document.createElement("img");img.src=data.leagueBadge;img.alt="";img.loading="lazy";img.decoding="async";img.style.setProperty("width","10px","important");img.style.setProperty("height","10px","important");img.style.setProperty("min-width","10px","important");img.style.setProperty("min-height","10px","important");img.style.setProperty("max-width","10px","important");img.style.setProperty("max-height","10px","important");img.style.setProperty("flex","0 0 10px","important");img.style.setProperty("object-fit","contain","important");img.onerror=()=>img.remove();meta.append(img);}
-if(data.country){const flag=document.createElement("span");flag.className="prediction-country-flag";flag.textContent=predictionFlagEmoji(data.country);flag.setAttribute("aria-label",data.country);meta.append(flag);}
-const name=document.createElement("span");name.textContent=league.textContent;meta.append(name);
+if(data.leagueBadge){
+const img=document.createElement("img");img.src=data.leagueBadge;img.alt="";img.loading="lazy";img.decoding="async";
+img.onerror=()=>img.remove();meta.append(img);
+}
+if(data.country){
+const flag=document.createElement("span");flag.className="prediction-country-flag";flag.textContent=predictionFlagEmoji(data.country);flag.setAttribute("aria-label",data.country);meta.append(flag);
+}
+const name=document.createElement("span");name.className="prediction-league-name";name.textContent=league.textContent;meta.append(name);
 if(data.country){const country=document.createElement("small");country.textContent=data.country;meta.append(country);}
 league.replaceWith(meta);
+if(row)card.insertBefore(meta,row);
 }
 }
 function renderPredictionCards(){
