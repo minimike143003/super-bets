@@ -1757,6 +1757,12 @@ const round=field(root,["round","stage"],"");
 const overviewCards=[["COMPETIÇÃO",competition],["ESTADO",statusText],["DATA E HORA",time||"Por confirmar"],["INTERVALO",halftime||"—"],["ESTÁDIO",venue||"—"],["JORNADA",round||"—"]];
 let overviewHtml='<div class="overview-banner"><div><span class="overview-kicker">CENTRO DE JOGO</span><h2>Resumo do encontro</h2><p>Informação principal e contexto da partida num só lugar.</p></div><span class="overview-live">'+(live?'● EM DIRETO':'● '+esc(statusText))+'</span></div><div class="overview-info-grid">'+overviewCards.map(([a,b])=>'<article class="overview-info-card"><small>'+esc(a)+'</small><b>'+esc(b)+'</b></article>').join("")+'</div><section class="detail-section overview-extra"><div class="detail-section-top"><h3>DETALHES DO ENCONTRO</h3><span>INFORMAÇÃO DISPONÍVEL</span></div>'+((overview.length||referee)?renderDetailData(Object.fromEntries(overview.filter(([k])=>!["home_ht_score","away_ht_score"].includes(k.toLowerCase())).concat(referee?[["referee",referee]]:[]))):'<div class="detail-empty">Ainda não foram disponibilizados mais detalhes para este encontro.</div>')+'</section>';
 let panes={overview:overviewHtml};
+const overviewEvents=groups[0].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const overviewStats=groups[1].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const eventPreview=flattenRecords(overviewEvents).slice(0,3);
+const statsPreview=flattenRecords(overviewStats).slice(0,4);
+const overviewPanels='<div class="matchday-dashboard"><section class="matchday-panel"><div class="matchday-panel-head"><div><small>ACOMPANHAMENTO</small><h3>Últimos acontecimentos</h3></div><button type="button" data-jump-tab="tab0">VER TODOS <span>↗</span></button></div>'+(eventPreview.length?renderEvents(eventPreview):'<div class="matchday-no-data"><span>◷</span><b>Sem ocorrências registadas</b><small>Os eventos surgirão aqui quando forem disponibilizados.</small></div>')+'</section><section class="matchday-panel"><div class="matchday-panel-head"><div><small>LEITURA DO JOGO</small><h3>Indicadores em destaque</h3></div><button type="button" data-jump-tab="tab1">ANALISAR <span>↗</span></button></div>'+(statsPreview.length?renderStats(statsPreview,home,away):'<div class="matchday-no-data"><span>▥</span><b>Estatísticas por publicar</b><small>Quando existirem dados, a comparação aparece nesta área.</small></div>')+'</section></div>';
+panes.overview+=overviewPanels;
 groups.forEach((group,index)=>{
 const found=Object.entries(root||{}).filter(([k,v])=>group.keys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
 found.forEach(([k])=>used.add(k));
@@ -1781,6 +1787,7 @@ detailContent.querySelectorAll("[data-detail-tab]").forEach(tab=>tab.addEventLis
 detailContent.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));
 const pane=detailContent.querySelector("#detailPane");pane.innerHTML=panes[tab.dataset.detailTab]||'<div class="detail-empty">Sem dados disponíveis.</div>';
 }));
+detailContent.querySelectorAll("[data-jump-tab]").forEach(button=>button.addEventListener("click",()=>{const target=detailContent.querySelector('[data-detail-tab="'+button.dataset.jumpTab+'"]');if(target)target.click();}));
 }
 async function openDetail(btn){
 detailOverlay.classList.add("open");document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-loading">A obter eventos, estatísticas e informação da partida…</div>';
@@ -2129,4 +2136,35 @@ header .nav{max-width:1280px!important}
 @media(max-width:760px){.match-pulse{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.match-pulse-cell{padding:10px}.match-pulse-cell small{font-size:6px}.match-pulse-cell b{font-size:9px}}
 @media(max-width:420px){.match-pulse-icon{flex-basis:25px;width:25px;height:25px}.match-pulse-cell{gap:7px;padding:9px 8px}}
 </style>
-</body></html>
+<style id="super-bets-matchday-dashboard-v17">
+/* Matchday overview — useful previews and direct paths into full data */
+.matchday-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.matchday-panel{min-width:0;overflow:hidden;padding:15px;border:1px solid #2c3b25;border-radius:10px;background:linear-gradient(145deg,#11180e,#080d07)}
+.matchday-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-15px -15px 13px;padding:13px 15px;border-bottom:1px solid #293824;background:#0d140a}
+.matchday-panel-head>div{min-width:0}
+.matchday-panel-head small{display:block;margin-bottom:4px;color:#a6d77c;font-size:7px;font-weight:950;letter-spacing:.15em}
+.matchday-panel-head h3{margin:0;color:#f0f5eb;font-size:13px;font-weight:950;letter-spacing:-.02em}
+.matchday-panel-head button{flex:0 0 auto;padding:7px 9px;border:1px solid #405832;border-radius:5px;background:#141e0e;color:#d7ff83;font-size:7px;font-weight:950;letter-spacing:.08em;cursor:pointer}
+.matchday-panel-head button span{margin-left:4px;font-size:11px}
+.matchday-panel .timeline-list{gap:0}
+.matchday-panel .timeline-event{padding:9px 0;border-bottom:1px solid #273323}
+.matchday-panel .timeline-event:last-child{border-bottom:0}
+.matchday-panel .timeline-minute{color:#d7ff83;font-size:10px;font-weight:950}
+.matchday-panel .timeline-symbol{width:26px;height:26px;border:1px solid #3b512e;border-radius:6px;background:#172311}
+.matchday-panel .timeline-copy b{font-size:10px}
+.matchday-panel .timeline-copy small,.matchday-panel .timeline-copy p{font-size:8px}
+.matchday-panel .stats-heading{margin-bottom:8px;padding:7px 8px}
+.matchday-panel .stats-heading span{font-size:7px}
+.matchday-panel .stat-row{padding:9px 2px}
+.matchday-panel .stat-row-values{grid-template-columns:35px minmax(0,1fr) 35px!important;margin-bottom:6px}
+.matchday-panel .stat-row-values b{font-size:11px}
+.matchday-panel .stat-row-values span{font-size:8px}
+.matchday-panel .detail-stat-simple{padding:8px 0}
+.matchday-no-data{display:grid;justify-items:center;gap:6px;min-height:145px;align-content:center;padding:18px;text-align:center;border:1px dashed #35452d;border-radius:7px;background:#0b1009}
+.matchday-no-data>span{display:grid;place-items:center;width:30px;height:30px;border:1px solid #405832;border-radius:7px;background:#172311;color:#d7ff83;font-size:15px}
+.matchday-no-data b{color:#dce8d4;font-size:10px}
+.matchday-no-data small{max-width:230px;color:#899782;font-size:8px;line-height:1.5}
+.matchday-panel-head button:hover{border-color:#b7f34a;background:#1a2812}
+@media(max-width:760px){.matchday-dashboard{grid-template-columns:1fr}.matchday-panel{padding:12px}.matchday-panel-head{margin:-12px -12px 11px;padding:11px 12px}}
+@media(max-width:420px){.matchday-panel-head h3{font-size:12px}.matchday-panel-head button{padding:7px 7px;font-size:6px}}
+</style></body></html>
