@@ -4332,5 +4332,128 @@ main.sb-home-page #news .news-card:hover{
 }
 </style>
 
+
+<style id="sb-newsroom-editorial-finish-pass-3">
+/* Editorial finish: cartões com hierarquia visual mais forte */
+main.sb-home-page #news .news-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:20px!important;
+}
+main.sb-home-page #news .news-card{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:420px!important;
+  border:1px solid #3b294d!important;
+  border-radius:18px!important;
+  background:linear-gradient(155deg,#1d1528 0%,#100b17 78%)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.3)!important;
+}
+main.sb-home-page #news .news-card:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  top:0!important;
+  left:18px!important;
+  right:18px!important;
+  height:2px!important;
+  border-radius:0 0 4px 4px!important;
+  background:linear-gradient(90deg,transparent,#b77be8 25%,#d8b4fe 50%,#8d4db8 75%,transparent)!important;
+  opacity:.75!important;
+  pointer-events:none!important;
+}
+main.sb-home-page #news .news-card-image{
+  display:block!important;
+  width:100%!important;
+  height:205px!important;
+  min-height:205px!important;
+  max-height:205px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  border-bottom:1px solid #392749!important;
+  filter:saturate(.9) contrast(1.07)!important;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s ease!important;
+}
+main.sb-home-page #news .news-card:hover .news-card-image{
+  transform:scale(1.045)!important;
+  filter:saturate(1.02) contrast(1.08)!important;
+}
+main.sb-home-page #news .news-card-body{
+  position:relative!important;
+  z-index:3!important;
+  gap:12px!important;
+  padding:18px 19px 19px!important;
+}
+main.sb-home-page #news .news-card .tag{
+  display:inline-flex!important;
+  align-items:center!important;
+  min-height:23px!important;
+  padding:4px 9px!important;
+  border-radius:5px!important;
+  background:linear-gradient(110deg,rgba(142,78,184,.24),rgba(83,43,113,.2))!important;
+  color:#d9b8f4!important;
+  letter-spacing:.16em!important;
+}
+main.sb-home-page #news .news-card h3{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+  overflow:hidden!important;
+  min-height:3.95em!important;
+  font-size:16px!important;
+  font-weight:850!important;
+  line-height:1.42!important;
+  letter-spacing:-.035em!important;
+}
+main.sb-home-page #news .news-card p{
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:3!important;
+  overflow:hidden!important;
+  min-height:4.8em!important;
+  color:#b9adc7!important;
+  font-size:12px!important;
+  line-height:1.62!important;
+}
+main.sb-home-page #news .news-meta{
+  padding-top:12px!important;
+  border-top:1px solid rgba(164,126,190,.18)!important;
+}
+main.sb-home-page #news .news-source{
+  max-width:65%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  color:#cba7e7!important;
+  font-size:10px!important;
+  letter-spacing:.02em!important;
+}
+main.sb-home-page #news .news-open{
+  min-height:37px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0 14px!important;
+  border-radius:9px!important;
+  background:linear-gradient(115deg,#9256c1,#5d347f)!important;
+  color:#fff!important;
+  letter-spacing:.12em!important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+main.sb-home-page #news .news-open:hover{
+  transform:translateY(-2px)!important;
+  background:linear-gradient(115deg,#ad73d8,#75469b)!important;
+  box-shadow:0 9px 22px rgba(117,65,155,.3)!important;
+}
+@media(max-width:900px){
+  main.sb-home-page #news .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+  main.sb-home-page #news .news-grid{grid-template-columns:1fr!important;gap:15px!important}
+  main.sb-home-page #news .news-card{min-height:0!important}
+  main.sb-home-page #news .news-card-image{height:195px!important;min-height:195px!important}
+  main.sb-home-page #news .news-card h3,main.sb-home-page #news .news-card p{min-height:0!important}
+}
+</style>
+
 </body>
 </html>
