@@ -1553,6 +1553,8 @@ const submit=document.createElement("button");submit.type="submit";submit.classN
 const formHint=document.createElement("p");formHint.className="comment-hint";
 if(currentVipUser){form.append(textarea,submit,formHint);}else{formHint.textContent="Inicia sessão para poderes comentar.";form.append(formHint);}
 panel.append(form);comments.append(toggle,panel);card.append(comments);
+grid.append(card);
+predictionBadgeForCard(p,card);
 toggle.addEventListener("click",async()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));if(opening){toggle.disabled=true;toggle.textContent="A carregar...";await loadPredictionComments(p.id,list,hint);toggle.disabled=false;toggle.textContent="💬 Comentários";}});
 form.addEventListener("submit",async event=>{event.preventDefault();if(!currentVipUser){formHint.textContent="Inicia sessão para poderes comentar.";return;}const body=textarea.value.trim();if(!body){formHint.textContent="Escreve primeiro um comentário.";return;}submit.disabled=true;formHint.textContent="A publicar...";try{const {error}=await vipDb.from("prediction_comments").insert({prediction_id:p.id,user_id:currentVipUser.id,body});if(error)throw error;textarea.value="";formHint.textContent="Comentário publicado!";await loadPredictionComments(p.id,list,hint);}catch(error){formHint.textContent="Não foi possível publicar: "+error.message;}finally{submit.disabled=false;}});
 grid.append(card);
