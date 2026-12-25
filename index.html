@@ -5112,5 +5112,121 @@ main.sb-home-page #vip>.wrap>.card.vip>.btn:hover{
 }
 </style>
 
+
+<style id="sb-predictions-card-editorial-pass-3">
+/* Prognósticos gratuitos — cartões com hierarquia editorial e leitura mais clara */
+main.sb-home-page #predictionGrid>.card{
+  min-height:285px!important;
+  padding:25px 24px 20px 27px!important;
+  border:1px solid #49315f!important;
+  border-radius:17px!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(168,85,247,.12),transparent 48%),
+    linear-gradient(145deg,#1d1528 0%,#110c19 78%)!important;
+  box-shadow:0 15px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+main.sb-home-page #predictionGrid>.card:before{
+  width:3px!important;
+  background:linear-gradient(180deg,#d8b4fe,#8b4bb5 72%,transparent)!important;
+  opacity:.9!important;
+}
+main.sb-home-page #predictionGrid>.card:after{
+  top:12px!important;
+  right:17px!important;
+  color:rgba(216,180,254,.055)!important;
+  font-size:70px!important;
+}
+main.sb-home-page #predictionGrid>.card>.tag{
+  min-height:27px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  padding:0 11px!important;
+  margin-bottom:17px!important;
+  border:1px solid #68468a!important;
+  border-radius:999px!important;
+  background:rgba(132,75,171,.2)!important;
+  color:#e0c3f6!important;
+  font-size:9px!important;
+  letter-spacing:.12em!important;
+}
+main.sb-home-page #predictionGrid>.card>.match{
+  max-width:92%!important;
+  margin-bottom:9px!important;
+  color:#fff!important;
+  font-size:clamp(19px,2.2vw,26px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.045em!important;
+  text-wrap:balance!important;
+}
+main.sb-home-page #predictionGrid>.card>.league{
+  color:#ad9cbd!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:.1em!important;
+}
+main.sb-home-page #predictionGrid>.card>.pick{
+  min-height:62px!important;
+  margin-top:22px!important;
+  padding:12px 14px!important;
+  border:1px solid #49315f!important;
+  border-radius:11px!important;
+  background:linear-gradient(100deg,#171020,#0e0a15)!important;
+}
+main.sb-home-page #predictionGrid>.card>.pick strong{
+  color:#f3eaff!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+}
+main.sb-home-page #predictionGrid>.card>.pick .odds{
+  min-width:54px!important;
+  padding:8px 12px!important;
+  border:1px solid #bd8be8!important;
+  border-radius:8px!important;
+  background:linear-gradient(135deg,#d8b4fe,#9860c4)!important;
+  color:#1b1024!important;
+  font-size:12px!important;
+  font-weight:1000!important;
+  text-align:center!important;
+  box-shadow:0 5px 14px rgba(143,83,184,.2)!important;
+}
+main.sb-home-page #predictionGrid .prediction-comments{
+  padding-top:14px!important;
+  border-top:1px solid rgba(164,126,190,.2)!important;
+}
+main.sb-home-page #predictionGrid .comments-toggle{
+  min-height:39px!important;
+  border:1px solid #49315f!important;
+  border-radius:9px!important;
+  background:#1b1325!important;
+  color:#d7c3e6!important;
+  transition:border-color .18s ease,background .18s ease,color .18s ease!important;
+}
+main.sb-home-page #predictionGrid .comments-toggle:hover{
+  border-color:#a66bd7!important;
+  background:#281936!important;
+  color:#fff!important;
+}
+@media(hover:hover){
+  main.sb-home-page #predictionGrid>.card:hover{
+    transform:translateY(-4px)!important;
+    border-color:#9a68bc!important;
+    box-shadow:0 22px 44px rgba(0,0,0,.4),0 0 24px rgba(168,85,247,.1)!important;
+  }
+}
+@media(max-width:650px){
+  main.sb-home-page #predictionGrid>.card{
+    min-height:0!important;
+    padding:22px 18px 17px 21px!important;
+    border-radius:14px!important;
+  }
+  main.sb-home-page #predictionGrid>.card>.match{max-width:100%!important;font-size:21px!important}
+  main.sb-home-page #predictionGrid>.card>.pick{margin-top:17px!important;gap:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  main.sb-home-page #predictionGrid>.card,
+  main.sb-home-page #predictionGrid .comments-toggle{transition:none!important}
+}
+</style>
+
 </body>
 </html>
