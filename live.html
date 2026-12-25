@@ -3910,6 +3910,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
  .sbx-sidebar-top>div>b{font-size:17px!important}
  .sbx-sidebar-overview{font-size:8px!important}
 }
+
+/* Competition navigator — final clarity and interaction pass */
+.live-league-sidebar{width:100%!important;min-width:0!important;padding:17px 14px 15px!important;border-radius:15px!important;background:linear-gradient(155deg,#121a11 0%,#0b100b 54%,#090e09 100%)!important;border-color:#3a4934!important}
+.sbx-sidebar-top{align-items:center!important;padding:2px 4px 14px!important;margin-bottom:13px!important}
+.sbx-sidebar-kicker{display:block!important;font-size:9px!important;line-height:1.4!important;color:#c4e79a!important;letter-spacing:.15em!important}
+.sbx-sidebar-top>div>b{display:block!important;font-size:20px!important;line-height:1.2!important;font-weight:850!important;color:#f5f8f1!important}
+.sbx-sidebar-total{font-size:11px!important;width:38px!important;height:32px!important;border-radius:9px!important}
+.sbx-sidebar-search{height:45px!important;gap:10px!important;padding:0 12px!important;margin-bottom:12px!important;border-radius:10px!important}
+.sbx-sidebar-search input{font-size:12px!important;letter-spacing:.01em!important}
+.sbx-sidebar-overview{min-height:43px!important;padding:10px 11px!important;border-radius:9px!important}
+.sbx-all-leagues{min-height:59px!important;margin-bottom:17px!important;border-radius:10px!important}
+.sbx-league-list{display:flex!important;flex-direction:column!important;gap:4px!important}
+.sbx-sidebar-section{padding:0 3px!important;margin:6px 0 8px!important}
+.sbx-sidebar-section span{font-size:9px!important;font-weight:900!important;letter-spacing:.13em!important}
+.sbx-league-entry{grid-template-columns:minmax(0,1fr) 34px!important;gap:5px!important;padding:2px!important;border:1px solid transparent!important;border-radius:10px!important}
+.sbx-league-entry:hover{border-color:#263525!important;background:rgba(255,255,255,.018)!important}
+.sbx-league-row{min-height:55px!important;grid-template-columns:35px minmax(0,1fr) auto!important;gap:10px!important;padding:7px 8px!important;border-radius:8px!important}
+.sbx-league-row>.league-badge,.sbx-league-row>img{width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;padding:2px!important;object-fit:contain!important}
+.sbx-league-copy b{font-size:11.5px!important;font-weight:780!important;letter-spacing:-.08px!important}
+.sbx-league-copy small{font-size:9px!important;color:#aab7a1!important}
+.sbx-league-counts>b{font-size:10px!important;color:#e0e8da!important}
+.sbx-league-counts>i{padding:3px 6px!important;font-size:8px!important;border-radius:5px!important}
+.sbx-league-save{width:32px!important;height:39px!important;border-radius:8px!important;font-size:21px!important}
+.sbx-league-save:focus-visible,.sbx-league-row:focus-visible,.sbx-all-leagues:focus-visible{outline:2px solid #b7f34a!important;outline-offset:2px!important}
+.sbx-league-save.is-saved{background:rgba(183,243,74,.14)!important;box-shadow:inset 0 0 0 1px rgba(183,243,74,.2)!important}
+.sbx-search-empty{display:grid!important;gap:5px!important;margin:8px 2px 2px!important;padding:15px 12px!important;border:1px dashed #3b4b34!important;border-radius:10px!important;background:#101710!important;text-align:center!important}
+.sbx-search-empty b{font-size:11px!important;color:#e8f0e2!important}
+.sbx-search-empty span{font-size:9px!important;color:#a5b19d!important}
+@media(min-width:901px){.live-league-sidebar{max-height:calc(100vh - 105px)!important}}
+@media(max-width:900px){.live-league-sidebar{max-height:none!important}.sbx-league-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px 8px!important}}
+@media(max-width:560px){.sbx-league-list{display:flex!important;flex-direction:column!important;gap:4px!important}.sbx-league-row{min-height:51px!important}.sbx-sidebar-top>div>b{font-size:18px!important}}
 </style>
 </head>
 <body>
@@ -4151,14 +4182,14 @@ const leagueRow=({key,item,keys=[]})=>{
   const badge=competitionBadgeHtml(sample,item.name,item.country);
   const live=item.live||0,total=item.count||0;
   const isSaved=savedLeagues.has(key);
-  return '<div class="sbx-league-entry"><button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button><button type="button" class="sbx-league-save'+(isSaved?' is-saved':'')+'" data-save-league="'+esc(key)+'" aria-label="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'" title="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'">'+(isSaved?'★':'☆')+'</button></div>';
+  return '<div class="sbx-league-entry"><button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button><button type="button" class="sbx-league-save'+(isSaved?' is-saved':'')+'" data-save-league="'+esc(key)+'" aria-pressed="'+(isSaved?'true':'false')+'" aria-label="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'" title="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'">'+(isSaved?'★':'☆')+'</button></div>';
 };
 const mainRows=mainLeagues.map(leagueRow).join("");
 const otherRows=others.map(leagueRow).join("");
 const savedRows=display.filter(x=>savedLeagues.has(x.key)).map(leagueRow).join("");
 sidebar.innerHTML=(savedRows?'<div class="sbx-sidebar-section"><span>AS MINHAS FAVORITAS</span><i></i></div>'+savedRows:'')+'<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows+(otherRows?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'');
 const leagueSearch=document.getElementById("liveLeagueSearch");
-if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});}
+if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});const visible=[...sidebar.querySelectorAll(".sbx-league-entry")].some(el=>!el.hidden);if(q&&!visible){const empty=document.createElement("div");empty.className="sbx-search-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';sidebar.append(empty);}}
 const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
 set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
@@ -4524,7 +4555,7 @@ if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
  if(save){const key=save.dataset.saveLeague||"";let saved;try{saved=new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(err){saved=new Set();}if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
  const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);
 });
-const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(leagueSidebar)leagueSidebar.querySelectorAll(".sbx-league-entry").forEach(b=>{b.hidden=!!q&&!b.textContent.toLocaleLowerCase("pt").includes(q);});});
+const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(!leagueSidebar)return;leagueSidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});leagueSidebar.querySelector(".sbx-search-empty")?.remove();const visible=[...leagueSidebar.querySelectorAll(".sbx-league-entry")].some(el=>!el.hidden);if(q&&!visible){const empty=document.createElement("div");empty.className="sbx-search-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';leagueSidebar.append(empty);}});
 const allLeagueButton=document.querySelector('[data-league-filter=""]');
 if(allLeagueButton)allLeagueButton.addEventListener("click",()=>{competitionFilter="";if(competitionSelect)competitionSelect.value="";render({matches:lastMatches},lastSidebarMatches);});
 
