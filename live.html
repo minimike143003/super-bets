@@ -1322,7 +1322,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #d7ff83!important;outline
 <div class="stat-tile"><div class="stat-label">Jogos encontrados</div><div class="stat-value blue" id="totalGames">—</div><div class="stat-sub">Na data e modalidade selecionadas</div></div>
 <div class="stat-tile"><div class="stat-label">Em direto</div><div class="stat-value red" id="liveGames">—</div><div class="stat-sub">Partidas assinaladas como live</div></div>
 <div class="stat-tile"><div class="stat-label">Atualização</div><div class="stat-value" id="syncState">LIVE</div><div class="stat-sub" id="syncSub">A sincronizar dados</div></div>
-</div><div class="section-kicker">ESCOLHE O TEU JOGO</div>
+</div><section class="live-radar" id="liveRadar" aria-label="Radar de jogos em direto"><div class="live-radar-head"><div><span class="live-radar-kicker">SUPER BETS · LIVE RADAR</span><h2>O jogo está a acontecer<span>.</span></h2><p>Segue os encontros em direto e entra no centro de jogo com um toque.</p></div><div class="live-radar-count"><b id="radarCount">0</b><span>JOGOS LIVE</span></div></div><div class="live-radar-track" id="liveRadarTrack"><div class="live-radar-empty">A preparar o radar de jogos…</div></div></section><div class="section-kicker">ESCOLHE O TEU JOGO</div>
 <div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football">⚽ Futebol</button><button class="tab" data-sport="basketball">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado dos jogos"><button class="filter active" data-status="live">● AO VIVO</button><button class="filter" data-status="upcoming">PRÓXIMOS</button><button class="filter" data-status="finished">TERMINADOS</button><button class="filter" data-status="all">TODOS</button></div></div>
 <div class="datebar" aria-label="Datas"><button class="date" data-day="-1">ONTEM</button><button class="date active" data-day="0">HOJE</button><button class="date" data-day="1">AMANHÃ</button><button class="date" data-day="2">+2 DIAS</button></div><div class="live-search-tools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa, jogo ou país..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>COMPETIÇÃO</span><select id="liveCompetitionFilter" aria-label="Filtrar por competição"><option value="">Todas as competições</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div></div>
 <section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Ao vivo</strong><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button" aria-label="Atualizar jogos">↻ ATUALIZAR</button></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter resultados reais da SportScore.</p></div></div></section>
@@ -1451,6 +1451,26 @@ function tickLiveClocks(){
 }
 
 function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderLiveRadar(games){
+const root=document.getElementById("liveRadar"),track=document.getElementById("liveRadarTrack"),count=document.getElementById("radarCount");
+if(!root||!track)return;
+const live=(Array.isArray(games)?games:[]).filter(g=>String(field(g,["status"],"")).toLowerCase()==="live");
+if(count)count.textContent=String(live.length).padStart(2,"0");
+if(!live.length){track.innerHTML='<div class="live-radar-empty"><span>◌</span><div><b>Sem jogos em direto neste momento</b><small>O radar atualiza automaticamente e mostra aqui os encontros assim que começarem.</small></div></div>';return;}
+track.innerHTML=live.slice(0,12).map(g=>{
+const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
+const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
+const score=hs!==""&&as!==""?String(hs)+" : "+String(as):"—";
+const clock=liveClockInfo(g),minute=clock.label||"EM DIRETO";
+const comp=field(g,["competition_name","competition","league_name","league"],"Em direto");
+const matchPath=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
+const urlId=matchPath.length?matchPath[matchPath.length-1]:"",urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
+const matchId=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId));
+const slug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);
+return '<button type="button" class="live-radar-card match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-radar-card-top"><i></i><b>EM DIRETO</b><small>'+esc(minute)+'</small></span><span class="live-radar-comp">'+esc(comp)+'</span><span class="live-radar-teams"><span>'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span>'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-radar-open">ABRIR CENTRO DO JOGO <em>↗</em></span></button>';
+}).join("");
+}
 function render(data){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 lastMatches=allGames;
@@ -1469,6 +1489,7 @@ const games=allGames.filter(g=>{
  return (!searchTerm||hay.includes(searchTerm))&&(!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter);
 });
 if(totalGames)totalGames.textContent=String(allGames.length);
+renderLiveRadar(allGames);
 if(liveGames)liveGames.textContent=String(allGames.filter(g=>String(field(g,["status"],"")).toLowerCase()==="live").length);
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
@@ -1761,6 +1782,7 @@ catch(e){detailTitle.textContent="Detalhes indisponíveis";detailContent.innerHT
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
 box.addEventListener("click",e=>{const btn=e.target.closest(".match-open");if(btn&&!btn.disabled)openDetail(btn);});
+const radarTrack=document.getElementById("liveRadarTrack");if(radarTrack)radarTrack.addEventListener("click",e=>{const btn=e.target.closest(".live-radar-card");if(btn&&!btn.disabled)openDetail(btn);});
 document.getElementById("detailClose").addEventListener("click",()=>{detailOverlay.classList.remove("open");document.body.style.overflow="";});
 detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
@@ -2040,5 +2062,43 @@ header .nav{max-width:1280px!important}
 .live-manual-refresh.is-refreshing:first-letter{display:inline-block!important;animation:sb-live-spin .8s linear infinite!important}
 @keyframes sb-live-spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.panel-head-actions{gap:7px!important}.live-manual-refresh{min-height:29px!important;padding:0 7px!important;font-size:6px!important}.panel-head small{font-size:7px!important}}
+</style>
+
+<style id="super-bets-live-radar-v15">
+/* Live Radar — featured match strip with direct access to match centre */
+.live-radar{position:relative;overflow:hidden;margin:0 0 27px;padding:22px;border:1px solid #35452d;border-radius:9px;background:radial-gradient(ellipse at 92% 0%,#b7f34a12,transparent 42%),linear-gradient(145deg,#11190e,#090d08 72%);box-shadow:0 18px 48px #0006}
+.live-radar:before{content:"";position:absolute;right:-90px;top:-150px;width:280px;height:280px;border:1px solid #b7f34a18;border-radius:50%;box-shadow:0 0 0 24px #b7f34a08,0 0 0 52px #b7f34a05;pointer-events:none}
+.live-radar-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px}
+.live-radar-kicker{display:block;color:#b7f34a;font-size:8px;font-weight:950;letter-spacing:.2em}
+.live-radar-head h2{margin:5px 0 4px;color:#f0f5eb;font-size:clamp(19px,2.4vw,27px);line-height:1.08;letter-spacing:-.055em}
+.live-radar-head h2 span{color:#b7f34a}
+.live-radar-head p{margin:0;color:#9da995;font-size:10px;line-height:1.6}
+.live-radar-count{flex:0 0 auto;min-width:76px;padding:10px 13px;border:1px solid #405634;border-radius:6px;background:#0b1209;text-align:center}
+.live-radar-count b{display:block;color:#d7ff83;font-size:23px;line-height:1;font-variant-numeric:tabular-nums}
+.live-radar-count span{display:block;margin-top:5px;color:#899782;font-size:7px;font-weight:950;letter-spacing:.12em}
+.live-radar-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(255px,1fr);gap:10px;overflow-x:auto;padding:2px 2px 9px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#50683a #11180f}
+.live-radar-card{min-width:0;display:grid;gap:10px;padding:13px;border:1px solid #34452c;border-radius:7px;background:linear-gradient(145deg,#172113,#0d130b);color:#edf4e8;text-align:left;cursor:pointer;scroll-snap-align:start;transition:transform .18s,border-color .18s,background .18s}
+.live-radar-card:hover{transform:translateY(-2px);border-color:#b7f34a;background:linear-gradient(145deg,#1b2914,#10170d)}
+.live-radar-card-top{display:flex;align-items:center;gap:7px}
+.live-radar-card-top i{width:6px;height:6px;border-radius:50%;background:#ff617f;box-shadow:0 0 10px #ff617f;animation:sbRadarPulse 1.4s infinite}
+.live-radar-card-top b{color:#ff9daf;font-size:7px;font-weight:1000;letter-spacing:.13em}
+.live-radar-card-top small{margin-left:auto;color:#d7ff83;font-size:9px;font-weight:950}
+.live-radar-comp{overflow:hidden;color:#8f9c86;font-size:8px;font-weight:850;letter-spacing:.1em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.live-radar-teams{display:grid;gap:8px}
+.live-radar-teams>span{display:flex;align-items:center;gap:8px;min-width:0}
+.live-radar-teams img,.live-radar-teams>span>i{width:21px;height:21px;flex:0 0 21px;object-fit:contain}
+.live-radar-teams>span>i{display:grid;place-items:center;border:1px solid #405634;border-radius:50%;background:#11190e;color:#b7f34a;font-size:8px;font-style:normal}
+.live-radar-teams>span>b{overflow:hidden;color:#eaf1e4;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.live-radar-teams>strong{justify-self:center;padding:5px 12px;border:1px solid #425a34;border-radius:4px;background:#090e08;color:#d7ff83;font-size:16px;font-weight:1000;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.live-radar-open{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #2b3825;color:#93a08a;font-size:7px;font-weight:950;letter-spacing:.12em}
+.live-radar-open em{color:#d7ff83;font-size:13px;font-style:normal}
+.live-radar-empty{grid-column:1/-1;display:flex;align-items:center;gap:13px;min-height:74px;padding:14px 16px;border:1px dashed #3b4d31;border-radius:6px;background:#0b1109}
+.live-radar-empty>span{color:#b7f34a;font-size:25px}
+.live-radar-empty div{display:grid;gap:4px}
+.live-radar-empty b{color:#e6eee0;font-size:10px}
+.live-radar-empty small{color:#8f9b86;font-size:9px;line-height:1.5}
+@keyframes sbRadarPulse{50%{opacity:.35;box-shadow:0 0 2px #ff617f}}
+@media(max-width:760px){.live-radar{margin-bottom:20px;padding:15px}.live-radar-head{align-items:flex-start}.live-radar-head p{max-width:245px}.live-radar-count{min-width:62px;padding:9px}.live-radar-count b{font-size:20px}.live-radar-track{grid-auto-columns:minmax(245px,82vw)}}
+@media(prefers-reduced-motion:reduce){.live-radar-card,.live-radar-card-top i{transition:none;animation:none}}
 </style>
 </body></html>
