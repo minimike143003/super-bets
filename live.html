@@ -1583,7 +1583,7 @@ return '<button type="button" class="match fixture-card match-open'+(liveNow?' i
 }).join("")+'</div></div>').join("");
 return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div><div class="live-competition-grid">'+groupsHtml+'</div></section>';
 }).join("");
-box.innerHTML='<div class="live-content-layout"><div class="live-main-column">'+sectionHtml+'</div><aside class="live-side-card"><div class="live-side-icon">✦</div><h3>Os teus jogos à mão</h3><p>Abre qualquer partida para acompanhar o resultado, consultar ocorrências, estatísticas e alinhamentos disponíveis.</p><div class="live-side-legend"><span><i class="legend-live"></i> Em direto</span><span><i class="legend-upcoming"></i> A seguir</span><span><i class="legend-finished"></i> Terminado</span></div><div class="live-side-foot">SUPER BETS <b>·</b> CENTRO DE JOGOS</div></aside></div>';
+box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
 }
 async function load(){
 title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
@@ -2495,53 +2495,41 @@ main.wrap{max-width:1180px!important}
 </style>
 
 
-<style id="super-bets-n1tips-fixture-layout-v24">
-/* Competition tiles and fixture rows inspired by the reference layout */
-body{background:#090906!important;color:#f5f2e9!important}
-main.wrap{width:min(1200px,94%)!important;max-width:1200px!important}
-#matches{margin-top:14px!important}
-.live-content-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;align-items:start}
-.live-main-column{min-width:0}
-.live-section{padding:0!important;margin:0 0 25px!important}
-.live-section-title{display:flex!important;align-items:center!important;gap:10px!important;padding:4px 0 14px!important;color:#f7f4ec!important;font-size:25px!important;font-weight:900!important;letter-spacing:-.8px!important;text-transform:none!important}
-.live-section-title b{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:#aaa493!important;font-size:12px!important;font-weight:600!important}
+<style id="super-bets-n1tips-fixture-layout-v25">
+/* Clean competition cards: compact, readable and consistent with SUPER BETS */
+body{background:#070907!important;color:#f3f6ef!important}
+main.wrap{width:min(1240px,94%)!important;max-width:1240px!important}
+#matches{margin-top:16px!important}
+.live-fixtures-layout{display:block;width:100%}
+.live-section{padding:0!important;margin:0 0 30px!important}
+.live-section-title{display:flex!important;align-items:center!important;gap:10px!important;padding:3px 0 15px!important;color:#f4f7ef!important;font-size:25px!important;font-weight:900!important;letter-spacing:-.7px!important;text-transform:none!important}
+.live-section-title b{margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;color:#8f9b88!important;font-size:12px!important;font-weight:650!important}
 .section-dot{width:8px!important;height:8px!important;flex:0 0 8px!important}
-.live-section-title .section-dot.is-live{background:#b7f34a!important;box-shadow:0 0 12px #b7f34a88!important}
-.live-competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.competition-block{min-width:0;margin:0!important;overflow:hidden!important;border:1px solid #39362b!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1a12,#12110d)!important;box-shadow:0 8px 24px #0003!important}
-.group-title{min-height:47px!important;padding:10px 14px!important;gap:8px!important;background:linear-gradient(90deg,#282316,#1b1912)!important;border-bottom:1px solid #3a3528!important;color:#f5f0e5!important}
+.live-section-title .section-dot.is-live{background:#b7f34a!important;box-shadow:0 0 10px #b7f34a66!important}
+.live-competition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.competition-block{min-width:0;margin:0!important;overflow:hidden!important;border:1px solid #293329!important;border-radius:13px!important;background:#0d120e!important;box-shadow:0 5px 18px #0002!important}
+.group-title{display:flex!important;align-items:center!important;min-height:48px!important;padding:10px 14px!important;gap:8px!important;background:#121a13!important;border-bottom:1px solid #293329!important;color:#f2f6ee!important}
 .group-title:before{display:none!important}
-.competition-name{color:#f5f0e5!important;font-size:12px!important;font-weight:850!important;letter-spacing:0!important;text-transform:none!important}
-.competition-country{color:#b4ad9c!important;font-size:10px!important;font-weight:500!important}
-.competition-count{margin-left:auto!important;padding:3px 7px!important;border:1px solid #49422f!important;border-radius:20px!important;color:#d9cfb8!important;background:#282316!important;font-size:9px!important;white-space:nowrap!important}
-.fixture-list{padding:0 12px!important}
-.fixture-card{display:grid!important;grid-template-columns:68px minmax(0,1fr) 15px!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:76px!important;margin:0!important;padding:10px 3px!important;border:0!important;border-bottom:1px solid #302c22!important;border-radius:0!important;background:transparent!important;color:#f4f0e7!important;text-align:left!important;box-shadow:none!important}
+.competition-name{color:#f2f6ee!important;font-size:12px!important;font-weight:850!important;letter-spacing:0!important;text-transform:none!important}
+.competition-country{color:#9ba895!important;font-size:10px!important;font-weight:550!important}
+.competition-count{margin-left:auto!important;padding:3px 8px!important;border:1px solid #344332!important;border-radius:5px!important;background:#0b100c!important;color:#b8d49f!important;font-size:9px!important;font-weight:750!important;white-space:nowrap!important}
+.fixture-list{padding:0 13px!important}
+.fixture-card{display:grid!important;grid-template-columns:64px minmax(0,1fr) 12px!important;align-items:center!important;gap:12px!important;width:100%!important;min-height:73px!important;margin:0!important;padding:9px 2px!important;border:0!important;border-bottom:1px solid #222b23!important;border-radius:0!important;background:transparent!important;color:#f2f5ef!important;text-align:left!important;box-shadow:none!important}
 .fixture-card:last-child{border-bottom:0!important}
-.fixture-card:hover{background:#ffffff06!important;box-shadow:none!important}
-.fixture-time{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-height:48px!important;padding-right:10px!important;border-right:1px solid #393426!important;color:#e5d7b5!important;font-size:13px!important;font-weight:850!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
-.fixture-time b{font-size:12px!important;font-weight:850!important}
+.fixture-card:hover{background:#b7f34a08!important;box-shadow:inset 2px 0 #91c85a!important}
+.fixture-time{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:4px!important;min-height:43px!important;padding-right:10px!important;border-right:1px solid #2b362b!important;color:#c5d5ba!important;font-size:12px!important;font-weight:850!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+.fixture-time b{font-size:11px!important;font-weight:850!important}
 .fixture-time .fixture-live-dot{width:7px;height:7px;border-radius:50%;background:#b7f34a;box-shadow:0 0 8px #b7f34a;display:inline-block}
 .fixture-time .live-minute{color:#c8f58d!important}
-.fixture-time .fixture-final{color:#a7a18f!important;font-size:9px!important;letter-spacing:.08em!important}
+.fixture-time .fixture-final{color:#8f9a8b!important;font-size:9px!important;letter-spacing:.08em!important}
 .fixture-teams{display:grid!important;gap:7px!important;min-width:0}
 .fixture-team{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important}
 .fixture-team .team-logo,.fixture-team .team-placeholder{width:21px!important;height:21px!important;flex:0 0 21px!important;object-fit:contain!important}
-.fixture-team b{overflow:hidden!important;color:#f2eee5!important;font-size:12px!important;font-weight:700!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-.fixture-team strong{margin-left:auto!important;color:#f7f3e9!important;font-size:14px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
-.fixture-arrow{color:#a89f89!important;font-size:24px!important;font-weight:300!important;text-align:right!important}
-.live-side-card{position:sticky;top:105px;margin-top:0;padding:22px 20px!important;border:1px solid #39362b!important;border-radius:17px!important;background:linear-gradient(145deg,#211e15,#15130e)!important;box-shadow:0 12px 30px #0004!important}
-.live-side-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:14px;border:1px solid #5b5033;border-radius:50%;background:#302817;color:#e6c77a;font-size:21px}
-.live-side-card h3{margin:0 0 9px!important;color:#f6f1e7!important;font-size:17px!important;font-weight:850!important;letter-spacing:-.3px!important}
-.live-side-card p{margin:0!important;color:#b5ad9b!important;font-size:12px!important;line-height:1.65!important}
-.live-side-legend{display:grid;gap:11px;margin-top:20px;padding-top:16px;border-top:1px solid #393426}
-.live-side-legend span{display:flex;align-items:center;gap:9px;color:#ded6c6;font-size:11px;font-weight:650}
-.live-side-legend i{width:7px;height:7px;border-radius:50%;background:#b7f34a}
-.live-side-legend .legend-upcoming{background:#d6b66e}
-.live-side-legend .legend-finished{background:#888477}
-.live-side-foot{margin-top:22px;color:#8f8775;font-size:9px;font-weight:850;letter-spacing:.12em}
-.live-side-foot b{color:#c6a85e}
-@media(max-width:900px){.live-content-layout{grid-template-columns:minmax(0,1fr) 230px;gap:14px}.live-competition-grid{grid-template-columns:1fr}.live-section-title{font-size:22px!important}}
-@media(max-width:680px){.live-content-layout{grid-template-columns:1fr}.live-side-card{position:static;order:-1;padding:16px!important}.live-side-legend{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.live-side-foot{margin-top:14px}.live-section-title{font-size:21px!important}.competition-block{border-radius:13px!important}}
-@media(max-width:420px){.fixture-card{grid-template-columns:58px minmax(0,1fr) 12px;gap:8px;min-height:70px}.fixture-time{font-size:11px!important}.fixture-team b{font-size:11px!important}.fixture-team .team-logo,.fixture-team .team-placeholder{width:19px!important;height:19px!important;flex-basis:19px!important}}
+.fixture-team .team-placeholder{display:grid!important;place-items:center!important;border:1px solid #344332!important;border-radius:50%!important;background:#131b14!important;color:#b7d59e!important;font-size:9px!important}
+.fixture-team b{overflow:hidden!important;color:#edf2e9!important;font-size:12px!important;font-weight:700!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.fixture-team strong{margin-left:auto!important;padding-left:7px!important;color:#f7faf4!important;font-size:14px!important;font-weight:900!important;font-variant-numeric:tabular-nums!important}
+.fixture-arrow{color:#71806e!important;font-size:22px!important;font-weight:400!important;text-align:right!important}
+@media(max-width:760px){.live-competition-grid{grid-template-columns:1fr;gap:11px}.live-section-title{font-size:22px!important}.competition-block{border-radius:11px!important}}
+@media(max-width:420px){.fixture-card{grid-template-columns:57px minmax(0,1fr) 10px;gap:9px;min-height:68px}.fixture-time{font-size:11px!important}.fixture-team b{font-size:11px!important}.fixture-team .team-logo,.fixture-team .team-placeholder{width:19px!important;height:19px!important;flex-basis:19px!important}}
 </style>
 </body></html>
