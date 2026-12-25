@@ -802,18 +802,22 @@ footer .footer-row strong{color:#d7ff83!important;letter-spacing:.1em!important}
 
 
 <style id="super-bets-prediction-match-clean-v32">
-#predictionGrid .prediction-league-meta{display:flex!important;align-items:center!important;gap:6px!important;min-height:20px!important;margin:0 0 8px!important;padding:0 0 7px!important;border-bottom:1px solid #293626!important;color:#aab6a2!important;font-size:9px!important;line-height:1.2!important}
+#predictionGrid .prediction-league-meta{display:flex!important;align-items:center!important;gap:6px!important;min-height:20px!important;margin:0 0 7px!important;padding:0 0 6px!important;border-bottom:1px solid #293626!important;color:#aab6a2!important;font-size:9px!important;line-height:1.2!important}
 #predictionGrid .prediction-league-meta img{display:block!important;width:12px!important;height:12px!important;object-fit:contain!important;flex:0 0 12px!important}
 #predictionGrid .prediction-league-name{color:#d5dfce!important;font-size:9px!important;font-weight:800!important}
 #predictionGrid .prediction-league-meta small{margin-left:auto!important;color:#9eae93!important;font-size:8px!important}
 #predictionGrid .prediction-country-flag{font-size:10px!important;line-height:1!important}
 #predictionGrid .prediction-teams{display:grid!important;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)!important;align-items:center!important;gap:6px!important;min-height:54px!important;margin:0 0 7px!important;padding:7px 5px!important;border:1px solid #293626!important;border-radius:6px!important;background:#10170e!important}
 #predictionGrid .prediction-team{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:0!important}
+#predictionGrid .prediction-team:first-child{grid-column:1!important;grid-row:1!important}
+#predictionGrid .prediction-team:nth-child(2){grid-column:3!important;grid-row:1!important}
+#predictionGrid .prediction-vs{grid-column:2!important;grid-row:1!important;display:grid!important;place-items:center!important;width:22px!important;height:22px!important;border:1px solid #34432d!important;border-radius:50%!important;background:#0a1008!important;color:#b7f34a!important;font-size:7px!important;font-weight:950!important}
 #predictionGrid .prediction-team img{display:block!important;width:15px!important;height:15px!important;object-fit:contain!important;flex:0 0 15px!important;filter:none!important}
 #predictionGrid .prediction-team b{display:block!important;min-width:0!important;color:#f1f5ed!important;font-size:10px!important;font-weight:800!important;line-height:1.2!important;text-align:left!important;overflow-wrap:anywhere!important}
-#predictionGrid .prediction-vs{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;border:1px solid #34432d!important;border-radius:50%!important;background:#0a1008!important;color:#b7f34a!important;font-size:7px!important;font-weight:950!important}
 #predictionGrid .prediction-teams:before{content:none!important;display:none!important}
-#predictionGrid .card .pick{margin-top:9px!important}
+#predictionGrid .prediction-market{display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:0 0 2px!important;padding:3px 6px!important;border:1px solid #34432d!important;border-radius:3px!important;color:#9eae93!important;font-size:8px!important;font-weight:800!important;letter-spacing:.04em!important}
+#predictionGrid .prediction-market:empty{display:none!important}
+#predictionGrid .card .pick{margin-top:8px!important}
 @media(max-width:520px){#predictionGrid .prediction-teams{grid-template-columns:minmax(0,1fr) 21px minmax(0,1fr)!important;gap:4px!important;min-height:48px!important;padding:6px 3px!important}#predictionGrid .prediction-team{gap:4px!important}#predictionGrid .prediction-team b{font-size:9px!important}#predictionGrid .prediction-vs{width:19px!important;height:19px!important;font-size:6px!important}}
 </style>
 </head>
@@ -1135,7 +1139,7 @@ const tag=document.createElement('span');tag.className='tag';tag.textContent=p.s
 const match=document.createElement('h3');match.className='match';match.textContent=p.match;
 const league=document.createElement('div');league.className='league';league.textContent=[p.league,p.market].filter(Boolean).join(' · ');
 const pick=document.createElement('div');pick.className='pick';const selection=document.createElement('strong');selection.textContent=p.selection;const odds=document.createElement('span');odds.className='odds';odds.textContent='ODD '+p.odds;pick.append(selection,odds);
-card.append(tag,match,league,pick);
+card.append(tag,match,league,market,pick);
 if(p.analysis){const analysis=document.createElement('p');analysis.className='note';analysis.textContent=p.analysis;card.append(analysis);}
 grid.append(card);
 predictionBadgeForCard(p,card);
@@ -1534,7 +1538,8 @@ filtered.forEach(p=>{
 const s=safeStatus(p.status),card=document.createElement("article");card.className="card";
 const tag=document.createElement("span");tag.className="tag status-tag status-"+s.toLowerCase();tag.textContent=s==="PENDING"?"● EM ABERTO":s==="WON"?"✓ RESULTADO GANHO":"× RESULTADO PERDIDO";
 const match=document.createElement("h3");match.className="match";match.textContent=p.match||"Jogo";
-const league=document.createElement("div");league.className="league";league.textContent=[p.league,p.market].filter(Boolean).join(" · ");
+const league=document.createElement("div");league.className="league";league.textContent=p.league||"Competição";
+const market=document.createElement("span");market.className="prediction-market";market.textContent=p.market||"";
 const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const odds=document.createElement("span");odds.className="odds";odds.textContent="ODD "+(p.odds??"—");pick.append(selection,odds);card.append(tag,match,league,pick);
 const comments=document.createElement("div");comments.className="prediction-comments";comments.dataset.predictionId=String(p.id);
 const toggle=document.createElement("button");toggle.type="button";toggle.className="comments-toggle";toggle.textContent="💬 Comentários";toggle.setAttribute("aria-expanded","false");
