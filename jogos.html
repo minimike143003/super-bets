@@ -2455,8 +2455,8 @@ const port=modeMain.filter(x=>x.item.country==="Portugal"),euro=modeMain.filter(
 const countryGroups=new Map();
 for(const x of modeOthers){const name=sbLeagueCountryName(x.item.country),key=sbLeagueSearchKey(name);if(!countryGroups.has(key))countryGroups.set(key,{name,raw:x.item.country,items:[]});countryGroups.get(key).items.push(x);}
 const otherGroups=[...countryGroups.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt")).map(g=>group("country:"+sbLeagueSearchKey(g.name),g.name,competitionFlag(g.raw),g.items,false,true)).join("");
-const previousScroller=sidebar.querySelector(".sbx-league-groups"),previousScroll=sidebar.dataset.sidebarMode===mode?previousScroller?.scrollTop||0:0;
-sidebar.dataset.sidebarMode=mode;
+const previousScroller=sidebar.querySelector(".sbx-league-groups"),previousScroll=sidebar.dataset.renderedMode===mode?previousScroller?.scrollTop||0:0;
+sidebar.dataset.renderedMode=mode;
 sidebar.innerHTML='<div class="sbx-sidebar-modes" role="group" aria-label="Filtrar competições">'+
 '<button type="button" data-sidebar-mode="all" class="'+(mode==="all"?'active':'')+'" aria-pressed="'+(mode==="all")+'"><span>Todas</span><b>'+display.length+'</b></button>'+
 '<button type="button" data-sidebar-mode="live" class="'+(mode==="live"?'active':'')+'" aria-pressed="'+(mode==="live")+'"><i></i><span>Ao vivo</span><b>'+liveInSidebar+'</b></button>'+
@@ -3011,7 +3011,7 @@ if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
  const groupButton=e.target.closest("[data-league-group]");
  if(groupButton){const search=document.getElementById("liveLeagueSearch"),open=groupButton.getAttribute("aria-expanded")!=="true";if(search?.value.trim()){const group=groupButton.closest(".sbx-league-group");groupButton.setAttribute("aria-expanded",String(open));group.querySelector(".sbx-group-body").hidden=!open;group.classList.toggle("is-open",open);return;}sbLeagueGroupState.set(groupButton.dataset.leagueGroup,open);sbApplyLeagueSearch(leagueSidebar,"");return;}
 
- const modeButton=e.target.closest("[data-sidebar-mode]");
+ const modeButton=e.target.closest("button[data-sidebar-mode]");
  if(modeButton){leagueBrowse=false;try{localStorage.setItem("sb_sidebar_mode",modeButton.dataset.sidebarMode||"all");}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
  const save=e.target.closest("[data-save-league]");
  if(save){const key=save.dataset.saveLeague||"";let saved;try{saved=new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(err){saved=new Set();}if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
