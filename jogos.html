@@ -1650,6 +1650,87 @@ main.wrap #matches .fixture-card-open b{color:#d8a4ff;font-size:12px}
 @media(max-width:670px){#detailContent .detail-tab{font-size:9px;padding:10px 9px}#detailContent .mc-form-grid{grid-template-columns:1fr}#detailContent .mc-panel{padding:11px}#detailContent .mc-event{grid-template-columns:30px 26px minmax(0,1fr) auto;gap:6px;padding:8px}#detailContent .mc-event-symbol{width:26px;height:26px}#detailContent .mc-event-score{font-size:12px;padding:5px}#detailContent .mc-pitch{padding:15px 7px}#detailContent .mc-player-disc{width:32px;height:32px}#detailContent .mc-pitch-player b{font-size:9px}#detailContent .mc-history-row{grid-template-columns:45px minmax(0,1fr) 44px minmax(0,1fr)}}
 </style>
 
+
+<style id="sb-match-centre-quality-v3">
+/* Scoped to the public match centre only. */
+#detailContent .mc-panel{padding:18px!important;margin:0 0 12px!important;background:linear-gradient(145deg,#21142e 0%,#171020 44%,#15101e 100%)!important;border:1px solid #543767;border-radius:15px;box-shadow:0 8px 26px #07040d35,inset 0 1px #e6c6ff08}
+#detailContent .mc-panel>header{position:static!important;padding:0 0 14px!important;margin:0 0 14px!important;background:transparent!important;box-shadow:none!important;border-bottom:1px solid #493351;min-height:0}
+#detailContent .mc-panel>header h3{font-size:16px;line-height:1.35;letter-spacing:-.25px}
+#detailContent .mc-panel>header>span{font-size:11px}
+#detailContent .detail-pane{gap:16px;padding-top:5px}
+#detailContent .detail-tabs{border-color:#503561;gap:4px;padding:5px;margin-bottom:15px}
+#detailContent .detail-tab{font-size:11px;letter-spacing:.25px;min-height:41px;padding:11px 9px}
+#detailContent .detail-tab.active{background:linear-gradient(120deg,#6e3ca2,#47265f);border-color:#ae83d5;box-shadow:inset 0 -2px #cfa6f5,0 4px 14px #08040c44}
+#detailContent .mc-context-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 2px;padding:2px 0}
+#detailContent .mc-context-intro h2{font-size:22px;line-height:1.2;font-weight:850;letter-spacing:-.6px;margin:0 0 7px;color:#faf3ff}
+#detailContent .mc-context-intro p{font-size:13px;color:#c5b4d2}
+#detailContent .mc-history-legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#cab6da;font-size:11px;padding-bottom:2px}
+#detailContent .mc-history-legend span,#detailContent .mc-team-foot span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#detailContent .mc-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#a295b7;flex:none}
+#detailContent .mc-dot.V{background:#bd87f4;box-shadow:0 0 8px #ae6afa45}
+#detailContent .mc-dot.E{background:#a8a0bb}
+#detailContent .mc-dot.D{background:#d592b3}
+#detailContent .mc-form-grid{gap:16px;align-items:start}
+#detailContent .mc-form-card{padding:17px!important;margin:0!important;overflow:hidden}
+#detailContent .mc-form-card .mc-form-head{align-items:center;padding:0 0 14px!important;margin:0 0 14px!important}
+#detailContent .mc-form-team{display:flex;align-items:center;gap:12px;min-width:0}
+#detailContent .mc-form-team>img,#detailContent .mc-form-fallback{width:43px!important;height:43px!important;min-width:43px!important;max-width:43px!important;max-height:43px!important;object-fit:contain!important;padding:5px;background:#1a1025;border:1px solid #5b3e73;border-radius:11px;flex:none}
+#detailContent .mc-form-fallback{display:grid;place-items:center;font-size:14px;font-weight:800;color:#e3c9f8}
+#detailContent .mc-form-team h3{font-size:17px;font-weight:850;margin:0 0 3px}
+#detailContent .mc-form-team>div{min-width:0}
+#detailContent .mc-form-team>div>span{font-size:11px;color:#b9a5cc}
+#detailContent .mc-form-tally{padding-left:12px;border-left:1px solid #52375f;display:grid;justify-items:end;flex:none}
+#detailContent .mc-form-tally strong{font-size:25px;line-height:1;color:#e1b5ff;font-weight:900;font-variant-numeric:tabular-nums}
+#detailContent .mc-form-tally small{font-size:10px;color:#c0a9d2;margin-top:3px}
+#detailContent .mc-form-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 0 17px}
+#detailContent .mc-form-strip-wrap{min-width:0;flex:1}
+#detailContent .mc-form-strip-wrap>small,#detailContent .mc-goal-metric>span{display:block;color:#bca5d0;font-size:11px;font-weight:750;margin:0 0 8px;line-height:1.1}
+#detailContent .mc-form-strip{margin:0;gap:6px}
+#detailContent .mc-form-result{width:35px;height:35px;max-width:40px;font-size:14px;font-weight:850;border-radius:8px;box-shadow:inset 0 1px #ffffff13}
+#detailContent .mc-form-result.V,#detailContent .mc-row-outcome.V{border-color:#9c6ed2;background:linear-gradient(145deg,#7246a0,#482d67);color:#f7ecff}
+#detailContent .mc-form-result.E,#detailContent .mc-row-outcome.E{border-color:#695e7b;background:#30293c;color:#e7dfee}
+#detailContent .mc-form-result.D,#detailContent .mc-row-outcome.D{border-color:#87566f;background:#3e2539;color:#f3c9dc}
+#detailContent .mc-goal-metric{display:grid;justify-items:end;flex:none;min-width:90px;padding-left:9px;border-left:1px solid #4b315c}
+#detailContent .mc-goal-metric>span{margin-bottom:4px}
+#detailContent .mc-goal-metric strong{font-size:19px;font-weight:850;line-height:1.2;color:#f0d8ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#detailContent .mc-goal-metric strong i{font-style:normal;color:#9e83b6;font-size:12px}
+#detailContent .mc-goal-metric>small{font-size:9px;color:#a994bf;white-space:nowrap;margin-top:2px}
+#detailContent .mc-form-records{border:1px solid #49364f;border-radius:10px;overflow:hidden;background:#100b18;min-width:0}
+#detailContent .mc-records-head,#detailContent .mc-form-card .mc-history-row{display:grid;grid-template-columns:37px minmax(0,1fr) 59px minmax(0,1fr) 25px;align-items:center;gap:7px}
+#detailContent .mc-records-head{padding:9px 8px;background:#261a34;color:#bca5cd;font-size:9px;letter-spacing:.25px;font-weight:800}
+#detailContent .mc-records-head>span:nth-child(3),#detailContent .mc-records-head>span:last-child{text-align:center}
+#detailContent .mc-form-card .mc-history-row,#detailContent .mc-h2h-records .mc-history-row{padding:11px 8px;border-top:1px solid #2d2238;min-height:56px;color:#eee4f7;font-size:12px;line-height:1.35}
+#detailContent .mc-history-row:nth-child(even){background:#1b132460}
+#detailContent .mc-history-row:hover{background:#2b1d3c}
+#detailContent .mc-history-row time{font-size:11px;font-weight:650;color:#b5a2c6;font-variant-numeric:tabular-nums}
+#detailContent .mc-history-team{display:flex;align-items:center;gap:6px;min-width:0}
+#detailContent .mc-history-team>span:last-child{font-weight:680;min-width:0;overflow-wrap:break-word}
+#detailContent .mc-history-team img,#detailContent .mc-history-initial{width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;max-height:19px!important;object-fit:contain!important;flex:none;border-radius:3px}
+#detailContent .mc-history-initial{display:grid;place-items:center;background:#342344;color:#cdb4e9;font-size:8px;font-weight:800}
+#detailContent .mc-history-row .mc-match-result{display:flex;gap:4px;justify-content:center;align-items:center;background:#302043;color:#f3e5ff;border:1px solid #674a80;border-radius:7px;font-size:13px;font-weight:900;padding:6px 3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#detailContent .mc-match-result i{font-style:normal;color:#b99bd5;font-weight:500}
+#detailContent .mc-row-outcome{display:grid;place-items:center;width:25px;height:25px;border:1px solid #634a75;border-radius:6px;font-size:11px;font-weight:850}
+#detailContent .mc-team-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#beacd0;font-size:11px;padding:13px 0 0}
+#detailContent .mc-h2h-card{margin:0!important}
+#detailContent .mc-h2h-card header h3{font-size:17px;margin:0 0 3px}
+#detailContent .mc-h2h-card header p{font-size:12px;color:#bcabc9;margin:0}
+#detailContent .mc-count-pill{background:#322043;border:1px solid #65477d;border-radius:999px;padding:5px 11px;font-size:11px!important;white-space:nowrap}
+#detailContent .mc-h2h-empty{display:flex;align-items:center;gap:13px;border:1px solid #403048;border-radius:10px;padding:16px;background:#140e1d}
+#detailContent .mc-h2h-mark{display:grid;place-items:center;width:43px;height:43px;background:#2c1c3e;border:1px solid #694986;border-radius:12px;color:#d9b8f5;font-weight:900;flex:none;font-size:14px}
+#detailContent .mc-h2h-empty b{font-size:13px;color:#e9ddf3}
+#detailContent .mc-h2h-empty p{font-size:12px;color:#b9a7ca;margin:3px 0 0}
+#detailContent .mc-h2h-records .mc-history-row{grid-template-columns:52px minmax(0,1fr) 60px minmax(0,1fr);gap:12px}
+#detailContent .mc-form-note{font-size:11px;color:#ac99bc;padding:0 2px;margin:0}
+#detailContent .mc-event{min-height:64px;padding:12px;gap:12px}
+#detailContent .mc-event-copy>b{font-size:14px}
+#detailContent .mc-event-copy>small{font-size:11px}
+#detailContent .mc-table th{font-size:11px}
+#detailContent .mc-table td{font-size:13px;padding:12px 9px}
+@media(max-width:930px){#detailContent .mc-form-card{padding:13px!important}#detailContent .mc-form-card .mc-history-row,#detailContent .mc-records-head{grid-template-columns:32px minmax(0,1fr) 48px minmax(0,1fr) 22px;gap:5px;padding-left:6px;padding-right:6px}#detailContent .mc-history-team{gap:4px}#detailContent .mc-history-team img,#detailContent .mc-history-initial{width:16px!important;height:16px!important;min-width:16px!important}#detailContent .mc-row-outcome{width:22px;height:22px}}
+@media(max-width:780px){#detailContent .mc-form-grid{grid-template-columns:1fr}#detailContent .mc-form-card{padding:16px!important}#detailContent .mc-form-card .mc-history-row,#detailContent .mc-records-head{grid-template-columns:37px minmax(0,1fr) 54px minmax(0,1fr) 25px;gap:7px}#detailContent .mc-history-team img,#detailContent .mc-history-initial{width:19px!important;height:19px!important;min-width:19px!important}#detailContent .detail-tab{font-size:10px}}
+@media(max-width:420px){#detailContent .mc-panel,#detailContent .mc-form-card{padding:11px!important}#detailContent .mc-form-team h3{font-size:15px}#detailContent .mc-context-intro h2{font-size:19px}#detailContent .mc-form-card .mc-history-row,#detailContent .mc-records-head{grid-template-columns:29px minmax(0,1fr) 43px minmax(0,1fr) 21px;gap:4px;padding-left:5px;padding-right:5px}#detailContent .mc-history-team img,#detailContent .mc-history-initial{display:none!important}#detailContent .mc-history-row{font-size:11px!important}#detailContent .mc-row-outcome{width:21px;height:22px}#detailContent .mc-records-head{font-size:8px}#detailContent .mc-goal-metric{min-width:74px}#detailContent .mc-form-strip{gap:4px}#detailContent .mc-form-result{height:31px}}
+</style>
+
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2394,10 +2475,30 @@ function mcIdentity(g,side){const raw=pick(g,[side+"_slug",side+"_team_slug"],""
 function mcIsTeam(g,side,slug,name){const id=mcIdentity(g,side),s=String(slug||"").toLowerCase();return (!!s&&id===s)||normKey(mcValue(g,[side,side+"_name",side+"_team","team_"+side]))===normKey(name);}
 function mcPastMatches(data,ctx){const cutoff=Math.min(Date.now(),Number.isFinite(Date.parse(ctx.time))?Date.parse(ctx.time):Date.now());return mergeFixtures(data).filter(g=>statusOf(g)==="finished"&&Number.isFinite(Date.parse(matchKickoff(g)))&&Date.parse(matchKickoff(g))<cutoff&&String(g.id||"")!==String(ctx.id||"_")&&pick(g,["home_score","score_home"],null)!==null&&pick(g,["away_score","score_away"],null)!==null).sort((a,b)=>Date.parse(matchKickoff(b))-Date.parse(matchKickoff(a)));}
 function mcHistory(ctx,session){const settled=session?.extra?.form;const local=[...lastMatches,...lastSidebarMatches,...[...leagueCalendarCache.values()].filter(c=>c.sport===ctx.sport).flatMap(c=>c.matches||[])];const all=mcPastMatches(mergeFixtures(local,mcScheduleRows(settled?.home),mcScheduleRows(settled?.away)),ctx);const teamMatches=(slug,name)=>all.filter(g=>mcIsTeam(g,"home",slug,name)||mcIsTeam(g,"away",slug,name)).slice(0,5);const home=teamMatches(ctx.homeSlug,ctx.home),away=teamMatches(ctx.awaySlug,ctx.away);const h2h=all.filter(g=>(mcIsTeam(g,"home",ctx.homeSlug,ctx.home)&&mcIsTeam(g,"away",ctx.awaySlug,ctx.away))||(mcIsTeam(g,"away",ctx.homeSlug,ctx.home)&&mcIsTeam(g,"home",ctx.awaySlug,ctx.away))).slice(0,5);return {home,away,h2h,settled};}
-function mcMatchRow(g){const h=mcValue(g,["home","home_name","home_team"]),a=mcValue(g,["away","away_name","away_team"]),hs=pick(g,["home_score","score_home"],"—"),as=pick(g,["away_score","score_away"],"—");return '<div class="mc-history-row"><time>'+esc(new Date(matchKickoff(g)).toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",year:"2-digit"}))+'</time><span>'+esc(h)+'</span><strong>'+esc(hs)+' : '+esc(as)+'</strong><span>'+esc(a)+'</span></div>';}
-function mcFormCard(matches,name,slug,logo){const result=g=>{const home=mcIsTeam(g,"home",slug,name),h=Number(pick(g,["home_score","score_home"],NaN)),a=Number(pick(g,["away_score","score_away"],NaN));if(!Number.isFinite(h)||!Number.isFinite(a))return "—";return h===a?"E":(home?h>a:a>h)?"V":"D";};return '<section class="mc-panel"><header><div class="mc-team-label">'+hubImage(logo)+'<h3>'+esc(name)+'</h3></div><span>'+matches.length+' / 5 jogos</span></header><div class="mc-form-strip">'+Array.from({length:5},(_,i)=>matches[i]?'<span class="mc-form-result '+result(matches[i])+'" title="'+esc(mcMatchRowTitle(matches[i]))+'">'+result(matches[i])+'</span>':'<span class="mc-form-result">—</span>').join("")+'</div>'+(matches.length?matches.map(mcMatchRow).join(""):'<div class="mc-empty">Histórico ainda não disponibilizado.</div>')+'</section>';}
+function mcHistoryTeam(g,side){
+const name=mcValue(g,[side,side+"_name",side+"_team","team_"+side],"Equipa"),obj=pick(g,[side,side+"_team","team_"+side],null);
+const logo=mcValue(g,[side+"_logo",side+"_team_logo",side+"_image"],hubText(hubRead(obj,["logo","image","badge"],"")));
+return '<span class="mc-history-team">'+(hubImage(logo)||'<span class="mc-history-initial" aria-hidden="true">'+esc(name.split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase())+'</span>')+'<span>'+esc(name)+'</span></span>';
+}
+function mcMatchRow(g,result=""){
+const h=mcValue(g,["home","home_name","home_team"]),a=mcValue(g,["away","away_name","away_team"]),hs=pick(g,["home_score","score_home"],"—"),as=pick(g,["away_score","score_away"],"—");
+const date=new Date(matchKickoff(g)).toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"});
+const label=({V:"Vitória",E:"Empate",D:"Derrota"})[result]||"";
+return '<div class="mc-history-row" title="'+esc(mcMatchRowTitle(g))+'"><time datetime="'+esc(matchKickoff(g))+'">'+esc(date)+'</time><div class="mc-history-home">'+mcHistoryTeam(g,"home")+'</div><strong class="mc-match-result">'+esc(hs)+'<i>:</i>'+esc(as)+'</strong><div class="mc-history-away">'+mcHistoryTeam(g,"away")+'</div>'+(result?'<span class="mc-row-outcome '+esc(result)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+esc(result)+'</span>':'')+'</div>';
+}
+function mcFormCard(matches,name,slug,logo){
+const result=g=>{const home=mcIsTeam(g,"home",slug,name),h=Number(pick(g,["home_score","score_home"],NaN)),a=Number(pick(g,["away_score","score_away"],NaN));if(!Number.isFinite(h)||!Number.isFinite(a))return "—";return h===a?"E":(home?h>a:a>h)?"V":"D";};
+const counts={V:0,E:0,D:0};let scored=0,conceded=0;
+for(const g of matches){const v=result(g);if(v in counts)counts[v]++;const isHome=mcIsTeam(g,"home",slug,name);const h=Number(pick(g,["home_score","score_home"],NaN)),a=Number(pick(g,["away_score","score_away"],NaN));if(Number.isFinite(h)&&Number.isFinite(a)){scored+=isHome?h:a;conceded+=isHome?a:h;}}
+return '<section class="mc-panel mc-form-card"><header class="mc-form-head"><div class="mc-form-team">'+(hubImage(logo)||'<span class="mc-form-fallback">'+esc(name.slice(0,2).toUpperCase())+'</span>')+'<div><h3>'+esc(name)+'</h3><span>'+matches.length+' de 5 jogos disponíveis</span></div></div><div class="mc-form-tally"><strong>'+counts.V+'</strong><small>vitórias</small></div></header><div class="mc-form-overview"><div class="mc-form-strip-wrap"><small>Últimos resultados</small><div class="mc-form-strip">'+Array.from({length:5},(_,i)=>matches[i]?'<span class="mc-form-result '+result(matches[i])+'" title="'+esc(mcMatchRowTitle(matches[i]))+'">'+result(matches[i])+'</span>':'<span class="mc-form-result">—</span>').join("")+'</div></div><div class="mc-goal-metric"><span>Golos</span><strong>'+scored+'<i> / </i>'+conceded+'</strong><small>marcados / sofridos</small></div></div><div class="mc-form-records"><div class="mc-records-head"><span>DATA</span><span>CASA</span><span>RESULTADO</span><span>FORA</span><span title="Resultado da equipa">F</span></div>'+(matches.length?matches.map(g=>mcMatchRow(g,result(g))).join(""):'<div class="mc-empty">Histórico ainda não disponibilizado.</div>')+'</div><div class="mc-team-foot"><span><i class="mc-dot V"></i>'+counts.V+' vitórias</span><span><i class="mc-dot E"></i>'+counts.E+' empates</span><span><i class="mc-dot D"></i>'+counts.D+' derrotas</span></div></section>';
+}
 function mcMatchRowTitle(g){return mcValue(g,["home","home_name","home_team"])+" "+pick(g,["home_score","score_home"],"—")+" : "+pick(g,["away_score","score_away"],"—")+" "+mcValue(g,["away","away_name","away_team"]);}
-function mcFormHtml(ctx,session){const {home,away,h2h,settled}=mcHistory(ctx,session);return '<div class="mc-context-title"><h2>Forma e confrontos diretos</h2><p>Últimos cinco resultados anteriores ao encontro, dentro do histórico disponível.</p></div>'+(session?.pending?.has("form")?'<div class="mc-inline-state">A consultar histórico das equipas…</div>':settled?.error?'<div class="mc-inline-state">Cobertura parcial · <button data-mc-retry="form">Tentar novamente</button></div>':"")+'<div class="mc-form-grid">'+mcFormCard(home,ctx.home,ctx.homeSlug,ctx.homeLogo)+mcFormCard(away,ctx.away,ctx.awaySlug,ctx.awayLogo)+'</div><section class="mc-panel"><header><h3>Confrontos diretos</h3><span>'+h2h.length+' encontrados</span></header>'+(h2h.length?h2h.map(mcMatchRow).join(""):'<div class="mc-empty">Não foram encontrados confrontos diretos no histórico recebido. Não significa que nunca tenham jogado entre si.</div>')+'</section><p class="mc-note">V = vitória · E = empate · D = derrota · mais recente primeiro.</p>';}
+function mcFormHtml(ctx,session){
+const {home,away,h2h,settled}=mcHistory(ctx,session);
+const head='<div class="mc-context-title mc-context-intro"><div><h2>Forma e confrontos diretos</h2><p>Últimos cinco resultados anteriores a este encontro.</p></div><div class="mc-history-legend"><span><i class="mc-dot V"></i>Vitória</span><span><i class="mc-dot E"></i>Empate</span><span><i class="mc-dot D"></i>Derrota</span></div></div>';
+const info=session?.pending?.has("form")?'<div class="mc-inline-state">A consultar histórico das equipas…</div>':settled?.error?'<div class="mc-inline-state">Cobertura parcial · <button data-mc-retry="form">Tentar novamente</button></div>':"";
+return head+info+'<div class="mc-form-grid">'+mcFormCard(home,ctx.home,ctx.homeSlug,ctx.homeLogo)+mcFormCard(away,ctx.away,ctx.awaySlug,ctx.awayLogo)+'</div><section class="mc-panel mc-h2h-card"><header><div><h3>Confrontos diretos</h3><p>Encontros anteriores entre estas equipas</p></div><span class="mc-count-pill">'+h2h.length+' '+(h2h.length===1?"encontro":"encontros")+'</span></header>'+(h2h.length?'<div class="mc-form-records mc-h2h-records">'+h2h.map(g=>mcMatchRow(g)).join("")+'</div>':'<div class="mc-h2h-empty"><span class="mc-h2h-mark" aria-hidden="true">VS</span><div><b>Nenhum confronto encontrado</b><p>A fonte não devolveu encontros anteriores no histórico disponível.</p></div></div>')+'</section><p class="mc-note mc-form-note">Mais recente primeiro · Resultados e histórico fornecidos pela SportScore.</p>';
+}
 function mcTableHtml(ctx,session,type){const payload=session?.extra?.[type],title=type==="table"?"Classificação da competição":"Melhores marcadores da competição";if(session?.pending?.has(type))return '<div class="mc-inline-state">A carregar '+esc(title.toLowerCase())+'…</div>';if(!payload||payload.error)return '<div class="mc-empty">'+esc(payload?.error||"Dados ainda não disponíveis.")+' <button data-mc-retry="'+type+'">Tentar novamente</button></div>';const rows=hubRows(payload.data,type);if(!rows.length)return '<div class="mc-empty">A fonte ainda não disponibilizou '+esc(title.toLowerCase())+'.</div>';const table=type==="table";return '<section class="mc-panel"><header><h3>'+title+'</h3><span>'+esc(ctx.competition)+'</span></header><div class="mc-table-scroll"><table class="mc-table"><thead><tr><th>#</th><th>'+(table?"Equipa":"Jogador")+'</th>'+(table?'<th>J</th><th>V</th><th>E</th><th>D</th><th>Pts</th>':'<th>Equipa</th><th>Golos</th>')+'</tr></thead><tbody>'+rows.map((r,i)=>{const mine=[ctx.home,ctx.away].some(n=>normKey(n)===normKey(r.team.name)),rank=r.rank==="—"?i+1:r.rank;return '<tr class="'+(mine?"mc-current-team":"")+'"><td>'+esc(rank)+'</td><td><span class="mc-team-label">'+hubImage(table?r.team.logo:hubRead(r.row,["player_photo","player_logo","player_image"],""))+esc(table?r.team.name:r.playerName)+'</span></td>'+(table?[r.played,hubStat(r.row,["wins","win","won","w"]),hubStat(r.row,["draws","draw","drawn","d"]),hubStat(r.row,["losses","loss","lost","l"]),r.stat].map(x=>'<td>'+esc(x)+'</td>').join(""):'<td>'+esc(r.team.name===r.playerName?"—":r.team.name||"—")+'</td><td>'+esc(r.stat)+'</td>')+'</tr>';}).join("")+'</tbody></table></div><p class="mc-note">Dados atuais da competição fornecidos pela SportScore; não representam necessariamente a classificação na data histórica do encontro.</p></section>';}
 async function mcFetchContext(ctx,session,type,force=false){if(!session||session.pending.has(type)||(!force&&session.extra[type]))return;session.pending.add(type);session.renderContext?.();try{const get=async(path,key)=>{const hit=mcTeamCache.get(key);if(hit&&Date.now()-hit.at<300000)return hit.payload;const r=await fetch(path,{signal:session.contextController.signal});const data=await r.json();if(!r.ok)throw Error(data.error||"Dados indisponíveis");mcTeamCache.set(key,{payload:data,at:Date.now()});if(mcTeamCache.size>60)mcTeamCache.delete(mcTeamCache.keys().next().value);return data;};if(type==="form"){const fetchTeam=slug=>slug?get("/api/team-form?"+new URLSearchParams({sport:ctx.sport,slug}),ctx.sport+"|team|"+slug):Promise.reject(Error("Equipa sem identificador"));const result=await Promise.allSettled([fetchTeam(ctx.homeSlug),fetchTeam(ctx.awaySlug)]);session.extra.form={home:result[0].status==="fulfilled"?result[0].value:null,away:result[1].status==="fulfilled"?result[1].value:null,error:result.some(x=>x.status==="rejected")};}else{if(!ctx.slug)throw Error("Competição sem identificador");const cached=leagueHubCache.get(ctx.sport+"|"+ctx.slug+"|"+type);session.extra[type]=cached||await get("/api/league?"+new URLSearchParams({sport:ctx.sport,slug:ctx.slug,section:type}),ctx.sport+"|"+ctx.slug+"|"+type);}}catch(e){session.extra[type]={error:"Não foi possível carregar estes dados."};}finally{session.pending.delete(type);if(detailSession===session)session.renderContext?.();}}
 
