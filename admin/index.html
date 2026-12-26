@@ -235,8 +235,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="wide" id="sbScheduleAnalysisField" hidden><label for="scheduleAnalysis">Análise VIP (opcional)</label><textarea id="scheduleAnalysis" rows="3" placeholder="Análise da previsão VIP"></textarea></div>
 </div><button class="primary" id="scheduleButton" onclick="createScheduledPrediction()">GUARDAR AGENDAMENTO</button><p id="scheduleMessage" role="status"></p></div><aside class="sb-free-preview"><div class="sb-free-preview-header"><h3>Pré-visualização</h3><span>Rascunho</span></div><div class="sb-free-preview-card"><div class="sb-free-preview-meta"><span class="sb-free-preview-state" id="sbSchedulePreviewType">Grátis · Agendado</span><span id="sbSchedulePreviewLeague">Competição</span></div><div class="sb-free-preview-match" id="sbSchedulePreviewMatch">Jogo por definir</div><div class="sb-free-preview-pick"><div><small id="sbSchedulePreviewMarket">Mercado</small><strong id="sbSchedulePreviewSelection">Seleção por definir</strong></div><div class="sb-free-preview-odd"><small>Odd</small><strong id="sbSchedulePreviewOdds">—</strong></div></div><div class="sb-free-preview-foot" id="sbScheduleStakeRow"><span>Valor simulado</span><strong id="sbSchedulePreviewStake">10 €</strong></div><div class="sb-extra-scheduled-date"><small>Publicação programada · hora local</small><strong id="sbSchedulePreviewDate">Data por definir</strong></div><div id="sbScheduleAnalysisRow" class="sb-extra-analysis"><small>Análise VIP</small><p id="sbSchedulePreviewAnalysis">Sem análise adicionada.</p></div></div><p class="hint">Confirma o tipo e a hora de publicação. A data do encontro não altera o agendamento.</p></aside></div>
 <h2 style="margin-top:24px">Fila de publicações</h2><div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Tipo</th><th>Jogo</th><th>Publicação</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="scheduledPredictionsBody"><tr><td colspan="5">A carregar...</td></tr></tbody></table></div><p id="scheduledListMessage" role="status" class="hint"></p></div></section>
-<section class="sb-admin-view" id="sb-admin-view-members" data-admin-section="members" hidden aria-labelledby="sb-admin-title-members"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-members" tabindex="-1">Membros e pedidos VIP</h1><p>Gere pedidos de acesso, membros aprovados e banimentos.</p></div></div><div class="card"><div class="topline"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aceita ou recusa manualmente os pedidos. Só os aprovados recebem acesso VIP.</p></div><button class="secondary" onclick="loadVipRequests()">ATUALIZAR PEDIDOS</button></div>
-<div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMessage" role="status"></p></div>
+<section class="sb-admin-view" id="sb-admin-view-members" data-admin-section="members" hidden aria-labelledby="sb-admin-title-members"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-members" tabindex="-1">Membros e pedidos VIP</h1><p>Gere pedidos de acesso, membros aprovados e banimentos.</p></div></div><div class="card" id="sbVipRequestsCard"><div class="topline sb-vr-head"><div><h2>Pedidos de acesso VIP</h2><p class="hint">Aprova ou recusa pedidos de acesso à comunidade VIP.</p></div><button type="button" class="secondary sb-vr-refresh" onclick="loadVipRequests()">↻ Atualizar</button></div>
+<div class="sb-vr-tabs" role="group" aria-label="Filtrar pedidos VIP">
+<button type="button" aria-pressed="true" onclick="sbVipRequestFilter('pending')" id="sbVrPending"><span class="sb-vr-tab-label"><span class="sb-vr-dot"></span>Pendentes</span><strong id="sbVrPendingCount">—</strong><small>Por analisar</small></button>
+<button type="button" aria-pressed="false" onclick="sbVipRequestFilter('history')" id="sbVrHistory"><span class="sb-vr-tab-label">Histórico</span><strong id="sbVrHistoryCount">—</strong><small id="sbVrHistoryBreakdown">Pedidos decididos</small></button></div>
+<div class="sb-vr-list-head"><h3 id="sbVrListTitle">A aguardar decisão</h3><span id="sbVrListCount"></span></div>
+<div class="tablewrap sb-vr-tablewrap"><table class="sb-vr-table"><thead><tr><th>Utilizador</th><th>Data do pedido</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipRequestsBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div>
+<div class="sb-vr-footer" id="sbVrFooter" hidden><span id="sbVrRange"></span><div class="sb-vr-pages"><button type="button" class="secondary" id="sbVrPrev" onclick="sbVipRequestPage(-1)" aria-label="Página anterior">‹</button><span id="sbVrPage"></span><button type="button" class="secondary" id="sbVrNext" onclick="sbVipRequestPage(1)" aria-label="Página seguinte">›</button></div></div><p id="vipMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Gerir membros VIP</h2><p class="hint">Consulta quem tem acesso aprovado e revoga o acesso quando necessário.</p></div><button class="secondary" onclick="loadVipMembersAdmin()">ATUALIZAR MEMBROS</button></div>
 <div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Aprovado em</th><th>Acesso</th><th>Ação</th></tr></thead><tbody id="vipMembersBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipMembersMessage" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Utilizadores banidos</h2><p class="hint">Consulta os banimentos e retira-os quando necessário.</p></div><button class="secondary" onclick="loadVipBans()">ATUALIZAR BANIMENTOS</button></div><div class="tablewrap"><table style="min-width:650px"><thead><tr><th>Utilizador</th><th>Motivo</th><th>Banido em</th><th>Ação</th></tr></thead><tbody id="vipBansBody"><tr><td colspan="4">A carregar...</td></tr></tbody></table></div><p id="vipBansMessage" role="status"></p></div></section>
@@ -256,7 +261,7 @@ const loginCard=document.getElementById('loginCard'),adminPanel=document.getElem
 let vipRequestsChannel=null;
 function showVipRequestAlert(){const box=document.getElementById('vipRequestAlert');box.style.display='block';try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){const ctx=new Audio();[660,880].forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.16);gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.16+.02);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.16+.18);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*.16);osc.stop(ctx.currentTime+i*.16+.2)});setTimeout(()=>ctx.close(),700)}}catch(e){console.debug('Som indisponível',e)}}
 function dismissVipRequestAlert(){document.getElementById('vipRequestAlert').style.display='none'}
-function goToVipRequests(){dismissVipRequestAlert();sbAdminOpenView('members',false);document.getElementById('vipRequestsBody').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});loadVipRequests()}
+function goToVipRequests(){dismissVipRequestAlert();sbAdminOpenView('members',false);sbVipRequestFilter('pending');document.getElementById('vipRequestsBody').closest('.card').scrollIntoView({behavior:'smooth',block:'start'});loadVipRequests()}
 function subscribeToVipRequests(){if(vipRequestsChannel){db.removeChannel(vipRequestsChannel);vipRequestsChannel=null;}vipRequestsChannel=db.channel('admin-vip-requests').on('postgres_changes',{event:'INSERT',schema:'public',table:'vip_requests'},async(payload)=>{const req=payload.new||{};document.getElementById('vipRequestAlertText').textContent='Novo pedido de acesso VIP recebido ('+new Date(req.created_at||Date.now()).toLocaleString('pt-PT')+').';showVipRequestAlert();await loadVipRequests();await loadVipOverview();}).subscribe();}
 let publicationAlertTimer=null;
 let publicationAlertBaseline=null;
@@ -559,8 +564,55 @@ say('vipBansMessage','✓ Banimento retirado. O utilizador poderá voltar a pedi
 await loadVipBans();await loadVipOverview();
 }catch(error){say('vipBansMessage','Não foi possível retirar banimento: '+error.message);button.disabled=false;}
 }
+const sbVr={items:null,profiles:{},filter:'pending',page:0,size:8,seq:0};
+function sbVipRequestFilter(filter){
+sbVr.filter=filter;sbVr.page=0;sbRenderVipRequests();
+}
+function sbVipRequestPage(delta){sbVr.page+=delta;sbRenderVipRequests();}
+function sbVrEl(tag,cls,label){const el=document.createElement(tag);if(cls)el.className=cls;if(label!==undefined)el.textContent=label;return el;}
+function sbVrEmpty(body,title,detail){
+const tr=sbVrEl('tr'),td=sbVrEl('td','sb-vr-empty');td.colSpan=4;
+td.append(sbVrEl('strong','',title),sbVrEl('span','',detail));tr.append(td);body.append(tr);
+}
+function sbRenderVipRequests(){
+const body=document.getElementById('vipRequestsBody');if(!body)return;
+const get=id=>document.getElementById(id);
+get('sbVrPending').setAttribute('aria-pressed',String(sbVr.filter==='pending'));
+get('sbVrHistory').setAttribute('aria-pressed',String(sbVr.filter==='history'));
+get('sbVrListTitle').textContent=sbVr.filter==='pending'?'A aguardar decisão':'Histórico de pedidos';
+if(!sbVr.items)return;
+const items=sbVr.items,pending=items.filter(x=>x.status==='PENDING'),history=items.filter(x=>x.status!=='PENDING');
+get('sbVrPendingCount').textContent=pending.length;get('sbVrHistoryCount').textContent=history.length;
+get('sbVrHistoryBreakdown').textContent=history.filter(x=>x.status==='APPROVED').length+' aprovados · '+history.filter(x=>x.status==='REJECTED').length+' recusados';
+const list=sbVr.filter==='pending'?pending:history;
+get('sbVrListCount').textContent=list.length+' '+(list.length===1?'pedido':'pedidos');
+const pages=Math.max(1,Math.ceil(list.length/sbVr.size));sbVr.page=Math.max(0,Math.min(pages-1,sbVr.page));
+const offset=sbVr.page*sbVr.size;
+body.replaceChildren();
+if(!list.length)sbVrEmpty(body,sbVr.filter==='pending'?'Tudo em dia!':'Ainda sem histórico',sbVr.filter==='pending'?'Não existem pedidos VIP por analisar.':'Os pedidos aprovados e recusados aparecem aqui.');
+list.slice(offset,offset+sbVr.size).forEach(request=>{
+const tr=sbVrEl('tr'),who=sbVrEl('td'),profile=sbVr.profiles[request.user_id];
+const person=sbVrEl('div','sb-vr-person'),name=(profile&&(profile.display_name||profile.username))||'Utilizador';
+const avatar=sbVrEl('span','sb-vr-avatar');avatar.textContent=name.slice(0,2).toUpperCase();
+if(profile&&profile.avatar_url){const image=sbVrEl('img');image.src=profile.avatar_url;image.alt='';image.loading='lazy';image.onerror=()=>image.remove();avatar.append(image);}
+const identity=sbVrEl('div','sb-vr-identity');identity.append(sbVrEl('strong','',name),sbVrEl('small','',profile&&profile.username?'@'+profile.username:'Perfil não definido'));
+person.append(avatar,identity);who.append(person);
+const date=sbVrEl('td','sb-vr-date');if(request.created_at){const dt=new Date(request.created_at);date.append(sbVrEl('strong','',dt.toLocaleDateString('pt-PT')),sbVrEl('small','',dt.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'})));}else date.textContent='—';
+const state=sbVrEl('td'),status=request.status,kind=status==='PENDING'?'pending':status==='APPROVED'?'approved':status==='REJECTED'?'rejected':'unknown';
+state.append(sbVrEl('span','sb-vr-status sb-vr-'+kind,status==='PENDING'?'Pendente':status==='APPROVED'?'Aprovado':status==='REJECTED'?'Recusado':status||'Desconhecido'));
+const actions=sbVrEl('td','sb-vr-action-cell');
+if(status==='PENDING'){
+const group=sbVrEl('div','sb-vr-action-group'),accept=sbVrEl('button','sb-vr-accept','Aprovar'),reject=sbVrEl('button','sb-vr-reject','Recusar');accept.type=reject.type='button';
+accept.onclick=()=>decideVipRequest(request,'APPROVED',accept);reject.onclick=()=>decideVipRequest(request,'REJECTED',reject);group.append(accept,reject);actions.append(group);
+}else actions.append(sbVrEl('span','sb-vr-done','Concluído'));
+tr.append(who,date,state,actions);body.append(tr);
+});
+get('sbVrFooter').hidden=list.length<=sbVr.size;
+get('sbVrRange').textContent=(offset+1)+'–'+Math.min(offset+sbVr.size,list.length)+' de '+list.length;
+get('sbVrPage').textContent=(sbVr.page+1)+' / '+pages;get('sbVrPrev').disabled=sbVr.page===0;get('sbVrNext').disabled=sbVr.page>=pages-1;
+}
 async function loadVipRequests(){
-const body=document.getElementById('vipRequestsBody');if(!body)return;body.replaceChildren();say('vipMessage','A carregar pedidos VIP...');
+const body=document.getElementById('vipRequestsBody');if(!body)return;const seq=++sbVr.seq;sbVr.items=null;body.replaceChildren();sbVrEmpty(body,'A carregar pedidos…','A consultar os pedidos VIP.');document.getElementById('sbVrFooter').hidden=true;say('vipMessage','A carregar pedidos VIP...');
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('vip_requests').select('id,user_id,status,created_at').order('created_at',{ascending:false});if(error)throw error;
@@ -570,30 +622,10 @@ if(userIds.length){
 const {data:profiles,error:profilesError}=await db.from('profiles').select('user_id,username,display_name,avatar_url').in('user_id',userIds);
 if(!profilesError)(profiles||[]).forEach(profile=>{profileMap[profile.user_id]=profile;});
 }
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Ainda não existem pedidos VIP.';tr.append(td);body.append(tr);}
-data.forEach(request=>{
-const tr=document.createElement('tr');
-const who=document.createElement('td');who.style.minWidth='220px';
-const profile=profileMap[request.user_id];
-const person=document.createElement('div');person.style.display='flex';person.style.alignItems='center';person.style.gap='10px';
-if(profile&&profile.avatar_url){const avatar=document.createElement('img');avatar.src=profile.avatar_url;avatar.alt='';avatar.style.width='38px';avatar.style.height='38px';avatar.style.borderRadius='50%';avatar.style.objectFit='cover';person.append(avatar);}
-const identity=document.createElement('div');
-const display=document.createElement('div');display.style.fontWeight='700';display.textContent=(profile&&(profile.display_name||profile.username))||'Utilizador';
-identity.append(display);
-if(profile&&profile.username){const username=document.createElement('div');username.style.opacity='.75';username.style.fontSize='12px';username.textContent='@'+profile.username;identity.append(username);}
-else{const fallback=document.createElement('div');fallback.style.opacity='.65';fallback.style.fontSize='11px';fallback.textContent='Perfil não definido';identity.append(fallback);}
-person.append(identity);who.append(person);
-const date=document.createElement('td');date.textContent=request.created_at?new Date(request.created_at).toLocaleString('pt-PT'):'—';
-const state=document.createElement('td');state.textContent=request.status==='PENDING'?'PENDENTE':request.status==='APPROVED'?'APROVADO':'RECUSADO';state.className='status '+(request.status==='APPROVED'?'won':request.status==='REJECTED'?'lost':'pending');
-const actions=document.createElement('td');actions.className='rowactions';
-if(request.status==='PENDING'){
-const accept=document.createElement('button');accept.textContent='ACEITAR';accept.onclick=()=>decideVipRequest(request,'APPROVED',accept);
-const reject=document.createElement('button');reject.textContent='RECUSAR';reject.className='danger';reject.onclick=()=>decideVipRequest(request,'REJECTED',reject);actions.append(accept,reject);
-}else{actions.textContent='—';}
-tr.append(who,date,state,actions);body.append(tr);
-});
-say('vipMessage',data.length+' pedido(s) carregado(s).');
-}catch(error){say('vipMessage','Erro ao carregar pedidos VIP: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.textContent='Não foi possível carregar os pedidos.';tr.append(td);body.append(tr);}
+if(seq!==sbVr.seq)return;
+sbVr.items=data||[];sbVr.profiles=profileMap;sbRenderVipRequests();
+say('vipMessage','');
+}catch(error){if(seq!==sbVr.seq)return;say('vipMessage','Erro ao carregar pedidos VIP: '+error.message);body.replaceChildren();sbVrEmpty(body,'Não foi possível carregar os pedidos.','Tenta atualizar novamente.');}
 }
 async function decideVipRequest(request,status,button){
 button.disabled=true;say('vipMessage','A guardar decisão...');
@@ -1131,6 +1163,56 @@ main.container.sb-admin-shell{max-width:1510px!important;width:100%!important;ma
 #sbPredictionEditDialog .sb-edit-actions button{width:auto;margin:0;min-height:42px;padding:10px 14px;font-size:13px!important}
 @media(max-width:850px){.sb-manage-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.sb-manage-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sb-admin-view .sb-manage-counts button{padding:8px!important}.sb-manage-toolbar{grid-template-columns:1fr!important}.sb-manage-footer{flex-wrap:wrap}.sb-edit-head,.sb-edit-body,.sb-edit-actions{padding-left:12px;padding-right:12px}#sbPredictionEditDialog .formgrid{grid-template-columns:1fr!important}.sb-edit-actions button{flex:1}}
+</style>
+<style id="sb-admin-vip-polish">
+main.container.sb-admin-shell #adminPanel .sb-admin-sidebar button.sb-admin-nav-btn{background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:#d0c0df!important;min-height:44px;transition:background .15s,border-color .15s,color .15s}
+main.container.sb-admin-shell #adminPanel .sb-admin-sidebar button.sb-admin-nav-btn:hover{background:#251a35!important;border-color:#523b6e!important;color:#fff!important}
+main.container.sb-admin-shell #adminPanel .sb-admin-sidebar button.sb-admin-nav-btn[aria-current="page"]{background:linear-gradient(100deg,#4c2b6b,#2c1e3c)!important;border-color:#77519c!important;box-shadow:inset 3px 0 #c994ff!important;color:#fff!important}
+#adminPanel .sb-admin-sidebar button:focus-visible,#sbVipRequestsCard button:focus-visible{outline:2px solid #d5abff!important;outline-offset:2px}
+#sbVipRequestsCard .sb-vr-head{gap:12px;align-items:center!important;margin-bottom:18px}
+#sbVipRequestsCard .sb-vr-head h2{font-size:23px!important;margin-bottom:5px!important}
+#sbVipRequestsCard .sb-vr-head .hint{margin:0!important;color:#bba8cc!important}
+#sbVipRequestsCard .sb-vr-refresh{white-space:nowrap;min-height:42px}
+#sbVipRequestsCard .sb-vr-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+main #sbVipRequestsCard .sb-vr-tabs>button{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:7px 10px;text-align:left!important;padding:14px 16px!important;background:#15101f!important;border:1px solid #483352!important;box-shadow:none!important;color:#e3d3f0!important;border-radius:12px!important;letter-spacing:0!important}
+main #sbVipRequestsCard .sb-vr-tabs>button[aria-pressed="true"]{background:linear-gradient(115deg,#342146,#21162d)!important;border-color:#aa77d6!important;box-shadow:inset 0 -2px #b781e7!important;color:#fff!important}
+.sb-vr-tab-label{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px}
+.sb-vr-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c78ff6;box-shadow:0 0 9px #bd85f599}
+#sbVipRequestsCard .sb-vr-tabs strong{font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:#f5e9ff!important}
+#sbVipRequestsCard .sb-vr-tabs small{font-size:12px;grid-column:1/-1;color:#bca8d0!important;font-weight:500;line-height:1.4;text-transform:none!important}
+.sb-vr-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+#sbVipRequestsCard .sb-vr-list-head h3{margin:0!important;font-size:15px!important;color:#f5edff!important}
+#sbVrListCount{font-size:12px;color:#bfa9d1}
+#sbVipRequestsCard .sb-vr-tablewrap{border:1px solid #483553!important;border-radius:10px!important;overflow:auto;background:#130f1d!important}
+#sbVipRequestsCard .sb-vr-table{width:100%;min-width:570px;border-collapse:collapse;table-layout:auto}
+#sbVipRequestsCard .sb-vr-table th{color:#c8aedc!important;background:#251a32!important;font-size:11px!important;text-align:left;text-transform:none!important;letter-spacing:0!important;padding:12px!important}
+#sbVipRequestsCard .sb-vr-table td{padding:12px!important;vertical-align:middle!important;border-bottom:1px solid #30253d!important;background:#171020!important;color:#e8dcef!important;font-size:13px!important}
+#sbVipRequestsCard .sb-vr-table tr:last-child td{border-bottom:0!important}
+#sbVipRequestsCard .sb-vr-table tbody tr:hover td{background:#20152c!important}
+.sb-vr-person{display:flex;align-items:center;gap:11px;min-width:125px}
+.sb-vr-avatar{position:relative;display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #684b82;border-radius:50%;background:#30203f;color:#d5b9ef;font-size:12px;font-weight:800;overflow:hidden}
+.sb-vr-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sb-vr-identity{min-width:0;overflow-wrap:anywhere}
+.sb-vr-identity strong,.sb-vr-date strong{display:block;color:#f5ecff;font-size:13px;font-weight:700}
+.sb-vr-identity small,.sb-vr-date small{display:block;margin-top:3px;color:#b49fc7;font-size:11px}
+.sb-vr-date{white-space:nowrap}
+#sbVipRequestsCard .sb-vr-status{display:inline-flex;align-items:center;gap:6px;border:1px solid;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.sb-vr-status::before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+#sbVipRequestsCard .sb-vr-pending{background:#39244d!important;border-color:#8059a4!important;color:#e3baff!important}
+#sbVipRequestsCard .sb-vr-approved{background:#172c25!important;border-color:#3a7053!important;color:#a5e5bb!important}
+#sbVipRequestsCard .sb-vr-rejected{background:#35212b!important;border-color:#85465a!important;color:#ffb5c3!important}
+.sb-vr-action-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+main #sbVipRequestsCard .sb-vr-action-group button{padding:9px 12px!important;min-height:36px;font-size:12px!important;box-shadow:none!important;text-transform:none!important;font-weight:750!important}
+main #sbVipRequestsCard .sb-vr-action-group .sb-vr-accept{background:#203a2e!important;color:#b9f4d0!important;border:1px solid #528363!important}
+main #sbVipRequestsCard .sb-vr-action-group .sb-vr-reject{background:#351e2b!important;color:#ffb8c5!important;border:1px solid #855169!important}
+main #sbVipRequestsCard .sb-vr-action-group button:hover{filter:brightness(1.2)}
+.sb-vr-done{color:#a18cae;font-size:12px}
+#sbVipRequestsCard .sb-vr-table td.sb-vr-empty{text-align:center;padding:35px 14px!important}
+.sb-vr-empty strong,.sb-vr-empty span{display:block}.sb-vr-empty strong{font-size:16px;margin-bottom:6px}.sb-vr-empty span{font-size:12px;color:#bba8cc}
+.sb-vr-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:#bba8cc}.sb-vr-footer[hidden]{display:none!important}
+.sb-vr-pages{display:flex;align-items:center;gap:10px}.sb-vr-pages button{min-width:35px;padding:5px 9px!important;font-size:18px!important;line-height:1.25}
+#sbVipRequestsCard #vipMessage:empty{display:none!important}
+@media(max-width:760px){#sbVipRequestsCard .sb-vr-head h2{font-size:19px!important}#sbVipRequestsCard .sb-vr-tabs>button{padding:10px!important;gap:6px!important}.sb-vr-tab-label{font-size:12px}#sbVipRequestsCard .sb-vr-tabs strong{font-size:22px}#sbVipRequestsCard .sb-vr-tabs small{font-size:11px}}
 </style>
 </body>
 </html>
