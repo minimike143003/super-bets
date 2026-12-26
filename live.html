@@ -4102,7 +4102,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#
 
 <style id="sb-live-header-premium-pass-1">
 /* Cabeçalho LIVE: mesma estrutura e linguagem visual da HOME */
-body>header{position:sticky!important;top:0!important;z-index:100!important;background:rgba(8,5,15,.94)!important;border-bottom:1px solid rgba(190,139,239,.2)!important;box-shadow:0 10px 35px #0005!important;backdrop-filter:blur(22px) saturate(145%)!important}
+body>header{pointer-events:auto!important;position:sticky!important;top:0!important;z-index:100!important;background:rgba(8,5,15,.94)!important;border-bottom:1px solid rgba(190,139,239,.2)!important;box-shadow:0 10px 35px #0005!important;backdrop-filter:blur(22px) saturate(145%)!important}
 body>header>.wrap.nav{width:min(1280px,94%)!important;max-width:1280px!important;min-height:78px!important;height:auto!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(12px,1.8vw,25px)!important}
 body>header .brand{display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:13px!important;white-space:nowrap!important;font-size:21px!important;font-weight:1000!important;letter-spacing:1.6px!important}
 body>header .brand .mark{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:linear-gradient(145deg,#e4c6ff,#9a4fd1 62%,#54227d)!important;color:#160b20!important;font-size:16px!important;box-shadow:0 7px 26px #a855f744!important}
@@ -4129,20 +4129,17 @@ body>header .notification-trigger:hover,body>header .user-menu-trigger:hover{bor
  body>header .nav>nav{gap:13px!important}
  body>header .nav>nav a{font-size:9px!important}
 }
+
+/* Ensure decorative header layers never intercept clicks. */
+body>header:before,body>header:after,body>header .nav:before,body>header .nav:after{pointer-events:none!important}
+body>header a,body>header button,main.sb-live-page a,main.sb-live-page button,main.sb-live-page input,main.sb-live-page select{pointer-events:auto!important}
 </style></head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
+<nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
 <div class="notification-wrap"><a class="notification-trigger" href="profile.html" aria-label="Notificações" title="Notificações">♧</a></div>
-<div class="user-menu-wrap">
-<a class="user-menu-trigger" href="profile.html"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></a>
-<div class="user-menu-panel" id="userMenuPanel" style="display:none">
-<div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
-<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
-
-<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
-<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
+<div class="user-menu-wrap"><a class="user-menu-trigger" href="profile.html"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></a></div>
 </div></header>
 <main class="wrap sb-live-page">
 <section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>SUPER <span>BETS</span></h1><p class="intro">A TUA PLATAFORMA DE APOSTAS DESPORTIVAS</p><div class="hero-bottom"><a class="live-pill" href="#matches">Segue os jogos, faz as tuas previsões!</a></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
