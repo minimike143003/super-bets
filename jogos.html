@@ -1629,7 +1629,7 @@ main.wrap #matches .fixture-card-open b{color:#d8a4ff;font-size:12px}
 #detailContent .mc-context-title{margin:0 0 13px}
 #detailContent .mc-context-title h2{color:#f7ecff;font-size:19px;margin:0 0 4px;font-weight:850}
 #detailContent .mc-context-title p{color:#bda8d0;font-size:12px;margin:0;line-height:1.5}
-#detailContent .mc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#detailContent .mc-roster-heading{color:#c7a6e2;font-weight:800;font-size:11px;margin:12px 0 7px;text-transform:uppercase;letter-spacing:.7px}#detailContent .mc-rosters .lineup-player-card{margin-bottom:5px}#detailContent .mc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #detailContent .mc-team-label{display:flex;align-items:center;gap:7px;min-width:0;color:#e8d8f6;overflow-wrap:anywhere}
 #detailContent .mc-team-label img{flex:0 0 25px;width:25px!important;height:25px!important;object-fit:contain}
 #detailContent .mc-form-strip{display:flex;gap:6px;margin:0 0 12px}
@@ -2167,7 +2167,7 @@ try{
 }
 function prettyLabel(k){
 const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Intervalo · casa",away_ht_score:"Intervalo · visitante",home_score:"Golos casa",away_score:"Golos visitante",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Visitante",draw:"Empate",yellow_cards:"Cartões amarelos",red_cards:"Cartões vermelhos",corners:"Cantos",shots:"Remates",shots_on_target:"Remates à baliza",possession:"Posse de bola",fouls:"Faltas",offsides:"Fora de jogo"};
-return labels[String(k).toLowerCase()]||String(k).replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+return labels[String(k).toLowerCase()]||String(k).replace(/[_-]/g," ").replace(/(^|\s)(\p{L})/gu,(_,space,letter)=>space+letter.toUpperCase());
 }
 const hiddenDetailKeys=new Set(["home_logo","away_logo","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id"]);
 const normKey=k=>String(k??"").toLowerCase().replace(/[\s_-]/g,"");
@@ -2435,7 +2435,7 @@ const venue=field(root,["venue","stadium","ground"],"");
 const referee=field(root,["referee","official"],"");
 const round=field(root,["round","stage"],"");
 const overviewCards=[["COMPETIÇÃO",competition],["ESTADO",statusText],["DATA E HORA",time&&!Number.isNaN(new Date(time).getTime())?new Date(time).toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):time||"Por confirmar"],["INTERVALO",halftime||"—"],["ESTÁDIO",venue||"—"],["JORNADA",round||"—"]];
-let overviewHtml='<div class="overview-banner"><div><span class="overview-kicker">CENTRO DE JOGO</span><h2>Resumo do encontro</h2><p>Informação principal e contexto da partida num só lugar.</p></div><span class="overview-live">'+(live?'● EM DIRETO':'● '+esc(statusText))+'</span></div><div class="overview-info-grid">'+overviewCards.map(([a,b])=>'<article class="overview-info-card"><small>'+esc(a)+'</small><b>'+esc(b)+'</b></article>').join("")+'</div><section class="detail-section overview-extra"><div class="detail-section-top"><h3>DETALHES DO ENCONTRO</h3><span>INFORMAÇÃO DISPONÍVEL</span></div>'+((overview.length||referee)?renderDetailData(Object.fromEntries(overview.filter(([k])=>!["home_ht_score","away_ht_score"].includes(k.toLowerCase())).concat(referee?[["referee",referee]]:[]))):'<div class="detail-empty">Ainda não foram disponibilizados mais detalhes para este encontro.</div>')+'</section>';
+let overviewHtml='<div class="overview-info-grid">'+overviewCards.map(([a,b])=>'<article class="overview-info-card"><small>'+esc(a)+'</small><b>'+esc(b)+'</b></article>').join("")+'</div><section class="detail-section overview-extra"><div class="detail-section-top"><h3>DETALHES DO ENCONTRO</h3><span>INFORMAÇÃO DISPONÍVEL</span></div>'+((overview.length||referee)?renderDetailData(Object.fromEntries(overview.filter(([k])=>!["home_ht_score","away_ht_score"].includes(k.toLowerCase())).concat(referee?[["referee",referee]]:[]))):'<div class="detail-empty">Ainda não foram disponibilizados mais detalhes para este encontro.</div>')+'</section>';
 let panes={overview:overviewHtml};
 const overviewEvents=findSections(groups[0])[0]?.[1];
 const overviewStats=findSections(groups[1])[0]?.[1];
@@ -2459,7 +2459,7 @@ const statsCount=statRecords(statsData).length;
 const lineupAvailable=!!lineupData;
 panes.tab0=mcTimeline(eventData,home,away,session?.eventFilter||"all");
 panes.tab1=(statsCount?'<section class="mc-panel"><header><h3>Estatísticas da partida</h3><span>Dados publicados</span></header>'+renderStats(statsData,home,away)+'</section>':'<div class="mc-empty">A fonte ainda não publicou estatísticas detalhadas, como posse de bola, remates ou cantos.</div>')+mcEventStats(eventData,home,away);
-if(ctx.sport==="football"){const pitch=mcLineupPitch(lineupData,home,away);panes.tab2=pitch+panes.tab2;}
+if(ctx.sport==="football"){const pitch=mcLineupPitch(lineupData,home,away);if(pitch){const roster=(side,name)=>{const xi=lineupList(pick(lineupData,[side+"_xi",side+" Xi"],[])),subs=lineupList(pick(lineupData,[side+"_subs",side+" Subs"],[])),coach=mcValue(lineupData,[side+"_coach"]);return '<section class="mc-panel"><header><h3>'+esc(name)+'</h3><span>'+xi.length+' titulares</span></header><div class="mc-roster-heading">Onze inicial</div>'+xi.map(lineupPlayer).join("")+'<div class="mc-roster-heading">Suplentes · '+subs.length+'</div>'+(subs.length?subs.map(lineupPlayer).join(""):'<div class="mc-empty">Sem suplentes disponíveis.</div>')+(coach?'<p class="mc-note">Treinador: '+esc(coach)+'</p>':'')+'</section>';};panes.tab2=pitch+'<div class="mc-form-grid mc-rosters">'+roster("home",home)+roster("away",away)+'</div>';}}
 const contextTabs=[["form","FORMA / H2H"],["table","CLASSIFICAÇÃO"],...(ctx.sport==="football"?[["goals","MARCADORES"]]:[])];
 const pulseHtml='<section class="match-pulse" aria-label="Estado e cobertura da partida"><div class="match-pulse-cell"><span class="match-pulse-icon">◉</span><div><small>ESTADO DO JOGO</small><b>'+(live?'EM DIRETO':esc(statusText))+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">◷</span><div><small>OCORRÊNCIAS</small><b>'+eventCount+' <i>registadas</i></b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">▥</span><div><small>ESTATÍSTICAS</small><b>'+(statsCount?statsCount+' <i>indicadores</i>':'<i>A aguardar dados</i>')+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">⚑</span><div><small>ALINHAMENTOS</small><b>'+(lineupAvailable?'DISPONÍVEIS':'<i>Não publicados</i>')+'</b></div></div></section>';
 detailTitle.textContent=home+" · "+away;
