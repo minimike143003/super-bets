@@ -324,23 +324,56 @@ export default {
       if (!["live", "upcoming", "finished", "all"].includes(status)) return json({ error: "Estado inválido." }, 400);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateFrom) || !/^\d{4}-\d{2}-\d{2}$/.test(dateTo) || !Number.isFinite(fromMs) || !Number.isFinite(toMs) || dayCount < 1 || dayCount > 7) return json({ error: "Intervalo de datas inválido (máximo 7 dias)." }, 400);
       const cache = caches.default;
-      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo, url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&v=2", url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
         const states = status === "all" ? ["live", "upcoming", "finished"] : [status];
         const dates = Array.from({ length: dayCount }, (_, index) => new Date(fromMs + index * 86400000).toISOString().slice(0, 10));
-        const batches = await Promise.all(dates.flatMap(dayValue => states.map(async state => {
+        const jobs = dates.flatMap(dayValue => states.map(state => ({ dayValue, state })));
+        const batches = new Array(jobs.length);
+        const failures = [];
+        let cursor = 0;
+        const fetchFixtures = async ({dayValue, state}) => {
           const upstream = new URL("https://sportscore.com/api/v1/fixtures/");
           upstream.searchParams.set("sport", sport); upstream.searchParams.set("date", dayValue);
-          upstream.searchParams.set("status", state); upstream.searchParams.set("limit", "50");
-          const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
-          if (!response.ok) throw new Error("SportScore HTTP " + response.status);
-          return response.json();
-        })));
-        const allMatches = batches.flatMap(data => Array.isArray(data.matches) ? data.matches : []);
+          upstream.searchParams.set("status", state); upstream.searchParams.set("limit", "200");
+          const fetchPage = async target => {
+            const response = await fetch(target.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(12000) });
+            if (!response.ok) {const error = new Error("SportScore HTTP " + response.status); error.status = response.status; throw error;}
+            return response.json();
+          };
+          let first, usedFallback = false;
+          try { first = await fetchPage(upstream); }
+          catch (error) {
+            if (![400, 422].includes(error.status)) throw error;
+            upstream.searchParams.set("limit", "50"); usedFallback = true;
+            first = await fetchPage(upstream);
+          }
+          const initial = Array.isArray(first.matches) ? first.matches : [];
+          const total = Number(first.total ?? first.total_count ?? first.pagination?.total ?? first.count);
+          const next = first.next ?? first.pagination?.next;
+          // One bounded extra page if the provider reports additional fixtures, or if it saturates the first page.
+          if (!usedFallback && initial.length >= 50 && (next || (Number.isFinite(total) && total > initial.length) || initial.length === 50 || initial.length >= 200)) {
+            const more = new URL(upstream);
+            more.searchParams.set("offset", String(initial.length));
+            more.searchParams.set("page", "2");
+            try { const second = await fetchPage(more); return initial.concat(Array.isArray(second.matches) ? second.matches : []); }
+            catch { return initial; }
+          }
+          return initial;
+        };
+        await Promise.all(Array.from({length: Math.min(5, jobs.length)}, async () => {
+          while (cursor < jobs.length) {
+            const index = cursor++;
+            try { batches[index] = await fetchFixtures(jobs[index]); }
+            catch (error) { failures.push(error.message); batches[index] = []; }
+          }
+        }));
+        if (failures.length === jobs.length) throw new Error(failures[0] || "SportScore indisponível");
+        const allMatches = batches.flat();
         const matches = [...new Map(allMatches.map((m, i) => [m.id || m.slug || [m.home, m.away, m.date, m.time].join("|") || String(i), m])).values()];
-        const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, count: matches.length, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
+        const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, count: matches.length, partial: failures.length > 0, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
         await cache.put(cacheKey, result.clone()); return result;
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }
     }
