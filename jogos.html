@@ -2021,6 +2021,44 @@ main.wrap .sbx-country-group .sbx-group-toggle:hover{background:#2b1d3b}
 @media(max-width:850px){main.wrap .live-league-sidebar{max-height:min(540px,75dvh);min-height:280px}}
 @media(max-height:500px) and (min-width:851px){main.wrap .live-league-sidebar{max-height:none;position:static;overflow:visible!important}main.wrap .sbx-league-groups{max-height:360px;flex:auto}}
 </style>
+<style id="sb-league-navigation-v9">
+main.wrap .live-league-sidebar{padding:12px!important;background:linear-gradient(160deg,#1d132b,#130d1d 60%);border-color:#49325d}
+main.wrap .live-league-sidebar>.sbx-sidebar-top{margin:0 0 8px;padding:0 2px}
+main.wrap .live-league-sidebar .sbx-sidebar-kicker{display:none!important}
+main.wrap .live-league-sidebar .sbx-sidebar-top b{font-size:17px;font-weight:850;letter-spacing:-.3px}
+main.wrap .live-league-sidebar .sbx-sidebar-total{border:1px solid #5a4070;background:#2c1e3c;border-radius:6px;padding:3px 8px;font-size:11px;color:#e3c6f9}
+main.wrap .live-league-sidebar>.sbx-sidebar-overview{display:none!important}
+main.wrap .live-league-sidebar>.sbx-sidebar-search{padding:0 9px;margin:0 0 7px;min-height:37px;border-color:#59406c}
+main.wrap .live-league-sidebar>.sbx-sidebar-search:focus-within{border-color:#bd89ed;box-shadow:0 0 0 2px #b084df25}
+main.wrap .live-league-sidebar .sbx-sidebar-search input{font-size:12px;padding:8px 0}
+main.wrap .live-league-sidebar .sbx-sidebar-search input::-webkit-search-cancel-button{display:none}
+main.wrap .live-league-sidebar #liveLeagueSearchClear{border:0;background:#2e1e3f;color:#e4c4fa;width:24px;height:24px;flex:none;border-radius:5px;font-size:17px;line-height:1;cursor:pointer}
+main.wrap .live-league-sidebar #liveLeagueSearchClear[hidden]{display:none!important}
+main.wrap .live-league-sidebar>.sbx-all-leagues{min-height:35px;padding:5px 8px;margin:0!important;grid-template-columns:24px minmax(0,1fr) auto;gap:6px}
+main.wrap .live-league-sidebar>.sbx-all-leagues .sbx-all-icon{width:24px;height:24px;font-size:13px}
+main.wrap .live-league-sidebar>.sbx-all-leagues b{font-size:11px}
+main.wrap .live-league-sidebar .sbx-sidebar-modes{margin:7px 0;padding:0;gap:4px}
+main.wrap .live-league-sidebar .sbx-sidebar-modes button{min-height:28px;padding:4px 7px;font-size:10px}
+main.wrap .sbx-scope-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 9px;padding:6px 0 8px;border-top:1px solid #4d365d;border-bottom:1px solid #4d365d;flex:none}
+main.wrap .sbx-scope-nav[hidden],main.wrap .sbx-browse-caption[hidden]{display:none!important}
+main.wrap .sbx-scope-nav button{grid-column:span 2;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:31px;padding:4px 2px;border:1px solid #4c355e;border-radius:6px;background:#1a1225;color:#cbb6df;font:inherit;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer;transition:background .15s,border .15s}
+main.wrap .sbx-scope-nav button:nth-child(n+4){grid-column:span 3}
+main.wrap .sbx-scope-nav button span{font-size:11px;line-height:1}
+main.wrap .sbx-scope-nav button:hover,main.wrap .sbx-scope-nav button.active{background:linear-gradient(130deg,#432660,#2d1b40);border-color:#9865c2;color:#fff}
+main.wrap .sbx-scope-nav button:focus-visible{outline:2px solid #d5abfc;outline-offset:-2px}
+main.wrap .sbx-browse-caption{margin:-3px 0 6px;font-size:10px;color:#cbb0e2;padding:1px 5px}
+main.wrap .sbx-direct-group .sbx-group-toggle{cursor:default;border-bottom-color:#604579;background:#261936;min-height:37px;opacity:1}
+main.wrap .sbx-direct-group .sbx-group-chevron{visibility:hidden}
+main.wrap .sbx-direct-group .sbx-group-body{padding:4px}
+main.wrap .sbx-direct-group .sbx-league-row{min-height:46px;gap:7px}
+main.wrap .sbx-direct-group .sbx-league-copy b{font-size:11px}
+main.wrap .sbx-group-body .sbx-league-row .league-badge{width:29px!important;height:29px!important;flex-basis:29px!important}
+main.wrap .sbx-group-body .sbx-league-row:hover{border-color:#785395;background:#2b1d3b}
+main.wrap .sbx-league-group .sbx-group-toggle:hover:not(:disabled){background:#38234d}
+main.wrap .sbx-league-group.sbx-country-group{margin-bottom:5px}
+main.wrap .sbx-league-group.sbx-country-group .sbx-group-toggle{min-height:37px}
+@media(max-height:700px) and (min-width:851px){main.wrap .live-league-sidebar .sbx-sidebar-top{margin-bottom:5px}main.wrap .sbx-scope-nav{margin-bottom:5px;padding:4px 0;gap:3px}main.wrap .sbx-scope-nav button{min-height:28px}main.wrap .live-league-sidebar .sbx-sidebar-modes{margin:5px 0}}
+</style>
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2038,9 +2076,9 @@ main.wrap .sbx-country-group .sbx-group-toggle:hover{background:#2b1d3b}
 <div class="modebar" id="liveModeTiles" aria-label="Filtros rápidos"><button class="active" type="button" data-mode="all">Todas as ligas</button><button type="button" data-mode="live">A decorrer</button><button type="button" data-mode="upcoming">Próximos</button><button type="button" data-mode="favorites">Favoritas</button></div>
 <div class="live-competition-layout">
 <aside class="live-league-sidebar" aria-label="Ligas"><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
-<label class="sbx-sidebar-search"><span>⌕</span><input id="liveLeagueSearch" type="search" placeholder="Pesquisar liga..." aria-label="Pesquisar liga"></label>
+<div class="sbx-sidebar-search"><span aria-hidden="true">⌕</span><input id="liveLeagueSearch" type="search" placeholder="Liga ou país..." aria-label="Pesquisar liga ou país"><button id="liveLeagueSearchClear" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa" hidden>×</button></div>
 <div class="sbx-sidebar-overview"><span><i></i><b id="sidebarLiveCount">00</b> AO VIVO</span><span><b id="sidebarUpcomingCount">00</b> PRÓXIMOS</span></div>
-<button type="button" class="sbx-all-leagues is-active" data-league-filter=""><span class="sbx-all-icon">◎</span><span><b>Todas as ligas</b><small>Mostrar todos os jogos</small></span><strong id="liveAllLeagueCount">00</strong></button>
+<button type="button" class="sbx-all-leagues is-active" data-league-filter=""><span class="sbx-all-icon">◎</span><span><b>Todos os jogos</b></span><strong id="liveAllLeagueCount">00</strong></button>
 <div id="liveLeagueSidebar" class="sbx-league-list"><div class="live-league-loading">A carregar ligas…</div></div></aside>
 <div class="live-main-column">
 <div class="live-day-overview"><div><span>JOGOS</span><b id="liveOverviewTotal">0</b></div><div><span>A DECORRER</span><b id="liveOverviewNow">0</b></div><div><span>LIGAS</span><b id="liveOverviewLeagues">0</b></div></div>
@@ -2226,6 +2264,8 @@ try{const saved=JSON.parse(sessionStorage.getItem(leaguePublicCacheKey)||"[]"),n
 function rememberPublicLeague(kind,key,payload,ttl){const record={kind,key,payload,expires:Date.now()+ttl};leaguePublicCacheRecords.delete(key);leaguePublicCacheRecords.set(key,record);try{const records=[...leaguePublicCacheRecords.values()].filter(r=>r.expires>Date.now()).slice(-8);while(records.length&&JSON.stringify(records).length>600000)records.shift();sessionStorage.setItem(leaguePublicCacheKey,JSON.stringify(records));}catch(e){}}
 
 const sbLeagueGroupState=new Map();
+const sbLeagueScopes=new Map();
+function sbCurrentLeagueScope(){return sbLeagueScopes.get(sport)||"all";}
 const sbLeagueSearchKey=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").trim();
 const sbLeagueCountries={england:"Inglaterra",spain:"Espanha",italy:"Itália",germany:"Alemanha",france:"França",netherlands:"Países Baixos",scotland:"Escócia",wales:"País de Gales","northern ireland":"Irlanda do Norte",ireland:"Irlanda",brazil:"Brasil",belgium:"Bélgica",greece:"Grécia",turkey:"Turquia",switzerland:"Suíça",austria:"Áustria",morocco:"Marrocos",egypt:"Egito",algeria:"Argélia",tunisia:"Tunísia","saudi arabia":"Arábia Saudita","united arab emirates":"Emirados Árabes Unidos",japan:"Japão","south korea":"Coreia do Sul",australia:"Austrália",china:"China","hong kong, china":"Hong Kong",cyprus:"Chipre","south africa":"África do Sul",poland:"Polónia",denmark:"Dinamarca",sweden:"Suécia",norway:"Noruega",finland:"Finlândia",czechia:"Chéquia",iceland:"Islândia",vietnam:"Vietname",thailand:"Tailândia",india:"Índia",malaysia:"Malásia",indonesia:"Indonésia",jordan:"Jordânia",iraq:"Iraque",libya:"Líbia",ethiopia:"Etiópia",zambia:"Zâmbia",qatar:"Catar",israel:"Israel",syria:"Síria",bahrain:"Bahrein",senegal:"Senegal",cameroon:"Camarões",sudan:"Sudão",niger:"Níger",chile:"Chile",mexico:"México",peru:"Peru",azerbaijan:"Azerbaijão",international:"Internacional",world:"Internacional",europe:"Europa"};
 function sbLeagueCountryName(value){return sbLeagueCountries[sbLeagueSearchKey(value)]||String(value||"Internacional");}
@@ -2233,18 +2273,23 @@ function sbApplyLeagueSearch(sidebar,query){
  if(!sidebar)return;
  const q=sbLeagueSearchKey(query),scroller=sidebar.querySelector(".sbx-league-groups");
  if(!scroller)return;
- let hits=0;
+ const scope=sbCurrentLeagueScope(),mode=sidebar.dataset.renderedMode||"all",favorites=mode==="favorites",nav=sidebar.querySelector(".sbx-scope-nav");
+ if(nav){nav.hidden=favorites;for(const btn of nav.querySelectorAll("button[data-league-scope]")){const selected=!q&&btn.dataset.leagueScope===scope;btn.classList.toggle("active",selected);btn.setAttribute("aria-pressed",String(selected));}}
+ const clear=document.getElementById("liveLeagueSearchClear");if(clear)clear.hidden=!q;
+ const info=sidebar.querySelector(".sbx-browse-caption");if(info){info.hidden=!q;info.textContent=favorites?"A pesquisar nas favoritas":mode==="all"?"A pesquisar em todas as ligas":"A pesquisar nas ligas deste filtro";}
+ let hits=0,visibleGroups=0;
  for(const group of scroller.querySelectorAll(".sbx-league-group")){
  const key=group.dataset.groupKey,head=group.querySelector("[data-league-group]"),body=group.querySelector(".sbx-group-body"),rows=[...body.querySelectorAll(".sbx-league-entry")],groupMatch=!!q&&sbLeagueSearchKey(group.dataset.groupLabel).includes(q);
+ const groupType=key.slice(key.indexOf("|")+1),country=groupType.startsWith("country:"),scoped=!q&&!favorites&&scope!=="all",inScope=!scoped||groupType===scope||(scope==="countries"&&country);
  let count=0;for(const row of rows){const match=!q||groupMatch||sbLeagueSearchKey(row.textContent+" "+(row.dataset.search||"")).includes(q);row.hidden=!match;if(match)count++;}
- group.hidden=!!q&&!count;hits+=count;
- const isActive=!!body.querySelector(".sbx-league-row.is-active"),open=q?count>0:(sbLeagueGroupState.has(key)?sbLeagueGroupState.get(key):group.dataset.defaultOpen==="true"||isActive);
- head.setAttribute("aria-expanded",String(open));body.hidden=!open;group.classList.toggle("is-open",open);head.querySelector(".sbx-group-count").textContent=String(q?count:rows.length);
+ group.hidden=!inScope||(!!q&&!count);if(!group.hidden){hits+=count;visibleGroups++;}
+ const isActive=!!body.querySelector(".sbx-league-row.is-active"),direct=scoped&&scope!=="countries",open=q?count>0:direct?true:(sbLeagueGroupState.has(key)?sbLeagueGroupState.get(key):group.dataset.defaultOpen==="true"||isActive);
+ group.classList.toggle("sbx-direct-group",direct);head.setAttribute("aria-expanded",String(open));head.disabled=direct;body.hidden=!open;group.classList.toggle("is-open",open);head.querySelector(".sbx-group-count").textContent=String(q?count:rows.length);
  }
- for(const h of scroller.querySelectorAll(".sbx-country-divider"))h.hidden=!!q&&![...scroller.querySelectorAll(".sbx-country-group")].some(g=>!g.hidden);
+ for(const h of scroller.querySelectorAll(".sbx-country-divider"))h.hidden=scope==="countries"||![...scroller.querySelectorAll(".sbx-country-group")].some(g=>!g.hidden);
  scroller.querySelector(".sbx-query-empty")?.remove();
- if(q&&!hits){const empty=document.createElement("div");empty.className="sbx-search-empty sbx-query-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';scroller.append(empty);}
  const baseEmpty=scroller.querySelector(".sbx-base-empty");if(baseEmpty)baseEmpty.hidden=!!q;
+ if((q&&!hits)||(!q&&!visibleGroups&&!baseEmpty)){const empty=document.createElement("div");empty.className="sbx-search-empty sbx-query-empty";empty.innerHTML=q?'<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>':'<b>Sem ligas nesta categoria</b><span>Escolhe outra categoria ou altera o filtro.</span>';scroller.append(empty);}
 }
 function readFixtureCompetition(g){let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");return String(c);}
 function readFixtureCountry(g){let c=field(g,["country","country_name","competition_country","league_country"],"");if(c&&typeof c==="object")c=field(c,["name","title"],"");return String(c||"");}
@@ -2462,6 +2507,7 @@ sidebar.innerHTML='<div class="sbx-sidebar-modes" role="group" aria-label="Filtr
 '<button type="button" data-sidebar-mode="live" class="'+(mode==="live"?'active':'')+'" aria-pressed="'+(mode==="live")+'"><i></i><span>Ao vivo</span><b>'+liveInSidebar+'</b></button>'+
 '<button type="button" data-sidebar-mode="upcoming" class="'+(mode==="upcoming"?'active':'')+'" aria-pressed="'+(mode==="upcoming")+'"><span>Próximos</span><b>'+upcomingInSidebar+'</b></button>'+
 '<button type="button" data-sidebar-mode="favorites" class="'+(mode==="favorites"?'active':'')+'" aria-pressed="'+(mode==="favorites")+'"><span>Favoritas</span><b>'+favoriteCount+'</b></button></div>'+
+'<div class="sbx-scope-nav" role="group" aria-label="Navegar por categorias">'+[["all","Tudo","▤"],["portugal","Portugal","🇵🇹"],["europe","Europa","🏆"],["major","Top ligas","⚽"],["countries","Países","🌍"]].map(([key,title,icon])=>'<button type="button" data-league-scope="'+key+'" aria-pressed="false"><span aria-hidden="true">'+icon+'</span>'+title+'</button>').join("")+'</div><p class="sbx-browse-caption" hidden></p>'+
 '<div class="sbx-league-groups" role="region" aria-label="Grupos de competições" tabindex="0">'+
 group("favorites","Favoritas","★",favorites,true)+
 group("portugal","Portugal","🇵🇹",port,true)+
@@ -3005,19 +3051,23 @@ if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.
 function selectLeague(key){const sample=key&&fixtureIndexCache?.sampleByKey.get(key);if(sample)key=fixtureIndexCache.info(sample).canonical;const reloadNeeded=status!=="all"||day!==0||!lastMatches.length;if(competitionFilter!==key){leagueHubTab="fixtures";leagueDateFilter="";}competitionFilter=key;leagueBrowse=!!key;if(key){status="all";day=0;document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",b.dataset.day==="0"));document.querySelectorAll("[data-status]").forEach(b=>b.classList.toggle("active",b.dataset.status==="all"));try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}title.textContent=sports[sport]+" · "+states[status];}render({matches:lastMatches},lastSidebarMatches);if(key&&reloadNeeded)refresh();}
 if(competitionSelect)competitionSelect.addEventListener("change",()=>selectLeague(competitionSelect.value));const leagueSidebar=document.getElementById("liveLeagueSidebar");
 const topModeTiles=document.getElementById("liveModeTiles");
-if(topModeTiles)topModeTiles.addEventListener("click",e=>{const btn=e.target.closest("[data-mode]");if(!btn)return;const mode=btn.dataset.mode||"all";try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);});
-document.querySelectorAll("[data-header-mode]").forEach(link=>link.addEventListener("click",()=>{const mode=link.dataset.headerMode||"all";try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);}));
+if(topModeTiles)topModeTiles.addEventListener("click",e=>{const btn=e.target.closest("[data-mode]");if(!btn)return;const mode=btn.dataset.mode||"all";sbLeagueScopes.set(sport,"all");try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);});
+document.querySelectorAll("[data-header-mode]").forEach(link=>link.addEventListener("click",()=>{const mode=link.dataset.headerMode||"all";sbLeagueScopes.set(sport,"all");try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);}));
 if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
+ const scopeButton=e.target.closest("button[data-league-scope]");
+ if(scopeButton){const search=document.getElementById("liveLeagueSearch");if(search)search.value="";sbLeagueScopes.set(sport,scopeButton.dataset.leagueScope||"all");sbApplyLeagueSearch(leagueSidebar,"");const scroller=leagueSidebar.querySelector(".sbx-league-groups");if(scroller)scroller.scrollTop=0;return;}
+
  const groupButton=e.target.closest("[data-league-group]");
  if(groupButton){const search=document.getElementById("liveLeagueSearch"),open=groupButton.getAttribute("aria-expanded")!=="true";if(search?.value.trim()){const group=groupButton.closest(".sbx-league-group");groupButton.setAttribute("aria-expanded",String(open));group.querySelector(".sbx-group-body").hidden=!open;group.classList.toggle("is-open",open);return;}sbLeagueGroupState.set(groupButton.dataset.leagueGroup,open);sbApplyLeagueSearch(leagueSidebar,"");return;}
 
  const modeButton=e.target.closest("button[data-sidebar-mode]");
- if(modeButton){leagueBrowse=false;try{localStorage.setItem("sb_sidebar_mode",modeButton.dataset.sidebarMode||"all");}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
+ if(modeButton){leagueBrowse=false;sbLeagueScopes.set(sport,"all");try{localStorage.setItem("sb_sidebar_mode",modeButton.dataset.sidebarMode||"all");}catch(err){}render({matches:lastMatches},lastSidebarMatches);sbApplyLeagueSearch(leagueSidebar,document.getElementById("liveLeagueSearch")?.value||"");return;}
  const save=e.target.closest("[data-save-league]");
  if(save){const key=save.dataset.saveLeague||"";let saved;try{saved=new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(err){saved=new Set();}if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
  const btn=e.target.closest("[data-league-filter]");if(!btn)return;selectLeague(btn.dataset.leagueFilter||"");
 });
 const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{sbApplyLeagueSearch(leagueSidebar,leagueSearchInput.value);const scroll=leagueSidebar?.querySelector(".sbx-league-groups");if(scroll)scroll.scrollTop=0;});
+const sbLeagueClear=document.getElementById("liveLeagueSearchClear");if(sbLeagueClear)sbLeagueClear.addEventListener("click",()=>{if(leagueSearchInput){leagueSearchInput.value="";sbApplyLeagueSearch(leagueSidebar,"");leagueSearchInput.focus();}});
 const allLeagueButton=document.querySelector('[data-league-filter=""]');
 if(allLeagueButton)allLeagueButton.addEventListener("click",()=>{selectLeague("");refresh();});
 
