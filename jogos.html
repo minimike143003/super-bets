@@ -1290,6 +1290,77 @@ footer .wrap:where(body > header, body > header *){padding-top:18px!important}
 
 
 
+</style><style id="sb-jogos-content-layout-v1">
+/* JOGOS — match centre content only. Header and account styles stay untouched. */
+main.wrap .live-competition-layout{align-items:start;gap:18px}
+main.wrap .live-league-sidebar{top:88px;max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#49305d transparent;padding:16px}
+main.wrap .sbx-sidebar-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0 7px}
+main.wrap .sbx-sidebar-modes button{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px;border:1px solid #34243f;border-radius:7px;background:#110d19;color:#c5b5d1;font:inherit;font-size:10px;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+main.wrap .sbx-sidebar-modes button b{font-size:10px;color:#b29ac9;font-variant-numeric:tabular-nums}
+main.wrap .sbx-sidebar-modes button.active,main.wrap .sbx-sidebar-modes button:hover{border-color:#9660b5;background:#261739;color:#f7ecff}
+main.wrap .sbx-sidebar-modes button[data-sidebar-mode="live"] i{width:5px;height:5px;background:#d18bfa;border-radius:50%;box-shadow:0 0 8px #c084fc;flex:none}
+main.wrap .sbx-sidebar-modes button[data-sidebar-mode="live"] span{margin-right:auto}
+main.wrap .sbx-sidebar-section{display:flex;align-items:center;gap:8px;padding:14px 2px 6px;font-size:9px;color:#b49ac7;letter-spacing:1px;font-weight:850}
+main.wrap .sbx-sidebar-section i{height:1px;background:#30213f;flex:1}
+main.wrap .sbx-league-entry{display:flex;align-items:center;gap:3px;min-width:0;margin:2px 0}
+main.wrap .sbx-league-entry[hidden],main.wrap .sbx-sidebar-section[hidden]{display:none!important}
+main.wrap .sbx-league-row{width:auto;min-width:0;min-height:48px;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;padding:7px 6px;border-radius:8px;font:inherit;line-height:1.3}
+main.wrap .league-badge{width:32px;height:32px;min-width:32px;flex:0 0 32px;display:inline-grid;place-items:center;overflow:hidden;border:1px solid #473256;border-radius:8px;background:#20162d;color:#e8c9ff;font-size:10px;font-weight:900;line-height:1}
+main.wrap .league-badge.has-logo{background:#e8e4ed;border-color:#51415f;padding:4px}
+main.wrap .league-badge img{display:block;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+main.wrap .sbx-league-copy{display:grid;gap:3px;min-width:0}
+main.wrap .sbx-league-copy b{font-size:11px;font-weight:800;line-height:1.3;overflow-wrap:anywhere;color:#f1e8fa}
+main.wrap .sbx-league-copy small{color:#a99ab5;font-size:10px;line-height:1.2}
+main.wrap .sbx-league-counts{display:flex;align-items:flex-end;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+main.wrap .sbx-league-counts b{font-size:10px;color:#d4b8ea}
+main.wrap .sbx-league-counts i{font-size:8px;color:#d8b4fe}
+main.wrap .sbx-league-save{width:26px;height:32px;flex:0 0 26px;display:grid;place-items:center;border:1px solid transparent;border-radius:7px;background:transparent;color:#9e86ae;cursor:pointer}
+main.wrap .sbx-league-save svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+main.wrap .sbx-league-save:hover,main.wrap .sbx-league-save.is-saved{color:#d8a4ff;border-color:#59396d;background:#251733}
+main.wrap .sbx-league-save.is-saved svg{fill:currentColor}
+/* Compact competition blocks and consistent full-width match rows. */
+main.wrap .live-main-column>.panel{padding:0!important;min-width:0}
+main.wrap #matches{padding:14px!important;min-width:0}
+main.wrap #matches .live-fixtures-layout{display:grid;gap:18px}
+main.wrap #matches .live-section{padding:0!important;margin:0!important;background:none!important;min-width:0}
+main.wrap #matches .live-section-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:3px 1px;color:#e5d4f1;font-size:12px;font-weight:850;letter-spacing:.1px}
+main.wrap #matches .live-section-title b{display:grid;place-items:center;margin-left:auto;min-width:25px;height:22px;border:1px solid #49305d;border-radius:6px;background:#21152c;color:#d9b5f1;font-size:10px;font-variant-numeric:tabular-nums}
+main.wrap #matches .live-competition-grid{display:grid;gap:12px;min-width:0}
+main.wrap #matches .competition-block{border:1px solid #372740;border-radius:12px;background:#100b18;overflow:hidden;min-width:0}
+main.wrap #matches .group-title{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #34243f;background:linear-gradient(100deg,#21142d,#16101e);min-width:0}
+main.wrap #matches .group-title .league-badge{width:30px;height:30px;min-width:30px;flex-basis:30px}
+main.wrap #matches .competition-heading-copy{display:grid;gap:2px;flex:1;min-width:0}
+main.wrap #matches .competition-name{color:#f3e8fc;font-size:12px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+main.wrap #matches .competition-country{color:#a99ab5;font-size:10px;line-height:1.2}
+main.wrap #matches .competition-count{flex:none;padding:4px 7px;border:1px solid #49305d;border-radius:5px;color:#cfa9e7;font-size:9px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+main.wrap #matches .fixture-list{display:grid;gap:0;min-width:0;padding:0 9px}
+main.wrap #matches button.fixture-card{appearance:none;display:grid;grid-template-columns:82px minmax(0,1fr) 93px;align-items:center;gap:10px;width:100%;min-width:0;min-height:72px;margin:0!important;padding:10px 5px!important;border:0;border-bottom:1px solid #30213f;border-radius:0;background:transparent;color:#f8f2fd;box-shadow:none;font:inherit;font-size:12px;font-weight:600;letter-spacing:0;text-align:left;cursor:pointer;transition:background .18s,box-shadow .18s;overflow:visible}
+main.wrap #matches button.fixture-card:last-child{border-bottom:0}
+main.wrap #matches button.fixture-card:hover,main.wrap #matches button.fixture-card:focus-visible{background:#21142d;border-radius:7px;box-shadow:inset 3px 0 #b96aff;outline:none}
+main.wrap #matches .fixture-card-head{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;min-width:0}
+main.wrap #matches .fixture-state{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid #42304f;border-radius:5px;background:#1a1224;color:#b8a5c9;font-size:8px;font-weight:850;line-height:1.3;letter-spacing:.3px;white-space:nowrap}
+main.wrap #matches .fixture-state.state-live{color:#e4b7ff;border-color:#754a92;background:#301840}
+main.wrap #matches .fixture-live-dot{height:6px;width:6px;border-radius:50%;background:#c084fc;box-shadow:0 0 9px #c084fc;flex:none}
+main.wrap #matches .fixture-comp{display:none}
+main.wrap #matches .fixture-main{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;gap:8px;min-width:0}
+main.wrap #matches .fixture-side{display:flex;align-items:center;gap:8px;min-width:0}
+main.wrap #matches .home-side{justify-content:flex-start;text-align:right;flex-direction:row-reverse}
+main.wrap #matches .away-side{justify-content:flex-start;text-align:left}
+main.wrap #matches .fixture-side b{color:#f0e9f8;font-size:11px;font-weight:750;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+main.wrap #matches .fixture-side img,main.wrap #matches .team-placeholder{display:grid!important;place-items:center;width:25px!important;height:25px!important;min-width:25px!important;min-height:25px!important;max-width:25px!important;max-height:25px!important;object-fit:contain!important;flex:0 0 25px!important}
+main.wrap #matches .team-placeholder{border:1px solid #50365e;background:#23172e;border-radius:6px;color:#c9a0e5;font-size:10px;font-weight:850;font-style:normal}
+main.wrap #matches .fixture-score{display:flex;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:34px;border:1px solid #49305d;border-radius:7px;background:#1b1127;color:#e6c6fc;font-size:16px;font-weight:850;letter-spacing:-.3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+main.wrap #matches .fixture-score i{font-style:normal;color:#a98bbf}
+main.wrap #matches .is-live-match .fixture-score{background:#311843;border-color:#8052a2;color:#fff4ff}
+main.wrap #matches .is-upcoming-match .fixture-score{font-size:10px;color:#b6a4c5}
+main.wrap #matches .fixture-card-foot{display:grid;justify-items:end;gap:4px;min-width:0;text-align:right}
+main.wrap #matches .fixture-card-time{font-size:12px;color:#ead6fa;font-weight:850;line-height:1.2;font-variant-numeric:tabular-nums}
+main.wrap #matches .is-live-match .fixture-card-time{color:#d8a1ff}
+main.wrap #matches .fixture-card-open{display:flex;align-items:center;gap:3px;color:#ad98bd;font-size:8px;font-weight:750;line-height:1.2;white-space:nowrap}
+main.wrap #matches .fixture-card-open b{color:#d8a4ff;font-size:12px}
+@media(max-width:980px){main.wrap #matches button.fixture-card{grid-template-columns:67px minmax(0,1fr) 61px;gap:6px}main.wrap #matches .fixture-main{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);gap:5px}main.wrap #matches .fixture-side{gap:5px}main.wrap #matches .fixture-card-open{font-size:0}main.wrap #matches .fixture-card-open b{font-size:15px}}
+@media(max-width:720px){main.wrap .live-league-sidebar{position:static;max-height:390px}main.wrap #matches{padding:9px!important}main.wrap #matches .fixture-list{padding:0 6px}main.wrap #matches button.fixture-card{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 5px!important;min-height:84px}main.wrap #matches .fixture-card-head{grid-column:1;grid-row:1}main.wrap #matches .fixture-main{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}main.wrap #matches .fixture-card-foot{grid-column:2;grid-row:1;display:flex;align-items:center;gap:7px}main.wrap #matches .fixture-side b{font-size:11px}main.wrap #matches .fixture-card-open b{font-size:13px}}
+
 </style></head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
