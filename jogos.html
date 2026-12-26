@@ -2233,6 +2233,19 @@ main.wrap #matches .fixture-card-open{font-size:9px!important;color:#c5a9da}
 @media(max-width:720px){main.wrap .sb-impact-hero h1{font-size:40px!important}main.wrap .sb-impact-hero{padding:17px!important}main.wrap .sb-impact-intro p{font-size:13px!important}main.wrap .sb-impact-kicker{font-size:9px;letter-spacing:.8px}main.wrap .sb-impact-highlight{padding:10px!important}main.wrap .sb-impact-match{padding:10px!important}main.wrap .sb-impact-crest{width:47px;height:47px}main.wrap .sb-impact-team b{font-size:12px}main.wrap .sb-impact-scoreline{grid-template-columns:minmax(0,1fr) 77px minmax(0,1fr)}main.wrap .sb-impact-kpis>.sb-impact-kpi{grid-template-columns:1fr;gap:4px;padding:9px!important}main.wrap .sb-impact-kpi-icon{display:none!important}main.wrap .sb-impact-kpi-copy>span{font-size:9px!important}main.wrap .sb-impact-kpi-copy>b{font-size:22px!important}main.wrap .control-panel{padding:11px!important}main.wrap .control-panel .tab,main.wrap .control-panel .filter,main.wrap .control-panel .date{font-size:11px!important}main.wrap #matches button.fixture-card{grid-template-columns:minmax(0,1fr) auto;min-height:98px;gap:7px;padding:9px 6px!important}main.wrap #matches .fixture-main{grid-template-columns:minmax(0,1fr) 59px minmax(0,1fr);gap:5px}main.wrap #matches .fixture-side{gap:5px}main.wrap #matches .fixture-side b{font-size:12px!important}main.wrap #matches .fixture-side img,main.wrap #matches .team-placeholder{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;flex-basis:26px!important}main.wrap #matches .fixture-card-open{font-size:0!important}main.wrap #matches .fixture-score{font-size:17px!important}.sb-impact-match-comp{font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){main.wrap .sb-impact-match,main.wrap .sb-impact-modes>button{transition:none!important}}
 </style>
+<style id="sb-fixture-fold-v13">
+main.wrap #matches button.group-title.sb-fixture-group-toggle{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;appearance:none;border:0;border-bottom:1px solid #634580;border-radius:0;box-shadow:none}
+main.wrap #matches button.group-title.sb-fixture-group-toggle:hover{filter:brightness(1.13)}
+main.wrap #matches button.group-title.sb-fixture-group-toggle:focus-visible,main.wrap #sbFixtureFoldAll:focus-visible{outline:2px solid #d5abfc;outline-offset:-3px}
+main.wrap #matches .sb-fixture-chevron{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;color:#d1b3e4;font-size:17px;font-weight:700;line-height:1;transition:transform .15s ease}
+main.wrap #matches .sb-fixture-group-toggle[aria-expanded="false"] .sb-fixture-chevron{transform:rotate(-90deg)}
+main.wrap #matches .sb-fixture-group-toggle[aria-expanded="false"]{border-bottom-color:transparent;border-radius:inherit}
+main.wrap #matches .fixture-list[hidden],main.wrap #sbFixtureFoldAll[hidden]{display:none!important}
+main.wrap #sbFixtureFoldAll{border:1px solid #5b4070;border-radius:7px;background:#21162e;color:#dcc7ef;padding:7px 10px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;cursor:pointer}
+main.wrap #sbFixtureFoldAll:hover,main.wrap #sbFixtureFoldAll[aria-pressed="true"]{background:#43305a;color:#fff;border-color:#a47cc5}
+@media(min-width:701px){main.wrap #sbFixtureFoldAll{min-height:30px}}
+@media(max-width:700px){main.wrap #sbFixtureFoldAll{font-size:10px;padding:7px}}
+</style>
 <style id="sb-matchday-clean-v12">
 /* Consolidated Games layout — navigation and data sources remain unchanged. */
 main.wrap .sb-impact-hero{margin:18px 0 17px!important;padding:23px 27px!important;gap:25px!important;min-height:0!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
@@ -2322,7 +2335,7 @@ main.wrap #matches .competition-block{margin:0}
   <div class="live-search-tools sb-clean-search"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa ou jogo…" autocomplete="off" aria-label="Pesquisar jogos"></label><button class="live-search-clear" id="clearLiveFilters" type="button" aria-label="Limpar pesquisa e liga">Limpar seleção</button></div>
   <details class="sb-clean-quick"><summary>Atalhos de ligas <span aria-hidden="true">⌄</span></summary><div class="live-competition-rail" id="liveCompetitionRail" aria-label="Atalhos de ligas"><div class="live-competition-chips"><button type="button" class="live-competition-chip active" data-comp-filter="">Todas</button></div></div></details>
 </div>
-<section class="panel" aria-live="polite"><div class="panel-head"><div class="sb-clean-list-heading"><strong id="listTitle">⚽ Futebol · Todos</strong><span id="sbCleanVisibleCount" class="sb-clean-visible-count" hidden></span></div><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button">↻ ATUALIZAR</button></div></div><div id="leagueHub" hidden><div class="lh-header"></div><div class="lh-tabs" role="group" aria-label="Informação da competição"></div><div class="lh-actions"></div><div id="leagueHubContent" hidden></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter jogos disponíveis.</p></div></div></section>
+<section class="panel" aria-live="polite"><div class="panel-head"><div class="sb-clean-list-heading"><strong id="listTitle">⚽ Futebol · Todos</strong><span id="sbCleanVisibleCount" class="sb-clean-visible-count" hidden></span><button type="button" class="sb-fixture-fold-all" id="sbFixtureFoldAll" aria-pressed="false" hidden>Recolher outras ligas</button></div><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button">↻ ATUALIZAR</button></div></div><div id="leagueHub" hidden><div class="lh-header"></div><div class="lh-tabs" role="group" aria-label="Informação da competição"></div><div class="lh-actions"></div><div id="leagueHubContent" hidden></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter jogos disponíveis.</p></div></div></section>
 <div class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</div><div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </div></div></main>
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
@@ -2690,6 +2703,23 @@ function sbPaintMatchdaySpotlight(games,index){
  const wasFocused=root.contains(document.activeElement)&&root.querySelector(".sb-impact-match")?.dataset.matchId===String(id);
  if(root.innerHTML!==html){root.innerHTML=html;if(wasFocused)root.querySelector(".sb-impact-match")?.focus({preventScroll:true});}
 }
+let sbFoldMinorCompetitions=false;
+const sbFixtureGroupChoices=new Map();
+const sbFixtureFoldAll=document.getElementById("sbFixtureFoldAll");
+function sbSetFixtureGroup(button,open){
+ const list=button.parentElement.querySelector(".fixture-list");if(!list)return;
+ button.setAttribute("aria-expanded",String(open));list.hidden=!open;
+}
+function sbSyncFixtureFoldButton(show){
+ if(!sbFixtureFoldAll)return;
+ sbFixtureFoldAll.hidden=!show;sbFixtureFoldAll.setAttribute("aria-pressed",String(sbFoldMinorCompetitions));
+ sbFixtureFoldAll.textContent=sbFoldMinorCompetitions?"Expandir todas":"Recolher outras ligas";
+}
+if(sbFixtureFoldAll)sbFixtureFoldAll.addEventListener("click",()=>{
+ sbFoldMinorCompetitions=!sbFoldMinorCompetitions;sbFixtureGroupChoices.clear();
+ for(const button of box.querySelectorAll(".sb-fixture-group-toggle"))sbSetFixtureGroup(button,!sbFoldMinorCompetitions||button.dataset.minor!=="true");
+ sbSyncFixtureFoldButton(true);
+});
 function render(data,sidebarMatches){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 if(Array.isArray(sidebarMatches))lastSidebarMatches=sidebarMatches;
@@ -2807,6 +2837,8 @@ for(const btn of document.querySelectorAll(".sb-clean-controls button[data-sport
 if(overviewPaintRevision!==index.revision){overviewPaintRevision=index.revision;if(totalGames)totalGames.textContent=String(allGames.length);renderLiveHeroSpotlight(allGames);renderLiveRadar(allGames);if(liveGames)liveGames.textContent=String(index.primary.live);}
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
+const allowMinorFold=sport==="football"&&!competitionFilter&&!searchTerm&&selectedMode!=="favorites";
+sbSyncFixtureFoldButton(false);
 if(box.hidden)return;
 box.classList.toggle("sb-large-fixtures",games.length>150);
 if(!games.length&&hubSelection&&leagueHubPending.has(leagueDataKey(hubSelection,"calendar"))){box.innerHTML='<div class="empty"><div class="empty-icon">◷</div><strong>A procurar jogos e resultados…</strong><p>A consultar as próximas jornadas e os últimos encontros desta competição.</p></div>';return;}
@@ -2816,6 +2848,7 @@ const sections=(status==="all"||leagueBrowse)?[
 {key:"upcoming",title:"A seguir",games:games.filter(g=>statusOf(g)==="upcoming")},
 {key:"finished",title:"Terminados",games:games.filter(g=>statusOf(g)==="finished")}
 ].filter(x=>x.games.length):[{key:status,title:status==="live"?"A decorrer":status==="upcoming"?"A seguir":status==="finished"?"Resultados finais":"Jogos",games}];
+let sbFixtureGroupNumber=0;
 const sectionHtml=sections.map(section=>{
 const groups=new Map();
 section.games.forEach(g=>{
@@ -2835,7 +2868,11 @@ if(priorityA!==priorityB)return priorityA-priorityB;
 const liveA=a.items.filter(g=>statusOf(g)==="live").length,liveB=b.items.filter(g=>statusOf(g)==="live").length;
 return liveB-liveA||b.items.length-a.items.length||a.name.localeCompare(b.name,"pt");
 });
-const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title">'+competitionBadgeHtml(group.items[0],group.name,group.country)+'<span class="competition-heading-copy"><span class="competition-name">'+esc(group.date?fixtureDayName(group.date):group.name)+'</span>'+((group.date||group.country)?'<span class="competition-country">'+esc(group.date?group.name:group.country)+'</span>':'')+'</span><span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div><div class="fixture-list">'+[...group.items].sort((a,b)=>{
+const groupsHtml=orderedGroups.map(group=>{
+const minor=sbCompetitionPriority(index.info(group.items[0]).canonical)===1000;
+const groupId="sb-fixture-group-"+(++sbFixtureGroupNumber),groupChoice=JSON.stringify([sport,section.key,group.name,group.country,group.date,allowMinorFold?"general":"filtered"]);
+const open=sbFixtureGroupChoices.has(groupChoice)?sbFixtureGroupChoices.get(groupChoice):!(allowMinorFold&&sbFoldMinorCompetitions&&minor);
+return '<div class="competition-block"><button type="button" class="group-title sb-fixture-group-toggle" data-fold-key="'+esc(groupChoice)+'" data-minor="'+minor+'" aria-expanded="'+open+'" aria-controls="'+groupId+'">'+competitionBadgeHtml(group.items[0],group.name,group.country)+'<span class="competition-heading-copy"><span class="competition-name">'+esc(group.date?fixtureDayName(group.date):group.name)+'</span>'+((group.date||group.country)?'<span class="competition-country">'+esc(group.date?group.name:group.country)+'</span>':'')+'</span><span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span><span class="sb-fixture-chevron" aria-hidden="true">⌄</span></button><div class="fixture-list" id="'+groupId+'"'+(open?'':' hidden')+'>'+[...group.items].sort((a,b)=>{
 const order={live:0,upcoming:1,finished:2};const sa=statusOf(a),sb=statusOf(b);
 if((order[sa]??3)!==(order[sb]??3))return (order[sa]??3)-(order[sb]??3);
 const timeOrder=String(matchKickoff(a)).localeCompare(String(matchKickoff(b)));return section.key==="finished"&&competitionFilter?-timeOrder:timeOrder;
@@ -2862,10 +2899,11 @@ const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live
 const liveMinute=clockInfo.minute!==null?String(clockInfo.minute)+"'":(timeLabel||"LIVE");
 const livePaused=liveNow&&clockInfo.paused;
 return '<button type="button" class="match fixture-card match-open'+(liveNow?' is-live-match':finished?' is-finished-match':' is-upcoming-match')+'"'+clockAttrs+' data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><span class="fixture-card-head"><span class="fixture-state '+(liveNow?'state-live':finished?'state-finished':'state-upcoming')+'">'+(liveNow?'<i class="fixture-live-dot"></i>EM DIRETO':finished?'TERMINADO':'A SEGUIR')+'</span><span class="fixture-comp">'+esc(group.name)+'</span></span><span class="fixture-main"><span class="fixture-side home-side">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<b>'+esc(home)+'</b></span><strong class="fixture-score">'+(liveNow||finished?esc(hs===""?"–":hs)+' <i>:</i> '+esc(as===""?"–":as):'VS')+'</strong><span class="fixture-side away-side">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<b>'+esc(away)+'</b></span></span><span class="fixture-card-foot"><span class="fixture-card-time">'+(liveNow?esc(liveMinute)+(livePaused?' · INTERVALO':''):finished?esc(finishedDate):esc(stateLabel))+'</span><span class="fixture-card-open">VER CENTRO DO JOGO <b>↗</b></span></span></button>';
-}).join("")+'</div></div>').join("");
+}).join("")+'</div></div>';}).join("");
 return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div><div class="live-competition-grid">'+groupsHtml+'</div></section>';
 }).join("");
 box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
+sbSyncFixtureFoldButton(allowMinorFold&&!!box.querySelector('.sb-fixture-group-toggle[data-minor="true"]'));
 }
 async function load(){
 const generation=++loadGeneration,requestedSport=sport,requestedStatus=status;let partialCoverage=false;
@@ -3312,7 +3350,7 @@ function openDetail(btn){
  const item=[...lastMatches,...lastSidebarMatches,...[...leagueCalendarCache.values()].flatMap(x=>x.matches||[])].find(g=>btn.dataset.matchId&&String(g.id)===btn.dataset.matchId);if(item){detailSession.hasPreview=true;detailSession.status=showDetail({match:item},detailSession.btn);const sync=detailContent.querySelector(".detail-sync-status");if(sync)sync.textContent="A confirmar informação da partida…";}detailOverlay.querySelector(".detail-card").scrollTop=0;document.getElementById("detailClose").focus();refreshDetail();
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
-box.addEventListener("click",e=>{const btn=e.target.closest(".match-open");if(btn&&!btn.disabled)openDetail(btn);});
+box.addEventListener("click",e=>{const toggle=e.target.closest(".sb-fixture-group-toggle");if(toggle){const open=toggle.getAttribute("aria-expanded")!=="true";sbFixtureGroupChoices.set(toggle.dataset.foldKey,open);sbSetFixtureGroup(toggle,open);return;}const btn=e.target.closest(".match-open");if(btn&&!btn.disabled)openDetail(btn);});
 const impactSpotlight=document.getElementById("sbImpactSpotlight");if(impactSpotlight)impactSpotlight.addEventListener("click",e=>{const btn=e.target.closest(".sb-impact-match");if(btn&&!btn.disabled)openDetail(btn);});
 const radarTrack=document.getElementById("liveRadarTrack");if(radarTrack)radarTrack.addEventListener("click",e=>{const btn=e.target.closest(".live-radar-card");if(btn&&!btn.disabled)openDetail(btn);});
 document.getElementById("detailClose").addEventListener("click",closeDetail);
