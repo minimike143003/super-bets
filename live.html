@@ -4225,7 +4225,7 @@ body>header .user-menu-panel{position:absolute!important;right:0!important;top:c
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
+<nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
 <div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
 <div class="user-menu-wrap">
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
@@ -5308,6 +5308,139 @@ body>header .user-menu-panel{width:min(440px,92vw)!important;padding:18px!import
 })();
 </script>
 </body>
+
+<style id="sb-live-unified-home-identity-v1">
+/* Em Direto: mesma identidade visual da HOME, mantendo o conteúdo e a lógica dos jogos. */
+:root{
+ --bg:#0b0810!important;
+ --panel:#120c19!important;
+ --panel2:#171020!important;
+ --blue:#a855f7!important;
+ --cyan:#c084fc!important;
+ --muted:#a99ab5!important;
+ --line:#39264d!important;
+ --white:#fbf7ff!important;
+ --green:#b78be3!important;
+ --gold:#e0b9ff!important;
+}
+html{background:#0b0810!important}
+body{
+ background:radial-gradient(ellipse at 50% -15%,#24132f 0,transparent 42%),#0b0810!important;
+ color:#fbf7ff!important;
+ font-family:Inter,Arial,sans-serif!important;
+ line-height:1.55!important;
+}
+body:before{opacity:.07!important;background-image:linear-gradient(rgba(190,139,239,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(190,139,239,.07) 1px,transparent 1px)!important}
+body>header{
+ position:sticky!important;top:0!important;z-index:100!important;
+ height:auto!important;min-height:68px!important;
+ background:rgba(8,5,15,.94)!important;
+ border-bottom:1px solid rgba(190,139,239,.2)!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(22px)!important;
+}
+body>header:after{content:""!important;display:block!important;height:1px!important;background:linear-gradient(90deg,transparent,#a855f755 22%,#a855f718 72%,transparent)!important}
+body>header>.wrap.nav{
+ width:min(1240px,94%)!important;max-width:1240px!important;
+ min-height:68px!important;height:auto!important;margin:0 auto!important;padding:0!important;
+ display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+ justify-content:space-between!important;gap:clamp(10px,1.4vw,22px)!important;
+}
+body>header .brand{
+ display:flex!important;align-items:center!important;flex:0 0 auto!important;
+ gap:11px!important;white-space:nowrap!important;
+ font-size:15px!important;font-weight:950!important;letter-spacing:.08em!important;
+ font-style:normal!important;
+}
+body>header .brand .mark{
+ width:37px!important;height:37px!important;display:grid!important;place-items:center!important;
+ border-radius:9px!important;background:linear-gradient(145deg,#e4c6ff,#9a4fd1 62%,#54227d)!important;
+ color:#160b20!important;box-shadow:0 7px 26px #a855f744!important;font-size:18px!important;
+}
+body>header .brand>span:last-child{color:#faf7ff!important}
+body>header .brand>span:last-child span{color:#d8b4fe!important}
+body>header .nav>nav{
+ display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;
+ gap:clamp(10px,1.35vw,20px)!important;min-width:0!important;overflow:visible!important;
+ margin:0!important;padding:0!important;white-space:nowrap!important;
+}
+body>header .nav>nav a{
+ position:relative!important;flex:0 0 auto!important;padding:10px 0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#cdbbdc!important;font-size:10px!important;font-weight:850!important;
+ letter-spacing:.075em!important;text-transform:uppercase!important;white-space:nowrap!important;
+ box-shadow:none!important;text-decoration:none!important;transition:color .18s ease!important;
+}
+body>header .nav>nav a:after{
+ content:""!important;display:block!important;position:absolute!important;left:0!important;right:100%!important;
+ bottom:3px!important;height:2px!important;border-radius:2px!important;
+ background:linear-gradient(90deg,#a855f7,#c084fc)!important;box-shadow:none!important;
+ transition:right .18s ease!important;
+}
+body>header .nav>nav a:hover,body>header .nav>nav a.active{color:#fff!important;background:transparent!important;box-shadow:none!important}
+body>header .nav>nav a:hover:after,body>header .nav>nav a.active:after{right:0!important}
+body>header .notification-wrap,body>header .user-menu-wrap{position:relative!important;flex:0 0 auto!important;margin:0!important}
+body>header .notification-trigger,body>header .user-menu-trigger{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+ min-height:39px!important;padding:0 12px!important;border:1px solid #49315f!important;
+ border-radius:8px!important;background:#140e18!important;color:#eee5f5!important;
+ font-size:11px!important;font-weight:850!important;text-decoration:none!important;
+ white-space:nowrap!important;box-shadow:none!important;cursor:pointer!important;
+}
+body>header .notification-trigger{width:42px!important;padding:0!important;font-size:19px!important}
+body>header .notification-trigger:hover,body>header .user-menu-trigger:hover{border-color:#a855f7!important;background:#21152c!important;color:#fff!important}
+body>header .notification-panel,body>header .user-menu-panel{
+ position:absolute!important;top:calc(100% + 12px)!important;right:0!important;left:auto!important;
+ width:min(380px,92vw)!important;max-height:70vh!important;overflow:auto!important;padding:16px!important;
+ border:1px solid #56386d!important;border-radius:14px!important;background:#171020!important;
+ box-shadow:0 18px 55px #0009!important;z-index:999!important;color:#fbf7ff!important;
+}
+body>header .user-menu-panel{width:min(440px,92vw)!important;padding:18px!important}
+body>header .user-menu-heading{color:#fbf7ff!important}
+body>header input{accent-color:#a855f7!important}
+.hero{
+ background:radial-gradient(ellipse at 82% 50%,rgba(168,85,247,.16),transparent 36%),linear-gradient(115deg,#171020 0%,#100b16 58%,#160f20 100%)!important;
+ border-color:#56386d!important;box-shadow:0 24px 70px #0007,inset 0 1px #ffffff12!important;
+}
+.hero:after{border-color:#c084fc24!important;box-shadow:0 0 0 28px #c084fc08,0 0 0 58px #c084fc06,0 0 80px #a855f724!important}
+.hero:before{background:conic-gradient(from 40deg,transparent 0 40%,#a855f744 48%,transparent 55% 100%)!important}
+.eyebrow,.section-kicker,.stat-label,.powered a{color:#c084fc!important}
+.eyebrow:before,.group-title:before{background:#a855f7!important;box-shadow:0 0 10px #a855f766!important}
+.hero h1 span{background:linear-gradient(90deg,#e0b9ff,#a855f7)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.intro,.hero-chip,.panel-head small,.match-meta,.group-title,.detail-section h3{color:#cdbbdc!important}
+.hero-chip{border-color:#56386d!important;background:#171020bd!important}
+.control-panel,.panel,.stat-tile,.detail-section,.detail-item,.detail-card{
+ border-color:#39264d!important;background:linear-gradient(145deg,#171020,#100b16)!important;
+}
+.panel-head,.group-title,.detail-head{background:linear-gradient(90deg,#1b1225,#120c19)!important;border-color:#39264d!important}
+.tab,.filter,.date,.detail-close{border-color:#49315f!important;background:#171020!important;color:#d9c9e5!important}
+.tab.active,.filter.active,.date.active{border-color:#a855f7!important;background:linear-gradient(110deg,#a855f7,#7135a2)!important;color:#fff!important;box-shadow:0 6px 22px #8b2bd044!important}
+.match,.match-open{border-color:#39264d!important;background:linear-gradient(110deg,#171020,#100b16)!important}
+.match-open:hover{background:linear-gradient(105deg,#21152c,#171020)!important;border-color:#8b55ad!important;box-shadow:inset 3px 0 #a855f7,0 8px 25px #0005!important}
+.team-placeholder{background:#171020!important;border-color:#56386d!important;color:#d8b4fe!important}
+.match-meta .ver,.stat-value.blue,.stat-sub{color:#c084fc!important}
+.group,.powered{border-color:#39264d!important}
+.detail-overlay{background:rgba(5,2,9,.88)!important}
+.detail-card{border-color:#56386d!important;background:#100b16!important}
+.detail-score,.detail-section,.detail-item,.detail-kpi,.stat-compare,.odds-card{border-color:#49315f!important;background:linear-gradient(145deg,#1b1225,#100b16)!important}
+.detail-result,.detail-item-title{color:#d8b4fe!important}
+.detail-row span:first-child{color:#bda8ce!important}
+.detail-row span:last-child{color:#fbf7ff!important}
+.detail-tabs{border-color:#39264d!important;background:linear-gradient(#100b16 82%,transparent)!important}
+.detail-tab.active{background:linear-gradient(110deg,#a855f7,#7135a2)!important;color:#fff!important}
+.live-pill{box-shadow:0 0 25px #ff547526!important}
+@media(max-width:760px){
+ body>header>.wrap.nav{width:92%!important;min-height:66px!important;flex-wrap:wrap!important;gap:7px 12px!important;padding:9px 0 8px!important}
+ body>header .nav>nav{order:5!important;flex:0 0 100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:5px 1px 8px!important;scrollbar-width:none!important}
+ body>header .nav>nav::-webkit-scrollbar{display:none!important}
+ body>header .nav>nav a{padding:7px 9px!important;border:1px solid #302339!important;border-radius:5px!important;background:#0f0a12!important;font-size:8px!important}
+ body>header .nav>nav a:after{display:none!important}
+ body>header .nav>nav a:hover,body>header .nav>nav a.active{border-color:#744e8d!important;background:#18101e!important}
+ body>header .nav>.brand{order:1!important;margin-right:auto!important}
+ body>header .nav>.notification-wrap{order:2!important;margin-left:auto!important}
+ body>header .nav>.user-menu-wrap{order:3!important}
+}
+</style>
 </html>
 
 <style id="sb-live-header-premium-pass-1">
