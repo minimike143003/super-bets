@@ -2132,6 +2132,107 @@ main.wrap .live-league-sidebar .sbx-sidebar-modes button{font-size:11px}
 main.wrap .sbx-group-body .sbx-league-copy b,main.wrap .sbx-direct-group .sbx-league-copy b{font-size:13px}
 }
 </style>
+<style id="sb-matchday-impact-v11">
+/* Identity and layout on the Games page only. */
+main.wrap .sb-impact-hero{position:relative;isolation:isolate;display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center!important;gap:34px!important;min-height:270px;padding:31px 34px!important;margin:24px 0 16px!important;border:1px solid #704a92!important;border-radius:20px!important;background:radial-gradient(ellipse at 91% 45%,#623398b0,transparent 58%),linear-gradient(112deg,#27123e 0%,#1e102e 49%,#342050 100%)!important;box-shadow:0 12px 40px #0a031f70,inset 0 1px #e6c6ff18;overflow:hidden}
+main.wrap .sb-impact-hero:before{content:"";position:absolute;z-index:-1;inset:-70px -35px -70px 44%;border:1px solid #b889f32d;border-radius:36px;background:repeating-linear-gradient(124deg,transparent 0 65px,#d1a9f810 65px 66px,transparent 66px 126px);transform:skewX(-11deg);pointer-events:none}
+main.wrap .sb-impact-hero:after{content:"";position:absolute;z-index:-1;width:245px;height:245px;right:9%;top:50%;border:1px solid #d2aff82b;border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 33px #ad73f00b,0 0 0 66px #ad73f00b;pointer-events:none}
+main.wrap .sb-impact-intro{min-width:0;display:grid;align-content:center;gap:12px}
+main.wrap .sb-impact-kicker{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:850;letter-spacing:1.2px;color:#dabaf5;line-height:1.2}
+main.wrap .sb-impact-kicker i{font-style:normal;color:#a86fdf;margin:0 4px}
+main.wrap .sb-impact-emblem{display:grid;place-items:center;flex:none;width:36px;height:36px;font-style:italic;font-size:17px;font-weight:950;letter-spacing:-.7px;color:#20102c;border-radius:9px;border:1px solid #dbb2ff;background:linear-gradient(150deg,#d9b2ff,#985bd3 65%,#6934a8);box-shadow:0 0 17px #b67aef66}
+main.wrap .sb-impact-hero h1{font-size:clamp(38px,4.9vw,66px)!important;font-weight:950!important;line-height:1.03!important;margin:0!important;letter-spacing:-2.3px!important;color:#fff;text-wrap:balance}
+main.wrap .sb-impact-hero h1 span{color:#dcb4ff!important;text-shadow:0 0 30px #a563df44}
+main.wrap .sb-impact-intro p{font-size:15px!important;color:#decee9!important;margin:0!important;max-width:470px;line-height:1.5!important}
+main.wrap .sb-impact-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+main.wrap #sbImpactDate{font-size:12px;color:#e5cff7;font-weight:750;text-transform:capitalize;padding:7px 10px;background:#1a102a;border:1px solid #6d4c82;border-radius:7px}
+main.wrap .sb-impact-meta .sync-chip{position:static!important;padding:7px 10px!important;max-width:100%;font-size:10px;white-space:normal;background:#170f24dd;border-color:#694984;line-height:1.3}
+main.wrap .sb-impact-highlight{min-width:0;position:relative;border:1px solid #9a6ac0;border-radius:15px;background:#140d22dd;box-shadow:0 14px 28px #0c051d55;padding:13px!important}
+main.wrap .sb-impact-highlight-title{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#d7b4f7;font-weight:850;letter-spacing:1.6px;padding:0 3px 9px}
+main.wrap .sb-impact-highlight-mark{font-size:15px;color:#dbaaef;letter-spacing:0}
+main.wrap .sb-impact-spotlight{min-width:0}
+main.wrap .sb-impact-match{display:grid!important;gap:12px;width:100%;min-height:161px;text-align:left;padding:13px!important;border:1px solid #553b72;border-radius:11px;background:linear-gradient(160deg,#2c1c43,#1b122a 70%);color:#fff;font:inherit;cursor:pointer;transition:border .18s,background .18s;overflow:hidden}
+main.wrap .sb-impact-match:hover{border-color:#d09bff;background:linear-gradient(160deg,#392453,#21152f)}
+main.wrap .sb-impact-match:focus-visible{outline:2px solid #e8c5ff;outline-offset:3px}
+main.wrap .sb-impact-match:disabled{cursor:default}
+main.wrap .sb-impact-match-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+main.wrap .sb-impact-match-status{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid #755293;background:#2c1c42;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:850;color:#dfc4f6;white-space:nowrap;letter-spacing:.25px}
+main.wrap .sb-impact-match-status i{width:7px;height:7px;border-radius:50%;background:#a68cb7}
+main.wrap .sb-impact-match.live .sb-impact-match-status{color:#f3d9ff;background:#4b285f;border-color:#be83ed}
+main.wrap .sb-impact-match.live .sb-impact-match-status i{background:#d598ff;box-shadow:0 0 9px #ce90ff}
+main.wrap .sb-impact-match-comp{font-size:11px;color:#d5c1e6;text-align:right;line-height:1.3;overflow-wrap:anywhere}
+main.wrap .sb-impact-scoreline{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,112px) minmax(0,1fr);align-items:center;gap:8px}
+main.wrap .sb-impact-team{display:grid;justify-items:center;gap:7px;min-width:0;text-align:center}
+main.wrap .sb-impact-crest{display:grid;place-items:center;position:relative;isolation:isolate;width:58px;height:58px;border:1px solid #79589a;border-radius:12px;background:radial-gradient(circle,#523b6c,#23162f 80%);box-shadow:inset 0 1px #dfb5ff19}
+main.wrap .sb-impact-crest img{position:absolute;inset:7px;width:calc(100% - 14px)!important;height:calc(100% - 14px)!important;object-fit:contain;z-index:1}
+main.wrap .sb-impact-crest img+i{visibility:hidden}
+main.wrap .sb-impact-crest i{font-size:19px;color:#e7c9ff;font-weight:850;font-style:normal}
+main.wrap .sb-impact-team b{font-size:13px;color:#f9f0ff;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+main.wrap .sb-impact-result{display:grid;justify-items:center;gap:6px;min-width:0}
+main.wrap .sb-impact-result strong{font-size:clamp(20px,3vw,34px);font-weight:950;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:#fff;white-space:nowrap}
+main.wrap .sb-impact-clock{color:#d8b8ef;font-size:11px;font-weight:750;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+main.wrap .sb-impact-match.live .sb-impact-clock{color:#f0caff}
+main.wrap .sb-impact-match-foot{display:flex;justify-content:space-between;align-items:center;color:#e6c7ff;border-top:1px solid #513767;padding-top:9px;font-size:12px;font-weight:750}
+main.wrap .sb-impact-match-foot b{font-size:16px;line-height:1;color:#dba7ff}
+main.wrap .sb-impact-spotlight-empty{display:grid;gap:8px;place-items:center;align-content:center;min-height:164px;border:1px dashed #765392;border-radius:10px;background:#1d132b;color:#f6e8ff;text-align:center;padding:18px}
+main.wrap .sb-impact-spotlight-empty small{font-size:12px;color:#c5abd6}
+main.wrap .sb-impact-modes{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px!important}
+main.wrap .sb-impact-modes>button{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;width:100%;min-height:53px;padding:9px 12px!important;border-radius:10px!important;background:linear-gradient(135deg,#21162f,#17101f)!important;border:1px solid #49335d!important;color:#e0cbe9!important;font-size:13px!important;font-weight:800!important;text-align:left;white-space:normal;line-height:1.2}
+main.wrap .sb-impact-modes>button:hover,main.wrap .sb-impact-modes>button.active{background:linear-gradient(135deg,#422760,#2a1a3e)!important;border-color:#a979d4!important;color:#fcf1ff!important;box-shadow:inset 0 1px #c99af342}
+main.wrap .sb-impact-mode-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:7px;background:#332046;color:#e1b8ff;font-size:17px;font-weight:850}
+main.wrap .sb-impact-pulse{font-size:12px;color:#d19aff;text-shadow:0 0 9px #c489f6}
+main.wrap .sb-impact-modes>button>b{font-size:13px;color:#efcffd;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+main.wrap .sb-impact-kpis{gap:10px;margin:0 0 13px!important}
+main.wrap .sb-impact-kpis>.sb-impact-kpi{display:grid!important;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:11px;min-height:81px;padding:14px!important;border:1px solid #624579!important;border-radius:12px!important;background:linear-gradient(120deg,#2b1d3d,#181122)!important;box-shadow:inset 0 1px #d2a4f416,0 5px 15px #0b061e33}
+main.wrap .sb-impact-kpis>.sb-impact-kpi-live{background:radial-gradient(ellipse at 0% 50%,#57317770,transparent 80%),#21142f!important;border-color:#9966c3!important}
+main.wrap .sb-impact-kpi-icon{display:grid!important;place-items:center;width:43px;height:43px;border:1px solid #79549b;border-radius:10px;background:#3a2456;color:#e2bbff!important;font-size:24px!important;font-weight:800!important;line-height:1}
+main.wrap .sb-impact-kpi-copy{display:grid!important;gap:4px;justify-items:start;min-width:0}
+main.wrap .sb-impact-kpi-copy>span{font-size:10px!important;color:#d4b8e4!important;font-weight:850;letter-spacing:.5px}
+main.wrap .sb-impact-kpi-copy>b{font-size:27px!important;line-height:1.05!important;font-weight:950;color:#fff5ff!important;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+main.wrap .control-panel{border-color:#5a3e70!important;border-radius:14px!important;background:linear-gradient(155deg,#20162e,#140e1d 60%)!important;box-shadow:0 8px 26px #0b061a40;padding:15px!important}
+main.wrap .control-panel .toolbar{gap:10px;padding-bottom:10px!important;border-bottom:1px solid #4d365d}
+main.wrap .control-panel .tab,main.wrap .control-panel .filter,main.wrap .control-panel .date{min-height:39px;font-size:12px!important;font-weight:800;line-height:1.2;border-radius:8px!important;transition:background .15s}
+main.wrap .control-panel .tab.active,main.wrap .control-panel .filter.active,main.wrap .control-panel .date.active{background:linear-gradient(135deg,#593780,#34214d)!important;border-color:#bd89ee!important;color:#fff!important;box-shadow:inset 0 1px #d6a5ff40}
+main.wrap .control-panel .live-search-box input,main.wrap .control-panel select{font-size:13px!important}
+main.wrap .control-panel .live-search-clear{font-size:12px!important;min-height:42px}
+main.wrap .control-panel .live-competition-caption{font-size:10px;color:#d1b3e8}
+main.wrap .control-panel .live-competition-chip{font-size:11px!important;min-height:32px}
+main.wrap .live-main-column>.panel{border-color:#59406e!important;border-radius:14px!important;background:#130e1d!important}
+main.wrap .live-main-column>.panel .panel-head{padding:14px 15px!important;background:linear-gradient(100deg,#2e2043,#1b1427)!important;border-bottom:1px solid #65477d}
+main.wrap .live-main-column>.panel .panel-head strong{font-size:15px;color:#f6e9ff}
+main.wrap .live-main-column>.panel .panel-head small{font-size:11px;color:#cbb6df}
+main.wrap .live-main-column>.panel .live-manual-refresh{font-size:11px;min-height:34px}
+main.wrap #leagueHub .lh-header{background:linear-gradient(115deg,#3b2554,#221730 72%)!important;border-bottom:1px solid #674780;padding:17px!important}
+main.wrap #leagueHub .lh-heading h2{font-size:23px!important;line-height:1.2!important}
+main.wrap #leagueHub .lh-heading .league-badge{width:54px!important;height:54px!important;min-width:54px!important;flex-basis:54px!important}
+main.wrap #leagueHub .lh-heading p{font-size:12px}
+main.wrap #leagueHub .lh-tab{font-size:12px!important;min-height:40px}
+main.wrap #matches .live-section-title{font-size:16px!important;font-weight:850;color:#f2e4ff;padding:5px 2px!important;margin-bottom:12px}
+main.wrap #matches .live-section-title b{font-size:12px;min-width:32px;height:27px;border-color:#76549a;background:#342047;color:#f0d7ff}
+main.wrap #matches .competition-block{border:1px solid #604477!important;border-radius:12px!important;overflow:hidden;background:#171020!important}
+main.wrap #matches .group-title{padding:12px 13px!important;background:linear-gradient(100deg,#342146,#21162d)!important;border-bottom:1px solid #634580;gap:12px}
+main.wrap #matches .group-title .league-badge{width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important}
+main.wrap #matches .competition-name{color:#fff1ff;font-size:14px!important;line-height:1.3}
+main.wrap #matches .competition-country{font-size:11px!important;color:#cbb4db}
+main.wrap #matches .competition-count{font-size:11px!important;background:#2b1b40;border-color:#76529a;color:#edd0fc;padding:5px 9px}
+main.wrap #matches button.fixture-card{min-height:79px;grid-template-columns:100px minmax(0,1fr) 108px;gap:10px;padding:11px 8px!important;border-bottom-color:#493359;background:#171020}
+main.wrap #matches button.fixture-card:nth-child(even){background:#1b1326}
+main.wrap #matches button.fixture-card:hover,main.wrap #matches button.fixture-card:focus-visible{background:linear-gradient(100deg,#342046,#21162f)!important;box-shadow:inset 3px 0 #c791fa}
+main.wrap #matches .fixture-state{font-size:10px!important;padding:5px 7px;line-height:1.15;border-radius:6px}
+main.wrap #matches .fixture-state.state-live{border-color:#a16dc8;background:#3e2454;color:#f1d2ff}
+main.wrap #matches .fixture-main{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:10px}
+main.wrap #matches .fixture-side b{font-size:13px!important;color:#f8efff;line-height:1.3;font-weight:750}
+main.wrap #matches .fixture-side img,main.wrap #matches .team-placeholder{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important;flex-basis:31px!important}
+main.wrap #matches .fixture-score{font-size:19px!important;min-height:41px;border-radius:8px;color:#f4d9ff;background:#231632;border-color:#684987}
+main.wrap #matches .is-live-match .fixture-score{background:linear-gradient(135deg,#4b2868,#342044)!important;border-color:#b47ae3;color:#fff}
+main.wrap #matches .is-upcoming-match .fixture-score{font-size:12px!important;color:#cfb4e1}
+main.wrap #matches .fixture-card-time{font-size:13px!important;color:#edd4ff}
+main.wrap #matches .fixture-card-open{font-size:9px!important;color:#c5a9da}
+@media(min-width:951px) and (max-width:1100px){main.wrap #matches button.fixture-card{grid-template-columns:80px minmax(0,1fr) 76px;gap:6px}main.wrap #matches .fixture-main{grid-template-columns:minmax(0,1fr) 61px minmax(0,1fr);gap:5px}main.wrap #matches .fixture-card-open{font-size:0!important}main.wrap #matches .fixture-side b{font-size:12px!important}main.wrap #matches .fixture-state{font-size:9px!important}}
+@media(max-width:850px){main.wrap .sb-impact-hero{grid-template-columns:minmax(0,1fr);gap:18px!important;padding:22px!important;min-height:0;margin-top:16px!important}main.wrap .sb-impact-hero h1{font-size:46px!important;letter-spacing:-1.6px!important}main.wrap .sb-impact-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}main.wrap .sb-impact-modes>button{min-height:48px;padding:8px!important;font-size:12px!important}main.wrap .sb-impact-kpis>.sb-impact-kpi{grid-template-columns:32px minmax(0,1fr);gap:7px;padding:9px!important;min-height:67px}main.wrap .sb-impact-kpi-icon{width:32px;height:32px;font-size:19px!important}main.wrap .sb-impact-kpi-copy>b{font-size:23px!important}}
+@media(max-width:720px){main.wrap .sb-impact-hero h1{font-size:40px!important}main.wrap .sb-impact-hero{padding:17px!important}main.wrap .sb-impact-intro p{font-size:13px!important}main.wrap .sb-impact-kicker{font-size:9px;letter-spacing:.8px}main.wrap .sb-impact-highlight{padding:10px!important}main.wrap .sb-impact-match{padding:10px!important}main.wrap .sb-impact-crest{width:47px;height:47px}main.wrap .sb-impact-team b{font-size:12px}main.wrap .sb-impact-scoreline{grid-template-columns:minmax(0,1fr) 77px minmax(0,1fr)}main.wrap .sb-impact-kpis>.sb-impact-kpi{grid-template-columns:1fr;gap:4px;padding:9px!important}main.wrap .sb-impact-kpi-icon{display:none!important}main.wrap .sb-impact-kpi-copy>span{font-size:9px!important}main.wrap .sb-impact-kpi-copy>b{font-size:22px!important}main.wrap .control-panel{padding:11px!important}main.wrap .control-panel .tab,main.wrap .control-panel .filter,main.wrap .control-panel .date{font-size:11px!important}main.wrap #matches button.fixture-card{grid-template-columns:minmax(0,1fr) auto;min-height:98px;gap:7px;padding:9px 6px!important}main.wrap #matches .fixture-main{grid-template-columns:minmax(0,1fr) 59px minmax(0,1fr);gap:5px}main.wrap #matches .fixture-side{gap:5px}main.wrap #matches .fixture-side b{font-size:12px!important}main.wrap #matches .fixture-side img,main.wrap #matches .team-placeholder{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;flex-basis:26px!important}main.wrap #matches .fixture-card-open{font-size:0!important}main.wrap #matches .fixture-score{font-size:17px!important}.sb-impact-match-comp{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){main.wrap .sb-impact-match,main.wrap .sb-impact-modes>button{transition:none!important}}
+</style>
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2145,8 +2246,11 @@ main.wrap .sbx-group-body .sbx-league-copy b,main.wrap .sbx-direct-group .sbx-le
 <div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
 </div></header><main class="wrap">
-<section class="page-intro"><div><div class="eyebrow">SUPER BETS · CENTRO DE JOGOS</div><h1>Todos os <span>jogos.</span></h1><p>Escolhe uma liga, acompanha os encontros e abre cada partida para ver os detalhes.</p></div><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div></section>
-<div class="modebar" id="liveModeTiles" aria-label="Filtros rápidos"><button class="active" type="button" data-mode="all">Todas as ligas</button><button type="button" data-mode="live">A decorrer</button><button type="button" data-mode="upcoming">Próximos</button><button type="button" data-mode="favorites">Favoritas</button></div>
+<section class="page-intro sb-impact-hero" aria-label="Centro de jogos">
+  <div class="sb-impact-intro"><div class="sb-impact-kicker"><span class="sb-impact-emblem" aria-hidden="true">SB</span><span>SUPER BETS <i> / </i> CENTRO DE JOGOS</span></div><h1>Todos os <span>jogos.</span></h1><p>Resultados, calendário e acompanhamento em tempo real.</p><div class="sb-impact-meta"><span id="sbImpactDate">Calendário</span><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div></div></div>
+  <div class="sb-impact-highlight"><div class="sb-impact-highlight-title"><span>JOGO EM DESTAQUE</span><span class="sb-impact-highlight-mark" aria-hidden="true">◉</span></div><div id="sbImpactSpotlight" class="sb-impact-spotlight"><div class="sb-impact-spotlight-empty"><strong>A carregar jogos…</strong><small>O próximo destaque será apresentado aqui.</small></div></div></div>
+</section>
+<div class="modebar sb-impact-modes" id="liveModeTiles" aria-label="Filtros rápidos"><button class="active" type="button" data-mode="all" aria-pressed="true"><span class="sb-impact-mode-icon" aria-hidden="true">▦</span><span>Todas as ligas</span><b id="topModeAllCount">–</b></button><button type="button" data-mode="live" aria-pressed="false"><span class="sb-impact-mode-icon sb-impact-pulse" aria-hidden="true">●</span><span>A decorrer</span><b id="topModeLiveCount">–</b></button><button type="button" data-mode="upcoming" aria-pressed="false"><span class="sb-impact-mode-icon" aria-hidden="true">◷</span><span>Próximos</span><b id="topModeUpcomingCount">–</b></button><button type="button" data-mode="favorites" aria-pressed="false"><span class="sb-impact-mode-icon" aria-hidden="true">☆</span><span>Favoritas</span><b id="topModeFavoritesCount">–</b></button></div>
 <div class="live-competition-layout">
 <aside class="live-league-sidebar" aria-label="Ligas"><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
 <div class="sbx-sidebar-search"><span aria-hidden="true">⌕</span><input id="liveLeagueSearch" type="search" placeholder="Liga ou país..." aria-label="Pesquisar liga ou país"><button id="liveLeagueSearchClear" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa" hidden>×</button></div>
@@ -2154,7 +2258,7 @@ main.wrap .sbx-group-body .sbx-league-copy b,main.wrap .sbx-direct-group .sbx-le
 <button type="button" class="sbx-all-leagues is-active" data-league-filter=""><span class="sbx-all-icon">◎</span><span><b>Todos os jogos</b></span><strong id="liveAllLeagueCount">00</strong></button>
 <div id="liveLeagueSidebar" class="sbx-league-list"><div class="live-league-loading">A carregar ligas…</div></div></aside>
 <div class="live-main-column">
-<div class="live-day-overview"><div><span>JOGOS</span><b id="liveOverviewTotal">0</b></div><div><span>A DECORRER</span><b id="liveOverviewNow">0</b></div><div><span>LIGAS</span><b id="liveOverviewLeagues">0</b></div></div>
+<div class="live-day-overview sb-impact-kpis"><div class="sb-impact-kpi"><span class="sb-impact-kpi-icon" aria-hidden="true">▦</span><span class="sb-impact-kpi-copy"><span>JOGOS</span><b id="liveOverviewTotal">–</b></span></div><div class="sb-impact-kpi sb-impact-kpi-live"><span class="sb-impact-kpi-icon" aria-hidden="true">◉</span><span class="sb-impact-kpi-copy"><span>A DECORRER</span><b id="liveOverviewNow">–</b></span></div><div class="sb-impact-kpi"><span class="sb-impact-kpi-icon" aria-hidden="true">▤</span><span class="sb-impact-kpi-copy"><span>LIGAS</span><b id="liveOverviewLeagues">–</b></span></div></div>
 <div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football" type="button">⚽ Futebol</button><button class="tab" data-sport="basketball" type="button">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado"><button class="filter" data-status="live" type="button">● AO VIVO</button><button class="filter" data-status="upcoming" type="button">PRÓXIMOS</button><button class="filter" data-status="finished" type="button">TERMINADOS</button><button class="filter active" data-status="all" type="button">TODOS</button></div></div>
 <div class="datebar"><button class="date" data-day="-1" type="button">ONTEM</button><button class="date active" data-day="0" type="button">HOJE</button><button class="date" data-day="1" type="button">AMANHÃ</button><button class="date" data-day="2" type="button">+2 DIAS</button></div>
 <div class="live-search-tools"><label class="live-search-box"><span>⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa ou jogo..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>LIGA</span><select id="liveCompetitionFilter" aria-label="Filtrar por liga"><option value="">Todas as ligas</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div>
@@ -2500,6 +2604,26 @@ function statusOf(g){
  if(Number.isFinite(stamp)&&stamp>Date.now()-2*60*60*1000)return "upcoming";
  return raw;
 }
+function sbPaintMatchdaySpotlight(games,index){
+ const root=document.getElementById("sbImpactSpotlight"),dateEl=document.getElementById("sbImpactDate");if(!root)return;
+ if(dateEl){const d=new Date(date()+"T12:00:00Z");dateEl.textContent=(Number.isNaN(d.getTime())?"Calendário":d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Lisbon"}));}
+ const rank={live:0,upcoming:1,finished:2},defs=index.definitions||[],list=games.filter(g=>Object.hasOwn(rank,statusOf(g)));
+ let chosen=null;
+ function compare(a,b){const sa=statusOf(a),sb=statusOf(b);if(rank[sa]!==rank[sb])return rank[sa]-rank[sb];if(sa==="live"){const ai=defs.findIndex(x=>x.key===index.info(a).canonical),bi=defs.findIndex(x=>x.key===index.info(b).canonical);if(ai!==bi)return (ai<0?999:ai)-(bi<0?999:bi);const av=field(a,["coverage_mlive"],false),bv=field(b,["coverage_mlive"],false),ac=av===true||av===1||av==="true",bc=bv===true||bv===1||bv==="true";if(ac!==bc)return ac?-1:1;}const time=String(matchKickoff(a)).localeCompare(String(matchKickoff(b)));return sa==="finished"?-time:time;}
+ for(const g of list)if(!chosen||compare(g,chosen)<0)chosen=g;
+ if(!chosen){const empty='<div class="sb-impact-spotlight-empty"><strong>Sem jogos para destacar</strong><small>Altera os filtros para consultar outros encontros.</small></div>';if(root.innerHTML!==empty)root.innerHTML=empty;return;}
+ const home=field(chosen,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(chosen,["away","away_name","away_team","team_away"],"Equipa visitante");
+ const h=field(chosen,["home_score","score_home","home_goals","home_points"]),a=field(chosen,["away_score","score_away","away_goals","away_points"]),state=statusOf(chosen),clock=liveClockInfo(chosen),score=state==="upcoming"?"VS":h!==""&&a!==""?String(h)+" : "+String(a):"—";
+ const comp=index.info(chosen).name||"Competição",path=String(field(chosen,["url","match_url","matchUrl"],"")).split("/").filter(Boolean),urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
+ const id=field(chosen,["id","match_id","fixture_id","event_id","matchId"],field(chosen.match||chosen.fixture||{},["id","match_id","fixture_id"],urlId)),slug=field(chosen,["slug","match_slug","matchSlug"],field(chosen.match||chosen.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"",hl=field(chosen,["home_logo","home_team_logo"]),al=field(chosen,["away_logo","away_team_logo"]);
+ const dt=new Date(matchKickoff(chosen)),dateText=Number.isNaN(dt.getTime())?"A confirmar":dt.toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Lisbon"});
+ const stateText=state==="live"?"EM DIRETO":state==="finished"?"TERMINADO":"PRÓXIMO JOGO",time=state==="live"?clock.label||"Em direto":state==="finished"?"Resultado final":dateText;
+ const attrs=state==="live"&&clock.minute!==null&&!clock.paused?' data-live-clock="true" data-live-base="'+clock.minute+'" data-live-start="'+Date.now()+'"':"";
+ const portrait=(name,logo)=>'<span class="sb-impact-team"><span class="sb-impact-crest">'+(logo?'<img src="'+esc(logo)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'<i>'+esc(String(name).slice(0,2).toUpperCase())+'</i></span><b>'+esc(name)+'</b></span>';
+ const html='<button type="button" class="sb-impact-match match-open '+state+'"'+attrs+' data-match-id="'+esc(id)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(hl)+'" data-away-logo="'+esc(al)+'" data-competition="'+esc(comp)+'"'+(!id&&!slug?' disabled':'')+'><span class="sb-impact-match-meta"><span class="sb-impact-match-status"><i></i>'+stateText+'</span><span class="sb-impact-match-comp">'+esc(comp)+'</span></span><span class="sb-impact-scoreline">'+portrait(home,hl)+'<span class="sb-impact-result"><strong>'+esc(score)+'</strong><time class="sb-impact-clock fixture-card-time">'+esc(time)+'</time></span>'+portrait(away,al)+'</span><span class="sb-impact-match-foot">'+(id||slug?'Abrir centro do jogo <b>↗</b>':'Detalhes indisponíveis')+'</span></button>';
+ const wasFocused=root.contains(document.activeElement)&&root.querySelector(".sb-impact-match")?.dataset.matchId===String(id);
+ if(root.innerHTML!==html){root.innerHTML=html;if(wasFocused)root.querySelector(".sb-impact-match")?.focus({preventScroll:true});}
+}
 function render(data,sidebarMatches){
 const allGames=Array.isArray(data.matches)?data.matches:[];
 if(Array.isArray(sidebarMatches))lastSidebarMatches=sidebarMatches;
@@ -2592,7 +2716,7 @@ sbApplyLeagueSearch(sidebar,document.getElementById("liveLeagueSearch")?.value||
 sidebar.querySelector(".sbx-league-groups").scrollTop=previousScroll;
 const liveTotal=index.side.live,upcomingTotal=index.side.upcoming;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
-set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("topModeAllCount","+"+display.length);set("topModeLiveCount","+"+liveInSidebar);set("topModeUpcomingCount","+"+upcomingInSidebar);set("topModeFavoritesCount","+"+favoriteCount);const activeMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();document.querySelectorAll("#liveModeTiles [data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===activeMode));set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
+set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("topModeAllCount",display.length);set("topModeLiveCount",liveInSidebar);set("topModeUpcomingCount",upcomingInSidebar);set("topModeFavoritesCount",favoriteCount);const activeMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();document.querySelectorAll("#liveModeTiles [data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
 }
 const activeLeagueKey=competitionFilter||"";
 const activeCanonical=selectedLeague?.key||index.info(leagueSample||{}).canonical;
@@ -2609,6 +2733,7 @@ const games=gamePool.filter(g=>{
  const modeMatches=competitionFilter&&leagueBrowse?true:selectedMode==="live"?statusOf(g)==="live":selectedMode==="upcoming"?statusOf(g)==="upcoming":selectedMode==="favorites"?(favoriteCompetitionKeys.has(canonicalKey(g))||favoriteCompetitionKeys.has(compName(g)+"|"+compCountry(g))):true;
  return (!searchTerm||hay.includes(searchTerm))&&modeMatches&&(leagueBrowse||status==="all"||statusOf(g)===status)&&(!competitionFilter||leagueHubTab!=="results"||statusOf(g)==="finished")&&(!competitionFilter||!leagueDateFilter||fixtureDay(g)===leagueDateFilter);
 });
+sbPaintMatchdaySpotlight(games,index);
 if(overviewPaintRevision!==index.revision){overviewPaintRevision=index.revision;if(totalGames)totalGames.textContent=String(allGames.length);renderLiveHeroSpotlight(allGames);renderLiveRadar(allGames);if(liveGames)liveGames.textContent=String(index.primary.live);}
 if(syncState)syncState.textContent="OK";
 if(syncSub)syncSub.textContent="Dados recebidos";
@@ -3116,6 +3241,7 @@ function openDetail(btn){
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
 box.addEventListener("click",e=>{const btn=e.target.closest(".match-open");if(btn&&!btn.disabled)openDetail(btn);});
+const impactSpotlight=document.getElementById("sbImpactSpotlight");if(impactSpotlight)impactSpotlight.addEventListener("click",e=>{const btn=e.target.closest(".sb-impact-match");if(btn&&!btn.disabled)openDetail(btn);});
 const radarTrack=document.getElementById("liveRadarTrack");if(radarTrack)radarTrack.addEventListener("click",e=>{const btn=e.target.closest(".live-radar-card");if(btn&&!btn.disabled)openDetail(btn);});
 document.getElementById("detailClose").addEventListener("click",closeDetail);
 detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay)closeDetail();});
