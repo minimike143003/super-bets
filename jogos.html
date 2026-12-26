@@ -2474,6 +2474,13 @@ const mainLeagueDefinitions=[
 ["Ligue 1","França",["ligue 1","french ligue 1","ligue 1 mcdonald s"],["france","franca"]],
 ["Eredivisie","Países Baixos",["eredivisie","dutch eredivisie","netherlands eredivisie","vriendenloterij eredivisie"],["netherlands","paises baixos","holland"]]
 ].map(([name,country,aliases,countries])=>({name,country,key:name+"|"+country,aliases,countries}));
+// Keep major competitions ahead of high-volume minor leagues without dropping any fixtures.
+const sbMainCompetitionOrder=new Map([
+ "Liga Portugal Betclic|Portugal","Liga dos Campeões|Europa","Liga Europa|Europa","Liga Conferência|Europa",
+ "Premier League|Inglaterra","La Liga|Espanha","Serie A|Itália","Bundesliga|Alemanha","Ligue 1|França",
+ "Taça de Portugal|Portugal","Taça da Liga|Portugal","Eredivisie|Países Baixos","Liga Portugal 2|Portugal","Liga das Nações|Europa"
+].map((key,i)=>[key,i]));
+function sbCompetitionPriority(key){return sbMainCompetitionOrder.get(key)??1000;}
 const leagueSlugs={"Liga Portugal Betclic":"portuguese-primeria-liga","Taça da Liga":"portuguese-league-cup","Taça de Portugal":"portuguese-cup","Liga Portugal 2":"liga-portugal-2","Liga dos Campeões":"uefa-champions-league","Liga Europa":"uefa-europa-league","Liga Conferência":"uefa-europa-conference-league","Liga das Nações":"uefa-nations-league","Premier League":"english-premier-league","La Liga":"spanish-la-liga","Serie A":"italian-serie-a","Bundesliga":"bundesliga","Ligue 1":"french-ligue-1","Eredivisie":"netherlands-eredivisie"};
 let leagueHubTab="fixtures",hubSelection=null,leagueDateFilter="",lastHubContentKey="";
 const hubSearchValues=new Map();
@@ -2666,9 +2673,9 @@ function statusOf(g){
 function sbPaintMatchdaySpotlight(games,index){
  const root=document.getElementById("sbImpactSpotlight"),dateEl=document.getElementById("sbImpactDate");if(!root)return;
  if(dateEl){const d=new Date(date()+"T12:00:00Z");dateEl.textContent=(Number.isNaN(d.getTime())?"Calendário":d.toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Lisbon"}));}
- const rank={live:0,upcoming:1,finished:2},defs=index.definitions||[],list=games.filter(g=>Object.hasOwn(rank,statusOf(g)));
+ const rank={live:0,upcoming:1,finished:2},list=games.filter(g=>Object.hasOwn(rank,statusOf(g)));
  let chosen=null;
- function compare(a,b){const sa=statusOf(a),sb=statusOf(b);if(rank[sa]!==rank[sb])return rank[sa]-rank[sb];if(sa==="live"){const ai=defs.findIndex(x=>x.key===index.info(a).canonical),bi=defs.findIndex(x=>x.key===index.info(b).canonical);if(ai!==bi)return (ai<0?999:ai)-(bi<0?999:bi);const av=field(a,["coverage_mlive"],false),bv=field(b,["coverage_mlive"],false),ac=av===true||av===1||av==="true",bc=bv===true||bv===1||bv==="true";if(ac!==bc)return ac?-1:1;}const time=String(matchKickoff(a)).localeCompare(String(matchKickoff(b)));return sa==="finished"?-time:time;}
+ function compare(a,b){const sa=statusOf(a),sb=statusOf(b);if(rank[sa]!==rank[sb])return rank[sa]-rank[sb];const ai=sbCompetitionPriority(index.info(a).canonical),bi=sbCompetitionPriority(index.info(b).canonical);if(ai!==bi)return ai-bi;if(sa==="live"){const av=field(a,["coverage_mlive"],false),bv=field(b,["coverage_mlive"],false),ac=av===true||av===1||av==="true",bc=bv===true||bv===1||bv==="true";if(ac!==bc)return ac?-1:1;}const time=String(matchKickoff(a)).localeCompare(String(matchKickoff(b)));return sa==="finished"?-time:time;}
  for(const g of list)if(!chosen||compare(g,chosen)<0)chosen=g;
  if(!chosen){const empty='<div class="sb-impact-spotlight-empty"><strong>Sem jogos para destacar</strong><small>Altera os filtros para consultar outros encontros.</small></div>';if(root.innerHTML!==empty)root.innerHTML=empty;return;}
  const home=field(chosen,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(chosen,["away","away_name","away_team","team_away"],"Equipa visitante");
@@ -2709,7 +2716,8 @@ if(competitionSelect){
 }
 const rail=document.getElementById("liveCompetitionRail");
 if(rail&&railPaintRevision!==index.revision){railPaintRevision=index.revision;
- const ranked=[...options.entries()].sort((a,b)=>b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt"));
+ const railPriority=entry=>sbCompetitionPriority(index.info(index.sampleByKey.get(entry[0])||{}).canonical);
+ const ranked=[...options.entries()].sort((a,b)=>railPriority(a)-railPriority(b)||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt"));
  const chips=[["","Todas",allGames.length],...ranked.slice(0,6).map(([key,item])=>[key,item.name,item.count])];
  rail.innerHTML='<span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips">'+chips.map(([key,name,count])=>{const item=key?options.get(key):null;const flag=item?competitionFlag(item.country):"🌐";return '<button type="button" class="live-competition-chip'+(competitionFilter===key?' active':'')+'" data-comp-filter="'+esc(key)+'"><span class="chip-symbol">'+flag+'</span><span class="chip-name">'+esc(name)+'</span><b>'+String(count).padStart(2,"0")+'</b></button>';}).join("")+'</div>';
 }
@@ -2822,6 +2830,8 @@ groups.get(groupKey).items.push(g);
 const orderedGroups=[...groups.values()].sort((a,b)=>{
 if(a.date&&b.date&&a.date!==b.date)return section.key==="finished"?b.date.localeCompare(a.date):a.date.localeCompare(b.date);
 if(a.date&&!b.date)return -1;if(b.date&&!a.date)return 1;
+const priorityA=sbCompetitionPriority(index.info(a.items[0]).canonical),priorityB=sbCompetitionPriority(index.info(b.items[0]).canonical);
+if(priorityA!==priorityB)return priorityA-priorityB;
 const liveA=a.items.filter(g=>statusOf(g)==="live").length,liveB=b.items.filter(g=>statusOf(g)==="live").length;
 return liveB-liveA||b.items.length-a.items.length||a.name.localeCompare(b.name,"pt");
 });
