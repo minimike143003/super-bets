@@ -2480,6 +2480,19 @@ main.wrap #matches .fixture-card-open{line-height:1!important;letter-spacing:0!i
 }
 @media(max-width:360px){main.wrap .sb-impact-scoreline{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)!important}main.wrap .sb-clean-controls .filter,main.wrap .sb-clean-controls .date{font-size:11px!important}main.wrap #listTitle{font-size:12px!important}main.wrap #matches .fixture-side b{font-size:12px!important}}
 </style>
+<style id="sb-mobile-jump-v16">
+.sb-mobile-jump-games,.sb-mobile-back-filters{display:none!important}
+@media(max-width:720px){
+ main.wrap .sb-impact-meta{display:flex!important;align-items:center;justify-content:space-between;gap:7px!important;flex-wrap:wrap}
+ main.wrap .sb-mobile-jump-games{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:5px 10px!important;border-radius:8px;border:1px solid #885eae;background:#432761;color:#f6e5ff;font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
+ main.wrap .sb-mobile-jump-games i{font-style:normal;font-size:15px;line-height:1}
+ main.wrap .sb-mobile-jump-games:focus-visible,.sb-mobile-back-filters:focus-visible{outline:2px solid #dfb4ff;outline-offset:3px}
+ .sb-mobile-back-filters:not([hidden]){position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:9px 13px;border:1px solid #bb8ceb;border-radius:25px;background:#39244f;color:#f7e8ff;font:inherit;font-size:12px;font-weight:800;box-shadow:0 6px 24px #08040cbc;cursor:pointer}
+ .sb-mobile-back-filters span{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#694591;color:#fff;font-size:16px;line-height:1}
+ body:has(#detailOverlay.open) .sb-mobile-back-filters{display:none!important}
+ main.wrap #listTitle:focus{outline:none}
+}
+</style>
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2494,7 +2507,7 @@ main.wrap #matches .fixture-card-open{line-height:1!important;letter-spacing:0!i
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
 </div></header><main class="wrap">
 <section class="page-intro sb-impact-hero" aria-label="Centro de jogos">
-  <div class="sb-impact-intro"><div class="sb-impact-kicker"><span class="sb-impact-emblem" aria-hidden="true">SB</span><span>SUPER BETS <i> / </i> CENTRO DE JOGOS</span></div><h1>Todos os <span>jogos.</span></h1><p>Resultados, calendário e acompanhamento em tempo real.</p><div class="sb-impact-meta"><span id="sbImpactDate">Calendário</span><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div></div><div class="sb-clean-overview" aria-label="Resumo da cobertura"><div><b id="liveOverviewTotal">–</b><span>Jogos</span></div><div><b id="liveOverviewNow">–</b><span>Ao vivo</span></div><div><b id="liveOverviewLeagues">–</b><span>Ligas</span></div></div></div>
+  <div class="sb-impact-intro"><div class="sb-impact-kicker"><span class="sb-impact-emblem" aria-hidden="true">SB</span><span>SUPER BETS <i> / </i> CENTRO DE JOGOS</span></div><h1>Todos os <span>jogos.</span></h1><p>Resultados, calendário e acompanhamento em tempo real.</p><div class="sb-impact-meta"><span id="sbImpactDate">Calendário</span><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div><button type="button" class="sb-mobile-jump-games" id="sbMobileJumpGames" aria-label="Ir diretamente à lista de jogos">Ver jogos <i aria-hidden="true">↓</i></button></div><div class="sb-clean-overview" aria-label="Resumo da cobertura"><div><b id="liveOverviewTotal">–</b><span>Jogos</span></div><div><b id="liveOverviewNow">–</b><span>Ao vivo</span></div><div><b id="liveOverviewLeagues">–</b><span>Ligas</span></div></div></div>
   <div class="sb-impact-highlight"><div class="sb-impact-highlight-title"><span>JOGO EM DESTAQUE</span><span class="sb-impact-highlight-mark" aria-hidden="true">◉</span></div><div id="sbImpactSpotlight" class="sb-impact-spotlight"><div class="sb-impact-spotlight-empty"><strong>A carregar jogos…</strong><small>O próximo destaque será apresentado aqui.</small></div></div></div>
 </section>
 <div class="live-competition-layout">
@@ -2513,9 +2526,10 @@ main.wrap #matches .fixture-card-open{line-height:1!important;letter-spacing:0!i
   <button type="button" class="sb-mobile-tools-toggle" id="sbMobileToolsToggle" aria-controls="sbMobileSearchTools sbMobileQuickLinks" aria-expanded="false"><span aria-hidden="true">⌕</span><b>Pesquisar e atalhos</b><i aria-hidden="true">⌄</i></button><div class="live-search-tools sb-clean-search" id="sbMobileSearchTools"><label class="live-search-box"><span aria-hidden="true">⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa ou jogo…" autocomplete="off" aria-label="Pesquisar jogos"></label><button class="live-search-clear" id="clearLiveFilters" type="button" aria-label="Limpar pesquisa e liga">Limpar seleção</button></div>
   <details class="sb-clean-quick" id="sbMobileQuickLinks"><summary>Atalhos de ligas <span aria-hidden="true">⌄</span></summary><div class="live-competition-rail" id="liveCompetitionRail" aria-label="Atalhos de ligas"><div class="live-competition-chips"><button type="button" class="live-competition-chip active" data-comp-filter="">Todas</button></div></div></details>
 </div>
-<section class="panel" aria-live="polite"><div class="panel-head"><div class="sb-clean-list-heading"><strong id="listTitle">⚽ Futebol · Todos</strong><span id="sbCleanVisibleCount" class="sb-clean-visible-count" hidden></span><button type="button" class="sb-fixture-fold-all" id="sbFixtureFoldAll" aria-pressed="false" hidden>Recolher outras ligas</button></div><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button">↻ ATUALIZAR</button></div></div><div id="leagueHub" hidden><div class="lh-header"></div><div class="lh-tabs" role="group" aria-label="Informação da competição"></div><div class="lh-actions"></div><div id="leagueHubContent" hidden></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter jogos disponíveis.</p></div></div></section>
+<section class="panel" aria-live="polite"><div class="panel-head"><div class="sb-clean-list-heading"><strong id="listTitle" tabindex="-1">⚽ Futebol · Todos</strong><span id="sbCleanVisibleCount" class="sb-clean-visible-count" hidden></span><button type="button" class="sb-fixture-fold-all" id="sbFixtureFoldAll" aria-pressed="false" hidden>Recolher outras ligas</button></div><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button">↻ ATUALIZAR</button></div></div><div id="leagueHub" hidden><div class="lh-header"></div><div class="lh-tabs" role="group" aria-label="Informação da competição"></div><div class="lh-actions"></div><div id="leagueHubContent" hidden></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter jogos disponíveis.</p></div></div></section>
 <div class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</div><div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </div></div></main>
+<button type="button" class="sb-mobile-back-filters" id="sbMobileBackFilters" hidden aria-label="Voltar às ligas e filtros"><span aria-hidden="true">↑</span> Ligas e filtros</button>
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 <script>
 (()=>{
@@ -3501,6 +3515,7 @@ function closeDetail(){
  const session=detailSession;detailSession=null;clearTimeout(detailTimer);session.controller?.abort();session.contextController?.abort();
  detailOverlay.classList.remove("open");document.body.style.overflow=session.oldOverflow;
  if(session.focus.isConnected)session.focus.focus();
+ sbQueueMobileBackFilters();
 }
 async function refreshDetail(){
  const session=detailSession;if(!session||session.loading)return;
@@ -3526,7 +3541,7 @@ async function refreshDetail(){
 function openDetail(btn){
  if(detailSession)closeDetail();
  detailSession={btn:{dataset:{...btn.dataset}},focus:btn,oldOverflow:document.body.style.overflow,loading:false,loaded:false,status:"",extra:{},pending:new Set(),contextController:new AbortController(),eventFilter:"all"};
- detailOverlay.classList.add("open");document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-loading">A obter eventos, estatísticas e informação da partida…</div>';
+ detailOverlay.classList.add("open");sbQueueMobileBackFilters();document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-loading">A obter eventos, estatísticas e informação da partida…</div>';
  const item=[...lastMatches,...lastSidebarMatches,...[...leagueCalendarCache.values()].flatMap(x=>x.matches||[])].find(g=>btn.dataset.matchId&&String(g.id)===btn.dataset.matchId);if(item){detailSession.hasPreview=true;detailSession.status=showDetail({match:item},detailSession.btn);const sync=detailContent.querySelector(".detail-sync-status");if(sync)sync.textContent="A confirmar informação da partida…";}detailOverlay.querySelector(".detail-card").scrollTop=0;document.getElementById("detailClose").focus();refreshDetail();
 }
 const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
@@ -3542,6 +3557,15 @@ if(sbMobileToolsButton)sbMobileToolsButton.addEventListener("click",()=>{const o
 const sbMobileLeagueButton=document.getElementById("sbMobileLeagueToggle"),sbMobileLeagueAside=sbMobileLeagueButton?.closest(".live-league-sidebar"),sbMobileLeagueMedia=window.matchMedia("(max-width:850px)");
 function sbMobileSetLeagueOpen(open){if(!sbMobileLeagueAside)return;sbMobileLeagueAside.classList.toggle("sb-mobile-leagues-open",open);sbMobileLeagueButton.setAttribute("aria-expanded",String(open));}
 if(sbMobileLeagueButton)sbMobileLeagueButton.addEventListener("click",()=>sbMobileSetLeagueOpen(sbMobileLeagueButton.getAttribute("aria-expanded")!=="true"));
+const sbMobileJumpMedia=window.matchMedia("(max-width:720px)"),sbMobileJumpGames=document.getElementById("sbMobileJumpGames"),sbMobileBackFilters=document.getElementById("sbMobileBackFilters");
+function sbMobileHeaderOffset(){const header=document.querySelector("body>header");return Math.max(0,header?.getBoundingClientRect().bottom||0)+9;}
+function sbMobileScrollTo(target,focus){if(!target||!sbMobileJumpMedia.matches)return;focus?.focus({preventScroll:true});const top=Math.max(0,window.scrollY+target.getBoundingClientRect().top-sbMobileHeaderOffset());window.scrollTo({top,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+if(sbMobileJumpGames)sbMobileJumpGames.addEventListener("click",()=>sbMobileScrollTo(title.closest(".panel-head"),title));
+if(sbMobileBackFilters)sbMobileBackFilters.addEventListener("click",()=>sbMobileScrollTo(sbMobileLeagueAside,sbMobileLeagueButton));
+let sbMobileJumpFrame=0;
+function sbUpdateMobileBackFilters(){sbMobileJumpFrame=0;if(!sbMobileBackFilters)return;const panel=title.closest(".panel-head");const show=sbMobileJumpMedia.matches&&!!panel&&panel.getBoundingClientRect().bottom<sbMobileHeaderOffset()-90&&!detailOverlay.classList.contains("open");sbMobileBackFilters.hidden=!show;}
+function sbQueueMobileBackFilters(){if(!sbMobileJumpFrame)sbMobileJumpFrame=requestAnimationFrame(sbUpdateMobileBackFilters);}
+window.addEventListener("scroll",sbQueueMobileBackFilters,{passive:true});window.addEventListener("resize",sbQueueMobileBackFilters,{passive:true});sbQueueMobileBackFilters();
 function selectLeague(key){const sample=key&&fixtureIndexCache?.sampleByKey.get(key);if(sample)key=fixtureIndexCache.info(sample).canonical;const reloadNeeded=status!=="all"||day!==0||!lastMatches.length;if(competitionFilter!==key){leagueHubTab="fixtures";leagueDateFilter="";}competitionFilter=key;leagueBrowse=!!key;if(sbMobileLeagueMedia.matches&&sbMobileLeagueAside?.classList.contains("sb-mobile-leagues-open")){sbMobileSetLeagueOpen(false);sbMobileLeagueButton.focus({preventScroll:true});}if(key){status="all";day=0;document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",b.dataset.day==="0"));document.querySelectorAll("[data-status]").forEach(b=>b.classList.toggle("active",b.dataset.status==="all"));try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}title.textContent=sports[sport]+" · "+states[status];}render({matches:lastMatches},lastSidebarMatches);if(key&&reloadNeeded)refresh();}
 if(competitionSelect)competitionSelect.addEventListener("change",()=>selectLeague(competitionSelect.value));const leagueSidebar=document.getElementById("liveLeagueSidebar");
 const topModeTiles=document.getElementById("liveModeTiles");
