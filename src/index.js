@@ -9,6 +9,34 @@ const NEWS_QUERIES = {
 
 const ALLOWED = new Set(Object.keys(NEWS_QUERIES));
 const REFRESH_AFTER_MS = 120000;
+// UEFA competition matchday dates, 2026/27 (official calendars).
+// Only query the data provider on relevant dates; outside this season, use the normal rolling scan.
+// Sources: uefa.com/uefachampionsleague, /uefaeuropaleague and /uefaconferenceleague season calendar articles.
+const UEFA_MATCHDAYS_2026_27 = {
+  "uefa-champions-league": ["2026-09-08","2026-09-09","2026-09-10","2026-10-13","2026-10-14","2026-10-20","2026-10-21","2026-11-03","2026-11-04","2026-11-24","2026-11-25","2026-12-08","2026-12-09","2027-01-19","2027-01-20","2027-01-27","2027-02-16","2027-02-17","2027-02-23","2027-02-24","2027-03-09","2027-03-10","2027-03-16","2027-03-17","2027-04-06","2027-04-07","2027-04-13","2027-04-14","2027-04-27","2027-04-28","2027-05-04","2027-05-05","2027-06-05"],
+  "uefa-europa-league": ["2026-09-16","2026-09-17","2026-10-15","2026-10-22","2026-11-05","2026-11-26","2026-12-10","2027-01-21","2027-01-28","2027-02-18","2027-02-25","2027-03-11","2027-03-18","2027-04-08","2027-04-15","2027-04-29","2027-05-06","2027-05-26"],
+  "uefa-europa-conference-league": ["2026-10-15","2026-10-22","2026-11-05","2026-11-26","2026-12-10","2026-12-17","2027-02-18","2027-02-25","2027-03-11","2027-03-18","2027-04-08","2027-04-15","2027-04-29","2027-05-06","2027-06-02"]
+};
+function leagueCalendarPlan(sport,slug,today){
+ const european=sport==="football"&&/^uefa-(champions-league|europa-league|europa-conference-league|conference-league)$/.test(slug);
+ const base=Date.parse(today+"T00:00:00Z");
+ const iso=n=>new Date(base+n*86400000).toISOString().slice(0,10);
+ const start=european?-28:-10,end=european?70:21,from=iso(start),to=iso(end);
+ const official=UEFA_MATCHDAYS_2026_27[slug==="uefa-conference-league"?"uefa-europa-conference-league":slug];
+ // During the published league/knockout phase, matchdays replace a scan of 42 unrelated midweek dates.
+ if(european&&official&&from>="2026-09-01"&&to<="2027-06-30"){
+   const dates=new Set(official.filter(d=>d>=from&&d<=to));
+   // Wednesday fixtures may occasionally precede the regular Thursday matchday.
+   if(slug!=="uefa-champions-league")for(const date of [...dates]){
+     const d=new Date(date+"T00:00:00Z");if(d.getUTCDay()===4){d.setUTCDate(d.getUTCDate()-1);const prior=d.toISOString().slice(0,10);if(prior>=from)dates.add(prior);}
+   }
+   dates.add(today);
+   return {dates:[...dates].sort(),from,to,european,targeted:true};
+ }
+ const dates=[];for(let i=start;i<=end;i++){const d=new Date(base+i*86400000);if(european&&![2,3,4].includes(d.getUTCDay()))continue;dates.push(d.toISOString().slice(0,10));}
+ return {dates,from,to,european,targeted:false};
+}
+
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -284,7 +312,7 @@ export default {
       if (sport !== "football" && ["goals","assists"].includes(section)) return json({error:"Indicador não disponível nesta modalidade."},400,{"Cache-Control":"no-store"});
       const cache = caches.default;
       const today = new Date().toISOString().slice(0,10);
-      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today:""),url.origin));
+      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today+"&v=4":""),url.origin));
       const cached = await cache.match(cacheKey);
       if (cached) return new Response(cached.body,{status:cached.status,headers:cached.headers});
       const upstream = async (path,params) => {
@@ -297,16 +325,7 @@ export default {
       try {
         let payload;
         if (section==="calendar") {
-          const european = sport==="football" && /^uefa-(champions-league|europa-league|europa-conference-league|conference-league)$/.test(slug);
-          const base = Date.parse(today+"T00:00:00Z");
-          const start = european?-28:-10, end = european?70:21;
-          const dates = [];
-          for (let i=start;i<=end;i++){
-            const d=new Date(base+i*86400000);
-            // European club competitions have their regular matchdays on Tue/Wed/Thu.
-            if(european && ![2,3,4].includes(d.getUTCDay()))continue;
-            dates.push(d.toISOString().slice(0,10));
-          }
+          const {dates,from,to,european,targeted}=leagueCalendarPlan(sport,slug,today);
           // Bounded calendar lookup: never exceeds the platform's request budget.
           const batches=new Array(dates.length);let next=0,errors=0;
           await Promise.all(Array.from({length:Math.min(3,dates.length)},async()=>{
@@ -314,12 +333,12 @@ export default {
               const index=next++;
               try{const data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:dates[index],limit:100});batches[index]=Array.isArray(data.matches)?data.matches:[];}
               catch{errors++;batches[index]=[];}
-              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,200));
+              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,targeted?120:200));
             }
           }));
           if(errors===dates.length)throw new Error("Calendário indisponível");
           const matches=[...new Map(batches.flat().map(m=>[m.id||m.slug||[m.home,m.away,m.time,m.date].join("|"),m])).values()];
-          payload={matches,from:dates[0],to:dates[dates.length-1],partial:errors>0};
+          payload={matches,from,to,partial:errors>0,matchdays:dates.length,targeted};
         }else{
           const path=section==="table"?"/api/widget/standings/":"/api/widget/topscorers/";
           const params={sport,slug};if(section!=="table"){params.stat=section;params.limit=30;}
