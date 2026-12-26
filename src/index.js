@@ -25,13 +25,13 @@ function leagueCalendarPlan(sport,slug,today){
  const official=UEFA_MATCHDAYS_2026_27[slug==="uefa-conference-league"?"uefa-europa-conference-league":slug];
  // During the published league/knockout phase, matchdays replace a scan of 42 unrelated midweek dates.
  if(european&&official&&from>="2026-09-01"&&to<="2027-06-30"){
-   const dates=new Set(official.filter(d=>d>=from&&d<=to));
-   // Wednesday fixtures may occasionally precede the regular Thursday matchday.
-   if(slug!=="uefa-champions-league")for(const date of [...dates]){
-     const d=new Date(date+"T00:00:00Z");if(d.getUTCDay()===4){d.setUTCDate(d.getUTCDate()-1);const prior=d.toISOString().slice(0,10);if(prior>=from)dates.add(prior);}
-   }
-   dates.add(today);
-   return {dates:[...dates].sort(),from,to,european,targeted:true};
+   const conference=slug.includes("conference"),draw=conference?"2027-01-15":"2027-01-29";
+   // Before the knockout draw, the play-off pairings have not been allocated.
+   const confirmedTo=today<draw?"2027-01-28":to;
+   const dates=official.filter(d=>d>=from&&d<=to&&d<=confirmedTo);
+   // Fetch the nearest future matchdays first so the upcoming count is prioritised.
+   dates.sort((a,b)=>(a<today)-(b<today)||a.localeCompare(b));
+   return {dates,from,to,european,targeted:true};
  }
  const dates=[];for(let i=start;i<=end;i++){const d=new Date(base+i*86400000);if(european&&![2,3,4].includes(d.getUTCDay()))continue;dates.push(d.toISOString().slice(0,10));}
  return {dates,from,to,european,targeted:false};
@@ -312,7 +312,7 @@ export default {
       if (sport !== "football" && ["goals","assists"].includes(section)) return json({error:"Indicador não disponível nesta modalidade."},400,{"Cache-Control":"no-store"});
       const cache = caches.default;
       const today = new Date().toISOString().slice(0,10);
-      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today+"&v=4":""),url.origin));
+      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today+"&v=5":""),url.origin));
       const cached = await cache.match(cacheKey);
       if (cached) return new Response(cached.body,{status:cached.status,headers:cached.headers});
       const upstream = async (path,params) => {
@@ -327,18 +327,27 @@ export default {
         if (section==="calendar") {
           const {dates,from,to,european,targeted}=leagueCalendarPlan(sport,slug,today);
           // Bounded calendar lookup: never exceeds the platform's request budget.
-          const batches=new Array(dates.length);let next=0,errors=0;
-          await Promise.all(Array.from({length:Math.min(3,dates.length)},async()=>{
+          const batches=new Array(dates.length),failedDates=[];let next=0;
+          const fetchDay=async(day)=>{
+            const dayKey=new Request(new URL("/api/league-day-cache?sport="+sport+"&slug="+slug+"&date="+day+"&v=1",url.origin));
+            const hit=await cache.match(dayKey);if(hit)return (await hit.json()).matches;
+            let data;
+            try{data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:day,limit:100});}
+            catch(error){if(!targeted||error.status===404||error.status===403)throw error;await new Promise(resolve=>setTimeout(resolve,850));data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:day,limit:100});}
+            const matches=Array.isArray(data.matches)?data.matches:[];const ttl=day<today&&matches.length?7200:1800;
+            await cache.put(dayKey,json({matches},200,{"Cache-Control":"public, max-age="+ttl}));return matches;
+          };
+          await Promise.all(Array.from({length:Math.min(targeted?2:3,dates.length)},async()=>{
             while(next<dates.length){
               const index=next++;
-              try{const data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:dates[index],limit:100});batches[index]=Array.isArray(data.matches)?data.matches:[];}
-              catch{errors++;batches[index]=[];}
-              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,targeted?120:200));
+              try{batches[index]=await fetchDay(dates[index]);}
+              catch(error){failedDates.push({date:dates[index],status:error.status||0});batches[index]=[];}
+              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,200));
             }
           }));
-          if(errors===dates.length)throw new Error("Calendário indisponível");
+          if(dates.length&&failedDates.length===dates.length)throw new Error("Calendário indisponível");
           const matches=[...new Map(batches.flat().map(m=>[m.id||m.slug||[m.home,m.away,m.time,m.date].join("|"),m])).values()];
-          payload={matches,from,to,partial:errors>0,matchdays:dates.length,targeted};
+          payload={matches,from,to,partial:failedDates.length>0,failedDates,matchdays:dates.length,targeted,planVersion:5};
         }else{
           const path=section==="table"?"/api/widget/standings/":"/api/widget/topscorers/";
           const params={sport,slug};if(section!=="table"){params.stat=section;params.limit=30;}
