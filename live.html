@@ -5297,8 +5297,8 @@ body>header .user-menu-panel{width:min(440px,92vw)!important;padding:18px!import
   $('notificationTrigger').setAttribute('aria-expanded','false');$('userMenuTrigger').setAttribute('aria-expanded','false');
  }});
  async function init(){
-  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){say('A ligação à conta não está configurada.');return;}
-  db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+  if(!window.supabase||typeof SUPABASE_URL==='undefined'||typeof SUPABASE_ANON_KEY==='undefined'){say('A ligação à conta não está configurada.');return;}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
   const {data,error}=await db.auth.getSession();
   if(error){say('Não foi possível verificar a sessão: '+error.message);guest();return;}
   if(data.session)await showUser(data.session.user);else guest();
