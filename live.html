@@ -5751,3 +5751,78 @@ main.sb-live-page #liveModeTiles{margin-top:0!important}
  main.sb-live-page .hero h1{font-size:clamp(44px,13vw,64px)!important}
 }
 </style>
+
+
+<style id="sb-live-home-hero-unification-v1">
+/* Primeiro alinhamento visual: o hero de EM DIRETO passa a usar a mesma composição da HOME. */
+main.sb-live-page>.hero{
+  position:relative!important;display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:32px!important;isolation:isolate!important;
+  overflow:hidden!important;width:min(1320px,92%)!important;max-width:none!important;
+  min-height:390px!important;margin:26px auto 22px!important;padding:clamp(28px,5vw,58px)!important;
+  border:1px solid #553474!important;border-radius:26px!important;
+  background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%)!important;
+  box-shadow:0 24px 70px #0007!important;text-align:left!important;
+}
+main.sb-live-page>.hero:before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;
+  background:radial-gradient(ellipse at 82% 55%,#a855f733,transparent 42%),linear-gradient(90deg,#09071155,transparent 70%)!important;
+  pointer-events:none!important;
+}
+main.sb-live-page>.hero:after{display:none!important;content:none!important}
+main.sb-live-page>.hero .hero-content{
+  position:relative!important;z-index:2!important;flex:1 1 52%!important;
+  max-width:620px!important;margin:0!important;
+}
+main.sb-live-page>.hero .eyebrow{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  margin:0 0 16px!important;padding:9px 13px!important;border:1px solid #68468a!important;
+  border-radius:99px!important;background:#241532!important;color:#d4adff!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:1.8px!important;
+}
+main.sb-live-page>.hero h1{
+  margin:0!important;color:#fff!important;font-size:clamp(48px,7vw,88px)!important;
+  line-height:.98!important;letter-spacing:-.075em!important;font-weight:1000!important;
+  font-style:normal!important;text-transform:none!important;text-shadow:none!important;
+}
+main.sb-live-page>.hero h1 span{
+  background:none!important;-webkit-background-clip:border-box!important;
+  background-clip:border-box!important;color:#d4adff!important;text-shadow:0 0 32px #a855f755!important;
+}
+main.sb-live-page>.hero .intro{
+  max-width:520px!important;margin:20px 0 24px!important;color:#c5b2d8!important;
+  font-size:clamp(11px,1.3vw,14px)!important;line-height:1.8!important;
+  font-weight:800!important;letter-spacing:.1em!important;text-transform:none!important;
+}
+main.sb-live-page>.hero .hero-bottom{display:flex!important;flex-wrap:wrap!important;gap:11px!important;margin:0!important}
+main.sb-live-page>.hero .live-pill{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:13px!important;min-height:48px!important;padding:0 18px!important;
+  border:1px solid #b987f2!important;border-radius:11px!important;
+  background:linear-gradient(120deg,#8c4ed0,#54227f)!important;color:#fff!important;
+  font-size:10px!important;font-weight:950!important;letter-spacing:.08em!important;
+  box-shadow:0 10px 28px #8e4dcc33!important;
+}
+main.sb-live-page>.hero .live-hero-console{
+  position:relative!important;z-index:2!important;flex:0 1 48%!important;
+  width:48%!important;max-width:570px!important;min-width:300px!important;
+  margin:0!important;padding:18px!important;overflow:hidden!important;
+  border:1px solid #68468a!important;border-radius:20px!important;
+  background:linear-gradient(145deg,#191126,#0e0a17)!important;
+  box-shadow:0 20px 55px #0008,0 0 45px #8b45c522!important;
+}
+@media(max-width:900px){
+  main.sb-live-page>.hero{gap:20px!important}
+  main.sb-live-page>.hero .live-hero-console{min-width:240px!important}
+}
+@media(max-width:650px){
+  main.sb-live-page>.hero{
+    flex-direction:column!important;align-items:stretch!important;
+    min-height:0!important;width:92%!important;padding:25px!important;
+    margin:15px auto 18px!important;
+  }
+  main.sb-live-page>.hero .hero-content{max-width:none!important}
+  main.sb-live-page>.hero h1{font-size:clamp(48px,14vw,68px)!important}
+  main.sb-live-page>.hero .live-hero-console{width:100%!important;max-width:none!important;min-width:0!important}
+}
+</style>
