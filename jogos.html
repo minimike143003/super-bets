@@ -450,6 +450,16 @@ footer{border-top-color:#493059}
 }
 @keyframes sbPanelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
+
+/* Navegação JOGOS igual à HOME */
+nav{gap:20px;flex-wrap:nowrap}
+nav a{position:relative;padding:10px 0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#d0bbde;transition:color .2s}
+nav a:hover,nav a.active{color:#f5eaff;background:transparent;border:0;box-shadow:none}
+nav a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:linear-gradient(90deg,#a855f7,#b883dc);transition:right .22s}
+nav a:hover:after,nav a.active:after{right:0;width:auto}
+nav a.active{color:#d8b4fe}
+nav a:hover{text-shadow:none}
+
 /* Ajustes exclusivos do conteúdo JOGOS, sem alterar o cabeçalho ou a conta */
 main.wrap{width:min(1120px,92%);margin:0 auto;padding:25px 3px 14px}
 .page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 25px}
