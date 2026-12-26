@@ -2203,7 +2203,7 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
-<div class="card vip"><span class="tag">ACESSO VIP · POR CONVITE</span><h3>A tua comunidade exclusiva</h3><p class="sub">O acesso VIP é aprovado manualmente. Abre o menu <strong>Entrar / Perfil</strong> na barra superior para criares conta, iniciares sessão, pedires acesso VIP. Para editares os teus dados, abre a página Perfil na barra superior.</p><button class="btn" type="button" onclick="openUserMenu()">ABRIR PERFIL / CONTA</button></div>
+<div class="card vip sb-vip-gate" id="sbVipGate" data-access="checking"><div class="sb-vip-gate-copy"><span class="tag">VIP · POR CONVITE</span><h3>A tua comunidade exclusiva.</h3><p>Previsões reservadas aos membros aprovados, análises desportivas e histórico de desempenho num só lugar.</p><div class="sb-vip-benefits"><span>✓ Previsões VIP</span><span>✓ Análises exclusivas</span><span>✓ Histórico e estatísticas</span></div></div><div class="sb-vip-account-box"><div class="sb-vip-account-heading"><span class="sb-vip-access-icon" aria-hidden="true">VIP</span><div><h4>O teu acesso</h4><p id="sbVipGateStatus" role="status">A verificar a conta…</p></div></div><p id="sbVipGateDescription">O acesso é sempre aprovado manualmente pela administração.</p><button class="btn" id="sbVipGateAction" type="button" disabled>A verificar…</button><a id="sbVipGateProfile" href="profile.html" hidden>Editar perfil <span aria-hidden="true">→</span></a><p class="sb-vip-gate-feedback" id="sbVipGateFeedback" role="status" hidden></p></div></div>
 
 <section id="vip-content" style="display:none"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Conteúdo reservado a membros aprovados</div><h2>PREVISÕES VIP</h2><p class="sub">Análises exclusivas da comunidade SUPER BETS VIP.</p></div></div>
@@ -2261,6 +2261,7 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 <script>
 const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 let currentVipUser=null;
+let sbVipGateState="checking",sbVipGateRevision=0,sbVipRequestInFlight=false;
 let currentUserIsAdmin=false;
 let adminCheckUserId=null;
 async function checkCurrentUserIsAdmin(){if(!currentVipUser){currentUserIsAdmin=false;adminCheckUserId=null;return false;}if(adminCheckUserId===currentVipUser.id)return currentUserIsAdmin;adminCheckUserId=currentVipUser.id;try{const {data,error}=await vipDb.from('admin_users').select('user_id').eq('user_id',currentVipUser.id).maybeSingle();currentUserIsAdmin=!error&&!!data;}catch(error){currentUserIsAdmin=false;}return currentUserIsAdmin;}
@@ -2361,9 +2362,54 @@ function vipSay(message){document.getElementById('vipMessage').textContent=messa
 function toggleUserMenu(){const panel=document.getElementById('userMenuPanel'),trigger=document.getElementById('userMenuTrigger');const opening=panel.style.display==='none';panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening))}
 function openUserMenu(){const panel=document.getElementById('userMenuPanel');panel.style.display='block';document.getElementById('userMenuTrigger').setAttribute('aria-expanded','true')}
 document.addEventListener('click',event=>{const wrap=document.querySelector('.user-menu-wrap');if(wrap&&!wrap.contains(event.target)){document.getElementById('userMenuPanel').style.display='none';document.getElementById('userMenuTrigger').setAttribute('aria-expanded','false')}});
+function sbHideVipContent(clear=false){
+ const section=document.getElementById("vip-content");if(section)section.style.display="none";
+ if(clear){
+  for(const id of ["vipPredictionGrid","vipFilterControls","vipPerformanceChart","vipCompetitionStats"])document.getElementById(id)?.replaceChildren();
+  for(const id of ["vipTotalStat","vipWonStat","vipLostStat","vipPendingStat","vipRateStat","vipBestWinStreak","vipWorstLoseStreak","vipAverageOdds"]){const el=document.getElementById(id);if(el)el.textContent="—";}
+ }
+}
+function sbSetVipGate(state,feedback=""){
+ sbVipGateState=state;
+ const gate=document.getElementById("sbVipGate"),action=document.getElementById("sbVipGateAction"),profile=document.getElementById("sbVipGateProfile"),message=document.getElementById("sbVipGateFeedback");
+ if(!gate||!action)return;
+ const states={
+  checking:["A verificar","Estamos a confirmar o estado do teu acesso.","A verificar…",true],
+  guest:["Sessão por iniciar","Cria uma conta ou inicia sessão para poderes pedir acesso VIP.","Iniciar sessão / criar conta",false],
+  eligible:["Ainda sem acesso","Envia um pedido. A administração analisa cada inscrição antes de aprovar.","Pedir acesso VIP",false],
+  rejected:["Pedido anterior recusado","Podes enviar um novo pedido para análise manual.","Voltar a pedir acesso",false],
+  pending:["Pedido pendente","O teu pedido já foi enviado. Aguarda a decisão da administração.","Consultar estado",false],
+  approved:["Acesso aprovado","Já tens acesso às previsões, análises e estatísticas VIP.","Ver previsões VIP",false],
+  blocked:["Acesso bloqueado","O teu acesso foi restringido pela administração.","Consultar estado",false],
+  error:["Estado indisponível","Não foi possível confirmar o teu acesso neste momento.","Tentar novamente",false],
+  sending:["A enviar pedido","A confirmar o teu pedido de acesso VIP.","A enviar…",true]
+ };
+ const item=states[state]||states.error;gate.dataset.access=state;
+ document.getElementById("sbVipGateStatus").textContent=item[0];
+ document.getElementById("sbVipGateDescription").textContent=item[1];
+ action.textContent=item[2];action.disabled=item[3];profile.hidden=!currentVipUser;
+ message.hidden=!feedback;message.textContent=feedback;
+}
+document.getElementById("sbVipGateAction")?.addEventListener("click",event=>{
+ event.stopPropagation();
+ if(sbVipGateState==="guest"){
+  openUserMenu();
+  document.getElementById("vipEmail")?.focus({preventScroll:true});
+  return;
+ }
+ if(sbVipGateState==="approved"){
+  const section=document.getElementById("vip-content");
+  if(section&&section.style.display!=="none"){const heading=section.querySelector("h2");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
+  else if(currentVipUser)refreshVipStatus(currentVipUser);
+  return;
+ }
+ if(["eligible","rejected"].includes(sbVipGateState)){requestVip();return;}
+ if(["pending","blocked","error"].includes(sbVipGateState)){if(currentVipUser)refreshVipStatus(currentVipUser);else{sbSetVipGate("guest");openUserMenu();}}
+});
+
 async function updateNavProfile(profile,user){const label=document.getElementById('navUserLabel'),avatar=document.getElementById('navUserAvatar');if(user&&!profile){const {data}=await vipDb.from('profiles').select('username,display_name,avatar_url').eq('user_id',user.id).maybeSingle();profile=data||null}const display=profile?.display_name||profile?.username||user?.email?.split('@')[0]||'A minha conta';label.textContent=display;document.getElementById('userMenuTitle').textContent=display;document.getElementById('userMenuSubtitle').textContent=profile?.username?'@'+profile.username:(user?.email||'Conta SUPER BETS');if(profile?.avatar_url){avatar.src=profile.avatar_url;avatar.style.display='block'}else{avatar.removeAttribute('src');avatar.style.display='none'}}
 function vipShowUser(user){currentVipUser=user;loadNotifications();subscribeToNotifications(user);document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;updateNavProfile(null,user);refreshVipStatus(user)}
-function vipShowGuest(){currentVipUser=null;if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
+function vipShowGuest(){currentVipUser=null;sbVipGateRevision++;sbHideVipContent(true);sbSetVipGate('guest');if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
 async function vipSignUp(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
 if(!email||password.length<6){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return}
@@ -2391,21 +2437,24 @@ vipSay('Email enviado! Abre a mensagem e segue o link para criares uma nova pala
 }
 async function vipSignOut(){await vipDb.auth.signOut();vipShowGuest();vipSay('Sessão terminada.')}
 async function refreshVipStatus(user){
-const status=document.getElementById('vipStatus'),button=document.getElementById('vipRequestButton');
-button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
+const status=document.getElementById('vipStatus'),button=document.getElementById('vipRequestButton'),revision=++sbVipGateRevision;
+const active=()=>currentVipUser?.id===user?.id&&revision===sbVipGateRevision;
+if(!active())return;
+button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';sbSetVipGate('checking');sbHideVipContent(true);
 try{
-const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(banError)throw banError;
-if(banned){status.textContent='O teu acesso à comunidade foi bloqueado pela administração.';return;}
-const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(memberError)throw memberError;
-if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';await loadVipPredictions(user);return}
-const {data:requests,error}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;
+const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(!active())return;if(banError)throw banError;
+if(banned){status.textContent='O teu acesso à comunidade foi bloqueado pela administração.';sbSetVipGate('blocked');return;}
+const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(!active())return;if(memberError)throw memberError;
+if(member){const loaded=await loadVipPredictions(user,revision);if(!active())return;if(!loaded)throw new Error('Não foi possível confirmar as previsões VIP.');status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';sbSetVipGate('approved');return;}
+const {data:requests,error}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(!active())return;if(error)throw error;
 const latest=requests&&requests.length?requests[0]:null;
-if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';return}
-if(latest&&latest.status==='REJECTED'){status.textContent='O pedido anterior foi recusado. Podes voltar a pedir acesso.'}
-else{status.textContent='Ainda não pediste acesso VIP.'}
+if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';sbSetVipGate('pending');return;}
+if(latest&&latest.status==='REJECTED'){status.textContent='O pedido anterior foi recusado. Podes voltar a pedir acesso.';sbSetVipGate('rejected');}
+else{status.textContent='Ainda não pediste acesso VIP.';sbSetVipGate('eligible');}
 button.style.display='inline-flex';button.disabled=false;
-}catch(error){status.textContent='Não foi possível verificar o acesso: '+error.message}
+}catch(error){if(!active())return;status.textContent='Não foi possível verificar o acesso: '+error.message;sbSetVipGate('error');}
 }
+
 
 function renderVipPredictions(rows){
 const section=document.getElementById('vip-content'),grid=document.getElementById('vipPredictionGrid');
@@ -2495,23 +2544,31 @@ function renderVipAdvancedStats(rows){
  if(!entries.length){const p=document.createElement('p');p.className='sub';p.textContent='Ainda não existem resultados por competição.';list.append(p);return;}
  entries.forEach(([name,v])=>{const total=v.won+v.lost,rate=Math.round(v.won/total*100);const row=document.createElement('div');row.className='vip-competition-row';const label=document.createElement('span');label.textContent=name;const value=document.createElement('strong');value.textContent=v.won+'V · '+v.lost+'D · '+rate+'%';row.append(label,value);const track=document.createElement('div');track.className='vip-competition-track';const fill=document.createElement('span');fill.style.width=rate+'%';track.append(fill);list.append(row,track);});
 }
-async function loadVipPredictions(user){
-const section=document.getElementById('vip-content');section.style.display='none';
-const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();
-if(memberError)throw memberError;
-if(!member)return;
-const {data,error}=await vipDb.from('vip_predictions').select('*').order('created_at',{ascending:false});
-if(error)throw error;
-renderVipPredictions(data||[]);
+async function loadVipPredictions(user,revision){
+ const active=()=>currentVipUser?.id===user.id&&revision===sbVipGateRevision;
+ if(!active())return false;
+ const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(!active())return false;if(memberError)throw memberError;if(!member)return false;
+ const {data,error}=await vipDb.from('vip_predictions').select('*').order('created_at',{ascending:false});
+ if(!active())return false;if(error)throw error;
+ renderVipPredictions(data||[]);return true;
 }
 async function requestVip(){
-const button=document.getElementById('vipRequestButton');button.disabled=true;vipSay('A enviar pedido...');
-try{
-const {data:{user},error:authError}=await vipDb.auth.getUser();if(authError)throw authError;if(!user)throw new Error('Inicia sessão primeiro.');
-const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(banError)throw banError;if(banned)throw new Error('A administração bloqueou o teu acesso à comunidade VIP.');
-const {error}=await vipDb.from('vip_requests').insert({user_id:user.id,status:'PENDING'});if(error)throw error;
-vipSay('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshVipStatus(user);
-}catch(error){vipSay('Não foi possível enviar o pedido: '+error.message);button.disabled=false}
+ if(sbVipRequestInFlight||!currentVipUser||!["eligible","rejected"].includes(sbVipGateState))return;
+ const initial=currentVipUser.id,previous=sbVipGateState,button=document.getElementById('vipRequestButton');
+ sbVipRequestInFlight=true;button.disabled=true;sbSetVipGate("sending");vipSay('A enviar pedido...');
+ try{
+ const {data:{user},error:authError}=await vipDb.auth.getUser();if(authError)throw authError;if(!user||user.id!==initial||currentVipUser?.id!==initial)throw new Error('Inicia sessão primeiro.');
+ const {data:banned,error:banError}=await vipDb.rpc('is_user_vip_banned',{p_user_id:user.id});if(banError)throw banError;if(banned){await refreshVipStatus(user);return;}
+ const {data:member,error:memberError}=await vipDb.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();if(memberError)throw memberError;
+ const {data:requests,error:requestError}=await vipDb.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);if(requestError)throw requestError;
+ if(member||requests?.[0]?.status==='PENDING'){await refreshVipStatus(user);return;}
+ if(currentVipUser?.id!==initial)return;
+ const {error}=await vipDb.from('vip_requests').insert({user_id:user.id,status:'PENDING'});if(error)throw error;
+ if(currentVipUser?.id!==initial)return;
+ vipSay('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshVipStatus(user);
+ if(currentVipUser?.id===initial&&sbVipGateState==="pending")sbSetVipGate("pending","Pedido enviado com sucesso.");
+ }catch(error){if(currentVipUser?.id===initial){vipSay('Não foi possível enviar o pedido: '+error.message);sbSetVipGate(previous,'Não foi possível enviar o pedido. Tenta novamente.');button.disabled=false;}}
+ finally{sbVipRequestInFlight=false;}
 }
 async function loadPublicCommunity(){
 const grid=document.getElementById('publicProfilesGrid');
@@ -2538,7 +2595,7 @@ card.append(avatar,name,username,levelBadge);if(earnedBadges.length)card.append(
 });
 }catch(error){grid.replaceChildren();const msg=document.createElement('div');msg.className='empty';msg.textContent='Não foi possível carregar a comunidade: '+error.message;grid.append(msg);}
 }
-(async()=>{const {data:{session}}=await vipDb.auth.getSession();if(session)vipShowUser(session.user);else vipShowGuest()})();
+(async()=>{try{const {data:{session},error}=await vipDb.auth.getSession();if(error)throw error;if(session)vipShowUser(session.user);else vipShowGuest();}catch(e){vipShowGuest();sbSetVipGate('guest','Não foi possível verificar a sessão. Tenta iniciar sessão.');}})();
 loadPublicCommunity();
 const sportsNewsQueries={
  all:['desporto Portugal futebol basquetebol ténis notícias','notícias desportivas Portugal hoje'],
@@ -5555,3 +5612,31 @@ main.sb-home-page .sb-home-shortcuts .live-mode-count{margin-left:auto!important
  refresh();setInterval(refresh,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastRequest>60000)refresh();});
 })();
 </script>
+
+<style id="sb-vip-access-card-v2">
+main.sb-home-page #vip>.wrap>.card.sb-vip-gate{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:center!important;gap:26px!important;min-height:0!important;padding:27px 30px!important;margin:15px 0 8px!important;border-radius:16px!important;text-align:left!important;background:radial-gradient(ellipse at 2% 5%,#72419838,transparent 58%),linear-gradient(125deg,#24172f,#14101e 68%)!important}
+main.sb-home-page #vip>.wrap>.card.sb-vip-gate:before,main.sb-home-page #vip>.wrap>.card.sb-vip-gate:after{display:none!important}
+main.sb-home-page #sbVipGate .sb-vip-gate-copy{min-width:0;display:grid;justify-items:start;gap:10px;text-align:left}
+main.sb-home-page #sbVipGate .sb-vip-gate-copy .tag{font-size:10px;font-weight:850;letter-spacing:1px;color:#edceff;border:1px solid #986abd;border-radius:20px;padding:5px 10px;background:#573371;margin:0!important}
+main.sb-home-page #sbVipGate .sb-vip-gate-copy h3{margin:0!important;text-align:left!important;font-size:clamp(25px,3vw,38px)!important;line-height:1.13!important}
+main.sb-home-page #sbVipGate .sb-vip-gate-copy p{margin:0!important;max-width:530px;font-size:14px;line-height:1.65;color:#d4c3e1;text-align:left!important}
+main.sb-home-page #sbVipGate .sb-vip-benefits{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+main.sb-home-page #sbVipGate .sb-vip-benefits span{font-size:11px;color:#e3c9f8;background:#2e1d40;border:1px solid #5e4277;border-radius:7px;padding:7px 9px;white-space:nowrap}
+main.sb-home-page #sbVipGate .sb-vip-account-box{display:grid;gap:11px;min-width:0;padding:16px;border:1px solid #6b4c85;border-radius:12px;background:#15101f;box-shadow:0 12px 24px #08051044;text-align:left}
+main.sb-home-page #sbVipGate .sb-vip-account-heading{display:flex;align-items:center;gap:10px}
+main.sb-home-page #sbVipGate .sb-vip-access-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:9px;background:linear-gradient(140deg,#7650a1,#43265d);border:1px solid #c291e9;font-size:12px;font-style:italic;font-weight:950;color:white}
+main.sb-home-page #sbVipGate .sb-vip-account-heading h4{font-size:15px;font-weight:850;color:#fff4ff;margin:0 0 3px}
+main.sb-home-page #sbVipGate #sbVipGateStatus{font-size:12px;font-weight:750;color:#c5a4ec;margin:0}
+main.sb-home-page #sbVipGate[data-access="approved"] #sbVipGateStatus{color:#a7e4c2}
+main.sb-home-page #sbVipGate[data-access="pending"] #sbVipGateStatus{color:#f4d0a1}
+main.sb-home-page #sbVipGate[data-access="blocked"] #sbVipGateStatus,main.sb-home-page #sbVipGate[data-access="rejected"] #sbVipGateStatus{color:#f4a9b5}
+main.sb-home-page #sbVipGate #sbVipGateDescription{margin:0;color:#d7c6e7;font-size:13px;line-height:1.5;text-align:left}
+main.sb-home-page #sbVipGate #sbVipGateAction{width:100%;min-height:46px;padding:10px 12px!important;margin:0!important;font-size:12px!important;font-weight:850!important;letter-spacing:.2px!important;text-align:center;border:1px solid #bc96e6!important;border-radius:9px!important;background:linear-gradient(115deg,#8854b8,#56317c)!important;color:#fff!important;box-shadow:none!important;cursor:pointer;white-space:normal}
+main.sb-home-page #sbVipGate #sbVipGateAction:disabled{opacity:.55;cursor:default}
+main.sb-home-page #sbVipGate #sbVipGateProfile{display:flex;justify-content:center;align-items:center;gap:6px;color:#d9b7f4;font-size:12px;font-weight:750;min-height:34px;text-decoration:none}
+main.sb-home-page #sbVipGate #sbVipGateProfile[hidden],main.sb-home-page #sbVipGate #sbVipGateFeedback[hidden]{display:none!important}
+main.sb-home-page #sbVipGate #sbVipGateFeedback{font-size:12px;color:#d7bdf3;text-align:left;margin:0;line-height:1.4;padding:8px;border:1px solid #65467f;border-radius:6px}
+main.sb-home-page #vip-content{scroll-margin-top:95px}
+main.sb-home-page #vip-content[style*="display:none"],main.sb-home-page #vip-content[style*="display: none"]{display:none!important}
+@media(max-width:720px){main.sb-home-page #vip>.wrap>.card.sb-vip-gate{grid-template-columns:1fr!important;gap:15px!important;padding:17px!important;border-radius:13px!important}main.sb-home-page #sbVipGate .sb-vip-gate-copy{gap:7px}main.sb-home-page #sbVipGate .sb-vip-gate-copy h3{font-size:27px!important}main.sb-home-page #sbVipGate .sb-vip-gate-copy p{font-size:13px}main.sb-home-page #sbVipGate .sb-vip-benefits{gap:5px}main.sb-home-page #sbVipGate .sb-vip-benefits span{padding:5px 7px;font-size:10px}main.sb-home-page #sbVipGate .sb-vip-account-box{padding:12px;gap:9px}main.sb-home-page #sbVipGate #sbVipGateAction{min-height:48px}main.sb-home-page #vip-content{scroll-margin-top:130px}}
+</style>
