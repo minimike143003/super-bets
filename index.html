@@ -2230,9 +2230,13 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 <div id="publicProfilesPanel" hidden><div id="publicProfilesGrid"><div class="empty">A carregar membros...</div></div><div class="sb-directory-footer"><a href="/profile">O meu perfil →</a><div class="sb-directory-pagination" aria-label="Paginação dos membros"><button type="button" id="publicProfilesPrev" aria-label="Página anterior" disabled>‹</button><span id="publicProfilesPage" role="status"></span><button type="button" id="publicProfilesMore" aria-label="Página seguinte" disabled>›</button></div></div></div>
 </div></section>
 <section id="results"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
-<div class="table-wrap"><table><thead><tr><th>Jogo</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Estado</th></tr></thead><tbody id="resultsBody"><tr><td colspan="5" style="text-align:center;color:#b6a8c4;padding:25px">A carregar resultados...</td></tr></tbody></table></div>
-</div></section>
+<div class="sb-results-heading"><div><h2>Últimos <span>resultados.</span></h2><p>Histórico dos prognósticos concluídos, com registo de ganhos e perdas.</p></div><a href="#stats">Ver estatísticas →</a></div>
+<div class="sb-results-panel">
+<div class="sb-results-summary" aria-label="Resumo dos resultados"><div><span>Concluídos</span><strong id="sbResultsTotal">—</strong></div><div><span>Ganhas</span><strong id="sbResultsWon" class="sb-result-good">—</strong></div><div><span>Perdidas</span><strong id="sbResultsLost" class="sb-result-bad">—</strong></div><div><span>Taxa de acerto</span><strong id="sbResultsRate">—</strong></div></div>
+<div class="sb-results-toolbar"><div id="sbResultsFilters" role="group" aria-label="Filtrar resultados"><button type="button" data-result-filter="ALL" aria-pressed="true">Todos</button><button type="button" data-result-filter="WON" aria-pressed="false">Ganhas</button><button type="button" data-result-filter="LOST" aria-pressed="false">Perdidas</button></div><span id="sbResultsCount" role="status">A carregar…</span></div>
+<div id="resultsBody" role="list" aria-label="Resultados publicados"><div class="sb-results-empty" role="status">A carregar resultados…</div></div>
+<div class="sb-results-footer" id="sbResultsFooter" hidden><span id="sbResultsPage"></span><div><button type="button" id="sbResultsPrev" disabled aria-label="Página anterior">‹</button><button type="button" id="sbResultsNext" disabled aria-label="Página seguinte">›</button></div></div>
+</div></div></section>
 <section id="stats"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#070510;color:#faf7ff;border:1px solid #49305f;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
@@ -3064,15 +3068,47 @@ document.getElementById('publicStatsPeriod').addEventListener('change',event=>{
  publicStatsPeriod=event.target.value;
  renderPublicStats(allPredictions);
 });
+const sbResultsState={rows:[],filter:'ALL',page:0,size:6,loaded:false};
+function sbResultNode(tag,cls,value){
+ const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=String(value);return node;
+}
+function sbRenderResults(){
+ const state=sbResultsState;if(!state.loaded)return;
+ const total=state.rows.length,won=state.rows.filter(p=>safeStatus(p.status)==='WON').length,lost=total-won;
+ for(const [id,value] of [['sbResultsTotal',total],['sbResultsWon',won],['sbResultsLost',lost],['sbResultsRate',total?Math.round(won/total*100)+'%':'—']])document.getElementById(id).textContent=String(value);
+ const rows=state.rows.filter(p=>state.filter==='ALL'||safeStatus(p.status)===state.filter),pages=Math.max(1,Math.ceil(rows.length/state.size));
+ state.page=Math.max(0,Math.min(state.page,pages-1));
+ const start=state.page*state.size,visible=rows.slice(start,start+state.size),footer=document.getElementById('sbResultsFooter');
+ document.getElementById('sbResultsCount').textContent=rows.length?(start+1)+'–'+(start+visible.length)+' de '+rows.length:'0 resultados';
+ resultsBody.replaceChildren();
+ if(!visible.length){
+  const empty=sbResultNode('div','sb-results-empty');empty.setAttribute('role','status');
+  empty.append(sbResultNode('span','sb-results-empty-icon','✓'),sbResultNode('strong','',total?'Sem resultados neste filtro':'Ainda não há resultados concluídos'),sbResultNode('p','',total?'Escolhe outro filtro para consultar os resultados.':'Os prognósticos aparecerão aqui assim que forem marcados como ganhos ou perdidos.'));
+  if(!total){const link=sbResultNode('a','','Ver prognósticos →');link.href='#predictions';empty.append(link);}resultsBody.append(empty);
+ }else visible.forEach(p=>{
+  const status=safeStatus(p.status),row=sbResultNode('article','sb-result-row');row.setAttribute('role','listitem');
+  const match=sbResultNode('div','sb-result-match'),title=sbResultNode('strong','',p.match||'Jogo'),meta=sbResultNode('small','',p.league||'Competição');const date=new Date(p.created_at||'');
+  if(Number.isFinite(date.getTime())){const time=sbResultNode('time','',' · '+date.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'}));time.dateTime=date.toISOString();time.title='Data de publicação';meta.append(time);}match.append(title,meta);
+  const pick=sbResultNode('div','sb-result-pick');pick.append(sbResultNode('small','',p.market||'Mercado'),sbResultNode('strong','',p.selection||'—'));
+  const odd=sbResultNode('div','sb-result-odd');odd.append(sbResultNode('small','','Odd'),sbResultNode('strong','',p.odds??'—'));
+  const badge=sbResultNode('span','sb-result-badge '+(status==='WON'?'sb-result-good':'sb-result-bad'),status==='WON'?'✓ Ganha':'× Perdida');
+  row.append(match,pick,odd,badge);resultsBody.append(row);
+ });
+ footer.hidden=pages<=1;document.getElementById('sbResultsPage').textContent='Página '+(state.page+1)+' de '+pages;document.getElementById('sbResultsPrev').disabled=state.page===0;document.getElementById('sbResultsNext').disabled=state.page>=pages-1;
+}
+document.querySelectorAll('#sbResultsFilters button').forEach(button=>button.addEventListener('click',()=>{
+ sbResultsState.filter=button.dataset.resultFilter;sbResultsState.page=0;
+ document.querySelectorAll('#sbResultsFilters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));sbRenderResults();
+}));
+document.getElementById('sbResultsPrev').addEventListener('click',()=>{if(sbResultsState.page>0){sbResultsState.page--;sbRenderResults();}});
+document.getElementById('sbResultsNext').addEventListener('click',()=>{sbResultsState.page++;sbRenderResults();});
 async function loadPredictions(){
 try{
 const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
 if(!response.ok)throw new Error('HTTP '+response.status);
 const rows=await response.json();allPredictions=rows;renderPredictionCards();renderPublicStats(rows);
-resultsBody.replaceChildren();const completed=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));
-if(!completed.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=5;td.style.cssText='text-align:center;color:#b6a8c4;padding:25px';td.textContent='Ainda não existem resultados concluídos.';tr.append(td);resultsBody.append(tr);}
-completed.slice(0,20).forEach(p=>{const tr=document.createElement('tr');[p.match||'—',p.market||'—',p.selection||'—',p.odds??'—'].forEach(v=>{const td=document.createElement('td');td.textContent=String(v);tr.append(td)});const td=document.createElement('td'),s=safeStatus(p.status);td.className='status '+(s==='WON'?'won':'lost');td.textContent=statusLabel(s);tr.append(td);resultsBody.append(tr);});
-}catch(error){console.error(error);document.getElementById("predictionCount").textContent="Dados indisponíveis";document.getElementById("predictionMore").hidden=true;grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';resultsBody.innerHTML='<tr><td colspan="5" style="text-align:center;color:#b6a8c4;padding:25px">Resultados indisponíveis.</td></tr>';}
+sbResultsState.rows=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));sbResultsState.loaded=true;sbRenderResults();
+}catch(error){console.error(error);document.getElementById("predictionCount").textContent="Dados indisponíveis";document.getElementById("predictionMore").hidden=true;grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';sbResultsState.loaded=false;document.getElementById('sbResultsCount').textContent='Indisponível';resultsBody.replaceChildren(sbResultNode('div','sb-results-empty','Não foi possível carregar os resultados. Tenta atualizar a página.'));document.getElementById('sbResultsFooter').hidden=true;}
 }
 loadPredictions();
 (async()=>{
@@ -6025,4 +6061,43 @@ main.sb-home-page #communityMembers .sb-directory-pagination button:disabled{opa
 @media(max-width:850px){main.sb-home-page #communityMembers #publicProfilesGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){main.sb-home-page #communityMembers{padding:8px 0!important;scroll-margin-top:130px}main.sb-home-page #communityMembers .sb-directory-head{gap:7px!important;padding:8px!important;flex-wrap:wrap}main.sb-home-page #communityMembers .sb-directory-head h2{font-size:14px!important}main.sb-home-page #communityMembers #publicProfilesToggle{min-height:44px;font-size:12px!important;padding:6px 9px}main.sb-home-page #communityMembers .sb-directory-preview{padding:0 2px}main.sb-home-page #communityMembers .sb-directory-preview .sb-directory-avatar{width:24px;height:24px;flex-basis:24px}main.sb-home-page #communityMembers .sb-directory-preview .sb-directory-avatar:nth-child(n+4){display:none!important}main.sb-home-page #communityMembers #publicProfilesGrid{grid-template-columns:1fr!important}main.sb-home-page #communityMembers .sb-directory-pagination button{min-width:44px;min-height:44px}}
 @media(max-width:345px){main.sb-home-page #communityMembers .sb-directory-preview{display:none!important}}
+</style>
+<style id="sb-results-ledger-v1">
+main.sb-home-page #results{padding:24px 0!important;min-height:0!important;background:linear-gradient(180deg,#100c18,#0c0913)!important;border-top:1px solid #392749!important}
+main.sb-home-page #results:before,main.sb-home-page #results:after{display:none!important}
+main.sb-home-page #results .sb-results-heading{display:flex!important;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px!important;background:none!important;box-shadow:none!important}
+main.sb-home-page #results .sb-results-heading h2{color:#fff!important;font-size:clamp(23px,3vw,30px)!important;font-weight:900!important;letter-spacing:-.4px!important;line-height:1.15!important;margin:0 0 4px!important;text-align:left!important}
+main.sb-home-page #results .sb-results-heading h2 span{color:#d7adf4!important;background:none!important}
+main.sb-home-page #results .sb-results-heading p{color:#bba8cd!important;font-size:12px!important;margin:0!important;line-height:1.45!important}
+main.sb-home-page #results .sb-results-heading a,main.sb-home-page #results .sb-results-empty a{color:#e0b8ff!important;font-size:12px!important;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:7px 11px;background:#241831!important;border:1px solid #52396a!important;border-radius:8px!important}
+main.sb-home-page #results .sb-results-panel{padding:12px!important;border:1px solid #49335f!important;border-radius:12px!important;background:#15101f!important;box-shadow:none!important}
+main.sb-home-page #results .sb-results-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px!important;background:none!important}
+main.sb-home-page #results .sb-results-summary>div{display:flex!important;justify-content:space-between;align-items:center;gap:5px;min-width:0;padding:10px 12px!important;background:#1f162a!important;border:1px solid #392749!important;border-radius:8px!important;box-shadow:none!important}
+main.sb-home-page #results .sb-results-summary span{color:#bcaccf!important;font-size:12px!important;font-weight:700}
+main.sb-home-page #results .sb-results-summary strong{font-size:clamp(18px,2.1vw,25px)!important;line-height:1.2!important;color:#f5eefb!important;font-variant-numeric:tabular-nums;white-space:nowrap}
+main.sb-home-page #results .sb-result-good{color:#91d9ad!important}
+main.sb-home-page #results .sb-result-bad{color:#f3a5ae!important}
+main.sb-home-page #results .sb-results-toolbar{display:flex!important;align-items:center;justify-content:space-between;gap:9px;margin:12px 0 8px;padding:0;background:none!important}
+main.sb-home-page #results #sbResultsFilters{display:flex;gap:5px;background:none!important}
+main.sb-home-page #results #sbResultsFilters button,main.sb-home-page #results .sb-results-footer button{font:inherit!important;font-size:12px!important;font-weight:750!important;min-height:36px;padding:6px 12px;border:1px solid #49345d!important;border-radius:7px;background:#171020!important;color:#cdbbde!important;cursor:pointer;box-shadow:none!important}
+main.sb-home-page #results #sbResultsFilters button[aria-pressed=true]{color:#fff!important;border-color:#a375cf!important;background:#44295e!important}
+main.sb-home-page #results #sbResultsCount,main.sb-home-page #results #sbResultsPage{font-size:11px!important;color:#bba8cd!important;font-weight:650;white-space:nowrap}
+main.sb-home-page #results #resultsBody{display:grid;gap:5px;margin:0;background:none!important}
+main.sb-home-page #results .sb-result-row{display:grid!important;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) 63px 98px;align-items:center;gap:12px;min-width:0;padding:10px 12px!important;background:#1b1425!important;border:1px solid #392749!important;border-radius:8px!important;box-shadow:none!important}
+main.sb-home-page #results .sb-result-row>div{min-width:0;background:none!important}
+main.sb-home-page #results .sb-result-row strong{display:block;color:#f6effc!important;font-size:13px!important;font-weight:780!important;line-height:1.35!important;overflow-wrap:anywhere}
+main.sb-home-page #results .sb-result-row small{display:block;color:#bba8cd!important;font-size:11px!important;font-weight:550;line-height:1.3!important;overflow-wrap:anywhere}
+main.sb-home-page #results .sb-result-match small{margin-top:3px}
+main.sb-home-page #results .sb-result-pick strong,main.sb-home-page #results .sb-result-odd strong{margin-top:3px}
+main.sb-home-page #results .sb-result-badge{display:inline-flex!important;justify-content:center;align-items:center;white-space:nowrap;padding:6px 8px;border:1px solid currentColor;border-radius:6px;font-size:11px!important;font-weight:850!important;background:#211827!important}
+main.sb-home-page #results .sb-results-empty{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;padding:19px 12px!important;border:1px dashed #4a365d!important;border-radius:9px;background:#110d19!important;color:#bba8cd!important;font-size:12px!important;box-shadow:none!important}
+main.sb-home-page #results .sb-results-empty-icon{display:grid;place-items:center;width:34px;height:34px;background:#2e1d40!important;border:1px solid #634584;border-radius:50%;color:#e0b8ff!important;font-weight:850;font-size:17px}
+main.sb-home-page #results .sb-results-empty strong{color:#f2e7fb!important;font-size:14px!important}
+main.sb-home-page #results .sb-results-empty p{margin:0!important;font-size:12px!important;color:#bba8cd!important}
+main.sb-home-page #results .sb-results-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px;background:none!important}
+main.sb-home-page #results .sb-results-footer[hidden]{display:none!important}
+main.sb-home-page #results .sb-results-footer>div{display:flex;gap:6px;background:none!important}
+main.sb-home-page #results .sb-results-footer button{min-width:36px;font-size:20px!important;padding:4px 8px;line-height:1}
+main.sb-home-page #results .sb-results-footer button:disabled{opacity:.35;cursor:default}
+@media(max-width:650px){main.sb-home-page #results{padding:18px 0!important}main.sb-home-page #results .sb-results-heading{flex-wrap:wrap;gap:8px}main.sb-home-page #results .sb-results-heading a{min-height:39px}main.sb-home-page #results .sb-results-panel{padding:8px!important}main.sb-home-page #results .sb-results-summary{grid-template-columns:repeat(2,minmax(0,1fr))}main.sb-home-page #results .sb-results-summary>div{padding:9px!important}main.sb-home-page #results .sb-results-toolbar{flex-wrap:wrap}main.sb-home-page #results #sbResultsFilters button,main.sb-home-page #results .sb-results-footer button{min-height:44px}main.sb-home-page #results .sb-results-footer button{min-width:44px}main.sb-home-page #results .sb-result-row{grid-template-columns:minmax(0,1fr) 55px 79px;gap:7px;padding:9px!important}main.sb-home-page #results .sb-result-match{grid-column:1/-1;padding-bottom:7px;border-bottom:1px solid #392749}main.sb-home-page #results .sb-result-badge{padding:5px;font-size:10px!important}}
 </style>
