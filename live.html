@@ -4133,13 +4133,23 @@ body>header .notification-trigger:hover,body>header .user-menu-trigger:hover{bor
 /* Ensure decorative header layers never intercept clicks. */
 body>header:before,body>header:after,body>header .nav:before,body>header .nav:after{pointer-events:none!important}
 body>header a,body>header button,main.sb-live-page a,main.sb-live-page button,main.sb-live-page input,main.sb-live-page select{pointer-events:auto!important}
-</style></head>
+</style><style id="sb-live-home-header-dropdown-match">
+body>header .notification-wrap,body>header .user-menu-wrap{position:relative!important;flex:0 0 auto!important}
+body>header .notification-panel,body>header .user-menu-panel{position:absolute!important;top:calc(100% + 12px)!important;right:0!important;left:auto!important;width:min(380px,92vw)!important;max-height:70vh!important;overflow:auto!important;padding:16px!important;border:1px solid #473354!important;border-radius:12px!important;background:linear-gradient(145deg,#100b16,#1b1024)!important;box-shadow:0 24px 70px #000b!important;z-index:999!important;color:#f5edf9!important}
+body>header .user-menu-panel{width:min(440px,92vw)!important;padding:18px!important}
+body>header .notification-panel strong,body>header .user-menu-heading strong{color:#faf7ff!important;font-size:14px!important}
+body>header .notification-empty,body>header .user-menu-heading span{display:block;color:#b9a9c5!important;font-size:12px!important;padding:12px 0!important}
+body>header .user-menu-heading{display:flex!important;flex-direction:column!important;gap:4px!important;margin-bottom:14px!important;padding-bottom:13px!important;border-bottom:1px solid #382844!important}
+body>header .live-header-account-actions{display:flex;flex-wrap:wrap;gap:8px}
+body>header .live-header-account-actions .btn,body>header .notification-panel .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:11px;padding:10px 12px}
+</style>
+</head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
-<div class="notification-wrap"><a class="notification-trigger" href="profile.html" aria-label="Notificações" title="Notificações">♧</a></div>
-<div class="user-menu-wrap"><a class="user-menu-trigger" href="profile.html"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></a></div>
+<div class="notification-wrap"><button class="notification-trigger" id="liveNotificationTrigger" type="button" aria-label="Notificações" aria-expanded="false" onclick="toggleLiveHeaderPanel('liveNotificationPanel','liveNotificationTrigger')">♧</button><div class="notification-panel" id="liveNotificationPanel" style="display:none"><strong>Notificações</strong><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div><a class="btn secondary" href="profile.html">ABRIR PERFIL</a></div></div>
+<div class="user-menu-wrap"><button class="user-menu-trigger" id="liveUserMenuTrigger" type="button" aria-expanded="false" aria-controls="liveUserMenuPanel" onclick="toggleLiveHeaderPanel('liveUserMenuPanel','liveUserMenuTrigger')"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></button><div class="user-menu-panel" id="liveUserMenuPanel" style="display:none"><div class="user-menu-heading"><strong>A tua conta SUPER BETS</strong><span>Inicia sessão ou gere o teu perfil</span></div><div class="live-header-account-actions"><a class="btn" href="profile.html">ABRIR PERFIL</a><a class="btn secondary" href="index.html#vip">ÁREA VIP</a></div></div></div>
 </div></header>
 <main class="wrap sb-live-page">
 <section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>SUPER <span>BETS</span></h1><p class="intro">A TUA PLATAFORMA DE APOSTAS DESPORTIVAS</p><div class="hero-bottom"><a class="live-pill" href="#matches">Segue os jogos, faz as tuas previsões!</a></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
@@ -5013,6 +5023,27 @@ input:focus,select:focus,textarea:focus{border-color:#c084fc!important;box-shado
 a{accent-color:#c084fc}
 ::selection{background:#8b2bd055;color:#fff}
 </style>
+<script id="sb-live-header-dropdown-actions">
+function toggleLiveHeaderPanel(panelId,triggerId){
+ const panel=document.getElementById(panelId),trigger=document.getElementById(triggerId);
+ if(!panel||!trigger)return;
+ const opening=panel.style.display==="none";
+ document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>{el.style.display="none"});
+ document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+ panel.style.display=opening?"block":"none";
+ trigger.setAttribute("aria-expanded",String(opening));
+}
+document.addEventListener("click",function(event){
+ if(!event.target.closest("body>header .notification-wrap,body>header .user-menu-wrap")){
+  document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>el.style.display="none");
+  document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+ }
+});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"){
+ document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>el.style.display="none");
+ document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+}});
+</script>
 </body>
 </html>
 
