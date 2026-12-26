@@ -2302,6 +2302,101 @@ main.wrap #matches .competition-block{margin:0}
 @media(max-width:850px){main.wrap .sb-impact-hero{grid-template-columns:1fr;gap:15px!important;padding:20px!important;margin:12px 0 15px!important}main.wrap .sb-impact-hero h1{font-size:44px!important}main.wrap .sb-clean-overview>div{padding:8px;gap:6px}main.wrap .sb-clean-overview b{font-size:22px}main.wrap .sb-clean-overview span{font-size:11px}}
 @media(max-width:620px){main.wrap .sb-impact-hero{padding:15px!important}main.wrap .sb-impact-hero h1{font-size:39px!important}main.wrap .sb-clean-overview>div{grid-template-columns:1fr;gap:3px;padding:8px}main.wrap .sb-clean-overview b{font-size:21px}main.wrap .live-main-column>.control-panel.sb-clean-controls{padding:11px!important}main.wrap .sb-clean-controls .sb-clean-toolbar{grid-template-columns:1fr;gap:8px!important}main.wrap .sb-clean-calendar{grid-template-columns:1fr;gap:8px}main.wrap .sb-clean-controls .tab,main.wrap .sb-clean-controls .filter,main.wrap .sb-clean-controls .date{font-size:12px!important;min-height:40px}main.wrap .sb-clean-controls .sb-clean-search{grid-template-columns:minmax(0,1fr) auto}main.wrap .sb-clean-controls .sb-clean-search .live-search-box{grid-column:auto}main.wrap .sb-clean-controls .live-search-clear{font-size:11px!important;padding:6px 8px!important}main.wrap .live-main-column>.panel .panel-head{gap:8px;padding:10px!important}main.wrap .panel-head-actions{flex-wrap:wrap}}
 </style>
+<style id="sb-mobile-matchday-v14">
+.sb-mobile-league-toggle{display:none!important}
+@media(max-width:850px){
+ main.wrap .live-competition-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ main.wrap .live-main-column{min-width:0!important;scroll-margin-top:82px}
+ main.wrap .live-league-sidebar{position:static!important;padding:0!important;min-height:0!important;max-height:none!important;overflow:hidden!important;display:flex;flex-direction:column;gap:0!important;border-radius:12px!important}
+ main.wrap .live-league-sidebar:not(.sb-mobile-leagues-open)>:not(.sb-mobile-league-toggle){display:none!important}
+ main.wrap .sb-mobile-league-toggle{display:flex!important;align-items:center;gap:11px;width:100%;min-height:60px;padding:10px 13px!important;background:linear-gradient(110deg,#35214a,#20162e);border:0;border-radius:11px;color:#f8eaff;font:inherit;text-align:left;cursor:pointer}
+ main.wrap .sb-mobile-league-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:9px;background:#533473;border:1px solid #986cc0;font-size:19px;color:#e5c4ff}
+ main.wrap .sb-mobile-league-copy{display:grid;gap:3px;flex:1;min-width:0}
+ main.wrap .sb-mobile-league-copy b{font-size:15px;line-height:1.2;font-weight:850}
+ main.wrap .sb-mobile-league-copy small{color:#d5b9eb;font-size:12px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ main.wrap .sb-mobile-league-toggle i{font-style:normal;font-size:22px;color:#ddc0fa;padding:0 3px;transition:transform .15s}
+ main.wrap .sb-mobile-league-toggle[aria-expanded="true"] i{transform:rotate(180deg)}
+ main.wrap .sb-mobile-league-toggle:focus-visible{outline:2px solid #dcb4ff;outline-offset:-3px}
+ main.wrap .live-league-sidebar.sb-mobile-leagues-open{padding:10px!important;max-height:min(640px,85dvh)!important;gap:8px!important}
+ main.wrap .live-league-sidebar.sb-mobile-leagues-open .sbx-sidebar-top{display:none!important}
+ main.wrap .live-league-sidebar .sbx-sidebar-search{min-height:46px}
+ main.wrap .live-league-sidebar .sbx-sidebar-search input{font-size:16px!important}
+ main.wrap .live-league-sidebar .sbx-sidebar-modes>button,main.wrap .sbx-scope-nav button{min-height:48px!important}
+ main.wrap .live-league-sidebar .sbx-league-groups{max-height:min(380px,50dvh);min-height:90px;overflow-y:auto}
+ main.wrap .live-league-sidebar .sbx-league-row{min-height:56px!important}
+ main.wrap .live-league-sidebar .sbx-scope-nav{gap:4px!important}
+ main.wrap .sb-clean-controls .tab,main.wrap .sb-clean-controls .filter,main.wrap .sb-clean-controls .date{min-height:44px!important;font-size:12px!important}
+ main.wrap .sb-clean-controls .sb-clean-toolbar{grid-template-columns:1fr!important;gap:7px!important}
+ main.wrap .sb-clean-controls .sb-clean-calendar{grid-template-columns:minmax(0,1fr)!important;gap:7px!important}
+ /* The mobile league picker replaces the duplicate competition select, retaining the same selected value and filters. */
+ main.wrap .sb-clean-controls .live-competition-select{display:none!important}
+ main.wrap .sb-clean-controls .live-search-box,main.wrap .sb-clean-controls .live-search-clear{min-height:44px!important}
+ main.wrap .sb-clean-controls .live-search-box input{font-size:16px!important;min-width:0}
+ main.wrap .sb-clean-controls .sb-clean-quick>summary{min-height:40px;padding:5px 2px}
+ main.wrap .sb-clean-controls .sb-clean-quick .live-competition-chip{min-height:44px}
+ main.wrap #sbFixtureFoldAll,main.wrap .live-manual-refresh{min-height:44px!important;font-size:12px!important}
+ main.wrap #leagueHub .lh-tab,main.wrap #leagueHub .lh-actions button{min-height:44px!important}
+ main.wrap #leagueHub .lh-search-label input{font-size:16px!important}
+}
+@media(max-width:720px){
+ main.wrap{width:calc(100% - 20px)!important;max-width:none!important;padding-top:10px!important}
+ main.wrap .sb-impact-hero{margin:8px 0 12px!important;padding:12px!important;gap:10px!important;border-radius:13px!important}
+ main.wrap .sb-impact-intro{gap:7px!important}
+ main.wrap .sb-impact-kicker{display:none!important}
+ main.wrap .sb-impact-hero h1{font-size:clamp(29px,8.4vw,36px)!important;letter-spacing:-1.2px!important;line-height:1.08!important}
+ main.wrap .sb-impact-intro p{font-size:12px!important;line-height:1.4;margin:0!important}
+ main.wrap .sb-impact-meta{gap:5px!important}
+ main.wrap .sb-impact-meta .sync-chip,main.wrap #sbImpactDate{font-size:10px!important;padding:4px 6px!important}
+ main.wrap .sb-clean-overview{gap:5px;padding-top:7px;margin:0}
+ main.wrap .sb-clean-overview>div{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px;padding:7px 5px}
+ main.wrap .sb-clean-overview b{font-size:17px}
+ main.wrap .sb-clean-overview span{font-size:10px;white-space:normal}
+ main.wrap .sb-impact-highlight{padding:8px!important;border-radius:10px!important}
+ main.wrap .sb-impact-highlight-title{padding-bottom:5px;font-size:10px}
+ main.wrap .sb-impact-match{gap:5px!important;padding:8px!important;min-height:0!important}
+ main.wrap .sb-impact-scoreline{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:5px}
+ main.wrap .sb-impact-crest{width:34px!important;height:34px!important;border-radius:7px!important}
+ main.wrap .sb-impact-crest img{max-width:28px!important;max-height:28px!important}
+ main.wrap .sb-impact-team{gap:3px}
+ main.wrap .sb-impact-team b{font-size:11px!important;line-height:1.15;overflow-wrap:anywhere}
+ main.wrap .sb-impact-match-foot{padding-top:5px;font-size:11px!important}
+ main.wrap .live-main-column>.control-panel.sb-clean-controls{padding:10px!important;gap:7px!important}
+ main.wrap .sb-clean-controls .sb-clean-toolbar{padding-bottom:7px!important}
+ main.wrap .sb-clean-controls .sb-clean-search{gap:6px}
+ main.wrap .sb-clean-controls .live-search-clear{padding:7px!important;font-size:11px!important}
+ main.wrap .live-main-column>.panel .panel-head{flex-wrap:wrap;gap:6px;padding:9px 10px!important}
+ main.wrap .sb-clean-list-heading{width:100%;gap:6px;justify-content:flex-start}
+ main.wrap .panel-head-actions{width:100%;justify-content:space-between;gap:6px}
+ main.wrap #matches{padding:8px!important}
+ main.wrap #matches .live-section-title{font-size:15px!important;padding:3px!important;margin-bottom:8px}
+ main.wrap #matches .group-title{padding:9px!important;gap:7px!important;min-height:57px}
+ main.wrap #matches .group-title .league-badge{width:32px!important;height:32px!important;min-width:32px!important;flex-basis:32px!important}
+ main.wrap #matches .competition-heading-copy{flex:1;min-width:0}
+ main.wrap #matches .competition-name{font-size:13px!important;overflow-wrap:anywhere;white-space:normal}
+ main.wrap #matches .competition-country{font-size:11px!important;white-space:normal}
+ main.wrap #matches .competition-count{font-size:10px!important;padding:4px 5px;flex-shrink:0;white-space:nowrap}
+ main.wrap #matches .sb-fixture-chevron{flex:0 0 17px;width:17px;font-size:17px}
+ main.wrap #matches .fixture-list{padding:0 5px}
+ main.wrap #matches button.fixture-card{min-height:105px;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 7px!important}
+ main.wrap #matches .fixture-main{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:6px;align-items:center}
+ main.wrap #matches .fixture-side{flex-direction:column!important;justify-content:center;text-align:center;gap:4px}
+ main.wrap #matches .fixture-side img,main.wrap #matches .team-placeholder{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;flex-basis:30px!important}
+ main.wrap #matches .fixture-side b{font-size:13px!important;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+ main.wrap #matches .fixture-score{font-size:19px!important;min-height:39px}
+ main.wrap #matches .fixture-state{font-size:10px!important}
+ main.wrap #matches .fixture-card-time{font-size:13px!important}
+ #detailOverlay{padding:0!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden}
+ #detailOverlay .detail-card{width:100%!important;height:100dvh!important;max-height:100dvh!important;border:0!important;border-radius:0!important;overscroll-behavior:contain}
+ #detailOverlay .detail-head{box-sizing:border-box;height:calc(64px + env(safe-area-inset-top));min-height:calc(64px + env(safe-area-inset-top));padding:calc(9px + env(safe-area-inset-top)) 12px 9px!important;gap:8px}
+ #detailOverlay .detail-head strong{font-size:14px;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+ #detailOverlay .detail-close{min-height:44px;min-width:72px;flex-shrink:0;font-size:11px!important}
+ #detailContent{padding:12px 10px calc(16px + env(safe-area-inset-bottom))!important}
+ #detailContent .detail-tabs{display:flex!important;overflow-x:auto;overscroll-behavior-x:contain;top:calc(64px + env(safe-area-inset-top))!important;gap:5px!important;padding:5px!important;scrollbar-width:thin}
+ #detailContent .detail-tab{flex:0 0 auto!important;min-height:44px!important;padding:8px 12px!important;font-size:12px!important;white-space:nowrap}
+ #detailContent .match-hero-teams{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:6px}
+}
+@media(max-width:360px){main.wrap .sb-clean-overview>div{grid-template-columns:1fr;gap:2px}main.wrap .sb-clean-controls .filter,main.wrap .sb-clean-controls .date{font-size:11px!important;padding:5px 3px!important}main.wrap #matches .fixture-side b{font-size:12px!important}}
+</style>
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2320,7 +2415,7 @@ main.wrap #matches .competition-block{margin:0}
   <div class="sb-impact-highlight"><div class="sb-impact-highlight-title"><span>JOGO EM DESTAQUE</span><span class="sb-impact-highlight-mark" aria-hidden="true">◉</span></div><div id="sbImpactSpotlight" class="sb-impact-spotlight"><div class="sb-impact-spotlight-empty"><strong>A carregar jogos…</strong><small>O próximo destaque será apresentado aqui.</small></div></div></div>
 </section>
 <div class="live-competition-layout">
-<aside class="live-league-sidebar" aria-label="Ligas"><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
+<aside class="live-league-sidebar" aria-label="Ligas"><button type="button" class="sb-mobile-league-toggle" id="sbMobileLeagueToggle" aria-expanded="false"><span class="sb-mobile-league-icon" aria-hidden="true">☰</span><span class="sb-mobile-league-copy"><b>Ligas e competições</b><small id="sbMobileLeagueSelection">Todas as ligas</small></span><i aria-hidden="true">⌄</i></button><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
 <div class="sbx-sidebar-search"><span aria-hidden="true">⌕</span><input id="liveLeagueSearch" type="search" placeholder="Liga ou país..." aria-label="Pesquisar liga ou país"><button id="liveLeagueSearchClear" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa" hidden>×</button></div>
 <div class="sbx-sidebar-overview"><span><i></i><b id="sidebarLiveCount">00</b> AO VIVO</span><span><b id="sidebarUpcomingCount">00</b> PRÓXIMOS</span></div>
 <button type="button" class="sbx-all-leagues is-active" data-league-filter=""><span class="sbx-all-icon">◎</span><span><b>Todos os jogos</b></span><strong id="liveAllLeagueCount">00</strong></button>
@@ -2815,6 +2910,7 @@ const liveTotal=index.side.live,upcomingTotal=index.side.upcoming;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
 set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("topModeAllCount",display.length);set("topModeLiveCount",liveInSidebar);set("topModeUpcomingCount",upcomingInSidebar);set("topModeFavoritesCount",favoriteCount);const activeMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();document.querySelectorAll("#liveModeTiles [data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
 }
+const mobileLeagueSelection=document.getElementById("sbMobileLeagueSelection");if(mobileLeagueSelection)mobileLeagueSelection.textContent=competitionFilter?currentName:"Todas as ligas";
 const activeLeagueKey=competitionFilter||"";
 const activeCanonical=selectedLeague?.key||index.info(leagueSample||{}).canonical;
 for(const b of document.querySelectorAll("[data-league-filter]")){const key=b.dataset.leagueFilter||"",on=key===activeLeagueKey||(!!activeLeagueKey&&key===activeCanonical);b.classList.toggle("active",on);if(b.classList.contains("sbx-league-row")||b.classList.contains("sbx-all-leagues"))b.classList.toggle("is-active",on);}
@@ -3357,7 +3453,10 @@ document.getElementById("detailClose").addEventListener("click",closeDetail);
 detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay)closeDetail();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailSession)closeDetail();});
 if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.value.trim().toLocaleLowerCase("pt");render({matches:lastMatches},lastSidebarMatches);});
-function selectLeague(key){const sample=key&&fixtureIndexCache?.sampleByKey.get(key);if(sample)key=fixtureIndexCache.info(sample).canonical;const reloadNeeded=status!=="all"||day!==0||!lastMatches.length;if(competitionFilter!==key){leagueHubTab="fixtures";leagueDateFilter="";}competitionFilter=key;leagueBrowse=!!key;if(key){status="all";day=0;document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",b.dataset.day==="0"));document.querySelectorAll("[data-status]").forEach(b=>b.classList.toggle("active",b.dataset.status==="all"));try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}title.textContent=sports[sport]+" · "+states[status];}render({matches:lastMatches},lastSidebarMatches);if(key&&reloadNeeded)refresh();}
+const sbMobileLeagueButton=document.getElementById("sbMobileLeagueToggle"),sbMobileLeagueAside=sbMobileLeagueButton?.closest(".live-league-sidebar"),sbMobileLeagueMedia=window.matchMedia("(max-width:850px)");
+function sbMobileSetLeagueOpen(open){if(!sbMobileLeagueAside)return;sbMobileLeagueAside.classList.toggle("sb-mobile-leagues-open",open);sbMobileLeagueButton.setAttribute("aria-expanded",String(open));}
+if(sbMobileLeagueButton)sbMobileLeagueButton.addEventListener("click",()=>sbMobileSetLeagueOpen(sbMobileLeagueButton.getAttribute("aria-expanded")!=="true"));
+function selectLeague(key){const sample=key&&fixtureIndexCache?.sampleByKey.get(key);if(sample)key=fixtureIndexCache.info(sample).canonical;const reloadNeeded=status!=="all"||day!==0||!lastMatches.length;if(competitionFilter!==key){leagueHubTab="fixtures";leagueDateFilter="";}competitionFilter=key;leagueBrowse=!!key;if(sbMobileLeagueMedia.matches&&sbMobileLeagueAside?.classList.contains("sb-mobile-leagues-open")){sbMobileSetLeagueOpen(false);sbMobileLeagueButton.focus({preventScroll:true});}if(key){status="all";day=0;document.querySelectorAll("[data-day]").forEach(b=>b.classList.toggle("active",b.dataset.day==="0"));document.querySelectorAll("[data-status]").forEach(b=>b.classList.toggle("active",b.dataset.status==="all"));try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}title.textContent=sports[sport]+" · "+states[status];}render({matches:lastMatches},lastSidebarMatches);if(key&&reloadNeeded)refresh();}
 if(competitionSelect)competitionSelect.addEventListener("change",()=>selectLeague(competitionSelect.value));const leagueSidebar=document.getElementById("liveLeagueSidebar");
 const topModeTiles=document.getElementById("liveModeTiles");
 if(topModeTiles)topModeTiles.addEventListener("click",e=>{const btn=e.target.closest("[data-mode]");if(!btn)return;const mode=btn.dataset.mode||"all";sbLeagueScopes.set(sport,"all");try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);});
