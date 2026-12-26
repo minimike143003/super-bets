@@ -2255,6 +2255,7 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 </div></section>
 <section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
+<dialog id="sbPredictionDetail" aria-labelledby="sbPredictionDetailTitle"><div class="sb-pd-shell"><header class="sb-pd-header"><div><h2 id="sbPredictionDetailTitle">Detalhes do prognóstico</h2><p id="sbPredictionDetailLeague"></p></div><button id="sbPredictionClose" type="button" aria-label="Fechar detalhes">×</button></header><div class="sb-pd-scroll"><section class="sb-pd-summary" aria-label="Resumo da previsão"><div class="sb-pd-meta"><span id="sbPredictionDetailStatus"></span><time id="sbPredictionDetailDate"></time></div><div class="sb-pd-match" id="sbPredictionDetailMatch"></div><dl class="sb-pd-data"><div><dt>Mercado</dt><dd id="sbPredictionDetailMarket"></dd></div><div><dt>Seleção</dt><dd id="sbPredictionDetailSelection"></dd></div><div><dt>Odd publicada</dt><dd id="sbPredictionDetailOdds"></dd></div></dl></section><section class="sb-pd-discussion" aria-label="Comentários"><div class="sb-pd-discussion-head"><h3>Comentários</h3></div><div id="sbPredictionDiscussion"></div></section></div></div></dialog>
 <footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Análise desportiva · Comunidade</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">Apenas maiores de 18 anos. As apostas envolvem risco de perda de dinheiro. Este site não garante ganhos nem constitui aconselhamento financeiro. Aposta apenas onde seja legal e de forma responsável. Se sentires que estás a perder o controlo, procura ajuda especializada.</p></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
@@ -2902,6 +2903,42 @@ league.replaceWith(meta);
 if(row)card.insertBefore(meta,row);
 }
 }
+const sbPredictionDialog=document.getElementById("sbPredictionDetail");
+let sbPredictionTrigger=null;
+const sbPd=id=>document.getElementById(id);
+function openPredictionDetail(p,card,trigger){
+ if(!sbPredictionDialog)return;
+ sbPredictionTrigger=trigger;
+ sbPd("sbPredictionDetailTitle").textContent="Detalhes do prognóstico";
+ sbPd("sbPredictionDetailLeague").textContent=p.league||"Competição não indicada";
+ const status=safeStatus(p.status),statusNode=sbPd("sbPredictionDetailStatus");statusNode.dataset.status=status;statusNode.textContent=status==="PENDING"?"● Pendente":status==="WON"?"✓ Ganha":"× Perdida";
+ const stamp=sbPd("sbPredictionDetailDate"),date=new Date(p.created_at||"");stamp.hidden=!Number.isFinite(date.getTime());if(!stamp.hidden){stamp.dateTime=date.toISOString();stamp.textContent="Publicado em "+date.toLocaleDateString("pt-PT",{day:"2-digit",month:"long",year:"numeric"});}
+ const matchHost=sbPd("sbPredictionDetailMatch"),teamRow=card.querySelector(".prediction-teams");matchHost.replaceChildren();
+ if(teamRow){const teamNodes=[...teamRow.querySelectorAll(".prediction-team")];if(teamNodes.length===2){teamNodes.forEach((source,index)=>{if(index){const versus=document.createElement("span");versus.className="sb-pd-vs";versus.textContent="VS";matchHost.append(versus);}const team=document.createElement("div");team.className="sb-pd-team";const sourceImg=source.querySelector("img");if(sourceImg){const img=sourceImg.cloneNode(false);img.removeAttribute("id");img.alt="";img.onerror=()=>img.remove();team.append(img);}const name=document.createElement("strong");name.textContent=source.querySelector("b")?.textContent||source.textContent;team.append(name);matchHost.append(team);});}else matchHost.textContent=p.match||"Jogo";}
+ else matchHost.textContent=p.match||"Jogo";
+ sbPd("sbPredictionDetailMarket").textContent=p.market||"—";sbPd("sbPredictionDetailSelection").textContent=p.selection||"—";sbPd("sbPredictionDetailOdds").textContent=p.odds??"—";
+ const host=sbPd("sbPredictionDiscussion");host.replaceChildren();
+ const list=document.createElement("div");list.className="comment-list sb-pd-comments";
+ const hint=document.createElement("p");hint.className="comment-hint sb-pd-hint";hint.setAttribute("role","status");
+ const form=document.createElement("form");form.className="comment-form sb-pd-form";
+ const user=currentVipUser;
+ if(user){
+   const label=document.createElement("label");label.textContent="Escreve o teu comentário";label.htmlFor="sbPdComment";
+   const area=document.createElement("textarea");area.id="sbPdComment";area.maxLength=1000;area.rows=3;area.placeholder="Partilha a tua opinião sobre a previsão…";area.required=true;
+   const controls=document.createElement("div");controls.className="sb-pd-composer-controls";
+   const count=document.createElement("span");count.textContent="0/1000";area.addEventListener("input",()=>{count.textContent=area.value.length+"/1000";});
+   const submit=document.createElement("button");submit.type="submit";submit.className="btn";submit.textContent="Publicar comentário";controls.append(count,submit);
+   const formHint=document.createElement("p");formHint.setAttribute("role","status");formHint.className="comment-hint sb-pd-form-hint";form.append(label,area,controls,formHint);
+   form.addEventListener("submit",async event=>{event.preventDefault();if(currentVipUser?.id!==user.id){formHint.textContent="A sessão mudou. Fecha e volta a abrir os detalhes.";return;}const body=area.value.trim();if(!body){formHint.textContent="Escreve primeiro um comentário.";return;}submit.disabled=true;area.disabled=true;formHint.textContent="A publicar…";try{const {error}=await vipDb.from("prediction_comments").insert({prediction_id:p.id,user_id:user.id,body});if(error)throw error;area.value="";count.textContent="0/1000";formHint.textContent="Comentário publicado!";await loadPredictionComments(p.id,list,hint);}catch(error){formHint.textContent="Não foi possível publicar: "+error.message;}finally{submit.disabled=false;area.disabled=false;}});
+ }else{const guest=document.createElement("div");guest.className="sb-pd-guest";const copy=document.createElement("p");copy.textContent="Inicia sessão para participares na conversa.";const link=document.createElement("a");link.href="/profile";link.textContent="Iniciar sessão →";guest.append(copy,link);form.append(guest);}
+ host.append(hint,list,form);
+ if(!sbPredictionDialog.open)sbPredictionDialog.showModal();
+ sbPredictionDialog.querySelector(".sb-pd-scroll").scrollTop=0;sbPd("sbPredictionClose").focus();
+ loadPredictionComments(p.id,list,hint);
+}
+sbPd("sbPredictionClose").addEventListener("click",()=>sbPredictionDialog.close());
+sbPredictionDialog.addEventListener("click",event=>{if(event.target===sbPredictionDialog)sbPredictionDialog.close();});
+sbPredictionDialog.addEventListener("close",()=>{if(sbPredictionTrigger?.isConnected)sbPredictionTrigger.focus();sbPredictionTrigger=null;});
 let predictionVisibleCount=0;const PREDICTION_PAGE_SIZE=18;
 function renderPredictionCards(append=false){
 const search=document.getElementById("predictionSearch");
@@ -2943,22 +2980,7 @@ const match=document.createElement("h3");match.className="match";match.textConte
 const league=document.createElement("div");league.className="league";league.textContent=p.league||"Competição";
 const market=document.createElement("span");market.className="prediction-market";market.textContent=p.market||"Mercado não indicado";
 const pick=document.createElement("div");pick.className="pick";const selection=document.createElement("strong");selection.textContent=p.selection||"—";const pickCopy=document.createElement("div");pickCopy.className="sb-pred-pick-copy";pickCopy.append(market,selection);const odds=document.createElement("span");odds.className="odds";const oddLabel=document.createElement("small");oddLabel.textContent="ODD";const oddValue=document.createElement("b");oddValue.textContent=p.odds??"—";odds.append(oddLabel,oddValue);pick.append(pickCopy,odds);card.append(meta,league,match,pick);
-const comments=document.createElement("div");comments.className="prediction-comments";comments.dataset.predictionId=String(p.id);
-const toggle=document.createElement("button");toggle.type="button";toggle.className="comments-toggle";toggle.textContent="💬 Comentários";toggle.setAttribute("aria-expanded","false");
-const panel=document.createElement("div");panel.className="comments-panel";panel.hidden=true;
-const list=document.createElement("div");list.className="comment-list";
-const hint=document.createElement("p");hint.className="comment-hint";hint.textContent="Carrega em Comentários para ver a conversa.";
-panel.append(hint,list);
-const form=document.createElement("form");form.className="comment-form";
-const textarea=document.createElement("textarea");textarea.maxLength=1000;textarea.placeholder="Escreve o teu comentário...";textarea.setAttribute("aria-label","Escreve o teu comentário");
-const submit=document.createElement("button");submit.type="submit";submit.className="btn";submit.textContent="PUBLICAR COMENTÁRIO";
-const formHint=document.createElement("p");formHint.className="comment-hint";
-if(currentVipUser){form.append(textarea,submit,formHint);}else{formHint.textContent="Inicia sessão para poderes comentar.";form.append(formHint);}
-panel.append(form);comments.append(toggle,panel);card.append(comments);
-grid.append(card);
-predictionBadgeForCard(p,card);
-toggle.addEventListener("click",async()=>{const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));if(opening){toggle.disabled=true;toggle.textContent="A carregar...";await loadPredictionComments(p.id,list,hint);toggle.disabled=false;toggle.textContent="💬 Comentários";}});
-form.addEventListener("submit",async event=>{event.preventDefault();if(!currentVipUser){formHint.textContent="Inicia sessão para poderes comentar.";return;}const body=textarea.value.trim();if(!body){formHint.textContent="Escreve primeiro um comentário.";return;}submit.disabled=true;formHint.textContent="A publicar...";try{const {error}=await vipDb.from("prediction_comments").insert({prediction_id:p.id,user_id:currentVipUser.id,body});if(error)throw error;textarea.value="";formHint.textContent="Comentário publicado!";await loadPredictionComments(p.id,list,hint);}catch(error){formHint.textContent="Não foi possível publicar: "+error.message;}finally{submit.disabled=false;}});
+const actions=document.createElement("div");actions.className="prediction-comments";const detail=document.createElement("button");detail.type="button";detail.className="comments-toggle sb-pred-detail-action";detail.setAttribute("aria-haspopup","dialog");detail.setAttribute("aria-controls","sbPredictionDetail");const label=document.createElement("span");label.textContent="Detalhes e comentários";const arrow=document.createElement("b");arrow.textContent="→";arrow.setAttribute("aria-hidden","true");detail.append(label,arrow);actions.append(detail);card.append(actions);grid.append(card);predictionBadgeForCard(p,card);detail.addEventListener("click",()=>openPredictionDetail(p,card,detail));
 });
 }
 document.getElementById("predictionSort")?.addEventListener("change",()=>renderPredictionCards());
@@ -5715,4 +5737,52 @@ main.sb-home-page #predictions #predictionGrid .comments-toggle{min-height:43px!
 #predictions #predictionMore[hidden]{display:none!important}
 @media(max-width:980px){main.sb-home-page #predictions #predictionGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}main.sb-home-page #predictions .prediction-tools{grid-template-columns:1fr 1fr!important}}
 @media(max-width:620px){main.sb-home-page #predictions .section-head{grid-template-columns:1fr!important;gap:12px!important;padding:17px!important}main.sb-home-page #predictions .section-head h2{font-size:32px!important}#predictions .sb-pred-stats-link{justify-self:start}#predictions .sb-pred-discovery{padding:10px}main.sb-home-page #predictions #predictionFilters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}main.sb-home-page #predictions #predictionFilters .filter-btn{padding:10px!important}main.sb-home-page #predictions .prediction-tools{grid-template-columns:1fr 1fr!important;gap:8px!important}main.sb-home-page #predictions .prediction-search{grid-column:1/-1}main.sb-home-page #predictions .prediction-search input,main.sb-home-page #predictions .prediction-tools select{font-size:16px!important}#predictions .sb-pred-reset{grid-column:1/-1}main.sb-home-page #predictions #predictionGrid{grid-template-columns:1fr!important;gap:10px!important}main.sb-home-page #predictions #predictionGrid>.sb-pred-card{padding:13px!important}#predictions .sb-pred-list-head h3{font-size:15px!important}}
+</style>
+<style id="sb-prediction-detail-v1">
+#sbPredictionDetail{box-sizing:border-box;width:min(760px,calc(100% - 32px));max-width:760px;max-height:min(86dvh,820px);margin:auto;padding:0;border:1px solid #79539d;border-radius:17px;background:#171020;color:#f6eeff;box-shadow:0 28px 100px #040209c9;overflow:hidden;font-family:inherit}
+html:has(#sbPredictionDetail[open]){overflow:hidden}
+#sbPredictionDetail::backdrop{background:#07040bd9;backdrop-filter:blur(4px)}
+#sbPredictionDetail:not([open]){display:none!important}
+#sbPredictionDetail .sb-pd-shell{display:flex;flex-direction:column;max-height:min(86dvh,820px);min-height:0}
+#sbPredictionDetail .sb-pd-header{position:static!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:linear-gradient(120deg,#2c1b42,#21152f)!important;border-bottom:1px solid #5c3c78!important;padding:17px 20px!important;box-shadow:none!important;min-height:0!important;flex-shrink:0}
+#sbPredictionDetail .sb-pd-header h2{margin:0;color:#fff;font-size:21px;line-height:1.2;font-weight:900;letter-spacing:-.3px}
+#sbPredictionDetail .sb-pd-header p{margin:4px 0 0;color:#d0b6e4;font-size:13px;overflow-wrap:anywhere}
+#sbPredictionClose{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:1px solid #78549b;background:#2c1d3c;color:#f2dfff;border-radius:9px;font-size:25px;line-height:1;cursor:pointer}
+#sbPredictionDetail .sb-pd-scroll{overflow:auto;overscroll-behavior:contain;padding:17px 20px;min-height:0}
+#sbPredictionDetail .sb-pd-summary,#sbPredictionDetail .sb-pd-discussion{padding:14px!important;margin:0!important;border:1px solid #61437e!important;border-radius:12px;background:#21162e!important;min-width:0}
+#sbPredictionDetail .sb-pd-meta{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+#sbPredictionDetailStatus{border-radius:7px;background:#3a2850;border:1px solid #8a63b3;color:#edceff;padding:6px 10px;font-size:12px;font-weight:850}#sbPredictionDetailStatus[data-status=LOST]{background:#402334;border-color:#a65d79;color:#f9b9ce}
+#sbPredictionDetailDate{font-size:12px;color:#c3a9d8}
+#sbPredictionDetailDate[hidden]{display:none}
+#sbPredictionDetail .sb-pd-match{display:flex;align-items:center;justify-content:center;gap:14px;min-height:93px;margin:12px 0;padding:14px 10px;background:#15101e;border:1px solid #503765;border-radius:10px;font-size:19px;color:#fff;text-align:center;overflow-wrap:anywhere}
+#sbPredictionDetail .sb-pd-team{min-width:0;flex:1;display:grid;gap:9px;justify-items:center;align-content:center}
+#sbPredictionDetail .sb-pd-team img{width:44px;height:44px;object-fit:contain}
+#sbPredictionDetail .sb-pd-team strong{font-size:16px;line-height:1.25;color:#fff;font-weight:850;overflow-wrap:anywhere}
+#sbPredictionDetail .sb-pd-vs{flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;background:#39244e;border:1px solid #77519a;color:#e3c0fb;font-size:10px;font-weight:900;border-radius:7px}
+#sbPredictionDetail .sb-pd-data{display:grid;grid-template-columns:1fr 1.2fr .55fr;gap:7px;margin:0}
+#sbPredictionDetail .sb-pd-data>div{padding:10px;background:#171020;border:1px solid #503765;border-radius:8px;min-width:0}
+#sbPredictionDetail .sb-pd-data dt{color:#bea7d2;font-size:11px;margin:0 0 5px}
+#sbPredictionDetail .sb-pd-data dd{margin:0;color:#f7ecff;font-size:14px;line-height:1.3;font-weight:850;overflow-wrap:anywhere}
+#sbPredictionDetail .sb-pd-discussion{margin-top:13px!important}
+#sbPredictionDetail .sb-pd-discussion-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+#sbPredictionDetail .sb-pd-discussion-head h3{margin:0;font-size:20px;letter-spacing:-.4px;color:#fff}
+#sbPredictionDetail .sb-pd-hint{margin:0 0 10px;font-size:12px;color:#d3bee7}
+#sbPredictionDetail .sb-pd-comments{max-height:none!important;display:grid;gap:9px;margin:0;padding:0;overflow:visible!important}
+#sbPredictionDetail .comment-item{background:#181122!important;border:1px solid #503765!important;padding:13px!important;border-radius:9px!important;min-width:0;overflow-wrap:anywhere}
+#sbPredictionDetail .comment-item strong{font-size:14px;color:#f8eaff}
+#sbPredictionDetail .comment-item p{font-size:14px!important;line-height:1.55!important;color:#e0d1ee!important;white-space:pre-wrap;margin:8px 0}
+#sbPredictionDetail .comment-item small{font-size:11px;color:#b9a2ce}
+#sbPredictionDetail .sb-pd-form{display:grid;gap:8px;border-top:1px solid #54396c;padding-top:13px;margin-top:12px;min-width:0}
+#sbPredictionDetail .sb-pd-form label{font-size:13px;font-weight:800;color:#e9d8f6}
+#sbPredictionDetail .sb-pd-form textarea{box-sizing:border-box;width:100%;min-height:90px;resize:vertical;border:1px solid #735091;border-radius:9px;padding:12px;background:#100b18;color:#fff;font:inherit;font-size:14px;line-height:1.4}
+#sbPredictionDetail .sb-pd-composer-controls{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#bea7d1;font-size:12px}
+#sbPredictionDetail .sb-pd-form .btn{min-height:44px;padding:10px 15px!important;border:1px solid #b98be7!important;border-radius:9px!important;background:linear-gradient(120deg,#8050b1,#56337c)!important;color:#fff!important;font-size:12px!important;font-weight:850;letter-spacing:0!important}
+#sbPredictionDetail .sb-pd-form-hint{margin:0;color:#d6b7ed;font-size:12px}
+#sbPredictionDetail .sb-pd-form-hint:empty{display:none}
+#sbPredictionDetail .sb-pd-guest{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d6bfe8}
+#sbPredictionDetail .sb-pd-guest p{margin:0;font-size:13px}
+#sbPredictionDetail .sb-pd-guest a{display:inline-flex;align-items:center;min-height:44px;padding:10px 13px;border:1px solid #8b5fb1;border-radius:8px;background:#38244d;color:#f0dcff;font-size:12px;font-weight:850}
+main.sb-home-page #predictions #predictionGrid .sb-pred-detail-action{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:11px 12px!important;gap:8px!important;text-align:left!important}
+main.sb-home-page #predictions #predictionGrid .sb-pred-detail-action b{font-size:17px;line-height:1;color:#d8aaef}
+@media(max-width:620px){#sbPredictionDetail{width:calc(100% - 14px);max-height:92dvh;border-radius:13px}#sbPredictionDetail .sb-pd-shell{max-height:92dvh}#sbPredictionDetail .sb-pd-header{padding:12px 13px!important}#sbPredictionDetail .sb-pd-header h2{font-size:18px}#sbPredictionDetail .sb-pd-scroll{padding:10px}#sbPredictionDetail .sb-pd-summary,#sbPredictionDetail .sb-pd-discussion{padding:10px!important}#sbPredictionDetail .sb-pd-match{padding:9px 5px;gap:6px}#sbPredictionDetail .sb-pd-team strong{font-size:14px}#sbPredictionDetail .sb-pd-team img{width:37px;height:37px}#sbPredictionDetail .sb-pd-data{grid-template-columns:1fr 1fr}#sbPredictionDetail .sb-pd-data>div:last-child{grid-column:1/-1}#sbPredictionDetail .sb-pd-form textarea{font-size:16px}}
 </style>
