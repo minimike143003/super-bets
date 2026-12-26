@@ -1867,6 +1867,67 @@ main.wrap #matches .fixture-card-open b{color:#d8a4ff;font-size:12px}
 @media(max-width:700px){#detailContent .mc-timeline-panel{padding:10px!important}#detailContent .mc-timeline-teams{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:5px}#detailContent .mc-timeline-team,#detailContent .mc-stats-team{font-size:12px;gap:6px}#detailContent .mc-timeline-team img,#detailContent .mc-stats-team img,#detailContent .mc-timeline-initial{width:28px!important;height:28px!important;flex-basis:28px;padding:3px}#detailContent .mc-timeline-teams>span:nth-child(2){font-size:8px;letter-spacing:0}#detailContent .mc-dual-timeline:before{left:21px}#detailContent .mc-dual-event{grid-template-columns:43px minmax(0,1fr);gap:8px}#detailContent .mc-dual-minute{grid-column:1}#detailContent .mc-dual-minute time{min-width:39px;font-size:11px}#detailContent .mc-dual-event .mc-dual-card,#detailContent .mc-dual-event.away .mc-dual-card,#detailContent .mc-dual-event.neutral .mc-dual-card{grid-column:2;padding:8px;gap:7px}#detailContent .mc-event-visual{width:28px;height:28px;flex-basis:28px;font-size:15px}#detailContent .mc-event-person{font-size:12px}#detailContent .mc-dual-card .mc-event-score{font-size:12px;min-width:42px}#detailContent .mc-compare-values strong{font-size:18px}}
 </style>
 
+<style id="sb-match-lineups-v6">
+#detailContent .mc-lineup-panel{padding:16px!important}
+#detailContent .mc-formation-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px auto;max-width:980px}
+#detailContent .mc-formation-label{padding:10px 12px;border:1px solid #523769;background:linear-gradient(115deg,#2c1b42,#1a1328);border-radius:10px;min-width:0}
+#detailContent .mc-formation-label.away{background:linear-gradient(115deg,#241a34,#302443)}
+#detailContent .mc-formation-label b{display:flex;align-items:center;gap:10px;min-width:0;line-height:1.35}
+#detailContent .mc-formation-label b span{overflow-wrap:anywhere}
+#detailContent .mc-formation-label small{display:block;color:#bba2d0;font-size:9px;letter-spacing:1px;margin-bottom:3px}
+#detailContent .mc-formation-label img,#detailContent .mc-roster-team-label img{flex:none;width:30px!important;height:30px!important;object-fit:contain}
+#detailContent .mc-formation-label strong{flex:none;font-size:12px;font-variant-numeric:tabular-nums}
+#detailContent .mc-pitch-premium{max-width:980px;padding:22px 15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:repeating-linear-gradient(90deg,#2b1d3d 0 12.5%,#302044 12.5% 25%);border-color:#765595;box-shadow:inset 0 0 48px #0e081a55}
+#detailContent .mc-pitch-premium .mc-field-lines{inset:10px;border-color:#bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines:before{top:0;bottom:0;left:50%;right:auto;border-top:0;border-left:1px solid #bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines:after{width:100px;height:100px;border-color:#bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines i,#detailContent .mc-pitch-premium .mc-field-lines b{top:26%;bottom:26%;height:auto;width:12%;border-color:#bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines i{left:-1px;right:auto}#detailContent .mc-pitch-premium .mc-field-lines b{right:-1px;left:auto}
+#detailContent .mc-pitch-premium .mc-field-lines em,#detailContent .mc-pitch-premium .mc-field-lines s{position:absolute;top:38%;bottom:38%;width:5%;border:1px solid #bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines em{left:-1px}#detailContent .mc-pitch-premium .mc-field-lines s{right:-1px}
+#detailContent .mc-pitch-premium .mc-pitch-half{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;min-height:380px;gap:3px;padding:0}
+#detailContent .mc-pitch-premium .mc-pitch-row{flex-direction:column;justify-content:space-evenly;gap:8px}
+#detailContent .mc-pitch-premium .mc-pitch-player{flex:0 0 auto;width:100%;max-width:100%;gap:5px}
+#detailContent .mc-pitch-premium .mc-player-disc{width:43px;height:43px;display:block;background:#50306e;border-color:#c49af0}
+#detailContent .mc-pitch-premium .away .mc-player-disc{border-color:#f0d7ff;background:#4b3b61}
+#detailContent .mc-lineup-face{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:50%;width:100%;height:100%;background:#291b3f;color:#e5cfff;isolation:isolate}
+#detailContent .mc-lineup-face em{font-size:12px;font-style:normal;font-weight:850;line-height:1}
+#detailContent .mc-lineup-face img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain;background:#38284f}
+#detailContent .mc-pitch-premium .mc-player-disc .mc-lineup-face{position:relative;inset:auto;width:100%;height:100%;padding:0;border:0;background:#312044;border-radius:50%}
+#detailContent .mc-pitch-premium .mc-player-disc .mc-pitch-number{right:-5px;bottom:-3px;z-index:2;height:19px;min-width:19px;line-height:17px;font-size:10px}
+#detailContent .mc-pitch-captain{position:absolute;top:-5px;left:-4px;z-index:2;background:#e4b66e;color:#291707;border:1px solid #f4dbab;border-radius:4px;padding:0 4px;font-size:9px;font-weight:900;font-style:normal}
+#detailContent .mc-pitch-premium .mc-pitch-player b{font-size:11px;line-height:1.25;font-weight:750;padding:3px 4px;background:#170f24dc;text-align:center;max-width:100%;overflow-wrap:anywhere}
+#detailContent .mc-pitch-note{text-align:center;margin:10px 0 0!important}
+#detailContent .mc-roster-team-label{display:flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}
+#detailContent .mc-roster-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.6px;padding:8px 0;border-bottom:1px solid #4a355a;margin:15px 0 6px}
+#detailContent .mc-roster-heading span{color:#e0bfff;font-variant-numeric:tabular-nums}
+#detailContent .mc-roster-coach{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:11px;background:#24192f;border-radius:8px;color:#e7d6f4;font-size:12px;margin:8px 0}
+#detailContent .mc-roster-coach small{color:#bca2d4;font-size:10px;letter-spacing:.6px}
+#detailContent .mc-rosters .mc-roster-player{grid-template-columns:27px 32px minmax(0,1fr) auto auto;gap:8px;padding:7px 8px;min-height:48px;background:#20162d;border-color:#3a2a4b}
+#detailContent .mc-rosters .mc-roster-player .mc-lineup-face{width:32px;height:32px;border:1px solid #72558d}
+#detailContent .mc-rosters .mc-roster-player .lineup-player-name{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#detailContent .mc-rosters .mc-roster-player .lineup-position{font-size:10px;color:#cdb6e0}
+#detailContent .mc-rosters .mc-roster-player .mc-captain{display:inline-block;background:#4c3824;color:#ffdc9b;border-radius:3px;padding:1px 4px;margin-left:5px}
+@media(max-width:720px){
+#detailContent .mc-formation-bar{gap:6px}
+#detailContent .mc-formation-label{padding:8px 6px;gap:4px}
+#detailContent .mc-formation-label b{gap:5px;font-size:11px}
+#detailContent .mc-formation-label img{width:22px!important;height:22px!important}
+#detailContent .mc-formation-label strong{padding:4px;font-size:10px}
+#detailContent .mc-pitch-premium{grid-template-columns:1fr;padding:18px 10px;background:repeating-linear-gradient(0deg,#2b1d3d 0 12.5%,#302044 12.5% 25%)}
+#detailContent .mc-pitch-premium .mc-pitch-half{grid-template-rows:repeat(4,minmax(66px,auto));grid-template-columns:none;min-height:0;gap:8px}
+#detailContent .mc-pitch-premium .mc-pitch-half.home{padding-bottom:14px}
+#detailContent .mc-pitch-premium .mc-pitch-half.away{padding-top:14px}
+#detailContent .mc-pitch-premium .mc-pitch-row{flex-direction:row}
+#detailContent .mc-pitch-premium .mc-pitch-player{flex:1}
+#detailContent .mc-pitch-premium .mc-player-disc{width:36px;height:36px}
+#detailContent .mc-pitch-premium .mc-field-lines:before{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:1px solid #bc9ae276}
+#detailContent .mc-pitch-premium .mc-field-lines i,#detailContent .mc-pitch-premium .mc-field-lines b{left:25%;right:25%;width:auto;height:8%}
+#detailContent .mc-pitch-premium .mc-field-lines i{top:-1px;bottom:auto}#detailContent .mc-pitch-premium .mc-field-lines b{top:auto;bottom:-1px}
+#detailContent .mc-pitch-premium .mc-field-lines em,#detailContent .mc-pitch-premium .mc-field-lines s{display:none}
+#detailContent .mc-pitch-premium .mc-pitch-player b{font-size:10px}
+}
+</style>
 </head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
@@ -2613,7 +2674,26 @@ function mcComparisonRows(records,home,away,ctx){return '<div class="mc-comparis
 function mcEventStats(v,home,away,ctx){const items=mcEvents(v);if(!items.length)return "";const labels=[["goals",ctx?.sport==="basketball"?"Ocorrências de pontuação":"Golos"],["cards","Cartões"],["yellow","Cartões amarelos"],["red","Cartões vermelhos"],["subs","Substituições"]];const typ=e=>normKey(mcValue(e,["type","event_type","incident","name","label"]));const matches=(e,key)=>key==="yellow"?typ(e).includes("yellow"):key==="red"?typ(e).includes("red"):mcEventKind(e)===key;const rows=labels.filter(([k])=>ctx?.sport!=="basketball"||!["cards","yellow","red"].includes(k)).map(([key,name])=>({name,home:items.filter(e=>matches(e,key)&&mcSide(e,home,away)==="home").length,away:items.filter(e=>matches(e,key)&&mcSide(e,home,away)==="away").length}));return '<section class="mc-panel mc-stat-panel"><header><div><h3>Ocorrências registadas</h3><p>Contagem calculada a partir da cronologia publicada, não das estatísticas oficiais.</p></div><span class="mc-count-pill">'+items.length+' ocorrências</span></header>'+mcComparisonRows(rows,home,away,ctx)+'</section>';}
 function mcStatsHtml(v,events,home,away,ctx){const records=statRecords(v);const intro='<div class="mc-context-title mc-context-intro"><div><h2>Estatísticas do encontro</h2><p>Indicadores e comparação entre as duas equipas.</p></div><span class="mc-ranking-total">'+records.length+' '+(records.length===1?"indicador":"indicadores")+'</span></div>';const main=records.length?'<section class="mc-panel mc-stat-panel"><header><div><h3>Estatísticas da partida</h3><p>Valores publicados pela fonte.</p></div><span class="mc-count-pill">Dados disponíveis</span></header>'+mcComparisonRows(records,home,away,ctx)+'</section>':'<div class="mc-stats-unavailable"><span aria-hidden="true">▥</span><div><b>Estatísticas detalhadas ainda não disponíveis</b><p>A fonte não publicou indicadores como posse de bola, remates ou cantos para este encontro.</p></div></div>';return intro+main+mcEventStats(events,home,away,ctx);}
 function mcRole(p){const v=String(pick(p,["position_name","position","role","pos"],"")).toUpperCase();if(/^(G|GK|GR)$|GOALKEEP|GUARDA/.test(v))return "G";if(/^(D|DF|DEF|CB|LB|RB|LWB|RWB)$|DEFEN/.test(v))return "D";if(/^(M|MF|MED|CM|DM|AM|LM|RM)$|MIDFIEL/.test(v))return "M";if(/^(F|FW|AV|ST|LW|RW|CF)$|FORWARD|ATTACK/.test(v))return "F";return "";}
-function mcLineupPitch(v,home,away){if(!v||typeof v!=="object")return "";const h=lineupList(pick(v,["home_xi","Home Xi","home_starting_xi"],[])),a=lineupList(pick(v,["away_xi","Away Xi","away_starting_xi"],[]));if(!h.length||!a.length||[...h,...a].some(x=>!mcRole(x)))return "";const cell=(p,side)=>{const name=mcValue(p,["name","player","player_name"],"Jogador"),parts=name.split(" "),short=parts.length>1?parts[0].slice(0,1)+". "+parts[parts.length-1]:name,n=pick(p,["number","shirt_number"],"—"),photo=mcValue(p,["logo","photo","image"]),cap=pick(p,["captain","is_captain"],false)===true;return '<div class="mc-pitch-player '+side+'" title="'+esc(name)+'"><div class="mc-player-disc">'+(photo?'<img loading="lazy" src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'<span>'+esc(n)+'</span></div><b>'+esc(short)+(cap?" · C":"")+'</b></div>';};const half=(players,roles,side)=>'<div class="mc-pitch-half '+side+'">'+roles.map(role=>'<div class="mc-pitch-row">'+players.filter(p=>mcRole(p)===role).map(p=>cell(p,side)).join("")+'</div>').join("")+'</div>';return '<section class="mc-panel mc-lineup-panel"><header><h3>Onze inicial</h3><span>'+((pick(v,["confirmed"],false)===true)?"Confirmado":"Não confirmado")+'</span></header><div class="mc-formation-label"><b>'+esc(home)+'</b><strong>'+esc(mcValue(v,["home_formation"],"—"))+'</strong></div><div class="mc-pitch"><div class="mc-field-lines"><i></i><b></b></div>'+half(h,["G","D","M","F"],"home")+half(a,["F","M","D","G"],"away")+'</div><div class="mc-formation-label"><b>'+esc(away)+'</b><strong>'+esc(mcValue(v,["away_formation"],"—"))+'</strong></div><p class="mc-note">Disposição indicativa por função. A fonte não fornece as coordenadas táticas exatas.</p></section>';}
+function mcLineupFace(p,name,extra=""){
+const photo=mcValue(p,["logo","photo","image","photo_url","image_url"]),initials=name.trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"—";
+return '<span class="mc-lineup-face '+extra+'" aria-hidden="true"><em>'+esc(initials)+'</em>'+(photo?'<img loading="lazy" decoding="async" src="'+esc(photo)+'" alt="" onerror="this.remove()">':'')+'</span>';
+}
+function mcLineupCaption(p){return mcValue(p,["name","player","player_name","full_name","short_name"],"Jogador");}
+function mcLineupCaptain(p){const v=pick(p,["captain","is_captain"],false);return v===true||v===1||String(v).toLowerCase()==="true"||v==="1";}
+function mcLineupRosterPlayer(p,i){
+const obj=p&&typeof p==="object"?p:{name:p},name=mcLineupCaption(obj),n=mcValue(obj,["number","shirt_number","jersey","shirt"],"—"),role=mcRole(obj),pos=({G:"GR",D:"DEF",M:"MED",F:"AV"})[role]||mcValue(obj,["position_name","position","role","pos"],"—"),r=mcValue(obj,["rating","score"]),cap=mcLineupCaptain(obj);
+return '<div class="lineup-player-card mc-roster-player"><span class="lineup-shirt">'+esc(n)+'</span>'+mcLineupFace(obj,name)+'<span class="lineup-player-name">'+esc(name)+(cap?'<i class="mc-captain" title="Capitão">C</i>':'')+'</span><span class="lineup-position">'+esc(pos)+'</span>'+(Number(r)>0?'<b class="lineup-rating" title="Avaliação">'+esc(r)+'</b>':'')+'</div>';
+}
+function mcLineupPitch(v,home,away,homeLogo,awayLogo){
+if(!v||typeof v!=="object")return "";
+const h=lineupList(pick(v,["home_xi","Home Xi","home_starting_xi"],[])),a=lineupList(pick(v,["away_xi","Away Xi","away_starting_xi"],[]));
+if(!h.length||!a.length||[...h,...a].some(x=>!mcRole(x)))return "";
+const cell=(p,side)=>{const name=mcLineupCaption(p),parts=name.trim().split(/\s+/),short=parts.length>1?parts[0].slice(0,1)+". "+parts[parts.length-1]:name,n=mcValue(p,["number","shirt_number","jersey"],"—"),cap=mcLineupCaptain(p);return '<div class="mc-pitch-player '+side+'" title="'+esc(name)+(cap?" · Capitão":"")+'"><div class="mc-player-disc">'+mcLineupFace(p,name)+'<span class="mc-pitch-number">'+esc(n)+'</span>'+(cap?'<i class="mc-pitch-captain" aria-label="Capitão">C</i>':'')+'</div><b>'+esc(short)+'</b></div>';};
+const half=(players,roles,side)=>'<div class="mc-pitch-half '+side+'">'+roles.map(role=>'<div class="mc-pitch-row">'+players.filter(p=>mcRole(p)===role).map(p=>cell(p,side)).join("")+'</div>').join("")+'</div>';
+const label=(name,logo,side)=>'<div class="mc-formation-label '+side+'"><b>'+(logo?'<img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<span><small>'+(side==="home"?"CASA":"FORA")+'</small>'+esc(name)+'</span></b><strong>'+esc(mcValue(v,[side+"_formation"],"—"))+'</strong></div>';
+const confirmed=pick(v,["confirmed"],false),isConfirmed=confirmed===true||confirmed===1||String(confirmed).toLowerCase()==="true";
+return '<section class="mc-panel mc-lineup-panel"><header><h3>Onze inicial</h3><span>'+(isConfirmed?"Confirmado":"Não confirmado")+'</span></header><div class="mc-formation-bar">'+label(home,homeLogo,"home")+label(away,awayLogo,"away")+'</div><div class="mc-pitch mc-pitch-premium"><div class="mc-field-lines"><i></i><b></b><em></em><s></s></div>'+half(h,["G","D","M","F"],"home")+half(a,["F","M","D","G"],"away")+'</div><p class="mc-note mc-pitch-note">Disposição indicativa por função, não por coordenadas táticas exatas.</p></section>';
+}
 function mcStatus(root){const state=statusOf(root);if(state==="finished")return "Terminado";if(state==="upcoming")return "Por começar";if(state==="live")return liveClockInfo(root).label||"Em direto";const raw=String(field(root,["status_text","status"],"Por confirmar"));return ({postponed:"Adiado",cancelled:"Cancelado",canceled:"Cancelado",suspended:"Suspenso",abandoned:"Abandonado"})[raw.toLowerCase()]||raw;}
 function mcScheduleRows(payload){const out=[];const walk=(v,depth=0)=>{if(!v||typeof v!=="object"||depth>7)return;if(Array.isArray(v)){v.forEach(x=>walk(x,depth+1));return;}const home=mcValue(v,["home","home_name","home_team","team_home"]),away=mcValue(v,["away","away_name","away_team","team_away"]);if(home&&away&&matchKickoff(v)){out.push(v);return;}for(const x of Object.values(v))if(x&&typeof x==="object")walk(x,depth+1);};walk(payload);return out;}
 function mcIdentity(g,side){const raw=pick(g,[side+"_slug",side+"_team_slug"],"");return raw?String(raw).toLowerCase():normKey(mcValue(g,[side,side+"_name",side+"_team","team_"+side]));}
@@ -2723,7 +2803,7 @@ const statsCount=statRecords(statsData).length;
 const lineupAvailable=!!lineupData;
 panes.tab0=mcTimeline(eventData,home,away,session?.eventFilter||"all",false,ctx,session?.eventOrder||"oldest");
 panes.tab1=mcStatsHtml(statsData,eventData,home,away,ctx);
-if(ctx.sport==="football"){const pitch=mcLineupPitch(lineupData,home,away);if(pitch){const roster=(side,name)=>{const xi=lineupList(pick(lineupData,[side+"_xi",side+" Xi"],[])),subs=lineupList(pick(lineupData,[side+"_subs",side+" Subs"],[])),coach=mcValue(lineupData,[side+"_coach"]);return '<section class="mc-panel"><header><h3>'+esc(name)+'</h3><span>'+xi.length+' titulares</span></header><div class="mc-roster-heading">Onze inicial</div>'+xi.map(lineupPlayer).join("")+'<div class="mc-roster-heading">Suplentes · '+subs.length+'</div>'+(subs.length?subs.map(lineupPlayer).join(""):'<div class="mc-empty">Sem suplentes disponíveis.</div>')+(coach?'<p class="mc-note">Treinador: '+esc(coach)+'</p>':'')+'</section>';};panes.tab2=pitch+'<div class="mc-form-grid mc-rosters">'+roster("home",home)+roster("away",away)+'</div>';}}
+if(ctx.sport==="football"){const pitch=mcLineupPitch(lineupData,home,away,homeLogo,awayLogo);if(pitch){const roster=(side,name)=>{const xi=lineupList(pick(lineupData,[side+"_xi",side+" Xi",side+"_starting_xi"],[])),subs=lineupList(pick(lineupData,[side+"_subs",side+" Subs"],[])),coach=mcValue(lineupData,[side+"_coach"]),logo=side==="home"?homeLogo:awayLogo;return '<section class="mc-panel mc-roster-team"><header><h3 class="mc-roster-team-label">'+(logo?'<img src="'+esc(logo)+'" alt="" loading="lazy" onerror="this.remove()">':'')+esc(name)+'</h3><span>'+xi.length+' titulares</span></header>'+(coach?'<p class="mc-roster-coach"><small>TREINADOR</small><b>'+esc(coach)+'</b></p>':'')+'<div class="mc-roster-heading">Onze inicial <span>'+xi.length+'</span></div>'+xi.map(mcLineupRosterPlayer).join("")+'<div class="mc-roster-heading">Suplentes <span>'+subs.length+'</span></div>'+(subs.length?subs.map(mcLineupRosterPlayer).join(""):'<div class="mc-empty">Sem suplentes disponíveis.</div>')+'</section>';};panes.tab2=pitch+'<div class="mc-form-grid mc-rosters">'+roster("home",home)+roster("away",away)+'</div>';}}
 const contextTabs=[["form","FORMA / H2H"],["table","CLASSIFICAÇÃO"],...(ctx.sport==="football"?[["goals","MARCADORES"]]:[])];
 const pulseHtml='<section class="match-pulse" aria-label="Estado e cobertura da partida"><div class="match-pulse-cell"><span class="match-pulse-icon">◉</span><div><small>ESTADO DO JOGO</small><b>'+(live?'EM DIRETO':esc(statusText))+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">◷</span><div><small>OCORRÊNCIAS</small><b>'+eventCount+' <i>registadas</i></b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">▥</span><div><small>ESTATÍSTICAS</small><b>'+(statsCount?statsCount+' <i>indicadores</i>':'<i>A aguardar dados</i>')+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">⚑</span><div><small>ALINHAMENTOS</small><b>'+(lineupAvailable?'DISPONÍVEIS':'<i>Não publicados</i>')+'</b></div></div></section>';
 detailTitle.textContent=home+" · "+away;
