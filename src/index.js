@@ -360,6 +360,13 @@ export default {
         return json({error:"Dados da competição temporariamente indisponíveis.",detail:error.message},502,{"Cache-Control":"no-store"});
       }
     }
+    if (url.pathname === "/api/team-form") {
+      if(request.method!=="GET")return json({error:"Método não permitido."},405,{"Allow":"GET"});
+      const sport=(url.searchParams.get("sport")||"football").toLowerCase(),slug=(url.searchParams.get("slug")||"").trim().toLowerCase();
+      if(!["football","basketball"].includes(sport)||!/^[a-z0-9][a-z0-9_-]{0,119}$/.test(slug))return json({error:"Equipa inválida."},400,{"Cache-Control":"no-store"});
+      const cache=caches.default,key=new Request(new URL("/api/team-form?sport="+sport+"&slug="+slug,url.origin));const cached=await cache.match(key);if(cached)return cached;
+      try{const source=new URL("https://sportscore.com/api/widget/team/");source.searchParams.set("sport",sport);source.searchParams.set("slug",slug);source.searchParams.set("limit","30");const response=await fetch(source.toString(),{headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error("SportScore HTTP "+response.status);const data=await response.json();const result=json({sport,slug,data,updatedAt:new Date().toISOString()},200,{"Cache-Control":"public, max-age=300, s-maxage=300"});await cache.put(key,result.clone());return result;}catch(e){return json({error:"Histórico da equipa temporariamente indisponível."},502,{"Cache-Control":"no-store"});}
+    }
     if (url.pathname === "/api/live-detail") {
       if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
