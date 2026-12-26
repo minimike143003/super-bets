@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070510"><meta name="description" content="SUPER BETS — jogos, ligas e resultados desportivos."><title>Jogos | SUPER BETS</title><style>
+:root{color-scheme:dark;--bg:#070510;--panel:#100b1b;--panel2:#171025;--purple:#a855f7;--purple2:#744e8d;--lav:#d8b4fe;--muted:#b6a8c4;--line:#30213f;--white:#faf7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#24112f 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.wrap{width:min(1240px,94%);margin:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(7,5,16,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:950;letter-spacing:1.4px;white-space:nowrap}
+.mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#9958c5,#461766);box-shadow:0 0 25px #8b45c555;color:#070510;font-size:21px;font-weight:1000;font-style:italic}
+nav{display:flex;align-items:center;gap:8px;color:#cab2da;font-size:12px;white-space:nowrap;flex-wrap:wrap}
+nav a{padding:9px 11px;border:1px solid transparent;border-radius:6px;transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+nav a:hover,nav a.active{color:#f5eaff;background:#18101e;border-color:#744e8d;box-shadow:0 0 14px #8b45c522}
+.notification-wrap,.user-menu-wrap{position:relative;flex:0 0 auto}
+.notification-trigger,.user-menu-trigger{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 12px;border:1px solid #472b5a;border-radius:10px;background:#100b1b;color:#faf7ff;font-weight:850;font-size:12px;cursor:pointer;white-space:nowrap}
+.notification-trigger{width:40px;height:40px;font-size:18px}
+.notification-count{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;display:grid;place-items:center;border-radius:99px;background:#a855f7;color:#fff;font-size:10px}
+.user-menu-trigger:hover,.notification-trigger:hover{border-color:var(--purple)}
+.user-menu-trigger img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--purple)}
+.notification-panel,.user-menu-panel{position:absolute;right:0;top:calc(100% + 12px);width:min(440px,92vw);max-height:75vh;overflow:auto;padding:18px;border:1px solid #4b2e5f;border-radius:16px;background:#1b0b25;box-shadow:0 18px 55px #0009;z-index:40}
+.notification-item{padding:12px;border-bottom:1px solid #382343}.notification-empty{padding:18px;color:var(--muted);font-size:13px}
+.user-menu-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid var(--line)}.user-menu-heading span{font-size:12px;color:var(--muted)}
+.user-menu-panel label{display:block;margin-top:10px;font-size:12px;color:#cab2da}.user-menu-panel .actions{gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(110deg,#9a56c7,#582878);color:#fff;font-weight:900;padding:10px 15px;border:0;border-radius:9px;cursor:pointer}.btn.secondary{background:#100b1b;color:var(--white);border:1px solid #472b5a}
+main{padding:38px 0 76px}
+.page-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 25px}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:2.5px;color:var(--lav);text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-2px;margin:7px 0 8px}
+h1 span{color:var(--lav)}.page-intro p{margin:0;color:var(--muted);font-size:14px}
+.sync-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #392647;background:#100b1b;border-radius:99px;color:#d9c8e5;font-size:11px;font-weight:800;white-space:nowrap}
+.sync-chip i{width:7px;height:7px;border-radius:50%;background:#b56bea;box-shadow:0 0 12px #b56bea}
+.modebar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.modebar button,.tab,.filter,.date,.live-search-clear{border:1px solid #392647;background:#100b1b;color:#cbbbd7;border-radius:8px;padding:9px 13px;font-size:11px;font-weight:850;cursor:pointer;transition:.18s}
+.modebar button:hover,.modebar button.active,.tab.active,.filter.active,.date.active{border-color:#8551a2;background:#21132b;color:#f5eaff;box-shadow:0 0 16px #9b5bc51c}
+.live-competition-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+.live-league-sidebar,.live-main-column{min-width:0}
+.live-league-sidebar{position:sticky;top:96px;padding:17px;border:1px solid #30213f;border-radius:15px;background:linear-gradient(180deg,#120c1d,#0d0915);box-shadow:0 14px 35px #0003}
+.sbx-sidebar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.sbx-sidebar-top>div{display:grid;gap:3px}.sbx-sidebar-kicker{font-size:9px;letter-spacing:1.8px;color:#a879c5;font-weight:900}.sbx-sidebar-top b{font-size:17px}.sbx-sidebar-total{font-size:12px;color:#c69be0;font-weight:900}
+.sbx-sidebar-search,.live-search-box{display:flex;align-items:center;gap:9px;border:1px solid #382544;background:#090611;border-radius:9px;padding:0 11px}.sbx-sidebar-search input,.live-search-box input{width:100%;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;color:#fff;font-size:12px}.sbx-sidebar-search span,.live-search-box span{color:#bd8cdb;font-size:20px}
+.sbx-sidebar-overview{display:flex;justify-content:space-between;gap:8px;margin:13px 0;padding:10px 0;border-top:1px solid #2a1c35;border-bottom:1px solid #2a1c35;color:#a99ab5;font-size:9px;font-weight:900;letter-spacing:.5px}.sbx-sidebar-overview span{display:flex;align-items:center;gap:5px}.sbx-sidebar-overview i{width:6px;height:6px;border-radius:50%;background:#ba70e5}
+.sbx-all-leagues,.sbx-league-row{width:100%;display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;color:#f4edf9;padding:10px 9px;cursor:pointer;transition:.18s}
+.sbx-all-leagues{border-color:#392647;background:#1a1022;margin-bottom:10px}.sbx-all-leagues.is-active,.sbx-league-row.is-active,.sbx-league-row:hover{border-color:#75468f;background:#21132b}
+.sbx-all-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#2b1838;color:#d8b4fe;font-size:18px}
+.sbx-all-leagues>span:nth-child(2),.sbx-league-copy{display:grid;gap:2px;flex:1;min-width:0}.sbx-all-leagues b,.sbx-league-copy b{font-size:11px}.sbx-all-leagues small,.sbx-league-copy small{font-size:10px;color:#a99ab5}.sbx-all-leagues strong,.sbx-league-counts>b{font-size:10px;color:#cda8e4}
+.sbx-sidebar-section{padding:12px 4px 5px;color:#9e86ae;font-size:9px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}
+.sbx-league-entry{display:flex;align-items:center;gap:2px}.sbx-league-row{flex:1;min-width:0}.sbx-league-row .competition-badge,.sbx-league-row .sbx-league-badge{width:31px;height:31px;flex:0 0 31px}.sbx-league-counts{display:flex;align-items:flex-end;flex-direction:column;gap:2px}.sbx-league-counts i{font-size:8px;color:#d7a4f5;font-style:normal;font-weight:900}.sbx-league-save{width:30px;height:34px;border:0;background:transparent;color:#80698f;cursor:pointer}.sbx-league-save svg{width:15px;height:15px;fill:currentColor}.sbx-league-save.is-saved{color:#d8b4fe}
+.sbx-search-empty,.live-league-loading{padding:18px 8px;color:#b9a9c5;font-size:11px}.sbx-search-empty span{display:block;margin-top:4px;color:#8f809b}
+.live-main-column{display:grid;gap:14px}
+.live-day-overview{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.live-day-overview>div{padding:12px 14px;border:1px solid #30213f;border-radius:10px;background:#100b1b;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.live-day-overview span{font-size:9px;color:#a99ab5;font-weight:900;letter-spacing:1px}.live-day-overview b{font-size:20px;color:#e8d4f5}
+.section-kicker{font-size:10px;color:#c59bdd;font-weight:900;letter-spacing:1.7px}
+.control-panel,.panel{border:1px solid #30213f;border-radius:13px;background:linear-gradient(180deg,#130d1d,#0e0916);overflow:hidden}
+.control-panel{padding:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tabs,.filters,.datebar{display:flex;gap:6px;flex-wrap:wrap}
+.tab,.filter{padding:8px 11px}.datebar{margin-top:12px;padding-top:12px;border-top:1px solid #2b1d35}.date{padding:7px 10px}
+.live-search-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.55fr) auto;gap:8px;margin-top:13px;align-items:center}
+.live-competition-select{display:grid;gap:3px}.live-competition-select span{font-size:8px;color:#a98bb8;font-weight:900;letter-spacing:1px}.live-competition-select select{width:100%;padding:10px;border:1px solid #392647;border-radius:8px;background:#090611;color:#eee;font-size:11px}
+.live-search-clear{padding:10px 12px}.live-competition-rail{margin-top:12px}.live-competition-caption{display:block;margin-bottom:7px;color:#9e86ae;font-size:8px;font-weight:900;letter-spacing:1.3px}.live-competition-chips{display:flex;gap:6px;flex-wrap:wrap}.live-competition-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #392647;border-radius:7px;background:#0b0711;color:#c8b7d4;font-size:10px;cursor:pointer}.live-competition-chip.active{border-color:#80509a;background:#21132b;color:#f1ddff}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid #30213f}.panel-head strong{font-size:13px}.panel-head-actions{display:flex;align-items:center;gap:10px}.panel-head small{color:#9e8ca9;font-size:10px}.live-manual-refresh{border:1px solid #4a3158;background:#1a1022;color:#e8d4f5;padding:7px 10px;border-radius:7px;font-size:9px;font-weight:900;cursor:pointer}
+#matches{padding:14px;min-height:260px}.empty{display:grid;justify-items:center;text-align:center;padding:45px 16px;color:#a99ab5}.empty strong{color:#f1e8f7;font-size:14px}.empty p{font-size:11px;max-width:380px}.empty-icon{font-size:25px;margin-bottom:8px}
+.live-fixtures-layout{display:grid;gap:14px}.live-section-title{display:flex;align-items:center;gap:8px;color:#d9c5e5;font-size:12px;font-weight:900;margin:6px 0 9px}.live-section-title b{margin-left:auto;color:#b98bd5}.section-dot{width:7px;height:7px;border-radius:50%;background:#ad68d1}.section-dot.is-live{background:#d18bfa;box-shadow:0 0 10px #d18bfa}.live-competition-grid{display:grid;gap:9px}
+.live-match-card,.match-card,.fixture-card{border:1px solid #30213f;border-radius:10px;background:#100b1b;overflow:hidden}
+.live-match-card:hover,.match-card:hover,.fixture-card:hover{border-color:#68417c}
+.live-radar,.stats-strip,.hero,.powered,.footnote{display:none!important}
+.detail-overlay{position:fixed;inset:0;z-index:100;background:#05030acc;display:none;align-items:center;justify-content:center;padding:20px}.detail-overlay.open{display:flex}.detail-card{width:min(850px,100%);max-height:88vh;overflow:auto;border:1px solid #70468b;border-radius:16px;background:#100b1b;box-shadow:0 25px 90px #000a}.detail-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:#160e20;border-bottom:1px solid #382544;z-index:2}.detail-close{border:1px solid #533666;background:#21132b;color:#eee;padding:8px 11px;border-radius:8px;cursor:pointer;font-size:10px}.detail-content{padding:18px}.detail-empty,.detail-loading{padding:35px;text-align:center;color:#b7a5c4}
+.footnote{color:#9d8da8;font-size:10px;text-align:center;margin-top:17px}.powered{font-size:10px;color:#95849f;text-align:center;margin-top:12px}.powered a{color:#c79be1}
+@media(max-width:980px){.nav{flex-wrap:wrap;padding:12px 0}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.live-competition-layout{grid-template-columns:245px minmax(0,1fr)}}
+@media(max-width:720px){.page-intro{align-items:flex-start;flex-direction:column}.live-competition-layout{grid-template-columns:1fr}.live-league-sidebar{position:static}.live-search-tools{grid-template-columns:1fr 1fr}.live-search-box{grid-column:1/-1}.live-search-clear{grid-column:1/-1}.live-day-overview span{font-size:8px}.live-day-overview b{font-size:16px}.nav{gap:9px}.brand{font-size:17px}.nav nav{gap:4px}.nav nav a{padding:8px 9px;font-size:10px}}
+</style></head><body><header><div class="wrap nav">
+<a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
+<nav aria-label="Navegação principal"><a href="#home">Início</a><a class="active" href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
+<div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
+<div class="user-menu-wrap">
+<button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
+<div class="user-menu-panel" id="userMenuPanel" style="display:none">
+<div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
+<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
+
+<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
+<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
+</div></header><main class="wrap">
+<section class="page-intro"><div><div class="eyebrow">SUPER BETS · CENTRO DE JOGOS</div><h1>Todos os <span>jogos.</span></h1><p>Escolhe uma liga, acompanha os encontros e abre cada partida para ver os detalhes.</p></div><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div></section>
+<div class="modebar" id="liveModeTiles" aria-label="Filtros rápidos"><button class="active" type="button" data-mode="all">Todas as ligas</button><button type="button" data-mode="live">A decorrer</button><button type="button" data-mode="upcoming">Próximos</button><button type="button" data-mode="favorites">Favoritas</button></div>
+<div class="live-competition-layout">
+<aside class="live-league-sidebar" aria-label="Ligas"><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
+<label class="sbx-sidebar-search"><span>⌕</span><input id="liveLeagueSearch" type="search" placeholder="Pesquisar liga..." aria-label="Pesquisar liga"></label>
+<div class="sbx-sidebar-overview"><span><i></i><b id="sidebarLiveCount">00</b> AO VIVO</span><span><b id="sidebarUpcomingCount">00</b> PRÓXIMOS</span></div>
+<button type="button" class="sbx-all-leagues is-active" data-league-filter=""><span class="sbx-all-icon">◎</span><span><b>Todas as ligas</b><small>Mostrar todos os jogos</small></span><strong id="liveAllLeagueCount">00</strong></button>
+<div id="liveLeagueSidebar" class="sbx-league-list"><div class="live-league-loading">A carregar ligas…</div></div></aside>
+<div class="live-main-column">
+<div class="live-day-overview"><div><span>JOGOS</span><b id="liveOverviewTotal">0</b></div><div><span>A DECORRER</span><b id="liveOverviewNow">0</b></div><div><span>LIGAS</span><b id="liveOverviewLeagues">0</b></div></div>
+<div class="control-panel"><div class="toolbar"><div class="tabs" role="group" aria-label="Modalidade"><button class="tab active" data-sport="football" type="button">⚽ Futebol</button><button class="tab" data-sport="basketball" type="button">🏀 Basquetebol</button></div><div class="filters" role="group" aria-label="Estado"><button class="filter" data-status="live" type="button">● AO VIVO</button><button class="filter" data-status="upcoming" type="button">PRÓXIMOS</button><button class="filter" data-status="finished" type="button">TERMINADOS</button><button class="filter active" data-status="all" type="button">TODOS</button></div></div>
+<div class="datebar"><button class="date" data-day="-1" type="button">ONTEM</button><button class="date active" data-day="0" type="button">HOJE</button><button class="date" data-day="1" type="button">AMANHÃ</button><button class="date" data-day="2" type="button">+2 DIAS</button></div>
+<div class="live-search-tools"><label class="live-search-box"><span>⌕</span><input id="liveMatchSearch" type="search" placeholder="Pesquisar equipa ou jogo..." autocomplete="off" aria-label="Pesquisar jogos"></label><label class="live-competition-select"><span>LIGA</span><select id="liveCompetitionFilter" aria-label="Filtrar por liga"><option value="">Todas as ligas</option></select></label><button class="live-search-clear" id="clearLiveFilters" type="button">LIMPAR</button></div>
+<div class="live-competition-rail" id="liveCompetitionRail" aria-label="Atalhos de ligas"><span class="live-competition-caption">LIGAS POPULARES</span><div class="live-competition-chips"><button type="button" class="live-competition-chip active" data-comp-filter="">Todas</button></div></div></div>
+<section class="panel" aria-live="polite"><div class="panel-head"><strong id="listTitle">⚽ Futebol · Todos</strong><div class="panel-head-actions"><small id="updateLabel">A carregar jogos…</small><button class="live-manual-refresh" id="refreshLiveButton" type="button">↻ ATUALIZAR</button></div></div><div id="matches"><div class="empty"><div class="empty-icon">⏳</div><strong>A carregar jogos</strong><p>A obter jogos disponíveis.</p></div></div></section>
+<div class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</div><div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
+</div></div></main>
+<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
+<script>
+(()=>{
+let sport="football",status="all",day=0,timer=null,searchTerm="",competitionFilter="",lastMatches=[],lastSidebarMatches=[];
+const title=document.getElementById("listTitle"),box=document.getElementById("matches"),label=document.getElementById("updateLabel");
+const totalGames=document.getElementById("totalGames"),liveGames=document.getElementById("liveGames"),competitionCount=document.getElementById("competitionCount"),coverageCount=document.getElementById("coverageCount"),syncState=document.getElementById("syncState"),syncSub=document.getElementById("syncSub");
+const searchInput=document.getElementById("liveMatchSearch"),competitionSelect=document.getElementById("liveCompetitionFilter"),clearFilters=document.getElementById("clearLiveFilters");
+const sports={football:"⚽ Futebol",basketball:"🏀 Basquetebol"},states={live:"Ao vivo",upcoming:"Próximos",finished:"Terminados",all:"Todos"};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const field=(o,ks,def="")=>{for(const k of ks)if(o&&o[k]!==undefined&&o[k]!==null&&o[k]!=="")return o[k];return def;};
+function liveClockInfo(g){
+ const raw=String(field(g,["live_minute","minute","elapsed"],"")).trim();
+ const text=String(field(g,["status_text","status_label"],"")).trim();
+ const paused=/half[ _-]?time|halftime|\bht\b|intervalo|break/i.test(text);
+ const extra=raw.match(/^(\d{1,3})\s*\+\s*(\d{1,2})/);
+ const numeric=raw.match(/^(\d{1,3})/);
+ let minute=numeric?Number(numeric[1]):null;
+ if(paused&&minute===null)minute=45;
+ if(minute===null&&!paused){
+  const kickoff=matchKickoff(g);
+  const started=kickoff?new Date(kickoff).getTime():NaN;
+  if(Number.isFinite(started)){const elapsed=Math.max(0,Math.floor((Date.now()-started)/60000));minute=/second|2nd|segunda/i.test(text)?45+Math.max(0,elapsed-60):Math.min(45,elapsed);}
+ }
+ const label=paused?(minute===null?45:minute)+"' · INTERVALO":extra?extra[1]+"'+ "+extra[2]:minute!==null?minute+"'":text;
+ return {minute,label,paused:paused||/finished|ended|final/i.test(String(field(g,["status"],"")))};
+}
+function tickLiveClocks(){
+ document.querySelectorAll('[data-live-clock="true"]').forEach(el=>{
+  const base=Number(el.dataset.liveBase),started=Number(el.dataset.liveStart);
+  if(!Number.isFinite(base)||!Number.isFinite(started))return;
+  el.textContent=(base+Math.max(0,Math.floor((Date.now()-started)/60000)))+"'";
+ });
+}
+
+function date(){const d=new Date();d.setDate(d.getDate()+day);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDaysISO(value,amount){const d=new Date(value+"T12:00:00");d.setDate(d.getDate()+amount);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function renderLiveRadar(games){
+const root=document.getElementById("liveRadar"),track=document.getElementById("liveRadarTrack"),count=document.getElementById("radarCount");
+if(!root||!track)return;
+const live=(Array.isArray(games)?games:[]).filter(g=>statusOf(g)==="live");
+if(count)count.textContent=String(live.length).padStart(2,"0");
+if(!live.length){track.innerHTML='<div class="live-radar-empty"><span>◌</span><div><b>Sem jogos em direto neste momento</b><small>O radar atualiza automaticamente e mostra aqui os encontros assim que começarem.</small></div></div>';return;}
+track.innerHTML=live.slice(0,12).map(g=>{
+const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
+const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
+const score=hs!==""&&as!==""?String(hs)+" : "+String(as):"—";
+const clock=liveClockInfo(g),minute=clock.label||"EM DIRETO";
+const comp=field(g,["competition_name","competition","league_name","league"],"Em direto");
+const matchPath=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
+const urlId=matchPath.length?matchPath[matchPath.length-1]:"",urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
+const matchId=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId));
+const slug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);
+return '<button type="button" class="live-radar-card match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-radar-card-top"><i></i><b>EM DIRETO</b><small>'+esc(minute)+'</small></span><span class="live-radar-comp">'+esc(comp)+'</span><span class="live-radar-teams"><span>'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span>'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-radar-open">ABRIR CENTRO DO JOGO <em>↗</em></span></button>';
+}).join("");
+}
+function renderLiveHeroSpotlight(games){
+ const root=document.getElementById("liveHeroSpotlight");
+ if(!root)return;
+ const list=Array.isArray(games)?games:[];
+ const rank={live:0,upcoming:1,finished:2};
+ const chosen=[...list].sort((a,b)=>{
+  const sa=String(field(a,["status"],"")).toLowerCase(),sb=String(field(b,["status"],"")).toLowerCase();
+  if((rank[sa]??3)!==(rank[sb]??3))return (rank[sa]??3)-(rank[sb]??3);
+  return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
+ })[0];
+ if(!chosen){
+  root.innerHTML='<div class="live-hero-placeholder"><span class="live-hero-empty-mark">—</span><b>Sem jogos para destacar</b><small>Altera o estado ou a data para consultar outros encontros.</small></div>';
+  return;
+ }
+ const home=field(chosen,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(chosen,["away","away_name","away_team","team_away"],"Equipa visitante");
+ const hs=field(chosen,["home_score","score_home","home_goals","home_points"]),as=field(chosen,["away_score","score_away","away_goals","away_points"]);
+ const hasScore=hs!==""&&as!=="",score=hasScore?String(hs)+" : "+String(as):"VS";
+ const state=String(field(chosen,["status"],"")).toLowerCase(),clock=liveClockInfo(chosen);
+ const stateText=state==="live"?(clock.label||"EM DIRETO"):state==="finished"?"TERMINADO":"PRÓXIMO JOGO";
+ const comp=field(chosen,["competition_name","competition","league_name","league"],"Competição");
+ const path=String(field(chosen,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
+ const urlId=path.length?path[path.length-1]:"",urlSlug=path.length>1?path[path.length-2]:"";
+ const matchId=field(chosen,["id","match_id","fixture_id","event_id","matchId"],field(chosen.match||chosen.fixture||{},["id","match_id","fixture_id"],urlId));
+ const slug=field(chosen,["slug","match_slug","matchSlug"],field(chosen.match||chosen.fixture||{},["slug","match_slug"],urlSlug))||urlSlug||"";
+ const homeLogo=field(chosen,["home_logo","home_team_logo"]),awayLogo=field(chosen,["away_logo","away_team_logo"]);
+ const rawTime=field(chosen,["time","start_time","date"],"");
+ let time=stateText;
+ if(state==="live")time=stateText;
+ else if(state==="upcoming"&&rawTime){const parsed=new Date(rawTime);time=Number.isNaN(parsed.getTime())?String(rawTime):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+ root.innerHTML='<button type="button" class="live-hero-match match-open" data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(slug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(comp)+'"><span class="live-hero-match-meta"><b class="'+(state==="live"?"is-live":state==="finished"?"is-finished":"")+'">'+esc(stateText)+'</b><small>'+esc(comp)+'</small></span><span class="live-hero-scoreline"><span class="live-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i>H</i>')+'<b>'+esc(home)+'</b></span><strong>'+esc(score)+'</strong><span class="live-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i>A</i>')+'<b>'+esc(away)+'</b></span></span><span class="live-hero-match-foot"><small>'+esc(time)+'</small><b>VER CENTRO DO JOGO <i>↗</i></b></span></button>';
+}
+function competitionFlag(country){
+ const c=String(country||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const flags={"algeria":"🇩🇿","argelia":"🇩🇿","bahrain":"🇧🇭","bahrein":"🇧🇭","ghana":"🇬🇭","iraq":"🇮🇶","iraque":"🇮🇶","jordan":"🇯🇴","jordania":"🇯🇴","libya":"🇱🇾","libia":"🇱🇾","oman":"🇴🇲","saudi arabia":"🇸🇦","arabia saudita":"🇸🇦","united arab emirates":"🇦🇪","uae":"🇦🇪","emirados arabes unidos":"🇦🇪","portugal":"🇵🇹","spain":"🇪🇸","espanha":"🇪🇸","england":"🏴","italy":"🇮🇹","italia":"🇮🇹","germany":"🇩🇪","alemanha":"🇩🇪","france":"🇫🇷","franca":"🇫🇷","netherlands":"🇳🇱","holanda":"🇳🇱","turkey":"🇹🇷","turquia":"🇹🇷","brazil":"🇧🇷","brasil":"🇧🇷","argentina":"🇦🇷","usa":"🇺🇸","united states":"🇺🇸","mexico":"🇲🇽","japan":"🇯🇵","japao":"🇯🇵","south korea":"🇰🇷","coreia do sul":"🇰🇷","scotland":"🏴","belgium":"🇧🇪","belgica":"🇧🇪","switzerland":"🇨🇭","suica":"🇨🇭","austria":"🇦🇹","greece":"🇬🇷","grecia":"🇬🇷","cyprus":"🇨🇾","chipre":"🇨🇾","morocco":"🇲🇦","marrocos":"🇲🇦","egypt":"🇪🇬","egito":"🇪🇬","south africa":"🇿🇦","africa do sul":"🇿🇦"};
+ return flags[c]||"🌍";
+}
+function competitionInitials(name){
+ const stop=new Set(["league","liga","premier","division","championship","cup","de","the"]);
+ const words=String(name||"").replace(/[^A-Za-z0-9À-ÿ ]/g," ").trim().split(/\s+/).filter(Boolean);
+ const useful=words.filter(w=>!stop.has(w.toLowerCase()));
+ return (useful.length?useful:words).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"LG";
+}
+function competitionBadgeHtml(game,name,country){
+ const supplied=field(game,["competition_logo","league_logo","tournament_logo","competition_image","league_image"],"");
+ const normal=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").replace(/[^a-z0-9]+/g," ").trim();
+ const leagueLogos=[
+  {id:39,names:["premier league","english premier league"]},
+  {id:140,names:["la liga","laliga","primera division","spanish la liga"]},
+  {id:78,names:["bundesliga","german bundesliga"]},
+  {id:135,names:["serie a","italian serie a"]},
+  {id:61,names:["ligue 1","french ligue 1"]},
+  {id:94,names:["primeira liga","liga portugal","liga portugal betclic","portuguese primeira liga"]},
+  {id:95,names:["taca da liga","taça da liga","portuguese league cup","league cup portugal"]},
+  {id:2,names:["liga dos campeoes","uefa champions league","champions league"]},
+  {id:3,names:["liga europa","uefa europa league","europa league"]},
+  {id:848,names:["liga conferencia","uefa conference league","conference league"]},
+  {id:5,names:["liga das nacoes","uefa nations league","nations league"]},
+  {id:88,names:["eredivisie","dutch eredivisie","netherlands eredivisie"]},
+  {id:45,names:["fa cup","english fa cup"]},
+  {id:143,names:["taca de espanha","copa del rey"]},
+  {id:96,names:["taca de portugal","portuguese cup"]}
+ ];
+ const known=leagueLogos.find(x=>x.names.some(n=>normal===n||normal.includes(n)||n.includes(normal)));
+ const mapped=known?"https://media.api-sports.io/football/leagues/"+known.id+".png":"";
+ const suppliedUrl=supplied&&/^https?:\/\//i.test(String(supplied))?String(supplied):"";
+ const logo=mapped||suppliedUrl;
+ const countryCodes={"portugal":"PT","england":"EN","spain":"ES","espanha":"ES","germany":"DE","alemanha":"DE","italy":"IT","italia":"IT","france":"FR","franca":"FR","netherlands":"NL","holanda":"NL","scotland":"SCO","brazil":"BR","brasil":"BR","argentina":"AR","usa":"US","united states":"US","turkey":"TR","turquia":"TR","belgium":"BE","belgica":"BE","switzerland":"CH","suica":"CH","austria":"AT","greece":"GR","grecia":"GR","saudi arabia":"SA","arabia saudita":"SA","libya":"LY","libia":"LY","morocco":"MA","marrocos":"MA","japan":"JP","japao":"JP","south korea":"KR","coreia do sul":"KR"};
+ const countryKey=String(country||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+ const fallback=esc(countryCodes[countryKey]||String(country||"").slice(0,2).toUpperCase()||"LG");
+ const fallbackLabel=normal.includes("premier league")?"PL":(known?esc(competitionInitials(name)) : fallback);
+ if(logo){
+  const second=mapped&&mapped!==logo?mapped:"";
+  return '<span class="league-badge has-logo"><img src="'+esc(logo)+'" alt="" loading="lazy" data-fallback="'+esc(second)+'" data-final="'+fallbackLabel+'" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.remove();this.parentElement.classList.remove(\'has-logo\');this.parentElement.textContent=this.dataset.final||\'🏆\';}"></span>';
+ }
+ return '<span class="league-badge">'+fallbackLabel+'</span>';
+}
+function normaliseLiveCompetition(v){return String(v||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+function matchKickoff(g){return field(g,["time","start_time","date","kickoff","kickoff_at","scheduled_at","starting_at"],"");}
+function statusOf(g){
+ const raw=String(field(g,["status","status_type","state","fixture_status","status_text","status_label"],"")).toLowerCase().trim().replace(/[ -]+/g,"_");
+ if(["live","inplay","in_play","in_progress","1h","2h","ht","halftime","half_time","extra_time","penalties","live_now"].includes(raw))return "live";
+ if(["finished","ft","ended","complete","completed","after_extra_time","after_penalties","aet","full_time"].includes(raw))return "finished";
+ if(["upcoming","scheduled","not_started","notstarted","ns","timed","fixture","pending","to_start","pre_match"].includes(raw))return "upcoming";
+ const kickoff=matchKickoff(g),stamp=kickoff?new Date(kickoff).getTime():NaN;
+ if(Number.isFinite(stamp)&&stamp>Date.now()-2*60*60*1000)return "upcoming";
+ return raw;
+}
+function render(data,sidebarMatches){
+const allGames=Array.isArray(data.matches)?data.matches:[];
+if(Array.isArray(sidebarMatches))lastSidebarMatches=sidebarMatches;
+const sidebarGames=lastSidebarMatches.length?lastSidebarMatches:allGames;
+lastMatches=allGames;
+const compName=g=>{let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");if(typeof c==="object")c=field(c,["name","title"],"Outras competições");return String(c);};
+const compCountry=g=>{let c=field(g,["country","country_name","competition_country","league_country"],"");if(c&&typeof c==="object")c=field(c,["name","title"],"");return String(c||"");};
+const options=new Map();allGames.forEach(g=>{const name=compName(g),country=compCountry(g),key=name+"|"+country,old=options.get(key)||{name,country,count:0,live:0,upcoming:0,finished:0};old.count++;const st=statusOf(g);if(st==="live")old.live++;else if(st==="upcoming")old.upcoming++;else if(st==="finished")old.finished++;options.set(key,old);});
+if(competitionSelect){
+ const selected=competitionFilter;
+ competitionSelect.replaceChildren();
+ const allOption=document.createElement("option");allOption.value="";allOption.textContent="Todas as competições";competitionSelect.append(allOption);
+ [...options.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name,"pt")).forEach(([key,item])=>{const option=document.createElement("option");option.value=key;option.textContent=competitionFlag(item.country)+"  🏆  "+item.name+(item.country?" · "+item.country:"");competitionSelect.append(option);});
+ competitionSelect.value=selected;
+}
+const rail=document.getElementById("liveCompetitionRail");
+if(rail){
+ const ranked=[...options.entries()].sort((a,b)=>b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt"));
+ const chips=[["","Todas",allGames.length],...ranked.slice(0,6).map(([key,item])=>[key,item.name,item.count])];
+ rail.innerHTML='<span class="live-competition-caption">ACESSO RÁPIDO</span><div class="live-competition-chips">'+chips.map(([key,name,count])=>{const item=key?options.get(key):null;const flag=item?competitionFlag(item.country):"🌐";return '<button type="button" class="live-competition-chip'+(competitionFilter===key?' active':'')+'" data-comp-filter="'+esc(key)+'"><span class="chip-symbol">'+flag+'</span><span class="chip-name">'+esc(name)+'</span><b>'+String(count).padStart(2,"0")+'</b></button>';}).join("")+'</div>';
+}
+const sidebar=document.getElementById("liveLeagueSidebar");
+if(sidebar){
+ const fixedLeagues=[
+  {name:"Liga Portugal Betclic",country:"Portugal",aliases:["liga portugal betclic","primeira liga","liga portugal","portuguese primeira liga"]},
+  {name:"Taça da Liga",country:"Portugal",aliases:["taca da liga","taça da liga","portuguese league cup","league cup portugal"]},
+  {name:"Liga dos Campeões",country:"Europa",aliases:["uefa champions league","champions league","liga dos campeoes"]},
+  {name:"Liga Europa",country:"Europa",aliases:["uefa europa league","europa league","liga europa"]},
+  {name:"Liga Conferência",country:"Europa",aliases:["uefa conference league","conference league","liga conferencia"]},
+  {name:"Liga das Nações",country:"Europa",aliases:["uefa nations league","nations league","liga das nacoes"]},
+  {name:"Premier League",country:"Inglaterra",aliases:["premier league","english premier league","england premier league","premiership","epl"]},
+  {name:"La Liga",country:"Espanha",aliases:["la liga","laliga","primera division","spanish la liga"]},
+  {name:"Serie A",country:"Itália",aliases:["serie a","italian serie a"]},
+  {name:"Bundesliga",country:"Alemanha",aliases:["bundesliga","german bundesliga"]},
+  {name:"Ligue 1",country:"França",aliases:["ligue 1","french ligue 1"]},
+  {name:"Eredivisie",country:"Países Baixos",aliases:["eredivisie","dutch eredivisie","netherlands eredivisie"]}
+ ];
+ const normaliseLeague=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt").replace(/[^a-z0-9]+/g," ").trim();
+ const entries=[...options.entries()];
+ const fixed=fixedLeagues.map(league=>{
+  const aliases=league.aliases.map(normaliseLeague);
+  const countryAliases=league.country==="Inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:league.country==="Espanha"?["espanha","spain"]:league.country==="Alemanha"?["alemanha","germany"]:league.country==="Itália"?["italia","italy"]:league.country==="França"?["franca","france"]:league.country==="Portugal"?["portugal"]:league.country==="Países Baixos"?["paises baixos","netherlands","holland"]:["europa","europe"];
+  const matching=entries.filter(([key,item])=>{const actual=normaliseLeague(item.name),country=normaliseLeague(item.country);const nameMatch=aliases.includes(actual);const countryMatch=country?countryAliases.some(alias=>country===alias||country.includes(alias))||(league.name==="Premier League"&&!["libya","libia","mauritania"].some(blocked=>country.includes(blocked))):true;return nameMatch&&countryMatch;});
+  const found=matching[0];
+  const key=found?found[0]:league.name+"|"+league.country;
+  const item=found?{...found[1],count:matching.reduce((n,[,v])=>n+v.count,0),live:matching.reduce((n,[,v])=>n+v.live,0),upcoming:matching.reduce((n,[,v])=>n+v.upcoming,0),finished:matching.reduce((n,[,v])=>n+v.finished,0)}:{name:league.name,country:league.country,count:0,live:0,upcoming:0,finished:0};
+  return {key,item,fixed:true,keys:matching.map(([matchKey])=>matchKey),league};
+ });
+ const fixedKeys=new Set(fixed.flatMap(x=>x.keys.length?x.keys:[x.key]));
+ const mainLeagues=fixed;
+ const others=entries.filter(([key])=>!fixedKeys.has(key)&&!["libya","libia","mauritania"].includes(normaliseLeague(entries.find(([k])=>k===key)?.[1]?.country||""))).sort((a,b)=>b[1].live-a[1].live||b[1].count-a[1].count||a[1].name.localeCompare(b[1].name,"pt")).map(([key,item])=>({key,item,fixed:false}));
+ const display=[...fixed,...others];
+ const total=sidebarGames.length;
+ const allCount=document.getElementById("liveAllLeagueCount");
+ const totalLabel=document.getElementById("liveLeagueTotal");
+ if(allCount)allCount.textContent=String(total);
+ if(totalLabel)totalLabel.textContent=String(display.length).padStart(2,"0");
+ const getSavedLeagues=()=>{try{return new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(e){return new Set();}};
+const savedLeagues=getSavedLeagues();
+const leagueRow=({key,item,keys=[]})=>{
+  const selected=competitionFilter===key||keys.includes(competitionFilter);
+  const sample=sidebarGames.find(g=>compName(g)===item.name&&(!item.country||compCountry(g)===item.country))||{};
+  const badge=competitionBadgeHtml(sample,item.name,item.country);
+  const live=item.live||0,total=item.count||0;
+  const isSaved=savedLeagues.has(key);
+  return '<div class="sbx-league-entry"><button type="button" class="sbx-league-row'+(selected?' is-active':'')+'" data-league-filter="'+esc(key)+'">'+badge+'<span class="sbx-league-copy"><b>'+esc(item.name)+'</b><small>'+esc(item.country||"Competição")+'</small></span><span class="sbx-league-counts">'+(live?'<i>'+live+' live</i>':'')+'<b>'+String(total).padStart(2,"0")+'</b></span></button><button type="button" class="sbx-league-save'+(isSaved?' is-saved':'')+'" data-save-league="'+esc(key)+'" aria-pressed="'+(isSaved?'true':'false')+'" aria-label="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'" title="'+(isSaved?'Remover dos favoritos':'Guardar nos favoritos')+'">'+(isSaved?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.15l-5.63 2.98 1.08-6.28L2.9 9.4l6.3-.9L12 2.8Z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.55 4.45 1.08 6.28L12 17.15l-5.63 2.98 1.08-6.28L2.9 9.4l6.3-.9L12 2.8Z"/></svg>')+'</button></div>';
+};
+const mode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();
+const inMode=x=>mode==="live"?(x.item.live||0)>0:mode==="upcoming"?(x.item.upcoming||0)>0:mode==="favorites"?savedLeagues.has(x.key):true;
+const modeMain=mode==="favorites"?[]:mainLeagues.filter(inMode),modeOthers=mode==="favorites"?[]:others.filter(inMode),modeDisplay=display.filter(inMode);
+const mainRows=modeMain.map(leagueRow).join("");
+const otherRows=modeOthers.map(leagueRow).join("");
+const savedRows=modeDisplay.filter(x=>savedLeagues.has(x.key)).map(leagueRow).join("");
+const liveInSidebar=display.reduce((n,x)=>n+(x.item.live||0),0);
+const upcomingInSidebar=display.reduce((n,x)=>n+(x.item.upcoming||0),0);
+const favoriteCount=display.filter(x=>savedLeagues.has(x.key)).length;
+sidebar.innerHTML='<div class="sbx-sidebar-modes" role="group" aria-label="Filtrar competições">'+
+'<button type="button" data-sidebar-mode="all" class="'+(mode==="all"?'active':'')+'"><span>Todas</span><b>'+display.length+'</b></button>'+
+'<button type="button" data-sidebar-mode="live" class="'+(mode==="live"?'active':'')+'"><i></i><span>Ao vivo</span><b>'+liveInSidebar+'</b></button>'+
+'<button type="button" data-sidebar-mode="upcoming" class="'+(mode==="upcoming"?'active':'')+'"><span>Próximos</span><b>'+upcomingInSidebar+'</b></button>'+
+'<button type="button" data-sidebar-mode="favorites" class="'+(mode==="favorites"?'active':'')+'"><span>★</span><b>'+favoriteCount+'</b></button></div>'+
+(savedRows?'<div class="sbx-sidebar-section"><span>AS MINHAS FAVORITAS</span><i></i></div>'+savedRows:'')+
+(modeMain.length?'<div class="sbx-sidebar-section"><span>PRINCIPAIS LIGAS</span><i></i></div>'+mainRows:'')+
+(modeOthers.length?'<div class="sbx-sidebar-section sbx-other-heading"><span>OUTRAS COMPETIÇÕES</span><i></i></div>'+otherRows:'')+
+(modeDisplay.length?'':'<div class="sbx-search-empty"><b>'+(mode==="favorites"?'Ainda não tens ligas favoritas':'Sem competições neste filtro')+'</b><span>'+(mode==="favorites"?'Guarda uma liga tocando na estrela ao lado do nome.':'Experimenta outra opção para ver mais jogos.')+'</span></div>');
+const leagueSearch=document.getElementById("liveLeagueSearch");
+if(leagueSearch){const q=leagueSearch.value.trim().toLocaleLowerCase("pt");sidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});const visible=[...sidebar.querySelectorAll(".sbx-league-entry")].some(el=>!el.hidden);if(q&&!visible){const empty=document.createElement("div");empty.className="sbx-search-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';sidebar.append(empty);}}
+const liveTotal=allGames.filter(g=>statusOf(g)==="live").length,upcomingTotal=allGames.filter(g=>statusOf(g)==="upcoming").length;
+const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
+set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("topModeAllCount","+"+display.length);set("topModeLiveCount","+"+liveInSidebar);set("topModeUpcomingCount","+"+upcomingInSidebar);set("topModeFavoritesCount","+"+favoriteCount);const activeMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();document.querySelectorAll("#liveModeTiles [data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===activeMode));set("liveOverviewTotal",allGames.length);set("liveOverviewNow",liveTotal);set("liveOverviewLeagues",display.length);
+}
+document.querySelectorAll("[data-league-filter]").forEach(b=>b.classList.toggle("active",(b.dataset.leagueFilter||"")===competitionFilter));
+if(competitionCount)competitionCount.textContent=String(options.size).padStart(2,"0");
+const covered=allGames.filter(g=>{const v=field(g,["coverage_mlive"],false);return v===true||v===1||String(v).toLowerCase()==="true";}).length;
+if(coverageCount)coverageCount.textContent=String(covered).padStart(2,"0");
+const selectedMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();
+const favoriteCompetitionKeys=(()=>{try{return new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(e){return new Set();}})();
+const games=allGames.filter(g=>{
+ const hay=[field(g,["home","home_name","home_team","team_home"],""),field(g,["away","away_name","away_team","team_away"],""),compName(g),compCountry(g)].join(" ").toLocaleLowerCase("pt");
+ const selectedEntry=competitionFilter?Array.from(document.querySelectorAll("#liveLeagueSidebar [data-league-filter]")).find(b=>b.dataset.leagueFilter===competitionFilter):null;
+ const selectedName=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".sbx-league-copy b")?.textContent||""):"";
+ const selectedCountry=selectedEntry?normaliseLiveCompetition(selectedEntry.querySelector(".sbx-league-copy small")?.textContent||""):"";
+ const actualName=normaliseLiveCompetition(compName(g));
+ const actualCountry=normaliseLiveCompetition(compCountry(g));
+ const leagueAliases={"liga portugal betclic":["liga portugal betclic","primeira liga","liga portugal","portuguese primeira liga"],"taca da liga":["taca da liga","portuguese league cup","league cup portugal"],"liga dos campeoes":["uefa champions league","champions league","liga dos campeoes"],"liga europa":["uefa europa league","europa league","liga europa"],"liga conferencia":["uefa conference league","conference league","liga conferencia"],"liga das nacoes":["uefa nations league","nations league","liga das nacoes"],"premier league":["premier league","english premier league","england premier league","premiership","epl"],"la liga":["la liga","laliga","primera division","spanish la liga"],"serie a":["serie a","italian serie a"],"bundesliga":["bundesliga","german bundesliga"],"ligue 1":["ligue 1","french ligue 1"],"eredivisie":["eredivisie","dutch eredivisie","netherlands eredivisie"]};
+ const selectedAliases=leagueAliases[selectedName]||[selectedName];
+ const allowedCountries=selectedCountry==="inglaterra"?["inglaterra","england","united kingdom","uk","gb"]:selectedCountry==="espanha"?["espanha","spain"]:selectedCountry==="alemanha"?["alemanha","germany"]:selectedCountry==="italia"?["italia","italy"]:selectedCountry==="franca"?["franca","france"]:selectedCountry==="portugal"?["portugal"]:selectedCountry==="europa"?["europa","europe"]:selectedCountry==="paises baixos"?["paises baixos","netherlands","holland"]:[selectedCountry];
+ const nameMatches=selectedAliases.some(alias=>actualName===normaliseLiveCompetition(alias));
+ const countryMatches=actualCountry?allowedCountries.some(country=>actualCountry===country||actualCountry.includes(country))||(selectedName==="premier league"&&!["libya","libia","mauritania"].some(blocked=>actualCountry.includes(blocked))):true;
+ const matchesCompetition=!competitionFilter||compName(g)+"|"+compCountry(g)===competitionFilter||(!!selectedEntry&&nameMatches&&countryMatches);
+ const modeMatches=selectedMode==="live"?statusOf(g)==="live":selectedMode==="upcoming"?statusOf(g)==="upcoming":selectedMode==="favorites"?favoriteCompetitionKeys.has(compName(g)+"|"+compCountry(g)):true;
+ return (!searchTerm||hay.includes(searchTerm))&&matchesCompetition&&modeMatches;
+});
+if(totalGames)totalGames.textContent=String(allGames.length);
+renderLiveHeroSpotlight(allGames);
+renderLiveRadar(allGames);
+if(liveGames)liveGames.textContent=String(allGames.filter(g=>String(field(g,["status"],"")).toLowerCase()==="live").length);
+if(syncState)syncState.textContent="OK";
+if(syncSub)syncSub.textContent="Dados recebidos";
+if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>'+(searchTerm||competitionFilter?'Nenhum jogo corresponde à pesquisa':'Não há jogos para mostrar')+'</strong><p>Experimenta alterar a pesquisa, a competição, o estado ou a data selecionada.</p></div>';return;}
+const sections=status==="all"?[
+{key:"live",title:"A decorrer",games:games.filter(g=>statusOf(g)==="live")},
+{key:"upcoming",title:"A seguir",games:games.filter(g=>statusOf(g)==="upcoming")},
+{key:"finished",title:"Terminados",games:games.filter(g=>statusOf(g)==="finished")}
+].filter(x=>x.games.length):[{key:status,title:status==="live"?"A decorrer":status==="upcoming"?"A seguir":status==="finished"?"Resultados finais":"Jogos",games}];
+const sectionHtml=sections.map(section=>{
+const groups=new Map();
+section.games.forEach(g=>{
+let c=field(g,["competition_name","competition","league_name","league"],"Outras competições");
+if(typeof c==="object")c=field(c,["name","title"],"Outras competições");
+const country=field(g,["country","country_name"],"");
+const groupKey=String(c)+"|"+String(country);
+if(!groups.has(groupKey))groups.set(groupKey,{name:String(c),country:String(country),items:[]});
+groups.get(groupKey).items.push(g);
+});
+const orderedGroups=[...groups.values()].sort((a,b)=>{
+const liveA=a.items.filter(g=>statusOf(g)==="live").length,liveB=b.items.filter(g=>statusOf(g)==="live").length;
+return liveB-liveA||b.items.length-a.items.length||a.name.localeCompare(b.name,"pt");
+});
+const groupsHtml=orderedGroups.map(group=>'<div class="competition-block"><div class="group-title">'+competitionBadgeHtml(group.items[0],group.name,group.country)+'<span class="competition-heading-copy"><span class="competition-name">'+esc(group.name)+'</span>'+(group.country?'<span class="competition-country">'+esc(group.country)+'</span>':'')+'</span><span class="competition-count">'+group.items.length+' '+(group.items.length===1?'JOGO':'JOGOS')+'</span></div><div class="fixture-list">'+[...group.items].sort((a,b)=>{
+const order={live:0,upcoming:1,finished:2};const sa=statusOf(a),sb=statusOf(b);
+if((order[sa]??3)!==(order[sb]??3))return (order[sa]??3)-(order[sb]??3);
+return String(field(a,["time","start_time","date"],"")).localeCompare(String(field(b,["time","start_time","date"],"")));
+}).map(g=>{
+const home=field(g,["home","home_name","home_team","team_home"],"Equipa casa"),away=field(g,["away","away_name","away_team","team_away"],"Equipa visitante");
+const hs=field(g,["home_score","score_home","home_goals","home_points"]),as=field(g,["away_score","score_away","away_goals","away_points"]);
+const hasScore=hs!==""&&as!=="",score=hasScore?esc(hs)+" : "+esc(as):"—";
+const kickoff=field(g,["time","start_time","date"],"");
+const clockInfo=liveClockInfo(g);
+let timeLabel=clockInfo.label;
+if(!timeLabel&&kickoff){const parsed=new Date(kickoff);timeLabel=Number.isNaN(parsed.getTime())?String(kickoff):parsed.toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});}
+const matchPath=String(field(g,["url","match_url","matchUrl"],"")).split("/").filter(Boolean);
+const urlId=matchPath.length?matchPath[matchPath.length-1]:"",urlSlug=matchPath.length>1?matchPath[matchPath.length-2]:"";
+const matchId=field(g,["id","match_id","fixture_id","event_id","matchId"],field(g.match||g.fixture||{},["id","match_id","fixture_id"],urlId));
+const rawSlug=field(g,["slug","match_slug","matchSlug"],field(g.match||g.fixture||{},["slug","match_slug"],urlSlug));
+const matchSlug=rawSlug||urlSlug||"";
+const homeLogo=field(g,["home_logo","home_team_logo"]),awayLogo=field(g,["away_logo","away_team_logo"]);
+const liveNow=statusOf(g)==="live",finished=statusOf(g)==="finished";
+const coverageValue=field(g,["coverage_mlive"],false);
+const hasLiveCoverage=coverageValue===true||coverageValue===1||String(coverageValue).toLowerCase()==="true";
+const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
+const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");
+const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live-clock="true" data-live-base="'+clockInfo.minute+'" data-live-start="'+Date.now()+'"':"";
+const liveMinute=clockInfo.minute!==null?String(clockInfo.minute)+"'":(timeLabel||"LIVE");
+const livePaused=liveNow&&clockInfo.paused;
+return '<button type="button" class="match fixture-card match-open'+(liveNow?' is-live-match':finished?' is-finished-match':' is-upcoming-match')+'"'+clockAttrs+' data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.name)+'"><span class="fixture-card-head"><span class="fixture-state '+(liveNow?'state-live':finished?'state-finished':'state-upcoming')+'">'+(liveNow?'<i class="fixture-live-dot"></i>EM DIRETO':finished?'TERMINADO':'A SEGUIR')+'</span><span class="fixture-comp">'+esc(group.name)+'</span></span><span class="fixture-main"><span class="fixture-side home-side">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">H</i>')+'<b>'+esc(home)+'</b></span><strong class="fixture-score">'+(liveNow||finished?esc(hs===""?"–":hs)+' <i>:</i> '+esc(as===""?"–":as):'VS')+'</strong><span class="fixture-side away-side">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy">':'<i class="team-placeholder">A</i>')+'<b>'+esc(away)+'</b></span></span><span class="fixture-card-foot"><span class="fixture-card-time">'+(liveNow?esc(liveMinute)+(livePaused?' · INTERVALO':''):finished?'FT':esc(stateLabel))+'</span><span class="fixture-card-open">VER CENTRO DO JOGO <b>↗</b></span></span></button>';
+}).join("")+'</div></div>').join("");
+return '<section class="live-section"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div><div class="live-competition-grid">'+groupsHtml+'</div></section>';
+}).join("");
+box.innerHTML='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
+}
+async function load(){
+title.textContent=sports[sport]+" · "+states[status];label.textContent="A atualizar…";
+try{
+ const from=date(),to=addDaysISO(from,6),today=date(),futureEnd=addDaysISO(today,13);
+ const requests=await Promise.all([
+  fetch("/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+to,{cache:"no-store"}),
+  fetch("/api/live?sport=football&status=upcoming&date_from="+today+"&date_to="+addDaysISO(today,6),{cache:"no-store"}),
+  fetch("/api/live?sport=football&status=upcoming&date_from="+addDaysISO(today,7)+"&date_to="+futureEnd,{cache:"no-store"})
+ ]);
+ const results=await Promise.all(requests.map(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error||"Erro ao carregar jogos");return data;}));
+ const data=results[0],future=[...(results[1].matches||[]),...(results[2].matches||[])];
+ const liveNow=(data.matches||[]).filter(g=>statusOf(g)==="live");
+ const sidebarMatches=[...new Map([...liveNow,...future].map((g,i)=>[g.id||g.slug||[field(g,["home","home_name"],""),field(g,["away","away_name"],""),field(g,["date","time"],"")].join("|")||String(i),g])).values()];
+ render(data,sidebarMatches);
+ label.textContent="Atualizado às "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});
+}catch(e){if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos</strong><p>'+esc(e.message)+' — tenta novamente dentro de momentos.</p></div>';label.textContent="Sem ligação";}
+}
+function prettyLabel(k){
+const labels={home_logo:"Emblema da equipa da casa",away_logo:"Emblema da equipa visitante",status_text:"Estado",live_minute:"Minuto",home_ht_score:"Intervalo · casa",away_ht_score:"Intervalo · visitante",home_score:"Golos casa",away_score:"Golos visitante",competition:"Competição",country:"País",time:"Hora",events:"Ocorrências",incidents:"Ocorrências",timeline:"Cronologia",statistics:"Estatísticas",stats:"Estatísticas",lineups:"Alinhamentos",formations:"Formações",players:"Jogadores",odds:"Odds",venue:"Estádio",company:"Casa de apostas",minute:"Minuto",player:"Jogador",type:"Tipo",description:"Descrição",home:"Casa",away:"Visitante",draw:"Empate",yellow_cards:"Cartões amarelos",red_cards:"Cartões vermelhos",corners:"Cantos",shots:"Remates",shots_on_target:"Remates à baliza",possession:"Posse de bola",fouls:"Faltas",offsides:"Fora de jogo"};
+return labels[String(k).toLowerCase()]||String(k).replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+}
+const hiddenDetailKeys=new Set(["home_logo","away_logo","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id"]);
+const normKey=k=>String(k??"").toLowerCase().replace(/[\s_-]/g,"");
+const pick=(o,keys,def="")=>field(o,keys,def);
+const num=v=>{if(typeof v==="number")return v;if(typeof v==="string"){const n=Number(v.replace("%","").replace(",","."));return Number.isFinite(n)?n:null;}return null;};
+function genericRows(value,depth=0){
+if(value===null||value===undefined)return '<span class="detail-muted">—</span>';
+if(typeof value!=="object")return '<span>'+esc(value)+'</span>';
+if(Array.isArray(value))return value.length?value.map((v,i)=>'<div class="data-record"><b>'+String(i+1).padStart(2,"0")+'</b><div>'+genericRows(v,depth+1)+'</div></div>').join(""):'<div class="detail-empty">Sem dados disponíveis.</div>';
+const entries=Object.entries(value).filter(([k,v])=>!hiddenDetailKeys.has(k.toLowerCase())&&v!==null&&v!==undefined);
+if(!entries.length)return '<div class="detail-empty">Sem informação adicional.</div>';
+return '<div class="detail-data">'+entries.map(([k,v])=>'<div class="detail-row"><span>'+esc(prettyLabel(k))+'</span><span>'+genericRows(v,depth+1)+'</span></div>').join("")+'</div>';
+}
+function renderDetailData(value,depth=0){return genericRows(value,depth);}
+function flattenRecords(v){
+if(Array.isArray(v))return v;
+if(!v||typeof v!=="object")return [];
+for(const key of ["items","data","statistics","stats","values","events","incidents","players","lineup","starting_xi","substitutes","bookmakers","companies","markets"]){if(Array.isArray(v[key]))return v[key];}
+return Object.entries(v).filter(([,x])=>x&&typeof x==="object").map(([name,x])=>Array.isArray(x)?{name,items:x}:({name,...x}));
+}
+function renderStats(v,home,away){
+const records=flattenRecords(v);
+const cards=records.map((item,i)=>{
+if(!item||typeof item!=="object")return "";
+const label=pick(item,["name","label","stat","type","title","key"],"Indicador "+(i+1));
+const rawH=pick(item,["home","home_value","value_home","team1","local","homeValue","value1"],"—");
+const rawA=pick(item,["away","away_value","value_away","team2","visitor","awayValue","value2"],"—");
+const h=num(rawH),a=num(rawA);
+if(h===null||a===null)return '<div class="sb-stat-row sb-stat-simple"><span>'+esc(label)+'</span><b>'+esc(rawH)+' <i>—</i> '+esc(rawA)+'</b></div>';
+const total=Math.abs(h)+Math.abs(a),hp=total?Math.abs(h)/total*100:50,ap=100-hp;
+return '<article class="sb-stat-row"><div class="sb-stat-values"><b>'+esc(rawH)+'</b><span>'+esc(label)+'</span><b>'+esc(rawA)+'</b></div><div class="sb-stat-bars"><div class="sb-stat-track sb-home-track"><i style="width:'+hp.toFixed(1)+'%"></i></div><div class="sb-stat-track sb-away-track"><i style="width:'+ap.toFixed(1)+'%"></i></div></div></article>';
+}).filter(Boolean).join("");
+return cards?'<div class="sb-stats"><div class="sb-stats-head"><span>'+esc(home)+'</span><small>COMPARAÇÃO</small><span>'+esc(away)+'</span></div>'+cards+'</div>':genericRows(v);
+}
+function eventIcon(item){
+const t=normKey(pick(item,["type","event_type","incident","name","label"],""));
+if(t.includes("goal")||t.includes("score"))return "⚽";
+if(t.includes("yellow"))return "🟨";
+if(t.includes("red"))return "🟥";
+if(t.includes("sub"))return "🔁";
+if(t.includes("penalty"))return "⚽";
+if(t.includes("var"))return "📺";
+if(t.includes("corner"))return "🚩";
+return "•";
+}
+function renderEvents(v){
+const records=flattenRecords(v);
+if(!records.length)return genericRows(v);
+return '<div class="sb-events">'+records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<article class="sb-event-row"><time class="sb-event-time">'+(i+1)+'</time><span class="sb-event-icon">•</span><div class="sb-event-main"><b>'+esc(item)+'</b></div></article>';
+const minute=pick(item,["minute","time","elapsed","clock","match_time"],"—");
+const player=pick(item,["player","player_name","athlete","person"],"");
+const type=pick(item,["type","event_type","incident","name","label","title"],"Ocorrência");
+const detail=pick(item,["description","detail","assist","reason","outcome","comment"],"");
+const team=pick(item,["team","team_name","side"],"");
+const title=player||type;
+return '<article class="sb-event-row"><time class="sb-event-time">'+esc(minute)+'</time><span class="sb-event-icon">'+eventIcon(item)+'</span><div class="sb-event-main"><div class="sb-event-title"><b>'+esc(title)+'</b><span>'+esc(type)+'</span></div>'+(team?'<small>'+esc(team)+'</small>':'')+(detail?'<p>'+esc(detail)+'</p>':'')+'</div></article>';
+}).join("")+'</div>';
+}
+function lineupRead(o,keys,def=""){
+if(!o||typeof o!=="object")return def;
+for(const key of keys){
+if(o[key]!==undefined&&o[key]!==null&&o[key]!=="")return o[key];
+const found=Object.keys(o).find(k=>k.toLowerCase().replace(/[ _-]/g,"")===String(key).toLowerCase().replace(/[ _-]/g,""));
+if(found&&o[found]!==undefined&&o[found]!==null&&o[found]!=="")return o[found];
+}
+return def;
+}
+function lineupList(value){
+if(Array.isArray(value))return value.filter(Boolean);
+if(value&&typeof value==="object")return Object.keys(value).sort((a,b)=>Number(a)-Number(b)).map(k=>value[k]).filter(x=>x&&typeof x==="object");
+return [];
+}
+function lineupArray(team,keys){
+for(const key of keys){const value=lineupRead(team,[key],null);const list=lineupList(value);if(list.length)return list;}
+return lineupList(team);
+}
+function lineupPlayer(p,i){
+const obj=p&&typeof p==="object"?p:{name:p};
+const name=lineupRead(obj,["name","player","player_name","full_name","short_name"],"Jogador "+(i+1));
+const number=lineupRead(obj,["number","shirt_number","jersey","shirt"],"");
+const rawPosition=String(lineupRead(obj,["position_name","position","role","pos"],"")).toUpperCase();
+const position=({G:"GR",D:"DEF",M:"MED",F:"AV"})[rawPosition]||rawPosition;
+const captain=lineupRead(obj,["captain","is_captain"],false);
+const rating=lineupRead(obj,["rating","score"],"");
+return '<div class="lineup-player-card"><span class="lineup-shirt">'+(number?esc(number):"—")+'</span><span class="lineup-player-name">'+esc(name)+(captain?'<i>C</i>':'')+'</span><span class="lineup-position">'+esc(position||"—")+'</span>'+(rating!==""&&Number(rating)>0?'<b class="lineup-rating">'+esc(rating)+'</b>':'')+'</div>';
+}
+function lineupSide(team,teamName,side,formationValue,benchValue){
+const obj=team&&typeof team==="object"&&!Array.isArray(team)?team:{players:team};
+const starters=lineupList(team).length?lineupList(team):lineupArray(obj,["starting_xi","startingXI","starters","starting","lineup","players","formation_players"]);
+const bench=lineupList(benchValue).length?lineupList(benchValue):lineupArray(obj,["substitutes","bench","sub_players","reserve_players"]);
+const coach=lineupRead(obj,["coach","manager","trainer"],"");
+const formation=formationValue||lineupRead(obj,["formation","system","tactic"],"");
+const positionOf=p=>String(lineupRead(p,["position_name","position","role","pos","line"],"")).toUpperCase();
+const groups=[["F","AVANÇADOS"],["M","MÉDIOS"],["D","DEFESAS"],["G","GUARDA-REDES"]];
+let buckets=groups.map(([code])=>starters.filter(p=>{
+const pos=positionOf(p);
+if(code==="G")return pos==="G"||pos.includes("GOALKEEP")||pos.includes("KEEPER")||pos.includes("GUARDA");
+if(code==="D")return pos==="D"||pos.includes("DEFEN");
+if(code==="M")return pos==="M"||pos.includes("MIDFIEL");
+return pos==="F"||pos.includes("FORWARD")||pos.includes("ATTACK");
+}));
+if(!buckets.some(group=>group.length))buckets=[starters.slice(0,3),starters.slice(3,6),starters.slice(6,10),starters.slice(10)];
+const rows=groups.map(([code,label],i)=>{
+const players=buckets[i]||[];
+return players.length?'<div class="tactic-row" data-role="'+code+'"><small>'+label+'</small><div>'+players.map((p,j)=>{
+const n=lineupRead(p,["number","shirt_number","jersey","shirt"],"—");
+const name=lineupRead(p,["name","player","player_name","full_name","short_name"],"Jogador");
+const captain=lineupRead(p,["captain","is_captain"],false);
+return '<div class="tactic-player"><span class="tactic-shirt">'+esc(n)+'</span><b>'+esc(name)+'</b>'+(captain?'<i>C</i>':'')+'</div>';
+}).join("")+'</div></div>':'';
+}).join("");
+return '<section class="lineup-side '+side+'"><header class="lineup-side-head"><div><small>'+(side==="home"?"EQUIPA DA CASA":"EQUIPA VISITANTE")+'</small><b>'+esc(teamName)+'</b></div><span class="formation-chip">'+esc(formation||"—")+'</span></header><div class="tactic-pitch"><div class="tactic-pitch-markings"><i></i><b></b><em></em></div><div class="tactic-pitch-title"><span>FORMAÇÃO TÁTICA</span><strong>'+esc(formation||"ONZE INICIAL")+'</strong></div><div class="tactic-rows">'+(rows||'<div class="lineup-no-bench">Jogadores ainda não disponibilizados.</div>')+'</div><div class="tactic-goal"><span></span></div></div><div class="lineup-bench"><div class="lineup-subhead"><b>SUPLENTES</b><span>'+bench.length+' jogadores</span></div>'+(bench.length?bench.map(lineupPlayer).join(""):'<div class="lineup-no-bench">Sem suplentes disponíveis.</div>')+'</div>'+(coach?'<div class="lineup-coach"><small>TREINADOR</small><b>'+esc(typeof coach==="object"?lineupRead(coach,["name","full_name"],"—"):coach)+'</b></div>':'')+'</section>';
+}
+function renderLineups(v,home,away){
+if(!v||typeof v!=="object")return genericRows(v);
+const homeXi=lineupRead(v,["Home Xi","home_xi","homeXi","home_starting_xi"],null);
+const awayXi=lineupRead(v,["Away Xi","away_xi","awayXi","away_starting_xi"],null);
+const homeSubs=lineupRead(v,["Home Subs","home_subs","homeSubs"],[]);
+const awaySubs=lineupRead(v,["Away Subs","away_subs","awaySubs"],[]);
+const homeFormation=lineupRead(v,["Home Formation","home_formation","homeFormation"],"");
+const awayFormation=lineupRead(v,["Away Formation","away_formation","awayFormation"],"");
+const h=lineupList(homeXi),a=lineupList(awayXi);
+if(h.length||a.length){
+return '<div class="lineups-premium"><div class="lineups-intro"><div><b>ALINHAMENTOS OFICIAIS</b><small>'+((lineupRead(v,["Confirmed","confirmed"],false))?'Equipas confirmadas':'Onze inicial, suplentes e organização das equipas')+'</small></div><span>SUPER BETS</span></div><div class="lineups-grid">'+(h.length?lineupSide(h,home,"home",homeFormation,homeSubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa da casa indisponível.</div></section>')+(a.length?lineupSide(a,away,"away",awayFormation,awaySubs):'<section class="lineup-side"><div class="detail-empty">Alinhamento da equipa visitante indisponível.</div></section>')+'</div></div>';
+}
+const homeData=lineupRead(v,["home","home_team","home_lineup","local","team1","home_players"],null);
+const awayData=lineupRead(v,["away","away_team","away_lineup","visitor","team2","away_players"],null);
+if(!homeData&&!awayData)return genericRows(v);
+return '<div class="lineups-premium"><div class="lineups-grid">'+lineupSide(homeData,home,"home")+lineupSide(awayData,away,"away")+'</div></div>';
+}
+function renderOdds(v){
+const records=flattenRecords(v);
+if(!records.length)return '<div class="odds-empty"><span>↗</span><b>Odds não disponíveis</b><small>A fonte ainda não publicou mercados para este encontro.</small></div>';
+const skip=new Set(["name","market","label","type","title","company","bookmaker","provider","id","url","slug","updated","updated_at","source","sport","status"]);
+const isOddKey=k=>/(odd|odds|price|decimal|value|coefficient|cotacao)/i.test(k);
+const isMetaKey=k=>/(name|label|title|selection|outcome|participant|team|home|away|draw|market|bookmaker|company|provider)/i.test(k);
+const renderPicks=item=>{
+const picks=[];
+const walk=(node,path=[],depth=0)=>{
+if(depth>5||node===null||node===undefined)return;
+if(Array.isArray(node)){node.forEach((x,i)=>walk(x,path.concat(String(i+1)),depth+1));return;}
+if(typeof node!=="object")return;
+const entries=Object.entries(node);
+const oddEntry=entries.find(([k,val])=>isOddKey(k)&&val!==null&&val!==""&&typeof val!=="object");
+if(oddEntry){
+const label=pick(node,["selection","outcome","name","label","title","participant","team"],path[path.length-1]||"Seleção");
+const price=oddEntry[1];
+picks.push({label:String(label),price:String(price)});
+return;
+}
+const scalar=entries.filter(([k,val])=>!skip.has(k.toLowerCase())&&val!==null&&val!==""&&typeof val!=="object");
+const numeric=scalar.filter(([k,val])=>isOddKey(k)||((typeof val==="number"||/^\d+[.,]?\d*$/.test(String(val)))&&!isMetaKey(k)));
+if(numeric.length){
+numeric.forEach(([k,val])=>picks.push({label:prettyLabel(k),price:String(val)}));
+}
+entries.filter(([,val])=>val&&typeof val==="object").forEach(([k,val])=>walk(val,path.concat(prettyLabel(k)),depth+1));
+};
+walk(item);
+return picks;
+};
+const cards=records.map((item,i)=>{
+if(!item||typeof item!=="object")return '<article class="odds-market"><header><b>'+esc(String(item))+'</b></header></article>';
+const name=pick(item,["market","name","label","type","title"],"Mercado "+(i+1));
+const bookmaker=pick(item,["bookmaker","company","provider","source"],"");
+const picks=renderPicks(item);
+const unique=picks.filter((p,j)=>p.price&&p.label&&picks.findIndex(x=>x.label===p.label&&x.price===p.price)===j);
+const values=Object.entries(item).filter(([k,val])=>!skip.has(k.toLowerCase())&&val!==null&&typeof val!=="object"&&!isOddKey(k));
+const nested=Object.entries(item).filter(([k,val])=>val&&typeof val==="object"&&!["items","outcomes","selections","values","odds"].includes(k.toLowerCase()));
+const pickHtml=unique.length?'<div class="odds-picks">'+unique.map(p=>'<div class="odds-pick"><small>'+esc(p.label)+'</small><strong>'+esc(p.price)+'</strong></div>').join("")+'</div>':(nested.length?'<div class="odds-nested">'+nested.map(([k,val])=>'<div class="odds-submarket"><small>'+esc(prettyLabel(k))+'</small>'+genericRows(val)+'</div>').join("")+'</div>':(values.length?'<div class="odds-picks">'+values.map(([k,val])=>'<div class="odds-pick"><small>'+esc(prettyLabel(k))+'</small><strong>'+esc(val)+'</strong></div>').join("")+'</div>':'<div class="odds-no-picks">Seleções ainda não disponibilizadas.</div>'));
+return '<article class="odds-market"><header><div><b>'+esc(name)+'</b><small>'+(bookmaker?esc(bookmaker):'MERCADO DISPONÍVEL')+'</small></div><span class="odds-market-tag">ODDS</span></header>'+pickHtml+'</article>';
+}).join("");
+return '<div class="odds-premium"><div class="odds-intro"><span class="odds-intro-icon">↗</span><div><b>Mercados e cotações</b><small>Consulta as odds disponibilizadas para este encontro.</small></div><span class="odds-live-tag">DADOS DA FONTE</span></div><div class="odds-grid">'+cards+'</div><p class="odds-disclaimer">As cotações são informativas e podem mudar. Confirma sempre os valores junto da casa de apostas.</p></div>';
+}
+function renderDetailSection(group,found,home,away){
+if(!found.length)return '<div class="detail-empty"><span class="empty-symbol">⌁</span><b>Dados ainda não disponíveis</b><p>A fonte ainda não disponibilizou informação para esta secção deste encontro.</p></div>';
+return found.map(([k,v])=>{
+let content=group.title==="Ocorrências"?renderEvents(v):group.title==="Estatísticas"?renderStats(v,home,away):group.title==="Alinhamentos"?renderLineups(v,home,away):renderOdds(v);
+return '<section class="detail-section"><div class="detail-section-top"><h3>'+esc(group.title.toUpperCase())+'</h3><span>'+esc(prettyLabel(k))+'</span></div>'+content+'</section>';
+}).join("");
+}
+function showDetail(data,btn){
+const root=data.match||data.fixture||(data.data&&data.data.match)||data.data||data;
+const home=field(root,["home","home_name","home_team_name","home_team","team_home"],btn.dataset.home||"Equipa casa");
+const away=field(root,["away","away_name","away_team_name","away_team","team_away"],btn.dataset.away||"Equipa visitante");
+const hs=field(root,["home_score","score_home","home_goals","home_points"]);
+const as=field(root,["away_score","score_away","away_goals","away_points"]);
+const result=(hs!==""&&as!=="")?hs+" : "+as:field(root,["score","result"],btn.dataset.score||"—");
+const homeLogo=field(root,["home_logo","home_team_logo"],btn.dataset.homeLogo||"");
+const awayLogo=field(root,["away_logo","away_team_logo"],btn.dataset.awayLogo||"");
+const rootClock=liveClockInfo(root);
+const isLiveDetail=String(field(root,["status"],"")).toLowerCase()==="live";
+const statusText=isLiveDetail?(rootClock.label||"EM DIRETO"):field(root,["status_text","status"],"Informação da partida");
+const detailClockAttrs=isLiveDetail&&rootClock.minute!==null&&!rootClock.paused?' data-live-clock="true" data-live-base="'+rootClock.minute+'" data-live-start="'+Date.now()+'"':"";
+const competition=field(root,["competition_name","competition","league_name"],btn.dataset.competition||"Partida");
+const time=field(root,["time","date","start_time"],"");
+const country=field(root,["country","country_name"],"");
+const live=String(field(root,["status"],"")).toLowerCase()==="live";
+const groups=[
+{keys:["events","incidents","timeline"],title:"Ocorrências",tab:"OCORRÊNCIAS"},
+{keys:["statistics","stats","team_statistics","match_statistics"],title:"Estatísticas",tab:"ESTATÍSTICAS"},
+{keys:["lineups","formations","players"],title:"Alinhamentos",tab:"ALINHAMENTOS"}
+];
+const used=new Set();
+const overviewKeys=["venue","referee","round","stage","season","attendance","weather","period","home_ht_score","away_ht_score"];
+const overview=Object.entries(root||{}).filter(([k,v])=>overviewKeys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
+const kpi=(label,value)=>'<div class="detail-kpi"><small>'+esc(label)+'</small><b>'+esc(value||"—")+'</b></div>';
+const halftime=field(root,["home_ht_score","halftime_score","ht_score"],"");
+const venue=field(root,["venue","stadium","ground"],"");
+const referee=field(root,["referee","official"],"");
+const round=field(root,["round","stage"],"");
+const overviewCards=[["COMPETIÇÃO",competition],["ESTADO",statusText],["DATA E HORA",time||"Por confirmar"],["INTERVALO",halftime||"—"],["ESTÁDIO",venue||"—"],["JORNADA",round||"—"]];
+let overviewHtml='<div class="overview-banner"><div><span class="overview-kicker">CENTRO DE JOGO</span><h2>Resumo do encontro</h2><p>Informação principal e contexto da partida num só lugar.</p></div><span class="overview-live">'+(live?'● EM DIRETO':'● '+esc(statusText))+'</span></div><div class="overview-info-grid">'+overviewCards.map(([a,b])=>'<article class="overview-info-card"><small>'+esc(a)+'</small><b>'+esc(b)+'</b></article>').join("")+'</div><section class="detail-section overview-extra"><div class="detail-section-top"><h3>DETALHES DO ENCONTRO</h3><span>INFORMAÇÃO DISPONÍVEL</span></div>'+((overview.length||referee)?renderDetailData(Object.fromEntries(overview.filter(([k])=>!["home_ht_score","away_ht_score"].includes(k.toLowerCase())).concat(referee?[["referee",referee]]:[]))):'<div class="detail-empty">Ainda não foram disponibilizados mais detalhes para este encontro.</div>')+'</section>';
+let panes={overview:overviewHtml};
+const overviewEvents=groups[0].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const overviewStats=groups[1].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const eventPreview=flattenRecords(overviewEvents).slice(0,3);
+const statsPreview=flattenRecords(overviewStats).slice(0,4);
+const overviewPanels='<div class="matchday-dashboard"><section class="matchday-panel"><div class="matchday-panel-head"><div><small>ACOMPANHAMENTO</small><h3>Últimos acontecimentos</h3></div><button type="button" data-jump-tab="tab0">VER TODOS <span>↗</span></button></div>'+(eventPreview.length?renderEvents(eventPreview):'<div class="matchday-no-data"><span>◷</span><b>Sem ocorrências registadas</b><small>Os eventos surgirão aqui quando forem disponibilizados.</small></div>')+'</section><section class="matchday-panel"><div class="matchday-panel-head"><div><small>LEITURA DO JOGO</small><h3>Indicadores em destaque</h3></div><button type="button" data-jump-tab="tab1">ANALISAR <span>↗</span></button></div>'+(statsPreview.length?renderStats(statsPreview,home,away):'<div class="matchday-no-data"><span>▥</span><b>Estatísticas por publicar</b><small>Quando existirem dados, a comparação aparece nesta área.</small></div>')+'</section></div>';
+panes.overview+=overviewPanels;
+groups.forEach((group,index)=>{
+const found=Object.entries(root||{}).filter(([k,v])=>group.keys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
+found.forEach(([k])=>used.add(k));
+const count=found.reduce((n,[,v])=>n+(Array.isArray(v)?v.length:typeof v==="object"?Object.keys(v||{}).length:1),0);
+panes["tab"+index]=renderDetailSection(group,found,home,away);
+});
+const metadata=new Set(["home","away","home_name","away_name","home_team_name","away_team_name","home_team","away_team","team_home","team_away","home_score","away_score","score_home","score_away","home_goals","away_goals","home_points","away_points","score","result","home_logo","away_logo","home_team_logo","away_team_logo","status","status_text","live_minute","time","competition_logo","country_logo","url","home_slug","away_slug","competition_slug","country_slug","competition_popular","coverage_mlive","id","match_id","fixture_id","event_id","events","incidents","timeline","statistics","stats","team_statistics","match_statistics","lineups","formations","players","odds","markets","betting_odds"]);
+const info=Object.entries(root||{}).filter(([k,v])=>!metadata.has(k.toLowerCase())&&!used.has(k)&&!overviewKeys.includes(k.toLowerCase())&&v!==null&&v!==undefined);
+if(info.length)panes.overview+='<section class="detail-section" style="margin-top:12px"><h3>OUTROS DADOS</h3>'+renderDetailData(Object.fromEntries(info))+'</section>';
+const matchTime=time?new Date(time):null;
+const niceTime=matchTime&&!Number.isNaN(matchTime.getTime())?matchTime.toLocaleString("pt-PT",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):time;
+const eventData=groups[0].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const statsData=groups[1].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const lineupData=groups[2].keys.map(k=>root&&root[k]).find(v=>v!==undefined&&v!==null);
+const eventCount=flattenRecords(eventData).length;
+const statsCount=flattenRecords(statsData).length;
+const lineupAvailable=!!(lineupData&&typeof lineupData==="object"&&Object.keys(lineupData).length);
+const pulseHtml='<section class="match-pulse" aria-label="Estado e cobertura da partida"><div class="match-pulse-cell"><span class="match-pulse-icon">◉</span><div><small>ESTADO DO JOGO</small><b>'+(live?'EM DIRETO':esc(statusText))+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">◷</span><div><small>OCORRÊNCIAS</small><b>'+eventCount+' <i>registadas</i></b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">▥</span><div><small>ESTATÍSTICAS</small><b>'+(statsCount?statsCount+' <i>indicadores</i>':'<i>A aguardar dados</i>')+'</b></div></div><div class="match-pulse-cell"><span class="match-pulse-icon">⚑</span><div><small>ALINHAMENTOS</small><b>'+(lineupAvailable?'DISPONÍVEIS':'<i>Não publicados</i>')+'</b></div></div></section>';
+let html='<div class="sb-match-centre-shell"><div class="sb-match-centre-label"><span>SUPER BETS <i>/</i> CENTRO DE JOGO</span><b>'+esc(competition)+'</b></div><section class="match-hero"><div class="match-hero-top"><span>'+esc(country?country+" · ":"")+esc(competition)+'</span><span class="match-status '+(live?'live':'')+'"'+detailClockAttrs+'>'+esc(statusText)+'</span></div><div class="match-hero-teams"><div class="match-hero-team">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'<span class="sb-team-placeholder">CASA</span>')+'<span>'+esc(home)+'</span></div><div class="match-hero-score">'+esc(result)+'</div><div class="match-hero-team">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'<span class="sb-team-placeholder">FORA</span>')+'<span>'+esc(away)+'</span></div></div><div class="match-hero-bottom"><span>'+esc(niceTime||"SUPER BETS · MATCH CENTRE")+'</span><span>'+(live?'ACOMPANHAMENTO EM TEMPO REAL':'DADOS DA PARTIDA')+'</span></div></section></div>'+pulseHtml+'<div class="detail-tabs"><button class="detail-tab active" data-detail-tab="overview">RESUMO</button>'+groups.map((g,i)=>'<button class="detail-tab" data-detail-tab="tab'+i+'">'+g.tab+'</button>').join("")+'</div><div class="detail-pane" id="detailPane">'+panes.overview+'</div>'
+detailContent.innerHTML=html;
+detailContent.querySelectorAll("[data-detail-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+detailContent.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));
+const pane=detailContent.querySelector("#detailPane");pane.innerHTML=panes[tab.dataset.detailTab]||'<div class="detail-empty">Sem dados disponíveis.</div>';
+}));
+detailContent.querySelectorAll("[data-jump-tab]").forEach(button=>button.addEventListener("click",()=>{const target=detailContent.querySelector('[data-detail-tab="'+button.dataset.jumpTab+'"]');if(target)target.click();}));
+}
+async function openDetail(btn){
+detailOverlay.classList.add("open");document.body.style.overflow="hidden";detailTitle.textContent="A carregar partida…";detailContent.innerHTML='<div class="detail-loading">A obter eventos, estatísticas e informação da partida…</div>';
+try{const id=btn.dataset.matchId,slug=btn.dataset.matchSlug;if(!id&&!slug)throw new Error("A partida não tem identificador disponível na fonte de dados.");const query=(id?"id="+encodeURIComponent(id):"")+(id&&slug?"&":"")+(slug?"slug="+encodeURIComponent(slug):"");const r=await fetch("/api/live-detail?sport="+encodeURIComponent(btn.dataset.matchSport)+"&"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");detailTitle.textContent=field(data.match||data,["competition_name","competition","league_name"],"Detalhes do jogo");showDetail(data,btn);}
+catch(e){detailTitle.textContent="Detalhes indisponíveis";detailContent.innerHTML='<div class="detail-empty">'+esc(e.message)+'</div>';}
+}
+const detailOverlay=document.getElementById("detailOverlay"),detailTitle=document.getElementById("detailTitle"),detailContent=document.getElementById("detailContent");
+box.addEventListener("click",e=>{const btn=e.target.closest(".match-open");if(btn&&!btn.disabled)openDetail(btn);});
+const radarTrack=document.getElementById("liveRadarTrack");if(radarTrack)radarTrack.addEventListener("click",e=>{const btn=e.target.closest(".live-radar-card");if(btn&&!btn.disabled)openDetail(btn);});
+document.getElementById("detailClose").addEventListener("click",()=>{detailOverlay.classList.remove("open");document.body.style.overflow="";});
+detailOverlay.addEventListener("click",e=>{if(e.target===detailOverlay){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){detailOverlay.classList.remove("open");document.body.style.overflow="";}});
+if(searchInput)searchInput.addEventListener("input",()=>{searchTerm=searchInput.value.trim().toLocaleLowerCase("pt");render({matches:lastMatches},lastSidebarMatches);});
+if(competitionSelect)competitionSelect.addEventListener("change",()=>{competitionFilter=competitionSelect.value;render({matches:lastMatches},lastSidebarMatches);});const leagueSidebar=document.getElementById("liveLeagueSidebar");
+const topModeTiles=document.getElementById("liveModeTiles");
+if(topModeTiles)topModeTiles.addEventListener("click",e=>{const btn=e.target.closest("[data-mode]");if(!btn)return;const mode=btn.dataset.mode||"all";try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);});
+document.querySelectorAll("[data-header-mode]").forEach(link=>link.addEventListener("click",()=>{const mode=link.dataset.headerMode||"all";try{localStorage.setItem("sb_sidebar_mode",mode);}catch(err){}render({matches:lastMatches},lastSidebarMatches);}));
+if(leagueSidebar)leagueSidebar.addEventListener("click",e=>{
+ const modeButton=e.target.closest("[data-sidebar-mode]");
+ if(modeButton){try{localStorage.setItem("sb_sidebar_mode",modeButton.dataset.sidebarMode||"all");}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
+ const save=e.target.closest("[data-save-league]");
+ if(save){const key=save.dataset.saveLeague||"";let saved;try{saved=new Set(JSON.parse(localStorage.getItem("sb_favorite_leagues")||"[]"));}catch(err){saved=new Set();}if(saved.has(key))saved.delete(key);else saved.add(key);try{localStorage.setItem("sb_favorite_leagues",JSON.stringify([...saved]));}catch(err){}render({matches:lastMatches},lastSidebarMatches);return;}
+ const btn=e.target.closest("[data-league-filter]");if(!btn)return;competitionFilter=btn.dataset.leagueFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);
+});
+const leagueSearchInput=document.getElementById("liveLeagueSearch");if(leagueSearchInput)leagueSearchInput.addEventListener("input",()=>{const q=leagueSearchInput.value.trim().toLocaleLowerCase("pt");if(!leagueSidebar)return;leagueSidebar.querySelectorAll(".sbx-league-entry,.sbx-sidebar-section").forEach(el=>{el.hidden=!!q&&!el.textContent.toLocaleLowerCase("pt").includes(q);});leagueSidebar.querySelector(".sbx-search-empty")?.remove();const visible=[...leagueSidebar.querySelectorAll(".sbx-league-entry")].some(el=>!el.hidden);if(q&&!visible){const empty=document.createElement("div");empty.className="sbx-search-empty";empty.innerHTML='<b>Não encontrámos essa competição</b><span>Experimenta outro nome ou país.</span>';leagueSidebar.append(empty);}});
+const allLeagueButton=document.querySelector('[data-league-filter=""]');
+if(allLeagueButton)allLeagueButton.addEventListener("click",()=>{competitionFilter="";if(competitionSelect)competitionSelect.value="";render({matches:lastMatches},lastSidebarMatches);});
+
+const competitionRail=document.getElementById("liveCompetitionRail");
+if(competitionRail)competitionRail.addEventListener("click",e=>{const chip=e.target.closest("[data-comp-filter]");if(!chip)return;competitionFilter=chip.dataset.compFilter||"";if(competitionSelect)competitionSelect.value=competitionFilter;render({matches:lastMatches},lastSidebarMatches);});
+if(clearFilters)clearFilters.addEventListener("click",()=>{searchTerm="";competitionFilter="";if(searchInput)searchInput.value="";if(competitionSelect)competitionSelect.value="";render({matches:lastMatches},lastSidebarMatches);});
+function refresh(){if(timer)clearInterval(timer);load();timer=setInterval(load,60000);}
+const refreshButton=document.getElementById("refreshLiveButton");
+if(refreshButton)refreshButton.addEventListener("click",()=>{refreshButton.classList.add("is-refreshing");refresh();setTimeout(()=>refreshButton.classList.remove("is-refreshing"),850);});
+setInterval(tickLiveClocks,10000);
+document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sport=b.dataset.sport;document.querySelectorAll("[data-sport]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=Number(b.dataset.day);document.querySelectorAll("[data-day]").forEach(x=>x.classList.toggle("active",x===b));refresh();}));
+refresh();
+})();
+</script>
+<script>
+function toggleLiveHeaderPanel(panelId,triggerId){
+ const panel=document.getElementById(panelId),trigger=document.getElementById(triggerId);
+ if(!panel||!trigger)return;
+ const opening=panel.style.display==="none";
+ document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>{el.style.display="none"});
+ document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+ panel.style.display=opening?"block":"none";
+ trigger.setAttribute("aria-expanded",String(opening));
+}
+document.addEventListener("click",function(event){
+ if(!event.target.closest("body>header .notification-wrap,body>header .user-menu-wrap")){
+  document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>el.style.display="none");
+  document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+ }
+});
+document.addEventListener("keydown",function(event){if(event.key==="Escape"){
+ document.querySelectorAll("body>header .notification-panel,body>header .user-menu-panel").forEach(el=>el.style.display="none");
+ document.querySelectorAll("body>header .notification-trigger,body>header .user-menu-trigger").forEach(el=>el.setAttribute("aria-expanded","false"));
+}});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ let db=null,user=null,rows=[];
+ const say=message=>{const el=$('vipMessage');if(el)el.textContent=message||'';};
+ function guest(){
+  user=null;
+  $('vipLoggedOut').style.display='block';$('vipLoggedIn').style.display='none';
+  $('vipStatus').textContent='';$('navUserLabel').textContent='Entrar / Perfil';
+  $('userMenuTitle').textContent='A tua conta SUPER BETS';
+  $('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';
+  $('navUserAvatar').style.display='none';
+  loadNotifications();
+ }
+ async function refreshStatus(){
+  const status=$('vipStatus'),button=$('vipRequestButton');
+  button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
+  try{
+   const {data:banned,error:banError}=await db.rpc('is_user_vip_banned',{p_user_id:user.id});
+   if(banError)throw banError;
+   if(banned){status.textContent='O teu acesso à comunidade foi bloqueado pela administração.';return;}
+   const {data:member,error:memberError}=await db.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();
+   if(memberError)throw memberError;
+   if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';return;}
+   const {data:requests,error}=await db.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);
+   if(error)throw error;
+   const latest=requests&&requests[0];
+   if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';return;}
+   if(latest&&latest.status==='REJECTED')status.textContent='O pedido anterior foi recusado. Podes voltar a pedir acesso.';
+   else status.textContent='Ainda não pediste acesso VIP.';
+   button.style.display='inline-flex';button.disabled=false;
+  }catch(error){status.textContent='Não foi possível verificar o acesso: '+error.message;}
+ }
+ async function showUser(next){
+  user=next;
+  $('vipLoggedOut').style.display='none';$('vipLoggedIn').style.display='block';
+  $('vipAccount').textContent='Sessão iniciada: '+(next.email||'');
+  $('navUserLabel').textContent=next.email?next.email.split('@')[0]:'A minha conta';
+  $('userMenuTitle').textContent=$('navUserLabel').textContent;
+  $('userMenuSubtitle').textContent=next.email||'Conta SUPER BETS';
+  try{
+   const {data}=await db.from('profiles').select('username,display_name,avatar_url').eq('user_id',next.id).maybeSingle();
+   if(data){
+    const display=data.display_name||data.username||$('navUserLabel').textContent;
+    $('navUserLabel').textContent=display;$('userMenuTitle').textContent=display;
+    $('userMenuSubtitle').textContent=data.username?'@'+data.username:(next.email||'Conta SUPER BETS');
+    if(data.avatar_url){$('navUserAvatar').src=data.avatar_url;$('navUserAvatar').style.display='block';}
+   }
+  }catch(e){}
+  await loadNotifications();await refreshStatus();
+ }
+ window.toggleNotifications=function(){
+  const panel=$('notificationPanel'),trigger=$('notificationTrigger');
+  const opening=panel.style.display==='none';
+  panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening));
+  if(opening)loadNotifications();
+ };
+ window.toggleUserMenu=function(){
+  const panel=$('userMenuPanel'),trigger=$('userMenuTrigger');
+  const opening=panel.style.display==='none';
+  panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening));
+ };
+ window.vipSignUp=async function(){
+  const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
+  if(!email||password.length<6){say('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return;}
+  say('A criar conta...');
+  const {data,error}=await db.auth.signUp({email,password});
+  if(error){say(error.message);return;}
+  if(data.session){await showUser(data.user);say('Conta criada. Já podes pedir acesso VIP.');}
+  else say('Conta criada! Confirma o teu email e depois inicia sessão aqui.');
+ };
+ window.vipSignIn=async function(){
+  const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
+  if(!email||!password){say('Introduz o email e a palavra-passe.');return;}
+  say('A iniciar sessão...');
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){say(error.message);return;}await showUser(data.user);say('Sessão iniciada.');
+ };
+ window.vipResetPassword=async function(){
+  const email=$('vipEmail').value.trim();if(!email){say('Escreve primeiro o teu email para receberes o link de recuperação.');return;}
+  say('A enviar email de recuperação...');
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/profile.html'});
+  say(error?'Não foi possível enviar: '+error.message:'Email enviado! Abre a mensagem e segue o link para criares uma nova palavra-passe.');
+ };
+ window.vipSignOut=async function(){const {error}=await db.auth.signOut();if(error){say(error.message);return;}guest();say('Sessão terminada.');};
+ window.requestVip=async function(){
+  const button=$('vipRequestButton');button.disabled=true;say('A enviar pedido...');
+  try{
+   const {data:{user:current},error:authError}=await db.auth.getUser();if(authError)throw authError;if(!current)throw new Error('Inicia sessão primeiro.');
+   const {data:banned,error:banError}=await db.rpc('is_user_vip_banned',{p_user_id:current.id});if(banError)throw banError;if(banned)throw new Error('A administração bloqueou o teu acesso à comunidade VIP.');
+   const {error}=await db.from('vip_requests').insert({user_id:current.id,status:'PENDING'});if(error)throw error;
+   say('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshStatus();
+  }catch(error){say('Não foi possível enviar o pedido: '+error.message);button.disabled=false;}
+ };
+ async function loadNotifications(){
+  const list=$('notificationsList'),count=$('notificationCount');
+  if(!user){list.innerHTML='<div class="notification-empty">Inicia sessão para veres as tuas notificações.</div>';count.style.display='none';return;}
+  list.innerHTML='<div class="notification-empty">A carregar...</div>';
+  const {data,error}=await db.from('notifications').select('id,type,title,message,created_at,read_at,prediction_id').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30);
+  if(error){list.textContent='Não foi possível carregar: '+error.message;return;}
+  rows=data||[];const unread=rows.filter(n=>!n.read_at).length;
+  count.textContent=unread>9?'9+':String(unread);count.style.display=unread?'grid':'none';list.replaceChildren();
+  if(!rows.length){const empty=document.createElement('div');empty.className='notification-empty';empty.textContent='Ainda não tens notificações.';list.append(empty);return;}
+  rows.forEach(n=>{
+   const item=document.createElement('div');item.className='notification-item'+(n.read_at?'':' unread');
+   const title=document.createElement('strong');title.textContent=n.title||'Notificação';
+   const message=document.createElement('div');message.textContent=n.message||'';
+   const date=document.createElement('small');date.textContent=n.created_at?new Date(n.created_at).toLocaleString('pt-PT'):'';
+   item.append(title,message,date);item.style.cursor='pointer';item.addEventListener('click',async()=>{
+    if(!n.read_at){const result=await db.from('notifications').update({read_at:new Date().toISOString()}).eq('id',n.id);if(result.error){console.error(result.error);return;}}
+    window.location.href='profile.html';
+   });list.append(item);
+  });
+ }
+ window.markAllNotificationsRead=async function(){
+  if(!user)return;
+  const {error}=await db.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',user.id).is('read_at',null);
+  if(error){say('Não foi possível atualizar notificações: '+error.message);return;}
+  await loadNotifications();
+ };
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('header .notification-wrap')){$('notificationPanel').style.display='none';$('notificationTrigger').setAttribute('aria-expanded','false');}
+  if(!event.target.closest('header .user-menu-wrap')){$('userMenuPanel').style.display='none';$('userMenuTrigger').setAttribute('aria-expanded','false');}
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){
+  $('notificationPanel').style.display='none';$('userMenuPanel').style.display='none';
+  $('notificationTrigger').setAttribute('aria-expanded','false');$('userMenuTrigger').setAttribute('aria-expanded','false');
+ }});
+ async function init(){
+  if(!window.supabase||typeof SUPABASE_URL==='undefined'||typeof SUPABASE_ANON_KEY==='undefined'){say('A ligação à conta não está configurada.');return;}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  const {data,error}=await db.auth.getSession();
+  if(error){say('Não foi possível verificar a sessão: '+error.message);guest();return;}
+  if(data.session)await showUser(data.session.user);else guest();
+  db.auth.onAuthStateChange((_event,session)=>{if(session)showUser(session.user);else guest();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</body></html>
