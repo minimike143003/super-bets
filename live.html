@@ -4102,7 +4102,12 @@ body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#
 
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html" aria-label="SUPER BETS início"><span class="mark" aria-hidden="true">SB</span><span class="brand-name">SUPER <b>BETS</b></span></a><nav aria-label="Navegação principal"><a href="index.html">Início</a><a class="active" href="live.html" aria-current="page">Em Direto</a><a href="#matches" data-header-mode="upcoming">Próximos</a><a href="#matches" data-header-mode="favorites">Favoritas</a></nav><a class="live-account-link" href="profile.html"><span class="account-avatar" aria-hidden="true">↗</span><span>A Minha Conta</span><span class="account-chevron" aria-hidden="true">⌄</span></a></div></header>
+<header><div class="wrap nav">
+<a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
+<nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
+<div class="notification-wrap"><a class="notification-trigger" href="profile.html" aria-label="Notificações e conta" title="Notificações e conta">♧</a></div>
+<div class="user-menu-wrap"><a class="user-menu-trigger" href="profile.html"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></a></div>
+</div></header>
 <main class="wrap sb-live-page">
 <section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>SUPER <span>BETS</span></h1><p class="intro">A TUA PLATAFORMA DE APOSTAS DESPORTIVAS</p><div class="hero-bottom"><a class="live-pill" href="#matches">Segue os jogos, faz as tuas previsões!</a></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
   <div class="live-console-head"><span class="live-console-mark">SB</span><span><b>AGORA EM DESTAQUE</b><small>JOGO SELECIONADO AUTOMATICAMENTE</small></span><i>● LIVE</i></div>
@@ -4979,81 +4984,38 @@ a{accent-color:#c084fc}
 </html>
 
 <style id="sb-live-header-premium-pass-1">
-/* SUPER BETS — cabeçalho alinhado com a identidade da HOME */
-body>header{
- position:sticky!important;top:0!important;z-index:50!important;
- background:rgba(9,7,17,.94)!important;
- border-bottom:1px solid rgba(168,85,247,.22)!important;
- box-shadow:0 10px 34px rgba(0,0,0,.28)!important;
- backdrop-filter:blur(22px) saturate(150%)!important;
-}
-body>header .nav{
- width:min(1320px,92%)!important;height:78px!important;min-height:78px!important;
- margin:0 auto!important;display:grid!important;
- grid-template-columns:1fr auto 1fr!important;align-items:center!important;gap:26px!important;
-}
-body>header .brand{
- display:inline-flex!important;align-items:center!important;justify-self:start!important;gap:12px!important;
- min-width:max-content!important;color:#fbf7ff!important;font-size:18px!important;
- font-weight:1000!important;letter-spacing:1.15px!important;
-}
-body>header .brand .mark{
- display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
- border:1px solid rgba(216,180,254,.48)!important;border-radius:13px!important;
- background:linear-gradient(145deg,#d8b4fe 0%,#9333d5 52%,#54178d 100%)!important;
- color:#170c24!important;font-size:14px!important;font-weight:1000!important;letter-spacing:-.04em!important;
- box-shadow:0 7px 25px rgba(168,85,247,.3),inset 0 1px rgba(255,255,255,.4)!important;
-}
-body>header .brand-name{color:#fbf7ff!important}
-body>header .brand-name b{color:#d8b4fe!important}
-body>header nav{
- display:flex!important;align-items:center!important;justify-self:center!important;gap:5px!important;
- padding:5px!important;border:1px solid rgba(168,85,247,.17)!important;border-radius:13px!important;
- background:rgba(23,15,32,.78)!important;color:#bdaecb!important;
- font-size:11px!important;font-weight:800!important;white-space:nowrap!important;
-}
-body>header nav a{
- position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
- min-height:37px!important;padding:0 15px!important;border:1px solid transparent!important;
- border-radius:9px!important;color:#bdaecb!important;transition:background .18s,border-color .18s,color .18s!important;
-}
-body>header nav a:hover{color:#fff!important;background:rgba(168,85,247,.1)!important}
-body>header nav a.active{
- color:#f1ddff!important;border-color:rgba(192,132,252,.25)!important;
- background:linear-gradient(135deg,rgba(168,85,247,.24),rgba(88,28,135,.19))!important;
- box-shadow:inset 0 1px rgba(255,255,255,.06)!important;
-}
-body>header nav a.active:after{display:none!important}
-body>header .live-account-link{
- display:inline-flex!important;align-items:center!important;justify-self:end!important;gap:9px!important;
- min-height:43px!important;padding:0 13px 0 8px!important;
- border:1px solid rgba(192,132,252,.32)!important;border-radius:12px!important;
- background:linear-gradient(145deg,rgba(168,85,247,.15),rgba(88,28,135,.12))!important;
- color:#ead5ff!important;font-size:10px!important;font-weight:900!important;letter-spacing:.025em!important;
- box-shadow:inset 0 1px rgba(255,255,255,.05)!important;
- transition:background .18s,border-color .18s,transform .18s!important;
-}
-body>header .live-account-link:hover{transform:translateY(-1px)!important;border-color:rgba(216,180,254,.65)!important;background:rgba(168,85,247,.23)!important}
-body>header .account-avatar{
- display:grid!important;place-items:center!important;width:27px!important;height:27px!important;
- border:1px solid rgba(216,180,254,.3)!important;border-radius:8px!important;
- background:rgba(168,85,247,.2)!important;color:#e9d5ff!important;font-size:14px!important;
-}
-body>header .account-chevron{margin-left:3px!important;color:#b99acb!important;font-size:14px!important}
-@media(max-width:900px){
- body>header .nav{width:94%!important;height:auto!important;min-height:70px!important;grid-template-columns:1fr auto!important;gap:8px 14px!important;padding:10px 0!important}
- body>header nav{grid-column:1/-1!important;grid-row:2!important;justify-self:stretch!important;justify-content:center!important;overflow-x:auto!important}
- body>header nav a{flex:0 0 auto!important}
- body>header .live-account-link{grid-column:2!important;grid-row:1!important}
+/* Cabeçalho da página Em Direto — mesmas regras visuais da HOME */
+body>header{background:rgba(6,9,6,.96)!important;border-bottom:1px solid #302338!important;box-shadow:0 8px 28px #0005!important;backdrop-filter:blur(18px)!important}
+body>header .nav{width:min(1320px,92%)!important;min-height:72px!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(12px,2vw,28px)!important;margin:0 auto!important}
+body>header .nav>nav{display:flex!important;flex:1 1 auto!important;justify-content:center!important;align-items:center!important;gap:clamp(10px,1.35vw,20px)!important;min-width:0!important;overflow:visible!important;padding:0!important;scrollbar-width:none!important}
+body>header .nav>nav a{position:relative!important;flex:0 0 auto!important;padding:10px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#c6b5d1!important;font-size:10px!important;font-weight:850!important;letter-spacing:.055em!important;text-transform:uppercase!important;white-space:nowrap!important;box-shadow:none!important;transition:color .18s ease!important}
+body>header .nav>nav a:after{content:""!important;display:block!important;position:absolute!important;left:0!important;right:100%!important;bottom:3px!important;height:2px!important;border-radius:2px!important;background:#af4af3!important;box-shadow:none!important;transition:right .18s ease!important}
+body>header .nav>nav a:hover{color:#f3f8ed!important;background:transparent!important}
+body>header .nav>nav a:hover:after{right:0!important}
+body>header .nav>nav a.active{color:#f3f8ed!important;background:transparent!important;box-shadow:none!important}
+body>header .nav>nav a.active:after{right:0!important}
+body>header .brand{flex:0 0 auto!important;white-space:nowrap!important;gap:12px!important;font-size:clamp(20px,2.2vw,29px)!important;font-style:italic!important;font-weight:1000!important;letter-spacing:-.055em!important}
+body>header .brand .mark{width:39px!important;height:39px!important;border-radius:12px!important;background:linear-gradient(145deg,#cd83ff,#8e35ca)!important;box-shadow:0 5px 22px rgba(183,243,74,.16)!important;color:#070510!important;font-size:21px!important}
+body>header .notification-wrap{position:relative!important;flex:0 0 auto!important}
+body>header .notification-trigger,body>header .user-menu-trigger{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:39px!important;padding:0 12px!important;border:1px solid #3b2b45!important;border-radius:7px!important;background:#140e18!important;color:#ebe2f1!important;font-size:12px!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important;box-shadow:none!important;transition:.2s!important}
+body>header .notification-trigger{width:42px!important;padding:0!important;font-size:20px!important}
+body>header .notification-trigger:hover,body>header .user-menu-trigger:hover{border-color:#af4af3!important;background:#1c1222!important;color:#cd83ff!important}
+body>header .user-menu-wrap{position:relative!important;flex:0 0 auto!important}
+@media(max-width:1000px){
+ body>header .nav{min-height:66px!important;flex-wrap:wrap!important;gap:7px 12px!important;padding:9px 0 8px!important}
+ body>header .nav>nav{order:5!important;flex:0 0 100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:5px 1px 8px!important;scrollbar-width:none!important}
+ body>header .nav>nav::-webkit-scrollbar{display:none!important}
+ body>header .nav>nav a{padding:8px 10px!important;border:1px solid #302339!important;border-radius:5px!important;background:#0f0a12!important;font-size:9px!important}
+ body>header .nav>nav a:after{display:none!important}
+ body>header .nav>nav a:hover,body>header .nav>nav a.active{border-color:#744e8d!important;background:#18101e!important}
+ body>header .nav>.brand{order:1!important;margin-right:auto!important}
+ body>header .nav>.notification-wrap{order:2!important;margin-left:auto!important}
+ body>header .nav>.user-menu-wrap{order:3!important}
 }
 @media(max-width:520px){
- body>header .nav{width:96%!important;gap:9px!important}
- body>header .brand{font-size:15px!important;gap:8px!important}
- body>header .brand .mark{width:36px!important;height:36px!important;border-radius:11px!important}
- body>header .live-account-link{min-height:37px!important;padding:0 8px!important;gap:6px!important;font-size:9px!important}
- body>header .account-avatar{width:23px!important;height:23px!important}
- body>header nav{justify-content:flex-start!important;gap:3px!important;padding:4px!important}
- body>header nav a{min-height:34px!important;padding:0 11px!important;font-size:10px!important}
+ body>header .nav{width:92%!important;gap:7px!important}
+ body>header .nav>nav{margin:0 -1px!important}
+ body>header .nav>nav a{padding:7px 9px!important;font-size:8px!important;letter-spacing:.04em!important}
 }
 </style>
 
