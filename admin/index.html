@@ -191,7 +191,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos pendentes</div><h1 id="vipPendingCount">—</h1></div>
 <div class="card" style="margin:0;padding:17px"><div class="hint">Pedidos recusados</div><h1 id="vipRejectedCount">—</h1></div>
 </div><p id="vipOverviewMessage" role="status" class="hint" style="margin-top:14px"></p></div></section>
-<section class="sb-admin-view" id="sb-admin-view-free" data-admin-section="free" hidden aria-labelledby="sb-admin-title-free"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-free" tabindex="-1">Prognósticos grátis</h1><p>Publica e valida os prognósticos de acesso público.</p></div></div><div class="card"><h2>Publicar prognóstico</h2><div class="formgrid">
+<section class="sb-admin-view" id="sb-admin-view-free" data-admin-section="free" hidden aria-labelledby="sb-admin-title-free"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-free" tabindex="-1">Prognósticos grátis</h1><p>Publica e valida os prognósticos de acesso público.</p></div></div><div class="card sb-free-publisher"><div class="sb-free-title"><div><h2>Publicar prognóstico</h2><p class="hint">Seleciona um encontro do calendário ou preenche os dados manualmente.</p></div><span class="sb-free-public-label">Grátis</span></div>
+<div class="sb-free-picker"><button type="button" class="secondary sb-free-picker-toggle" id="sbFreePickerToggle" aria-expanded="false" aria-controls="sbFreePickerPanel"><span><strong>Escolher jogo do calendário</strong><small id="sbFreeSelectedLabel">Futebol ou basquetebol · jogos por data</small></span><b aria-hidden="true">⌄</b></button>
+<div id="sbFreePickerPanel" hidden><div class="sb-free-picker-controls"><div><label for="sbFreeSport">Modalidade</label><select id="sbFreeSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><div><label for="sbFreeDate">Data</label><input id="sbFreeDate" type="date"></div><button type="button" class="secondary" id="sbFreeRefresh">Atualizar</button><div class="sb-free-search"><label for="sbFreeSearch">Pesquisar encontro ou competição</label><input id="sbFreeSearch" type="search" placeholder="Ex.: Benfica, Premier League…"></div></div><div id="sbFreeFixtureStatus" role="status">Seleciona uma data.</div><div id="sbFreeFixtures" aria-label="Jogos disponíveis"></div><div class="sb-free-pagination" id="sbFreePages" hidden><button type="button" class="secondary" id="sbFreePrev" aria-label="Página anterior">‹</button><span id="sbFreePageLabel"></span><button type="button" class="secondary" id="sbFreeNext" aria-label="Página seguinte">›</button></div></div></div>
+<div class="sb-free-workspace"><div class="sb-free-editor"><div class="formgrid">
 <div class="wide"><label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto"></div>
 <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga"></div>
 <div><label for="market">Mercado</label><input id="market" placeholder="Ex.: Resultado final"></div>
@@ -199,6 +202,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
 <div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
+<aside class="sb-free-preview"><div class="sb-free-preview-header"><h3>Pré-visualização</h3><span>Rascunho</span></div><div class="sb-free-preview-card"><div class="sb-free-preview-meta"><span class="sb-free-preview-state">● Pendente</span><span id="sbFreePreviewLeague">Competição</span></div><div class="sb-free-preview-match" id="sbFreePreviewMatch">Jogo por definir</div><div class="sb-free-preview-pick"><div><small id="sbFreePreviewMarket">Mercado</small><strong id="sbFreePreviewSelection">Seleção por definir</strong></div><div class="sb-free-preview-odd"><small>Odd</small><strong id="sbFreePreviewOdds">—</strong></div></div><div class="sb-free-preview-foot"><span>Valor simulado</span><strong id="sbFreePreviewStake">5 €</strong></div></div><p class="hint">Confirma os dados antes de publicar. A odd e a seleção são preenchidas por ti.</p></aside></div></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
 <div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th><th>Apagar</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="8">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div></section>
 <section class="sb-admin-view" id="sb-admin-view-vip" data-admin-section="vip" hidden aria-labelledby="sb-admin-title-vip"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-vip" tabindex="-1">Prognósticos VIP</h1><p>Gere as previsões reservadas aos membros aprovados.</p></div></div><div class="card"><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p>
@@ -313,6 +317,57 @@ await verifyAdmin(data.user);showAdmin();subscribeToVipRequests();startPublicati
 finally{button.disabled=false;}
 }
 async function logout(){stopPublicationAlerts();if(vipRequestsChannel){db.removeChannel(vipRequestsChannel);vipRequestsChannel=null;}await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
+const sbFreePicker={rows:[],page:0,size:8,cache:new Map(),controller:null,request:0,selected:null,partial:false};
+const sbFreeEl=id=>document.getElementById(id);
+function sbFreeNode(tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=String(value);return e;}
+function sbFreeRead(row,keys){for(const key of keys){let v=row?.[key];if(v&&typeof v==='object')v=v.name||v.title||v.label||v.full_name;if(typeof v==='string'&&v.trim())return v.trim();if(typeof v==='number'&&Number.isFinite(v))return String(v);}return '';}
+function sbFreeSafeLogo(value){try{const u=new URL(String(value));return u.protocol==='https:'?u.href:'';}catch{return '';}}
+function sbFreeFixture(row){
+ const home=sbFreeRead(row,['home','home_name','home_team','team_home']),away=sbFreeRead(row,['away','away_name','away_team','team_away']);if(!home||!away)return null;
+ const league=sbFreeRead(row,['competition_name','competition','league_name','league']),country=sbFreeRead(row,['country_name','country']);
+ const time=sbFreeRead(row,['time','start_time','date','kickoff','kickoff_at','scheduled_at','starting_at']);
+ let when='Hora a confirmar';if(/^\d{1,2}:\d{2}(:\d{2})?$/.test(time))when=time.slice(0,5);else if(time){const d=new Date(time);if(!Number.isNaN(d.getTime()))when=/^\d{4}-\d{2}-\d{2}$/.test(time)?d.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',timeZone:'Europe/Lisbon'}):d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Lisbon'});}
+ return {home,away,league,country,time,when,homeLogo:sbFreeSafeLogo(sbFreeRead(row,['home_logo','home_team_logo'])),awayLogo:sbFreeSafeLogo(sbFreeRead(row,['away_logo','away_team_logo'])),key:sbFreeRead(row,['id','match_id','fixture_id','slug'])||[home,away,league,time].join('|')};
+}
+function sbFreeNormal(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function sbFreeToday(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(t=>parts.find(p=>p.type===t)?.value).join('-');}
+function sbFreeCrest(name,url){const box=sbFreeNode('span','sb-free-crest',name.slice(0,2).toUpperCase());if(url){const img=sbFreeNode('img');img.src=url;img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.remove();box.append(img);}return box;}
+function sbFreeRenderPreview(){
+ const match=sbFreeEl('team').value.trim(),league=sbFreeEl('league').value.trim(),market=sbFreeEl('market').value.trim(),selection=sbFreeEl('selection').value.trim(),odd=sbFreeEl('odds').value.trim().replace(',','.'),stake=Number(sbFreeEl('stake').value),selected=sbFreePicker.selected;
+ sbFreeEl('sbFreePreviewLeague').textContent=league||'Competição';sbFreeEl('sbFreePreviewMarket').textContent=market||'Mercado';sbFreeEl('sbFreePreviewSelection').textContent=selection||'Seleção por definir';sbFreeEl('sbFreePreviewOdds').textContent=odd&&Number.isFinite(Number(odd))&&Number(odd)>1?Number(odd).toFixed(2):'—';sbFreeEl('sbFreePreviewStake').textContent=Number.isFinite(stake)?stake.toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}):'—';
+ const host=sbFreeEl('sbFreePreviewMatch');host.replaceChildren();
+ if(selected&&match===selected.home+' vs '+selected.away){for(const [i,name] of [selected.home,selected.away].entries()){if(i)host.append(sbFreeNode('span','sb-free-versus','VS'));const team=sbFreeNode('div','sb-free-preview-team');team.append(sbFreeCrest(name,i?selected.awayLogo:selected.homeLogo),sbFreeNode('strong','',name));host.append(team);}}else host.append(sbFreeNode('strong','',match||'Jogo por definir'));
+}
+function sbFreeSelect(fixture){
+ sbFreePicker.selected=fixture;sbFreeEl('team').value=fixture.home+' vs '+fixture.away;sbFreeEl('league').value=fixture.league;
+ sbFreeEl('sbFreeSelectedLabel').textContent=fixture.home+' vs '+fixture.away;sbFreeEl('sbFreePickerPanel').hidden=true;sbFreeEl('sbFreePickerToggle').setAttribute('aria-expanded','false');sbFreeRenderPreview();sbFreeEl('market').focus();
+}
+function sbFreeRenderFixtures(){
+ const state=sbFreePicker,term=sbFreeNormal(sbFreeEl('sbFreeSearch').value),rows=state.rows.filter(x=>sbFreeNormal([x.home,x.away,x.league,x.country].join(' ')).includes(term)),pages=Math.max(1,Math.ceil(rows.length/state.size));
+ state.page=Math.max(0,Math.min(state.page,pages-1));const start=state.page*state.size,visible=rows.slice(start,start+state.size),host=sbFreeEl('sbFreeFixtures');host.replaceChildren();
+ sbFreeEl('sbFreeFixtureStatus').textContent=(rows.length?rows.length+' '+(rows.length===1?'jogo':'jogos'):'Nenhum jogo encontrado')+(state.partial?' · cobertura parcial':'');
+ if(!visible.length)host.append(sbFreeNode('p','sb-free-empty',term?'Experimenta outra equipa ou competição.':'Escolhe outra data, ou preenche o prognóstico manualmente.'));
+ visible.forEach(f=>{const btn=sbFreeNode('button','sb-free-fixture');btn.type='button';const meta=sbFreeNode('div','sb-free-fixture-meta');meta.append(sbFreeNode('span','',f.league||'Competição'),sbFreeNode('span','',f.when));const row=sbFreeNode('div','sb-free-fixture-match');const home=sbFreeNode('span','sb-free-fixture-team');home.append(sbFreeCrest(f.home,f.homeLogo),sbFreeNode('b','',f.home));const away=sbFreeNode('span','sb-free-fixture-team');away.append(sbFreeCrest(f.away,f.awayLogo),sbFreeNode('b','',f.away));row.append(home,sbFreeNode('span','sb-free-versus','VS'),away);btn.append(meta,row);btn.onclick=()=>sbFreeSelect(f);host.append(btn);});
+ sbFreeEl('sbFreePages').hidden=pages<=1;sbFreeEl('sbFreePageLabel').textContent='Página '+(state.page+1)+' de '+pages;sbFreeEl('sbFreePrev').disabled=state.page===0;sbFreeEl('sbFreeNext').disabled=state.page>=pages-1;
+}
+async function sbFreeLoadFixtures(force=false){
+ const state=sbFreePicker,date=sbFreeEl('sbFreeDate').value,sport=sbFreeEl('sbFreeSport').value;if(!date){state.request++;state.controller?.abort();state.rows=[];state.page=0;state.loading=false;sbFreeEl('sbFreeRefresh').disabled=false;sbFreeEl('sbFreeFixtureStatus').textContent='Seleciona uma data.';sbFreeEl('sbFreeFixtures').replaceChildren();sbFreeEl('sbFreePages').hidden=true;return;}const key=sport+'|'+date,id=++state.request;state.controller?.abort();state.page=0;state.rows=[];state.partial=false;state.loading=true;
+ const status=sbFreeEl('sbFreeFixtureStatus'),host=sbFreeEl('sbFreeFixtures');host.replaceChildren();sbFreeEl('sbFreePages').hidden=true;status.textContent='A procurar jogos…';
+ const cached=state.cache.get(key);if(!force&&cached&&Date.now()-cached.at<120000){state.rows=cached.rows;state.partial=cached.partial;state.loading=false;sbFreeEl('sbFreeRefresh').disabled=false;sbFreeRenderFixtures();return;}
+ const controller=new AbortController();state.controller=controller;sbFreeEl('sbFreeRefresh').disabled=true;
+ try{const params=new URLSearchParams({sport,status:'upcoming',date_from:date,date_to:date});const response=await fetch('/api/live?'+params,{signal:controller.signal,cache:'no-store'});const data=await response.json();if(!response.ok)throw Error(data.error||'Não foi possível carregar os jogos.');if(id!==state.request)return;
+  state.rows=[...new Map((Array.isArray(data.matches)?data.matches:[]).map(sbFreeFixture).filter(Boolean).map(f=>[f.key,f])).values()].sort((a,b)=>a.time.localeCompare(b.time)||a.league.localeCompare(b.league)||a.home.localeCompare(b.home));state.partial=!!data.partial;state.cache.set(key,{at:Date.now(),rows:state.rows,partial:state.partial});sbFreeRenderFixtures();
+ }catch(error){if(id!==state.request||error.name==='AbortError')return;status.textContent='Não foi possível carregar os jogos. Podes atualizar ou continuar manualmente.';host.replaceChildren();}
+ finally{if(id===state.request){state.loading=false;sbFreeEl('sbFreeRefresh').disabled=false;}}
+}
+sbFreeEl('sbFreeDate').value=sbFreeToday();
+sbFreeEl('sbFreePickerToggle').addEventListener('click',()=>{const panel=sbFreeEl('sbFreePickerPanel'),open=panel.hidden;panel.hidden=!open;sbFreeEl('sbFreePickerToggle').setAttribute('aria-expanded',String(open));if(open)sbFreeLoadFixtures();});
+['sbFreeSport','sbFreeDate'].forEach(id=>sbFreeEl(id).addEventListener('change',()=>sbFreeLoadFixtures()));
+sbFreeEl('sbFreeRefresh').addEventListener('click',()=>sbFreeLoadFixtures(true));
+sbFreeEl('sbFreeSearch').addEventListener('input',()=>{if(!sbFreePicker.loading){sbFreePicker.page=0;sbFreeRenderFixtures();}});
+sbFreeEl('sbFreePrev').addEventListener('click',()=>{sbFreePicker.page--;sbFreeRenderFixtures();});sbFreeEl('sbFreeNext').addEventListener('click',()=>{sbFreePicker.page++;sbFreeRenderFixtures();});
+['team','league','market','selection','odds','stake'].forEach(id=>sbFreeEl(id).addEventListener(id==='stake'?'change':'input',()=>{if((id==='team'||id==='league')&&sbFreePicker.selected){sbFreePicker.selected=null;sbFreeEl('sbFreeSelectedLabel').textContent='Preenchimento manual';}sbFreeRenderPreview();}));
+sbFreeRenderPreview();
 async function publish(){
 const button=document.getElementById('publishButton');
 const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.'),stake_eur=Number(document.getElementById('stake').value);
@@ -324,7 +379,7 @@ try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('A sessão expirou. Entra novamente.');
 await verifyAdmin(user);
 const {error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),stake_eur,status:'PENDING'});if(error)throw error;
-say('message','✓ Prognóstico publicado com sucesso.');['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');await loadPredictions();
+say('message','✓ Prognóstico publicado com sucesso.');['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');sbFreePicker.selected=null;sbFreeEl('sbFreeSelectedLabel').textContent='Futebol ou basquetebol · jogos por data';sbFreeRenderPreview();await loadPredictions();
 }catch(error){say('message','Não foi possível publicar. '+error.message);}
 finally{button.disabled=false;}
 }
@@ -910,6 +965,46 @@ main.container.sb-admin-shell{max-width:1510px!important;width:100%!important;ma
 @media(max-width:1000px){#adminPanel:not(.hidden){grid-template-columns:195px minmax(0,1fr);gap:13px}.sb-admin-sidebar{padding:9px!important}.sb-admin-sidebar .sb-admin-nav-btn{font-size:12px!important}}
 @media(max-width:760px){main.container.sb-admin-shell{padding:0 12px 25px!important}.sb-admin-top{height:64px;gap:8px;margin-bottom:12px}.sb-admin-top .brand{font-size:15px!important;gap:7px}.sb-admin-top .brand .mark{width:36px;height:36px;font-size:15px!important}.sb-admin-top-label{font-size:10px;padding-left:7px}.sb-admin-public-link{font-size:11px;padding:8px 9px}#adminPanel:not(.hidden){display:flex!important;flex-direction:column;gap:10px;align-items:stretch}.sb-admin-sidebar{position:static;gap:8px;padding:8px!important;width:100%}.sb-admin-sidebar nav{display:flex!important;gap:5px!important;overflow-x:auto!important;scrollbar-width:thin;padding-bottom:5px!important}.sb-admin-nav-group{display:flex;gap:5px;flex-shrink:0}.sb-admin-nav-label,.sb-admin-chevron{display:none!important}.sb-admin-sidebar .sb-admin-nav-btn{width:auto;white-space:nowrap;min-height:44px;font-size:12px!important;padding:8px 11px!important}.sb-admin-sidebar .sb-admin-nav-btn[aria-current=page]{box-shadow:none!important}.sb-admin-logout{width:auto;align-self:flex-end;margin:0;min-height:41px!important}.sb-admin-view-head{padding:16px!important;margin-bottom:10px}.sb-admin-view-head h1{font-size:28px!important}.sb-admin-view-head p{font-size:12px}.sb-admin-quick{grid-template-columns:1fr;gap:6px;margin-bottom:10px}.sb-admin-quick button{min-height:48px;display:flex!important;flex-direction:row;align-items:center;gap:7px;padding:10px!important}.sb-admin-quick button>span{width:auto;gap:7px}.sb-admin-view>.card{padding:13px!important;margin-bottom:10px!important}#sb-admin-view-overview .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#sb-admin-view-overview .card:has(#vipApprovedCount) .formgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.sb-admin-view .topline{align-items:flex-start!important}.sb-admin-view h2{font-size:17px!important}}
 @media(max-width:420px){.sb-admin-top-label{display:none}.sb-admin-view .formgrid{grid-template-columns:1fr!important}.sb-admin-view .wide{grid-column:auto}.sb-admin-view #perfFreeProfit{font-size:23px!important}#sb-admin-view-overview .card:has(#vipApprovedCount) .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#loginCard{padding:21px!important}}
+</style>
+<style id="sb-admin-free-composer-v1">
+#sb-admin-view-free .sb-free-publisher{padding:18px!important}
+.sb-free-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sb-free-public-label{padding:6px 9px;border:1px solid #7955a0;border-radius:6px;background:#37234b;color:#e3c2ff;font-size:12px;font-weight:800}
+.sb-free-picker{margin:4px 0 15px;border:1px solid #5b4078;border-radius:11px;background:#1a1226;overflow:hidden}
+#sb-admin-view-free .sb-free-picker-toggle{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:12px 14px!important;background:linear-gradient(115deg,#3b2553,#261a37)!important;border:0!important;border-radius:0!important;min-height:60px!important}
+.sb-free-picker-toggle>span{display:grid;gap:4px;min-width:0}.sb-free-picker-toggle strong{font-size:14px;color:#f8edff}.sb-free-picker-toggle small{font-size:12px;color:#d0b6e5;overflow-wrap:anywhere;font-weight:550}.sb-free-picker-toggle>b{font-size:20px;color:#ddc0fa}.sb-free-picker-toggle[aria-expanded=true]>b{transform:rotate(180deg)}
+#sbFreePickerPanel[hidden],#sbFreePages[hidden]{display:none!important}
+#sbFreePickerPanel{padding:12px;border-top:1px solid #54386d}
+.sb-free-picker-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.sb-free-picker-controls label{margin:0 0 5px!important}.sb-free-picker-controls .sb-free-search{grid-column:1/-1}
+#sbFreeFixtureStatus{padding:8px 0;color:#d7b8ec;font-size:12px;font-weight:700}
+#sbFreeFixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#sb-admin-view-free button.sb-free-fixture{display:grid!important;gap:8px;width:100%;min-width:0;min-height:72px!important;padding:9px 10px!important;text-align:left;background:#21172e!important;border:1px solid #513867!important;border-radius:8px!important;color:#f1e4fa!important}
+#sb-admin-view-free button.sb-free-fixture:hover{border-color:#b87ce8!important;background:#38244d!important}
+.sb-free-fixture-meta{display:flex;justify-content:space-between;gap:8px;color:#c5acd9;font-size:11px;font-weight:600;min-width:0}.sb-free-fixture-meta>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb-free-fixture-meta>span:last-child{white-space:nowrap}
+.sb-free-fixture-match{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:5px}
+.sb-free-fixture-team{display:flex;align-items:center;gap:6px;min-width:0}.sb-free-fixture-team b{font-size:12px;font-weight:750;line-height:1.25;overflow-wrap:anywhere}
+.sb-free-crest{display:grid;place-items:center;position:relative;width:28px;height:28px;flex:0 0 28px;border-radius:7px;background:#342348;color:#dfc4f6;font-weight:800;font-size:10px;overflow:hidden}.sb-free-crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#21172e}
+.sb-free-versus{font-size:10px;font-weight:850;color:#caa4e9;text-align:center}
+.sb-free-empty{grid-column:1/-1;padding:13px;border:1px dashed #5b4078;border-radius:7px;color:#c4add7;font-size:12px;margin:0}
+.sb-free-pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;color:#c4add7;font-size:12px}
+.sb-free-workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.sb-free-editor{min-width:0}
+.sb-free-preview{min-width:0;position:sticky;top:15px;padding:13px;background:linear-gradient(145deg,#2c1b42,#171022);border:1px solid #644684;border-radius:12px}
+.sb-free-preview-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.sb-free-preview-header h3{margin:0!important;color:#f8efff!important;font-size:16px!important;font-weight:850}.sb-free-preview-header>span{padding:4px 7px;border:1px solid #74519a;border-radius:6px;color:#dfc5f8;background:#3a254f;font-size:11px;font-weight:750}
+.sb-free-preview-card{padding:12px;border:1px solid #79569c;border-radius:10px;background:#1d1429;box-shadow:inset 3px 0 #ad7be3}
+.sb-free-preview-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#ceb7df;overflow-wrap:anywhere}
+.sb-free-preview-state{color:#e6c6ff;background:#39244e;border:1px solid #74529a;border-radius:5px;padding:4px 6px;font-weight:800;white-space:nowrap}
+.sb-free-preview-match{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;min-height:88px;margin:9px 0;padding:10px 6px;border:1px solid #49345f;border-radius:8px;background:#15101f;color:#f7ecff;overflow-wrap:anywhere}
+.sb-free-preview-match>strong{font-size:16px;font-weight:850}
+.sb-free-preview-team{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.sb-free-preview-team .sb-free-crest{width:37px;height:37px;flex-basis:37px}
+.sb-free-preview-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid #54396d;border-radius:8px;background:#291b39;color:#fff4ff}
+.sb-free-preview-pick small{display:block;color:#c9afde;font-size:11px;margin-bottom:3px}.sb-free-preview-pick strong{font-size:14px;font-weight:850;overflow-wrap:anywhere}
+.sb-free-preview-odd{flex-shrink:0;text-align:center;padding:5px 8px;border:1px solid #765298;border-radius:6px;background:#3b254f}.sb-free-preview-odd strong{font-size:19px}
+.sb-free-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;font-size:12px;color:#cbb3df}.sb-free-preview-foot strong{color:#f1dbff}
+#sb-admin-view-free .sb-free-preview .hint{margin:10px 0 0!important;font-size:11px!important}
+@media(max-width:1050px){.sb-free-workspace{grid-template-columns:1fr!important;gap:10px}.sb-free-preview{position:static}#sbFreeFixtures{grid-template-columns:1fr}}
+@media(max-width:600px){#sb-admin-view-free .sb-free-publisher{padding:11px!important}.sb-free-picker-controls{grid-template-columns:1fr 1fr;gap:8px}.sb-free-picker-controls #sbFreeRefresh{grid-column:1/-1}.sb-free-picker-toggle small{font-size:11px}.sb-free-fixture-team b{font-size:11px}.sb-free-preview{padding:10px}.sb-free-preview-match{min-height:80px}}
 </style>
 </body>
 </html>
