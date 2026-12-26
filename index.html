@@ -2154,6 +2154,29 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 }
 
 </style>
+
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SUPER BETS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="/pwa/install.js" defer></script>
+<style id="sb-pwa-install-style">
+#sbAppInstall[hidden],#sbAppInstallHelp[hidden]{display:none!important}
+main.sb-home-page #sbAppInstall{box-sizing:border-box;max-width:1260px;width:calc(100% - 8%);margin:0 auto 15px!important;padding:12px 16px!important;background:linear-gradient(105deg,#20142e,#15101e)!important;border:1px solid #51386b!important;border-radius:12px!important}
+#sbAppInstall .sb-app-install-row{display:flex;align-items:center;gap:12px}
+#sbAppInstall img{width:48px;height:48px;display:block;border-radius:12px;flex-shrink:0}
+#sbAppInstall .sb-app-install-copy{display:grid;gap:3px;flex:1;min-width:0}
+#sbAppInstall .sb-app-install-copy strong{font-size:15px!important;color:#f9edff!important;font-weight:800;background:transparent!important;box-shadow:none!important}
+#sbAppInstall .sb-app-install-copy span{font-size:12px!important;color:#c0add0!important;line-height:1.35}
+main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px!important;background:#41285b!important;color:#f1ddff!important;border:1px solid #8259a8!important;border-radius:9px!important;box-shadow:none!important;font-size:13px!important;font-weight:800!important;white-space:nowrap;cursor:pointer}
+#sbAppInstallButton:focus-visible{outline:2px solid #dbafff;outline-offset:3px}
+#sbAppInstallHelp{border-top:1px solid #4d3565;margin-top:12px;padding-top:8px;color:#e0ccec;font-size:13px}
+#sbAppInstallSteps{margin:4px 0;padding-left:23px;line-height:1.6}#sbAppInstallSteps li+li{margin-top:5px}
+@media(max-width:600px){main.sb-home-page #sbAppInstall{width:calc(100% - 24px);padding:11px!important}.sb-app-install-row{flex-wrap:wrap}#sbAppInstall .sb-app-install-copy{flex:1 1 calc(100% - 70px)}main.sb-home-page #sbAppInstallButton{width:100%;margin-top:2px}}
+</style>
 </head>
 <body>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -2183,6 +2206,11 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
     <div class="sb-home-preview-matches" id="sbHomeMatchList"><p class="sb-home-preview-message">A carregar jogos…</p></div>
     <a class="sb-home-preview-link" href="/jogos">Ver calendário e todos os jogos <span aria-hidden="true">→</span></a>
   </div>
+</section>
+
+<section id="sbAppInstall" aria-label="Instalar SUPER BETS" hidden>
+ <div class="sb-app-install-row"><img src="/pwa/icon-192.png" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
+ <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
 </section>
 
 <section class="sb-home-modes" aria-label="Explorar a SUPER BETS">
