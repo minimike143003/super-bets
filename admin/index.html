@@ -203,8 +203,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
 </div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
 <aside class="sb-free-preview"><div class="sb-free-preview-header"><h3>Pré-visualização</h3><span>Rascunho</span></div><div class="sb-free-preview-card"><div class="sb-free-preview-meta"><span class="sb-free-preview-state">● Pendente</span><span id="sbFreePreviewLeague">Competição</span></div><div class="sb-free-preview-match" id="sbFreePreviewMatch">Jogo por definir</div><div class="sb-free-preview-pick"><div><small id="sbFreePreviewMarket">Mercado</small><strong id="sbFreePreviewSelection">Seleção por definir</strong></div><div class="sb-free-preview-odd"><small>Odd</small><strong id="sbFreePreviewOdds">—</strong></div></div><div class="sb-free-preview-foot"><span>Valor simulado</span><strong id="sbFreePreviewStake">5 €</strong></div></div><p class="hint">Confirma os dados antes de publicar. A odd e a seleção são preenchidas por ti.</p></aside></div></div>
-<div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
-<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th><th>Apagar</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="8">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div></section>
+<div class="card sb-manage-predictions" id="sbManageFree"><div class="topline"><div><h2>Prognósticos publicados</h2><p class="hint">Pesquisa, edita ou valida os prognósticos já publicados.</p></div><button type="button" class="secondary" onclick="loadPredictions()">Atualizar lista</button></div>
+<div class="sb-manage-counts" aria-label="Resumo dos prognósticos"><button type="button" data-manage-filter="ALL" aria-pressed="true"><span>Todos</span><strong data-manage-count="ALL">—</strong></button><button type="button" data-manage-filter="PENDING" aria-pressed="false"><span>Pendentes</span><strong data-manage-count="PENDING">—</strong></button><button type="button" data-manage-filter="WON" aria-pressed="false"><span>Ganhas</span><strong data-manage-count="WON">—</strong></button><button type="button" data-manage-filter="LOST" aria-pressed="false"><span>Perdidas</span><strong data-manage-count="LOST">—</strong></button></div>
+<div class="sb-manage-toolbar"><div><label for="sbManageFreeSearch">Pesquisar</label><input id="sbManageFreeSearch" data-manage-search type="search" placeholder="Jogo, seleção ou competição…"></div><div><label for="sbManageFreeLeague">Competição</label><select id="sbManageFreeLeague" data-manage-league><option value="">Todas as competições</option></select></div><div><label for="sbManageFreeSort">Ordenar</label><select id="sbManageFreeSort" data-manage-sort><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option><option value="league">Competição (A–Z)</option></select></div><button type="button" class="secondary" data-manage-clear>Limpar</button></div>
+<div class="tablewrap"><table class="sb-manage-table"><thead><tr><th>Jogo / Competição</th><th>Mercado / Seleção</th><th>Odd</th><th>Valor</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div>
+<div class="sb-manage-footer"><span data-manage-range>—</span><div class="sb-manage-pagination"><button type="button" class="secondary" data-manage-prev aria-label="Página anterior" disabled>‹</button><span data-manage-page></span><button type="button" class="secondary" data-manage-next aria-label="Página seguinte" disabled>›</button></div></div><p id="listMessage" role="status"></p></div></section>
 <section class="sb-admin-view" id="sb-admin-view-vip" data-admin-section="vip" hidden aria-labelledby="sb-admin-title-vip"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-vip" tabindex="-1">Prognósticos VIP</h1><p>Gere as previsões reservadas aos membros aprovados.</p></div></div><div class="card sb-free-publisher"><div class="sb-free-title"><div><h2>Publicar previsão VIP</h2><p class="hint">Este conteúdo só fica visível para membros aprovados e administradores.</p></div><span class="sb-free-public-label">VIP</span></div><div class="sb-free-picker"><button type="button" class="secondary sb-free-picker-toggle" id="sbVipPickerToggle" aria-expanded="false" aria-controls="sbVipPickerPanel"><span><strong>Escolher jogo do calendário</strong><small id="sbVipSelectedLabel">Futebol ou basquetebol · jogos por data</small></span><b aria-hidden="true">⌄</b></button>
 <div id="sbVipPickerPanel" class="sb-extra-picker-panel" hidden><div class="sb-free-picker-controls"><div><label for="sbVipSport">Modalidade</label><select id="sbVipSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><div><label for="sbVipDate">Data do encontro</label><input id="sbVipDate" type="date"></div><button type="button" class="secondary sb-extra-refresh" id="sbVipRefresh">Atualizar</button><div class="sb-free-search"><label for="sbVipSearch">Pesquisar encontro ou competição</label><input id="sbVipSearch" type="search" placeholder="Ex.: Benfica, Premier League…"></div></div><div id="sbVipFixtureStatus" class="sb-extra-fixture-status" role="status">Seleciona uma data.</div><div id="sbVipFixtures" class="sb-extra-fixtures" aria-label="Jogos disponíveis"></div><div class="sb-free-pagination sb-extra-pages" id="sbVipPages" hidden><button type="button" class="secondary" id="sbVipPrev" aria-label="Página anterior">‹</button><span id="sbVipPageLabel"></span><button type="button" class="secondary" id="sbVipNext" aria-label="Página seguinte">›</button></div></div></div><div class="sb-free-workspace"><div class="sb-free-editor"><div class="formgrid">
 <div class="wide"><label for="vipMatch">Jogo</label><input id="vipMatch" placeholder="Ex.: Benfica vs Porto"></div>
@@ -214,8 +217,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div><label for="vipOdds">Odd</label><input id="vipOdds" placeholder="Ex.: 1.85" inputmode="decimal"></div>
 <div class="wide"><label for="vipAnalysis">Análise</label><textarea id="vipAnalysis" rows="3" placeholder="Explica a tua análise e os motivos da seleção"></textarea></div>
 </div><button class="primary" id="vipPublishButton" onclick="publishVipPrediction()">PUBLICAR PREVISÃO VIP</button><p id="vipPublishMessage" role="status"></p></div><aside class="sb-free-preview"><div class="sb-free-preview-header"><h3>Pré-visualização</h3><span>Rascunho</span></div><div class="sb-free-preview-card"><div class="sb-free-preview-meta"><span class="sb-free-preview-state" id="sbVipPreviewType">VIP · Pendente</span><span id="sbVipPreviewLeague">Competição</span></div><div class="sb-free-preview-match" id="sbVipPreviewMatch">Jogo por definir</div><div class="sb-free-preview-pick"><div><small id="sbVipPreviewMarket">Mercado</small><strong id="sbVipPreviewSelection">Seleção por definir</strong></div><div class="sb-free-preview-odd"><small>Odd</small><strong id="sbVipPreviewOdds">—</strong></div></div><div id="sbVipAnalysisRow" class="sb-extra-analysis"><small>Análise VIP</small><p id="sbVipPreviewAnalysis">Sem análise adicionada.</p></div></div><p class="hint">Confirma os dados antes de publicar. A previsão só ficará disponível a membros VIP aprovados.</p></aside></div></div>
-<div class="card"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Consulta e atualiza o estado das previsões exclusivas.</p></div><button class="secondary" onclick="loadVipPredictionsAdmin()">ATUALIZAR</button></div>
-<div class="tablewrap"><table style="min-width:760px"><thead><tr><th>Jogo</th><th>Seleção</th><th>Odd</th><th>Estado</th><th>Guardar</th><th>Ação</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div><p id="vipPredictionsMessage" role="status"></p></div></section>
+<div class="card sb-manage-predictions" id="sbManageVip"><div class="topline"><div><h2>Previsões VIP publicadas</h2><p class="hint">Pesquisa, edita ou valida os prognósticos já publicados.</p></div><button type="button" class="secondary" onclick="loadVipPredictionsAdmin()">Atualizar lista</button></div>
+<div class="sb-manage-counts" aria-label="Resumo dos prognósticos"><button type="button" data-manage-filter="ALL" aria-pressed="true"><span>Todos</span><strong data-manage-count="ALL">—</strong></button><button type="button" data-manage-filter="PENDING" aria-pressed="false"><span>Pendentes</span><strong data-manage-count="PENDING">—</strong></button><button type="button" data-manage-filter="WON" aria-pressed="false"><span>Ganhas</span><strong data-manage-count="WON">—</strong></button><button type="button" data-manage-filter="LOST" aria-pressed="false"><span>Perdidas</span><strong data-manage-count="LOST">—</strong></button></div>
+<div class="sb-manage-toolbar"><div><label for="sbManageVipSearch">Pesquisar</label><input id="sbManageVipSearch" data-manage-search type="search" placeholder="Jogo, seleção ou competição…"></div><div><label for="sbManageVipLeague">Competição</label><select id="sbManageVipLeague" data-manage-league><option value="">Todas as competições</option></select></div><div><label for="sbManageVipSort">Ordenar</label><select id="sbManageVipSort" data-manage-sort><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option><option value="league">Competição (A–Z)</option></select></div><button type="button" class="secondary" data-manage-clear>Limpar</button></div>
+<div class="tablewrap"><table class="sb-manage-table"><thead><tr><th>Jogo / Competição</th><th>Mercado / Seleção</th><th>Odd</th><th>Análise</th><th>Estado</th><th>Ações</th></tr></thead><tbody id="vipPredictionsBody"><tr><td colspan="6">A carregar...</td></tr></tbody></table></div>
+<div class="sb-manage-footer"><span data-manage-range>—</span><div class="sb-manage-pagination"><button type="button" class="secondary" data-manage-prev aria-label="Página anterior" disabled>‹</button><span data-manage-page></span><button type="button" class="secondary" data-manage-next aria-label="Página seguinte" disabled>›</button></div></div><p id="vipPredictionsMessage" role="status"></p></div></section>
 <section class="sb-admin-view" id="sb-admin-view-schedule" data-admin-section="schedule" hidden aria-labelledby="sb-admin-title-schedule"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-schedule" tabindex="-1">Agenda</h1><p>Planeia as publicações e consulta a fila de agendamentos.</p></div></div><div class="card sb-free-publisher"><div class="topline"><div><h2>Agendar publicação</h2><p class="hint">Prepara uma previsão grátis ou VIP para ser publicada automaticamente na data e hora escolhidas.</p></div><button type="button" class="secondary" onclick="loadScheduledPredictions()">ATUALIZAR AGENDA</button></div><div class="sb-free-picker"><button type="button" class="secondary sb-free-picker-toggle" id="sbSchedulePickerToggle" aria-expanded="false" aria-controls="sbSchedulePickerPanel"><span><strong>Escolher jogo do calendário</strong><small id="sbScheduleSelectedLabel">Futebol ou basquetebol · jogos por data</small></span><b aria-hidden="true">⌄</b></button>
 <div id="sbSchedulePickerPanel" class="sb-extra-picker-panel" hidden><div class="sb-free-picker-controls"><div><label for="sbScheduleSport">Modalidade</label><select id="sbScheduleSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><div><label for="sbScheduleDate">Data do encontro</label><input id="sbScheduleDate" type="date"></div><button type="button" class="secondary sb-extra-refresh" id="sbScheduleRefresh">Atualizar</button><div class="sb-free-search"><label for="sbScheduleSearch">Pesquisar encontro ou competição</label><input id="sbScheduleSearch" type="search" placeholder="Ex.: Benfica, Premier League…"></div></div><div id="sbScheduleFixtureStatus" class="sb-extra-fixture-status" role="status">Seleciona uma data.</div><div id="sbScheduleFixtures" class="sb-extra-fixtures" aria-label="Jogos disponíveis"></div><div class="sb-free-pagination sb-extra-pages" id="sbSchedulePages" hidden><button type="button" class="secondary" id="sbSchedulePrev" aria-label="Página anterior">‹</button><span id="sbSchedulePageLabel"></span><button type="button" class="secondary" id="sbScheduleNext" aria-label="Página seguinte">›</button></div></div></div><div class="sb-free-workspace"><div class="sb-free-editor"><div class="formgrid">
 <div><label for="scheduleType">Tipo de previsão</label><select id="scheduleType"><option value="FREE">Grátis</option><option value="VIP">VIP</option></select></div>
@@ -239,6 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="sb-admin-view" id="sb-admin-view-backup" data-admin-section="backup" hidden aria-labelledby="sb-admin-title-backup"><div class="sb-admin-view-head"><div><h1 id="sb-admin-title-backup" tabindex="-1">Cópias de segurança</h1><p>Exporta ou recupera os registos de prognósticos.</p></div></div><div class="card"><div class="topline"><div><h2>Cópia de segurança</h2><p class="hint">Descarrega uma cópia dos prognósticos grátis, VIP e publicações agendadas em formato JSON.</p></div><button class="secondary" id="backupButton" onclick="downloadPredictionsBackup()">DESCARREGAR BACKUP</button></div><p id="backupMessage" class="hint" role="status">Guarda este ficheiro num local seguro. Esta opção exporta os dados; não restaura automaticamente previsões apagadas.</p></div>
 <div class="card"><div class="topline"><div><h2>Restaurar cópia de segurança</h2><p class="hint">Seleciona um ficheiro JSON criado pelo SUPER BETS. Os registos existentes nunca serão substituídos.</p></div></div><label for="restoreFile">Ficheiro de backup (.json)</label><input id="restoreFile" type="file" accept=".json,application/json"><button class="primary" id="restoreButton" onclick="restorePredictionsBackup()">RESTAURAR BACKUP</button><p id="restoreMessage" class="hint" role="status">A restauração recupera apenas registos em falta. Agendamentos antigos ainda por publicar serão recuperados como cancelados para evitar publicações inesperadas.</p></div></section></div>
 </section>
+<dialog id="sbPredictionEditDialog" aria-labelledby="sbPredictionEditTitle"><form id="sbPredictionEditForm"><div class="sb-edit-head"><div><h2 id="sbPredictionEditTitle">Editar prognóstico</h2><p id="sbPredictionEditContext"></p></div><button type="button" class="secondary" id="sbPredictionEditClose" aria-label="Fechar edição">×</button></div><div class="sb-edit-body"><div class="formgrid"><div class="wide"><label for="sbEditMatch">Jogo</label><input id="sbEditMatch" required></div><div><label for="sbEditLeague">Competição</label><input id="sbEditLeague"></div><div><label for="sbEditMarket">Mercado</label><input id="sbEditMarket" required></div><div><label for="sbEditSelection">Seleção</label><input id="sbEditSelection" required></div><div><label for="sbEditOdds">Odd</label><input id="sbEditOdds" inputmode="decimal" required></div><div id="sbEditStakeWrap"><label for="sbEditStake">Valor simulado</label><select id="sbEditStake"></select></div><div class="wide" id="sbEditAnalysisWrap" hidden><label for="sbEditAnalysis">Análise VIP</label><textarea id="sbEditAnalysis" rows="4"></textarea></div></div><p class="sb-edit-warning" id="sbEditWarning" hidden>Este prognóstico já foi concluído. Alterar os dados pode afetar o histórico e as estatísticas.</p><p id="sbPredictionEditMessage" role="status"></p></div><div class="sb-edit-actions"><button type="button" class="secondary" id="sbPredictionEditCancel">Cancelar</button><button type="submit" class="primary" id="sbPredictionEditSave">Guardar alterações</button></div></form></dialog>
 <div id="vipMemberModal" role="dialog" aria-modal="true" aria-labelledby="vipMemberModalTitle"><div class="modalcard"><div class="topline"><h2 id="vipMemberModalTitle">Ficha do membro VIP</h2><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR</button></div><div id="vipMemberDetailsContent"><p class="hint">A carregar ficha...</p></div><h2 style="margin-top:22px">Histórico de pedidos VIP</h2><div id="vipMemberHistory">A carregar histórico...</div><div class="modalactions"><button class="secondary" type="button" onclick="closeVipMemberDetails()">FECHAR FICHA</button></div></div></div>
 <div id="publicationAlert" role="status" aria-live="polite" style="display:none;position:fixed;right:20px;bottom:20px;z-index:60;max-width:min(390px,calc(100vw - 28px));padding:17px 18px;border:1px solid #49dfa0;border-radius:14px;background:#102b2b;box-shadow:0 12px 40px #0009;color:#f4f8ff"><strong style="display:block;color:#49dfa0;margin-bottom:5px">🔔 NOVA PUBLICAÇÃO!</strong><p id="publicationAlertText" style="margin:0 0 12px;font-size:13px"></p><button type="button" class="secondary" onclick="dismissPublicationAlert()">FECHAR</button></div><div id="vipRequestAlert" role="alert" aria-live="assertive"><strong>🔔 NOVO PEDIDO VIP!</strong><p id="vipRequestAlertText">Alguém pediu acesso à área VIP.</p><button type="button" onclick="goToVipRequests()">VER PEDIDOS</button><button type="button" class="secondary" style="margin-left:6px" onclick="dismissVipRequestAlert()">FECHAR</button></div>
 </main>
@@ -299,7 +306,7 @@ function sbAdminOpenView(key,focus=true){
 document.querySelectorAll('[data-admin-view],[data-admin-go]').forEach(button=>button.addEventListener('click',()=>sbAdminOpenView(button.dataset.adminView||button.dataset.adminGo)));
 ['email','password'].forEach(id=>document.getElementById(id).addEventListener('keydown',event=>{if(event.key==='Enter'&&!document.getElementById('loginButton').disabled){event.preventDefault();login();}}));
 function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden');document.body.classList.add('sb-admin-active');sbAdminOpenView('overview',false)}
-function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden');document.body.classList.remove('sb-admin-active')}
+function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden');document.body.classList.remove('sb-admin-active');sbClosePredictionEditor(true)}
 
 async function verifyAdmin(user){
 const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
@@ -616,34 +623,8 @@ say('vipPublishMessage','✓ Previsão VIP publicada.');await loadVipPredictions
 }catch(error){say('vipPublishMessage','Não foi possível publicar: '+error.message);}
 finally{button.disabled=false;}
 }
-async function loadVipPredictionsAdmin(){
-const body=document.getElementById('vipPredictionsBody');if(!body)return;body.replaceChildren();say('vipPredictionsMessage','A carregar...');
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
-const {data,error}=await db.from('vip_predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='Ainda não existem previsões VIP.';tr.append(td);body.append(tr);}
-data.forEach(p=>{
-const tr=document.createElement('tr');
-const match=document.createElement('td');match.textContent=p.match;
-const selection=document.createElement('td');selection.textContent=p.selection;
-const odds=document.createElement('td');odds.textContent=p.odds;
-const state=document.createElement('td'),select=document.createElement('select');select.setAttribute('aria-label','Estado da previsão VIP');
-[['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=p.status;state.append(select);
-const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateVipPredictionStatus(p.id,select.value,save);action.append(save);
-const deleteCell=document.createElement('td'),remove=document.createElement('button');remove.className='danger';remove.textContent='APAGAR';remove.onclick=()=>deletePrediction('vip_predictions',p.id,remove,'VIP');deleteCell.append(remove);
-tr.append(match,selection,odds,state,action,deleteCell);body.append(tr);
-});
-say('vipPredictionsMessage',data.length+' previsão(ões) VIP carregada(s).');
-}catch(error){say('vipPredictionsMessage','Erro ao carregar previsões VIP: '+error.message);}
-}
-async function updateVipPredictionStatus(id,status,button){
-button.disabled=true;
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
-const {error}=await db.from('vip_predictions').update({status}).eq('id',id);if(error)throw error;
-say('vipPredictionsMessage','✓ Estado da previsão VIP atualizado.');await loadVipPredictionsAdmin();
-}catch(error){say('vipPredictionsMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
-}
+async function loadVipPredictionsAdmin(){return sbLoadManagedPredictions('vip');}
+async function updateVipPredictionStatus(id,status,button){return sbChangeManagedStatus('vip',id,status,button);}
 async function createScheduledPrediction(){
 const button=document.getElementById('scheduleButton');button.disabled=true;say('scheduleMessage','');
 try{
@@ -849,48 +830,94 @@ say('performanceMessage','Grátis: '+free.won+' ganhas, '+free.lost+' perdidas, 
 }
 
 function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
-async function loadPredictions(){
-const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
-const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
-data.forEach(p=>{
-const tr=document.createElement('tr');
-const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
-const market=document.createElement('td');market.textContent=p.market||'—';
-const selection=document.createElement('td');selection.textContent=p.selection||'—';
-const odds=document.createElement('td');odds.textContent=p.odds??'—';
-const stake=document.createElement('td');stake.textContent=p.stake_eur==null?'—':Number(p.stake_eur).toFixed(2)+' €';
-const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
-[['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
-const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
-const deleteCell=document.createElement('td'),remove=document.createElement('button');remove.className='danger';remove.textContent='APAGAR';remove.onclick=()=>deletePrediction('predictions',p.id,remove,'GRÁTIS');deleteCell.append(remove);
-tr.append(info,market,selection,odds,stake,state,action,deleteCell);body.append(tr);
+const sbManageNode=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=String(value);return e;};
+const sbManageStatus=value=>['PENDING','WON','LOST'].includes(String(value).toUpperCase())?String(value).toUpperCase():'PENDING';
+const sbManageNorm=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const sbManageStates={free:{root:document.getElementById('sbManageFree'),body:document.getElementById('predictionsBody'),message:'listMessage',table:'predictions',type:'GRÁTIS',rows:[],filter:'ALL',page:0,size:8,loaded:false,request:0},vip:{root:document.getElementById('sbManageVip'),body:document.getElementById('vipPredictionsBody'),message:'vipPredictionsMessage',table:'vip_predictions',type:'VIP',rows:[],filter:'ALL',page:0,size:8,loaded:false,request:0}};
+function sbManageQuery(state,selector){return state.root.querySelector(selector);}
+function sbManageBlank(state,text){const row=sbManageNode('tr'),cell=sbManageNode('td','sb-manage-empty',text);cell.colSpan=6;row.append(cell);state.body.replaceChildren(row);}
+function sbManageUpdateLeagues(state){
+ const select=sbManageQuery(state,'[data-manage-league]'),previous=select.value,leagues=[...new Set(state.rows.map(p=>String(p.league||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+ select.replaceChildren();let all=sbManageNode('option','','Todas as competições');all.value='';select.append(all);leagues.forEach(league=>{const opt=sbManageNode('option','',league);opt.value=league;select.append(opt)});select.value=leagues.includes(previous)?previous:'';
+}
+function sbRenderManagedRows(kind){
+ const state=sbManageStates[kind];if(!state.loaded)return;
+ const counts={ALL:state.rows.length,PENDING:0,WON:0,LOST:0};state.rows.forEach(p=>counts[sbManageStatus(p.status)]++);
+ state.root.querySelectorAll('[data-manage-count]').forEach(e=>e.textContent=String(counts[e.dataset.manageCount]));state.root.querySelectorAll('[data-manage-filter]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.manageFilter===state.filter)));
+ const term=sbManageNorm(sbManageQuery(state,'[data-manage-search]').value).trim(),league=sbManageQuery(state,'[data-manage-league]').value,sort=sbManageQuery(state,'[data-manage-sort]').value;
+ const filtered=state.rows.filter(p=>(state.filter==='ALL'||sbManageStatus(p.status)===state.filter)&&(!league||String(p.league||'').trim()===league)&&sbManageNorm([p.match,p.league,p.market,p.selection].join(' ')).includes(term));const time=p=>Date.parse(p.created_at||'')||0;
+ filtered.sort((a,b)=>sort==='oldest'?time(a)-time(b):sort==='league'?String(a.league||'').localeCompare(String(b.league||''),'pt')||time(b)-time(a):time(b)-time(a));
+ const pages=Math.max(1,Math.ceil(filtered.length/state.size));state.page=Math.max(0,Math.min(state.page,pages-1));const start=state.page*state.size,visible=filtered.slice(start,start+state.size);
+ sbManageQuery(state,'[data-manage-range]').textContent=filtered.length?(start+1)+'–'+(start+visible.length)+' de '+filtered.length+' resultados':'0 resultados';sbManageQuery(state,'[data-manage-page]').textContent='Página '+(state.page+1)+' de '+pages;sbManageQuery(state,'[data-manage-prev]').disabled=state.page===0;sbManageQuery(state,'[data-manage-next]').disabled=state.page>=pages-1;
+ state.body.replaceChildren();if(!visible.length){sbManageBlank(state,state.rows.length?'Nenhum prognóstico corresponde aos filtros.':'Ainda não existem prognósticos publicados.');return;}
+ visible.forEach(p=>{
+  const tr=sbManageNode('tr'),info=sbManageNode('td','sb-manage-match');info.append(sbManageNode('strong','',p.match||'Jogo'),sbManageNode('small','',p.league||'Sem competição'));const date=new Date(p.created_at||'');if(Number.isFinite(date.getTime()))info.append(sbManageNode('small','sb-manage-date',date.toLocaleDateString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric'})));
+  const pick=sbManageNode('td','sb-manage-pick');pick.append(sbManageNode('small','',p.market||'—'),sbManageNode('strong','',p.selection||'—'));const odd=sbManageNode('td','sb-manage-odd',p.odds??'—');
+  const extra=sbManageNode('td','sb-manage-extra',kind==='vip'?(p.analysis||'—'):(p.stake_eur==null?'—':Number(p.stake_eur).toLocaleString('pt-PT',{style:'currency',currency:'EUR'})));if(kind==='vip')extra.title=p.analysis||'';
+  const current=sbManageStatus(p.status),status=sbManageNode('td','sb-manage-state'),badge=sbManageNode('span','sb-manage-badge sb-manage-'+current.toLowerCase(),statusText(current)),select=sbManageNode('select');select.setAttribute('aria-label','Estado de '+(p.match||'prognóstico'));
+  [['PENDING','Pendente'],['WON','Ganha'],['LOST','Perdida']].forEach(([value,label])=>{const option=sbManageNode('option','',label);option.value=value;select.append(option)});select.value=current;
+  const save=sbManageNode('button','secondary sb-manage-save','Guardar');save.type='button';save.disabled=true;select.onchange=()=>{save.disabled=select.value===current;};save.onclick=()=>sbChangeManagedStatus(kind,p.id,select.value,save);status.append(badge,select,save);
+  const actions=sbManageNode('td','sb-manage-actions'),edit=sbManageNode('button','secondary','Editar'),remove=sbManageNode('button','danger','Apagar');edit.type=remove.type='button';edit.onclick=()=>sbOpenPredictionEditor(kind,p);remove.onclick=()=>deletePrediction(state.table,p.id,remove,state.type,p.match);actions.append(edit,remove);tr.append(info,pick,odd,extra,status,actions);state.body.append(tr);
+ });
+}
+Object.entries(sbManageStates).forEach(([kind,state])=>{
+ state.root.querySelectorAll('[data-manage-filter]').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.manageFilter;state.page=0;sbRenderManagedRows(kind);}));
+ ['search','league','sort'].forEach(key=>sbManageQuery(state,'[data-manage-'+key+']').addEventListener(key==='search'?'input':'change',()=>{state.page=0;sbRenderManagedRows(kind);}));
+ sbManageQuery(state,'[data-manage-clear]').addEventListener('click',()=>{state.filter='ALL';state.page=0;sbManageQuery(state,'[data-manage-search]').value='';sbManageQuery(state,'[data-manage-league]').value='';sbManageQuery(state,'[data-manage-sort]').value='recent';sbRenderManagedRows(kind);});
+ sbManageQuery(state,'[data-manage-prev]').addEventListener('click',()=>{state.page--;sbRenderManagedRows(kind);});sbManageQuery(state,'[data-manage-next]').addEventListener('click',()=>{state.page++;sbRenderManagedRows(kind);});
 });
-say('listMessage',data.length+' prognóstico(s) carregado(s).');
-}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+async function sbLoadManagedPredictions(kind){
+ const state=sbManageStates[kind],request=++state.request;state.loaded=false;sbManageBlank(state,'A carregar prognósticos…');say(state.message,'A carregar…');
+ state.root.querySelectorAll('[data-manage-count]').forEach(e=>e.textContent='—');sbManageQuery(state,'[data-manage-range]').textContent='—';sbManageQuery(state,'[data-manage-page]').textContent='';sbManageQuery(state,'[data-manage-prev]').disabled=true;sbManageQuery(state,'[data-manage-next]').disabled=true;
+ try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
+  const {data,error}=await db.from(state.table).select('*').order('created_at',{ascending:false});if(request!==state.request)return false;if(error)throw error;
+  state.rows=Array.isArray(data)?data:[];state.loaded=true;sbManageUpdateLeagues(state);sbRenderManagedRows(kind);say(state.message,state.rows.length+' prognósticos carregados.');return true;
+ }catch(error){if(request!==state.request)return false;state.rows=[];sbManageBlank(state,'Não foi possível carregar os prognósticos.');say(state.message,'Erro ao carregar: '+error.message);return false;}
 }
-async function deletePrediction(table,id,button,type){
+async function loadPredictions(){return sbLoadManagedPredictions('free');}
+async function sbChangeManagedStatus(kind,id,status,button){
+ const state=sbManageStates[kind];if(!state||!['PENDING','WON','LOST'].includes(status))return;button.disabled=true;
+ try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+  const {data,error}=await db.from(state.table).update({status}).eq('id',id).select('id').maybeSingle();if(error)throw error;if(!data)throw Error('O prognóstico não foi atualizado.');
+  const loaded=await sbLoadManagedPredictions(kind);if(loaded)say(state.message,'✓ Estado atualizado para '+statusText(status)+'.');await loadPredictionAudit();await loadPerformanceDashboard();
+ }catch(error){say(state.message,'Não foi possível atualizar: '+error.message);button.disabled=false;}
+}
+async function updateStatus(id,status,button){return sbChangeManagedStatus('free',id,status,button);}
+async function deletePrediction(table,id,button,type,match){
  if(!['predictions','vip_predictions'].includes(table))return;
- if(!confirm('Tens a certeza de que queres apagar definitivamente este prognóstico '+type+'? Esta ação não pode ser desfeita.'))return;
- button.disabled=true;
- try{
-  const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
-  const {error}=await db.from(table).delete().eq('id',id);if(error)throw error;
-  say(table==='predictions'?'listMessage':'vipPredictionsMessage','✓ Prognóstico '+type+' apagado.');
-  if(table==='predictions')await loadPredictions();else await loadVipPredictionsAdmin();
-  await loadPredictionAudit();await loadPerformanceDashboard();
- }catch(error){say(table==='predictions'?'listMessage':'vipPredictionsMessage','Não foi possível apagar: '+error.message);button.disabled=false;}
+ if(!confirm('Apagar definitivamente o prognóstico '+type+(match?' «'+match+'»':'')+'? Esta ação não pode ser desfeita.'))return;
+ const kind=table==='predictions'?'free':'vip',state=sbManageStates[kind];button.disabled=true;
+ try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+  const {data,error}=await db.from(table).delete().eq('id',id).select('id').maybeSingle();if(error)throw error;if(!data)throw Error('O prognóstico não foi apagado.');
+  const loaded=await sbLoadManagedPredictions(kind);if(loaded)say(state.message,'✓ Prognóstico '+type+' apagado.');await loadPredictionAudit();await loadPerformanceDashboard();
+ }catch(error){say(state.message,'Não foi possível apagar: '+error.message);button.disabled=false;}
 }
-async function updateStatus(id,status,button){
-button.disabled=true;
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
-const {error}=await db.from('predictions').update({status}).eq('id',id);if(error)throw error;
-say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await loadPredictions();
-}catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
+const sbEditEl=id=>document.getElementById(id);
+let sbEditingPrediction=null,sbEditingBusy=false;
+function sbOpenPredictionEditor(kind,p){
+ if(!sbManageStates[kind]||!p||sbEditingBusy||adminPanel.classList.contains('hidden'))return;
+ sbEditingPrediction={kind,row:p};const vip=kind==='vip';sbEditEl('sbPredictionEditTitle').textContent=vip?'Editar previsão VIP':'Editar prognóstico grátis';sbEditEl('sbPredictionEditContext').textContent=p.match||'Prognóstico';
+ [['sbEditMatch',p.match],['sbEditLeague',p.league],['sbEditMarket',p.market],['sbEditSelection',p.selection],['sbEditOdds',p.odds],['sbEditAnalysis',p.analysis]].forEach(([id,value])=>sbEditEl(id).value=value??'');
+ sbEditEl('sbEditStakeWrap').hidden=vip;sbEditEl('sbEditAnalysisWrap').hidden=!vip;
+ const stake=sbEditEl('sbEditStake'),old=String(p.stake_eur??'');stake.replaceChildren();const options=['5','10','50','100'];if(!vip&&!options.includes(old))options.unshift(old);options.forEach(value=>{const option=sbManageNode('option','',value?value+' €':'Sem valor definido');option.value=value;stake.append(option)});stake.value=vip?'5':old;
+ sbEditEl('sbEditWarning').hidden=sbManageStatus(p.status)==='PENDING';say('sbPredictionEditMessage','');const dialog=sbEditEl('sbPredictionEditDialog');if(!dialog.open)dialog.showModal();
 }
+function sbClosePredictionEditor(force=false){if(sbEditingBusy&&!force)return;const dialog=sbEditEl('sbPredictionEditDialog');if(dialog.open)dialog.close();sbEditingPrediction=null;}
+sbEditEl('sbPredictionEditClose').addEventListener('click',()=>sbClosePredictionEditor());sbEditEl('sbPredictionEditCancel').addEventListener('click',()=>sbClosePredictionEditor());sbEditEl('sbPredictionEditDialog').addEventListener('cancel',event=>{event.preventDefault();sbClosePredictionEditor();});
+sbEditEl('sbPredictionEditForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!sbEditingPrediction||sbEditingBusy)return;const {kind,row}=sbEditingPrediction,state=sbManageStates[kind],vip=kind==='vip',button=sbEditEl('sbPredictionEditSave'),val=id=>String(sbEditEl(id).value??'').trim();
+ const match=val('sbEditMatch'),league=val('sbEditLeague'),market=val('sbEditMarket'),selection=val('sbEditSelection'),odds=Number(val('sbEditOdds').replace(',','.'));
+ if(!match||!market||!selection||!Number.isFinite(odds)||odds<=1){say('sbPredictionEditMessage','Preenche jogo, mercado, seleção e uma odd válida superior a 1.00.');return;}
+ const payload={match,league,market,selection,odds};if(vip)payload.analysis=val('sbEditAnalysis');else{const stake=val('sbEditStake');if(stake!==String(row.stake_eur??'')&&!['5','10','50','100'].includes(stake)){say('sbPredictionEditMessage','Escolhe um valor válido.');return;}if(stake!=='')payload.stake_eur=Number(stake);}
+ if(sbManageStatus(row.status)!=='PENDING'&&!confirm('Este prognóstico já está concluído. Guardar as alterações ao histórico?'))return;
+ sbEditingBusy=true;button.disabled=true;say('sbPredictionEditMessage','A guardar…');
+ try{const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
+  const {data,error}=await db.from(state.table).update(payload).eq('id',row.id).select('id').maybeSingle();if(error)throw error;if(!data)throw Error('O prognóstico não foi atualizado.');
+  sbClosePredictionEditor(true);const loaded=await sbLoadManagedPredictions(kind);if(loaded)say(state.message,'✓ Alterações guardadas.');await loadPredictionAudit();await loadPerformanceDashboard();
+ }catch(error){if(sbEditingPrediction)say('sbPredictionEditMessage','Não foi possível guardar: '+error.message);else say(state.message,'Não foi possível guardar: '+error.message);}
+ finally{sbEditingBusy=false;button.disabled=false;}
+});
+
 (async()=>{
 try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();subscribeToVipRequests();startPublicationAlerts();await loadPredictions();await loadVipOverview();await loadVipMembersAdmin();await loadVipBans();await loadVipRequests();await loadVipPredictionsAdmin();await loadPredictionAudit();await loadPerformanceDashboard();await loadScheduledPredictions();await loadCommentReports();}}
 catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
@@ -1070,6 +1097,40 @@ main.container.sb-admin-shell{max-width:1510px!important;width:100%!important;ma
 :is(#sb-admin-view-vip,#sb-admin-view-schedule) .sb-free-preview .hint{margin:10px 0 0!important;font-size:11px!important}
 @media(max-width:1050px){.sb-extra-fixtures{grid-template-columns:1fr}}
 @media(max-width:600px){:is(#sb-admin-view-vip,#sb-admin-view-schedule) .sb-free-publisher{padding:11px!important}.sb-free-picker-controls .sb-extra-refresh{grid-column:1/-1}}
+</style>
+<style id="sb-admin-prediction-management-v1">
+.sb-manage-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.sb-admin-view .sb-manage-counts button{display:flex!important;align-items:center;justify-content:space-between;gap:7px;padding:11px!important;text-align:left;background:#21172e!important;color:#dbcaed!important;border:1px solid #513867!important;border-radius:8px!important;min-height:51px!important}
+.sb-manage-counts button span{font-size:12px;font-weight:700}.sb-manage-counts button strong{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;background:none!important;box-shadow:none!important;text-shadow:none!important;color:#f5eaff}
+.sb-manage-counts button[data-manage-filter=WON] strong{color:#a1e5b9!important}.sb-manage-counts button[data-manage-filter=LOST] strong{color:#ffabb7!important}
+.sb-admin-view .sb-manage-counts button[aria-pressed=true]{background:linear-gradient(120deg,#4a2d65,#2d1f3e)!important;border-color:#bc8bea!important}
+.sb-manage-toolbar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) auto;align-items:end;gap:8px;margin:0 0 12px}
+.sb-manage-toolbar label{margin:0 0 5px!important}.sb-manage-toolbar button{min-height:44px!important}
+.sb-admin-view .sb-manage-table{width:100%;min-width:790px;background:#140e1f!important}
+.sb-manage-match strong,.sb-manage-pick strong{display:block;color:#f7ecff!important;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.sb-manage-match small,.sb-manage-pick small{display:block;color:#bda9ce!important;font-size:11px;margin:3px 0;line-height:1.3}
+.sb-manage-date{opacity:.9}.sb-manage-odd{font-weight:850;white-space:nowrap}.sb-manage-extra{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-manage-state{min-width:134px}.sb-manage-badge{display:inline-flex!important;padding:4px 7px;margin-bottom:6px;border-radius:5px;border:1px solid #79579d;background:#38244d;color:#e3c2ff;font-size:10px;font-weight:850}
+.sb-manage-badge.sb-manage-won{background:#20352c;color:#a8e7c2;border-color:#4d8c6b}.sb-manage-badge.sb-manage-lost{background:#3c222d;color:#ffb5bd;border-color:#955568}
+.sb-admin-view .sb-manage-state select{display:block;width:100%;margin-bottom:5px}.sb-admin-view .sb-manage-state .sb-manage-save{width:100%;min-height:31px!important}
+.sb-manage-actions{min-width:85px}.sb-admin-view .sb-manage-actions button{display:block;width:100%;margin:0 0 5px}.sb-admin-view .sb-manage-table td{vertical-align:middle}
+.sb-manage-empty{text-align:center;padding:25px!important;color:#c9b6dc!important}
+.sb-manage-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;color:#cbb6df;font-size:12px}
+.sb-manage-pagination{display:flex;align-items:center;gap:7px}.sb-manage-pagination button{min-width:37px;font-size:18px!important;line-height:1;padding:3px 8px!important}
+#sbPredictionEditDialog{width:min(600px,calc(100vw - 22px));max-width:600px;max-height:calc(100dvh - 26px);padding:0!important;overflow:auto;background:#1a1226!important;border:1px solid #8a61b2!important;border-radius:15px!important;color:#f8efff!important;box-shadow:0 24px 85px #000b}
+#sbPredictionEditDialog::backdrop{background:#07050cbb;backdrop-filter:blur(3px)}
+#sbPredictionEditForm{margin:0}.sb-edit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 19px;background:linear-gradient(120deg,#38234f,#23172e);border-bottom:1px solid #684886}
+.sb-edit-head h2{margin:0 0 4px!important;font-size:21px!important}.sb-edit-head p{margin:0;color:#d4bbeb!important;font-size:13px;overflow-wrap:anywhere}
+.sb-edit-head button{font-size:19px!important;min-width:40px;padding:7px 10px!important}.sb-edit-body{padding:10px 19px 15px}
+#sbPredictionEditDialog input,#sbPredictionEditDialog select,#sbPredictionEditDialog textarea{width:100%;min-height:42px;padding:10px!important;background:#100b19!important;color:#fbf6ff!important;border:1px solid #634482!important;border-radius:8px!important;font:inherit!important}
+#sbPredictionEditDialog textarea{resize:vertical;min-height:75px}#sbPredictionEditDialog label{color:#e1cfee!important;font-size:13px!important}
+#sbEditStakeWrap[hidden],#sbEditAnalysisWrap[hidden],#sbEditWarning[hidden]{display:none!important}
+.sb-edit-warning{padding:10px;border:1px solid #946b9b;border-radius:7px;background:#35233d;color:#f4c8ed!important;font-size:12px}
+#sbPredictionEditMessage{font-size:12px;color:#dcb9fa!important;margin-bottom:0}
+.sb-edit-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 19px;border-top:1px solid #54396d;background:#21162e}
+#sbPredictionEditDialog .sb-edit-actions button{width:auto;margin:0;min-height:42px;padding:10px 14px;font-size:13px!important}
+@media(max-width:850px){.sb-manage-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.sb-manage-counts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sb-admin-view .sb-manage-counts button{padding:8px!important}.sb-manage-toolbar{grid-template-columns:1fr!important}.sb-manage-footer{flex-wrap:wrap}.sb-edit-head,.sb-edit-body,.sb-edit-actions{padding-left:12px;padding-right:12px}#sbPredictionEditDialog .formgrid{grid-template-columns:1fr!important}.sb-edit-actions button{flex:1}}
 </style>
 </body>
 </html>
