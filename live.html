@@ -4143,13 +4143,98 @@ body>header .user-menu-heading{display:flex!important;flex-direction:column!impo
 body>header .live-header-account-actions{display:flex;flex-wrap:wrap;gap:8px}
 body>header .live-header-account-actions .btn,body>header .notification-panel .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:11px;padding:10px 12px}
 </style>
+
+<style id="sb-live-exact-home-header-css">
+.notification-wrap{position:relative;flex:0 0 auto}
+.notification-trigger{position:relative;width:42px;height:42px;border:1px solid #472b5a;border-radius:12px;background:#070510;color:#fff;font-size:20px;cursor:pointer}
+.notification-trigger:hover{border-color:#a855f7}
+.notification-count{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#ff5268;color:white;font-size:10px;font-weight:900;display:grid;place-items:center}
+.notification-panel{position:absolute;right:0;top:calc(100% + 12px);width:min(380px,92vw);max-height:65vh;overflow:auto;padding:16px;border:1px solid #4b2e5f;border-radius:16px;background:#1b0b25;box-shadow:0 18px 55px #0009;z-index:999;color:#faf7ff}
+.notification-item{padding:12px 0;border-bottom:1px solid #382844;font-size:13px}
+.notification-item small{display:block;color:#b6a8c4;margin-top:5px}
+.notification-empty{color:#b6a8c4;font-size:13px;padding:14px 0}
+.notification-item.unread strong{color:#d8b4fe}
+.user-menu-wrap{position:relative;flex:0 0 auto}
+.user-menu-trigger{display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #472b5a;border-radius:12px;background:#070510;color:#faf7ff;font-weight:850;font-size:12px;cursor:pointer;white-space:nowrap}
+.user-menu-trigger:hover{border-color:#a855f7}
+.user-menu-trigger img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #a855f7}
+.user-menu-panel{position:absolute;right:0;top:calc(100% + 12px);width:min(440px,92vw);max-height:75vh;overflow:auto;padding:18px;border:1px solid #4b2e5f;border-radius:16px;background:#1b0b25;box-shadow:0 18px 55px #0009;z-index:999;color:#faf7ff}
+.user-menu-heading{display:flex;flex-direction:column;gap:3px;margin-bottom:15px;padding-bottom:13px;border-bottom:1px solid #382844}
+.user-menu-heading span{font-size:12px;color:#b6a8c4}
+.user-menu-panel label{display:block;margin-top:10px;font-size:12px;color:#cab2da}
+.user-menu-panel input{display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #4b2e5f;border-radius:9px;background:#070510;color:#fff}
+.user-menu-panel .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.user-menu-panel .btn{font-size:11px;padding:10px 12px}
+.user-menu-panel .btn.secondary{background:#070510;color:#faf7ff;border:1px solid #472b5a}
+@media(max-width:900px){.notification-panel{position:fixed;top:120px;right:4%}.user-menu-panel{position:fixed;top:120px;right:4%;width:min(440px,92vw)}}
+</style><style id="super-bets-home-navigation-refinement-v1">
+/* Homepage header refinement — keep account menu visuals and behaviour intact */
+header{background:rgba(6,9,6,.96)!important;border-bottom:1px solid #302338!important;box-shadow:0 8px 28px #0005!important}
+header .nav{width:min(1320px,92%)!important;min-height:72px!important;height:auto!important;gap:clamp(12px,2vw,28px)!important}
+header .nav>nav{display:flex!important;flex:1 1 auto!important;justify-content:center!important;align-items:center!important;gap:clamp(10px,1.35vw,20px)!important;min-width:0!important;overflow:visible!important;padding:0!important;scrollbar-width:none!important}
+header .nav>nav a{position:relative!important;flex:0 0 auto!important;padding:10px 0!important;color:#c6b5d1!important;font-size:10px!important;font-weight:850!important;letter-spacing:.055em!important;text-transform:uppercase!important;transition:color .18s ease!important}
+header .nav>nav a:after{content:""!important;position:absolute!important;left:0!important;right:100%!important;bottom:3px!important;height:2px!important;border-radius:2px!important;background:#af4af3!important;transition:right .18s ease!important}
+header .nav>nav a:hover{color:#f3f8ed!important}
+header .nav>nav a:hover:after{right:0!important}
+header .brand{flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:1000px){
+ header .nav{min-height:66px!important;flex-wrap:wrap!important;gap:7px 12px!important;padding:9px 0 8px!important}
+ header .nav>nav{order:5!important;flex:0 0 100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:5px 1px 8px!important;scrollbar-width:none!important}
+ header .nav>nav::-webkit-scrollbar{display:none!important}
+ header .nav>nav a{padding:8px 10px!important;border:1px solid #302339!important;border-radius:5px!important;background:#0f0a12!important;font-size:9px!important;white-space:nowrap!important}
+ header .nav>nav a:after{display:none!important}
+ header .nav>nav a:hover{border-color:#744e8d!important;background:#18101e!important}
+ header .nav>.brand{order:1!important;margin-right:auto!important}
+ header .nav>.notification-wrap{order:2!important;margin-left:auto!important}
+ header .nav>.user-menu-wrap{order:3!important}
+}
+@media(max-width:520px){
+ header .nav{width:92%!important;gap:7px!important}
+ header .nav>nav{margin:0 -1px!important}
+ header .nav>nav a{padding:7px 9px!important;font-size:8px!important;letter-spacing:.04em!important}
+}
+</style>
+<style id="sb-live-exact-home-header-final-override">
+body>header{background:rgba(6,9,6,.96)!important;border-bottom:1px solid #302338!important;box-shadow:0 8px 28px #0005!important}
+body>header .nav{width:min(1320px,92%)!important;min-height:72px!important;height:auto!important;gap:clamp(12px,2vw,28px)!important}
+body>header .nav>nav{display:flex!important;flex:1 1 auto!important;justify-content:center!important;align-items:center!important;gap:clamp(10px,1.35vw,20px)!important;min-width:0!important;overflow:visible!important;padding:0!important;scrollbar-width:none!important}
+body>header .nav>nav a{position:relative!important;flex:0 0 auto!important;padding:10px 0!important;color:#c6b5d1!important;font-size:10px!important;font-weight:850!important;letter-spacing:.055em!important;text-transform:uppercase!important;transition:color .18s ease!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body>header .nav>nav a:after{content:""!important;position:absolute!important;left:0!important;right:100%!important;bottom:3px!important;height:2px!important;border-radius:2px!important;background:#af4af3!important;transition:right .18s ease!important}
+body>header .nav>nav a:hover,body>header .nav>nav a.active{color:#f3f8ed!important}
+body>header .nav>nav a:hover:after,body>header .nav>nav a.active:after{right:0!important}
+body>header .brand{flex:0 0 auto!important;white-space:nowrap!important}
+body>header .notification-wrap,body>header .user-menu-wrap{position:relative!important;flex:0 0 auto!important}
+body>header .notification-trigger{width:42px!important;height:42px!important;padding:0!important;border:1px solid #472b5a!important;border-radius:12px!important;background:#070510!important;color:#fff!important;font-size:20px!important}
+body>header .user-menu-trigger{display:flex!important;align-items:center!important;gap:9px!important;padding:8px 12px!important;border:1px solid #472b5a!important;border-radius:12px!important;background:#070510!important;color:#faf7ff!important;font-weight:850!important;font-size:12px!important}
+body>header .notification-panel{position:absolute!important;right:0!important;top:calc(100% + 12px)!important;width:min(380px,92vw)!important;max-height:65vh!important;overflow:auto!important;padding:16px!important;border:1px solid #4b2e5f!important;border-radius:16px!important;background:#1b0b25!important;box-shadow:0 18px 55px #0009!important;z-index:999!important}
+body>header .user-menu-panel{position:absolute!important;right:0!important;top:calc(100% + 12px)!important;width:min(440px,92vw)!important;max-height:75vh!important;overflow:auto!important;padding:18px!important;border:1px solid #4b2e5f!important;border-radius:16px!important;background:#1b0b25!important;box-shadow:0 18px 55px #0009!important;z-index:999!important}
+@media(max-width:1000px){
+ body>header .nav{min-height:66px!important;flex-wrap:wrap!important;gap:7px 12px!important;padding:9px 0 8px!important}
+ body>header .nav>nav{order:5!important;flex:0 0 100%!important;justify-content:flex-start!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:5px 1px 8px!important;scrollbar-width:none!important}
+ body>header .nav>nav::-webkit-scrollbar{display:none!important}
+ body>header .nav>nav a{padding:8px 10px!important;border:1px solid #302339!important;border-radius:5px!important;background:#0f0a12!important;font-size:9px!important;white-space:nowrap!important}
+ body>header .nav>nav a:after{display:none!important}
+ body>header .nav>nav a:hover{border-color:#744e8d!important;background:#18101e!important}
+ body>header .nav>.brand{order:1!important;margin-right:auto!important}
+ body>header .nav>.notification-wrap{order:2!important;margin-left:auto!important}
+ body>header .nav>.user-menu-wrap{order:3!important}
+}
+@media(max-width:520px){body>header .nav{width:92%!important;gap:7px!important}body>header .nav>nav{margin:0 -1px!important}body>header .nav>nav a{padding:7px 9px!important;font-size:8px!important;letter-spacing:.04em!important}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
-<div class="notification-wrap"><button class="notification-trigger" id="liveNotificationTrigger" type="button" aria-label="Notificações" aria-expanded="false" onclick="toggleLiveHeaderPanel('liveNotificationPanel','liveNotificationTrigger')">♧</button><div class="notification-panel" id="liveNotificationPanel" style="display:none"><strong>Notificações</strong><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div><a class="btn secondary" href="profile.html">ABRIR PERFIL</a></div></div>
-<div class="user-menu-wrap"><button class="user-menu-trigger" id="liveUserMenuTrigger" type="button" aria-expanded="false" aria-controls="liveUserMenuPanel" onclick="toggleLiveHeaderPanel('liveUserMenuPanel','liveUserMenuTrigger')"><span>Entrar / Perfil</span><span aria-hidden="true">⌄</span></button><div class="user-menu-panel" id="liveUserMenuPanel" style="display:none"><div class="user-menu-heading"><strong>A tua conta SUPER BETS</strong><span>Inicia sessão ou gere o teu perfil</span></div><div class="live-header-account-actions"><a class="btn" href="profile.html">ABRIR PERFIL</a><a class="btn secondary" href="index.html#vip">ÁREA VIP</a></div></div></div>
+<nav aria-label="Navegação principal"><a href="#home">Início</a><a class="active" href="live.html" aria-current="page">EM DIRETO</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
+<div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
+<div class="user-menu-wrap">
+<button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
+<div class="user-menu-panel" id="userMenuPanel" style="display:none">
+<div class="user-menu-heading"><strong id="userMenuTitle">A tua conta SUPER BETS</strong><span id="userMenuSubtitle">Inicia sessão ou cria o teu perfil</span></div>
+<div id="vipLoggedOut"><label for="vipEmail">Email</label><input id="vipEmail" type="email" placeholder="O teu email" autocomplete="email" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><label for="vipPassword">Palavra-passe</label><input id="vipPassword" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" style="display:block;width:100%;margin:7px 0;padding:13px;border:1px solid #3f5a2b;border-radius:9px;background:#070510;color:#fff"><div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="button" onclick="vipSignUp()">CRIAR CONTA</button><button class="btn secondary" type="button" onclick="vipSignIn()">INICIAR SESSÃO</button></div><button class="btn secondary" type="button" onclick="vipResetPassword()" style="margin-top:10px">ESQUECI-ME DA PALAVRA-PASSE</button></div>
+
+<div id="vipLoggedIn" style="display:none"><p id="vipAccount" class="sub"></p><p id="vipStatus" style="color:#c9dfb9;font-weight:800"></p><div class="actions" style="justify-content:flex-start"><a class="btn secondary" href="profile.html">EDITAR PERFIL</a><button class="btn" id="vipRequestButton" type="button" onclick="requestVip()">PEDIR ACESSO VIP</button><button class="btn secondary" type="button" onclick="vipSignOut()">TERMINAR SESSÃO</button></div></div>
+<p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
 </div></header>
 <main class="wrap sb-live-page">
 <section class="hero"><div class="hero-content"><div class="eyebrow">SUPER BETS · RESULTADOS EM TEMPO REAL</div><h1>SUPER <span>BETS</span></h1><p class="intro">A TUA PLATAFORMA DE APOSTAS DESPORTIVAS</p><div class="hero-bottom"><a class="live-pill" href="#matches">Segue os jogos, faz as tuas previsões!</a></div></div><aside class="live-hero-console" aria-label="Destaque de jogos">
@@ -5080,6 +5165,148 @@ body>header .user-menu-panel{width:min(440px,92vw)!important;padding:18px!import
  body>header .nav>nav a{padding:7px 9px!important;font-size:8px!important;letter-spacing:.04em!important}
 }
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script id="sb-live-home-header-functional-integration">
+(function(){
+ const $=id=>document.getElementById(id);
+ let db=null,user=null,rows=[];
+ const say=message=>{const el=$('vipMessage');if(el)el.textContent=message||'';};
+ function guest(){
+  user=null;
+  $('vipLoggedOut').style.display='block';$('vipLoggedIn').style.display='none';
+  $('vipStatus').textContent='';$('navUserLabel').textContent='Entrar / Perfil';
+  $('userMenuTitle').textContent='A tua conta SUPER BETS';
+  $('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';
+  $('navUserAvatar').style.display='none';
+  loadNotifications();
+ }
+ async function refreshStatus(){
+  const status=$('vipStatus'),button=$('vipRequestButton');
+  button.disabled=true;button.style.display='none';status.textContent='A verificar o teu acesso...';
+  try{
+   const {data:banned,error:banError}=await db.rpc('is_user_vip_banned',{p_user_id:user.id});
+   if(banError)throw banError;
+   if(banned){status.textContent='O teu acesso à comunidade foi bloqueado pela administração.';return;}
+   const {data:member,error:memberError}=await db.from('vip_members').select('user_id').eq('user_id',user.id).maybeSingle();
+   if(memberError)throw memberError;
+   if(member){status.textContent='✓ Acesso VIP aprovado. Bem-vindo!';return;}
+   const {data:requests,error}=await db.from('vip_requests').select('status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(1);
+   if(error)throw error;
+   const latest=requests&&requests[0];
+   if(latest&&latest.status==='PENDING'){status.textContent='O teu pedido está pendente de aprovação.';return;}
+   if(latest&&latest.status==='REJECTED')status.textContent='O pedido anterior foi recusado. Podes voltar a pedir acesso.';
+   else status.textContent='Ainda não pediste acesso VIP.';
+   button.style.display='inline-flex';button.disabled=false;
+  }catch(error){status.textContent='Não foi possível verificar o acesso: '+error.message;}
+ }
+ async function showUser(next){
+  user=next;
+  $('vipLoggedOut').style.display='none';$('vipLoggedIn').style.display='block';
+  $('vipAccount').textContent='Sessão iniciada: '+(next.email||'');
+  $('navUserLabel').textContent=next.email?next.email.split('@')[0]:'A minha conta';
+  $('userMenuTitle').textContent=$('navUserLabel').textContent;
+  $('userMenuSubtitle').textContent=next.email||'Conta SUPER BETS';
+  try{
+   const {data}=await db.from('profiles').select('username,display_name,avatar_url').eq('user_id',next.id).maybeSingle();
+   if(data){
+    const display=data.display_name||data.username||$('navUserLabel').textContent;
+    $('navUserLabel').textContent=display;$('userMenuTitle').textContent=display;
+    $('userMenuSubtitle').textContent=data.username?'@'+data.username:(next.email||'Conta SUPER BETS');
+    if(data.avatar_url){$('navUserAvatar').src=data.avatar_url;$('navUserAvatar').style.display='block';}
+   }
+  }catch(e){}
+  await loadNotifications();await refreshStatus();
+ }
+ window.toggleNotifications=function(){
+  const panel=$('notificationPanel'),trigger=$('notificationTrigger');
+  const opening=panel.style.display==='none';
+  panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening));
+  if(opening)loadNotifications();
+ };
+ window.toggleUserMenu=function(){
+  const panel=$('userMenuPanel'),trigger=$('userMenuTrigger');
+  const opening=panel.style.display==='none';
+  panel.style.display=opening?'block':'none';trigger.setAttribute('aria-expanded',String(opening));
+ };
+ window.vipSignUp=async function(){
+  const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
+  if(!email||password.length<6){say('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return;}
+  say('A criar conta...');
+  const {data,error}=await db.auth.signUp({email,password});
+  if(error){say(error.message);return;}
+  if(data.session){await showUser(data.user);say('Conta criada. Já podes pedir acesso VIP.');}
+  else say('Conta criada! Confirma o teu email e depois inicia sessão aqui.');
+ };
+ window.vipSignIn=async function(){
+  const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
+  if(!email||!password){say('Introduz o email e a palavra-passe.');return;}
+  say('A iniciar sessão...');
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){say(error.message);return;}await showUser(data.user);say('Sessão iniciada.');
+ };
+ window.vipResetPassword=async function(){
+  const email=$('vipEmail').value.trim();if(!email){say('Escreve primeiro o teu email para receberes o link de recuperação.');return;}
+  say('A enviar email de recuperação...');
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/profile.html'});
+  say(error?'Não foi possível enviar: '+error.message:'Email enviado! Abre a mensagem e segue o link para criares uma nova palavra-passe.');
+ };
+ window.vipSignOut=async function(){const {error}=await db.auth.signOut();if(error){say(error.message);return;}guest();say('Sessão terminada.');};
+ window.requestVip=async function(){
+  const button=$('vipRequestButton');button.disabled=true;say('A enviar pedido...');
+  try{
+   const {data:{user:current},error:authError}=await db.auth.getUser();if(authError)throw authError;if(!current)throw new Error('Inicia sessão primeiro.');
+   const {data:banned,error:banError}=await db.rpc('is_user_vip_banned',{p_user_id:current.id});if(banError)throw banError;if(banned)throw new Error('A administração bloqueou o teu acesso à comunidade VIP.');
+   const {error}=await db.from('vip_requests').insert({user_id:current.id,status:'PENDING'});if(error)throw error;
+   say('✓ Pedido enviado! A administração vai analisar o teu acesso.');await refreshStatus();
+  }catch(error){say('Não foi possível enviar o pedido: '+error.message);button.disabled=false;}
+ };
+ async function loadNotifications(){
+  const list=$('notificationsList'),count=$('notificationCount');
+  if(!user){list.innerHTML='<div class="notification-empty">Inicia sessão para veres as tuas notificações.</div>';count.style.display='none';return;}
+  list.innerHTML='<div class="notification-empty">A carregar...</div>';
+  const {data,error}=await db.from('notifications').select('id,type,title,message,created_at,read_at,prediction_id').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30);
+  if(error){list.textContent='Não foi possível carregar: '+error.message;return;}
+  rows=data||[];const unread=rows.filter(n=>!n.read_at).length;
+  count.textContent=unread>9?'9+':String(unread);count.style.display=unread?'grid':'none';list.replaceChildren();
+  if(!rows.length){const empty=document.createElement('div');empty.className='notification-empty';empty.textContent='Ainda não tens notificações.';list.append(empty);return;}
+  rows.forEach(n=>{
+   const item=document.createElement('div');item.className='notification-item'+(n.read_at?'':' unread');
+   const title=document.createElement('strong');title.textContent=n.title||'Notificação';
+   const message=document.createElement('div');message.textContent=n.message||'';
+   const date=document.createElement('small');date.textContent=n.created_at?new Date(n.created_at).toLocaleString('pt-PT'):'';
+   item.append(title,message,date);item.style.cursor='pointer';item.addEventListener('click',async()=>{
+    if(!n.read_at){const result=await db.from('notifications').update({read_at:new Date().toISOString()}).eq('id',n.id);if(result.error){console.error(result.error);return;}}
+    window.location.href='profile.html';
+   });list.append(item);
+  });
+ }
+ window.markAllNotificationsRead=async function(){
+  if(!user)return;
+  const {error}=await db.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',user.id).is('read_at',null);
+  if(error){say('Não foi possível atualizar notificações: '+error.message);return;}
+  await loadNotifications();
+ };
+ document.addEventListener('click',event=>{
+  if(!event.target.closest('header .notification-wrap')){$('notificationPanel').style.display='none';$('notificationTrigger').setAttribute('aria-expanded','false');}
+  if(!event.target.closest('header .user-menu-wrap')){$('userMenuPanel').style.display='none';$('userMenuTrigger').setAttribute('aria-expanded','false');}
+ });
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'){
+  $('notificationPanel').style.display='none';$('userMenuPanel').style.display='none';
+  $('notificationTrigger').setAttribute('aria-expanded','false');$('userMenuTrigger').setAttribute('aria-expanded','false');
+ }});
+ async function init(){
+  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY){say('A ligação à conta não está configurada.');return;}
+  db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+  const {data,error}=await db.auth.getSession();
+  if(error){say('Não foi possível verificar a sessão: '+error.message);guest();return;}
+  if(data.session)await showUser(data.session.user);else guest();
+  db.auth.onAuthStateChange((_event,session)=>{if(session)showUser(session.user);else guest();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
 
