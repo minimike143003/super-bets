@@ -2198,8 +2198,8 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 </section>
 
 <section id="predictions"><div class="wrap">
-<div class="section-head"><div><h2>Prognósticos <span>gratuitos.</span></h2><p class="sub">Consulta as previsões publicadas, explora as competições e acompanha os resultados.</p></div><a class="sb-pred-stats-link" href="#stats">Consultar estatísticas <span aria-hidden="true">→</span></a></div>
-<div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></div><div class="sb-pred-list-head"><h3>Previsões publicadas</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
+<div class="section-head"><div><h2>Prognósticos <span>gratuitos.</span></h2><p class="sub">Consulta os prognósticos do dia ou explora o histórico de publicações.</p></div><a class="sb-pred-stats-link" href="#stats">Consultar estatísticas <span aria-hidden="true">→</span></a></div>
+<div class="sb-pred-day-toolbar" id="sbPredDayToolbar"><div class="sb-pred-day-tabs" role="group" aria-label="Período dos prognósticos"><button type="button" class="sb-pred-day-tab" data-pred-day="today" aria-pressed="true">Hoje</button><button type="button" class="sb-pred-day-tab" data-pred-day="archive" aria-pressed="false">Histórico</button></div><span id="sbPredDayLabel" aria-live="polite"></span></div><div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></div><div class="sb-pred-list-head"><h3 id="sbPredListTitle">Prognósticos de hoje</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><h2>SUPER BETS <span>VIP.</span></h2><p class="sub">Análises e histórico reservados aos membros com acesso aprovado.</p></div></div>
@@ -2763,6 +2763,36 @@ function safeStatus(value){const s=String(value||'PENDING').toUpperCase();return
 function statusLabel(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
 let allPredictions=[];
 let activeFilter="ALL";
+const sbPredLisbonDayFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'});
+const sbPredLisbonLabelFormatter=new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',weekday:'long',day:'numeric',month:'long'});
+function sbPredLisbonDay(value=new Date()){
+ const date=value instanceof Date?value:new Date(value);
+ if(!Number.isFinite(date.getTime()))return '';
+ const parts=Object.fromEntries(sbPredLisbonDayFormatter.formatToParts(date).map(p=>[p.type,p.value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
+function sbPredDayRows(rows,mode,today){
+ return rows.filter(p=>{const day=p.created_at?sbPredLisbonDay(p.created_at):'';return mode==='today'?day===today:!day||day<today;});
+}
+let sbPredDayMode='today',sbPredCurrentDay=sbPredLisbonDay(),sbPredHasLoaded=false,sbPredLoading=false,sbPredLastFetch=0,sbPredSignature='';
+function sbPredResetFilters(){
+ activeFilter='ALL';
+ document.getElementById('predictionSearch').value='';
+ document.getElementById('predictionCompetition').value='ALL';
+ document.getElementById('predictionSort').value='recent';
+ document.querySelectorAll('#predictionFilters .filter-btn').forEach(button=>{const selected=button.dataset.filter==='ALL';button.classList.toggle('active',selected);button.setAttribute('aria-pressed',String(selected));});
+}
+function sbPredDayChange(mode){
+ sbPredDayMode=mode;sbPredResetFilters();renderPredictionCards();
+}
+function sbPredUpdateDay(){
+ const now=sbPredLisbonDay();
+ if(now===sbPredCurrentDay)return false;
+ sbPredCurrentDay=now;
+ if(sbPredDayMode==='today')sbPredResetFilters();
+ renderPredictionCards();return true;
+}
+
 async function loadPredictionComments(predictionId,list,hint){
  list.replaceChildren();hint.textContent="A carregar comentários...";
  try{
@@ -2990,16 +3020,20 @@ sbPredictionDialog.addEventListener("click",event=>{if(event.target===sbPredicti
 sbPredictionDialog.addEventListener("close",()=>{if(sbPredictionTrigger?.isConnected)sbPredictionTrigger.focus();sbPredictionTrigger=null;});
 let predictionVisibleCount=0;const PREDICTION_PAGE_SIZE=18;
 function renderPredictionCards(append=false){
+const dailyRows=sbPredDayRows(allPredictions,sbPredDayMode,sbPredCurrentDay);
+document.querySelectorAll('[data-pred-day]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.predDay===sbPredDayMode)));
+document.getElementById('sbPredDayLabel').textContent=sbPredDayMode==='today'?sbPredLisbonLabelFormatter.format(new Date()):'Publicações anteriores';
+document.getElementById('sbPredListTitle').textContent=sbPredDayMode==='today'?'Prognósticos de hoje':'Histórico de prognósticos';
 const search=document.getElementById("predictionSearch");
 const competition=document.getElementById("predictionCompetition");
 const count=document.getElementById("predictionCount");
 const term=predictionNameKey(search?.value||"");
 const sort=document.getElementById("predictionSort"),more=document.getElementById("predictionMore");
-const totals={ALL:allPredictions.length,PENDING:0,WON:0,LOST:0};allPredictions.forEach(p=>totals[safeStatus(p.status)]++);
+const totals={ALL:dailyRows.length,PENDING:0,WON:0,LOST:0};dailyRows.forEach(p=>totals[safeStatus(p.status)]++);
 document.querySelectorAll("[data-pred-count]").forEach(node=>node.textContent=String(totals[node.dataset.predCount]??0));
 if(competition){
 const current=competition.value||"ALL";
-const leagues=[...new Set(allPredictions.map(p=>(p.league||"Sem competição").trim()))].sort((a,b)=>a.localeCompare(b));
+const leagues=[...new Set(dailyRows.map(p=>(p.league||"Sem competição").trim()))].sort((a,b)=>a.localeCompare(b));
 if([...competition.options].slice(1).map(o=>o.value).join("\u0001")!==leagues.join("\u0001")){
 competition.replaceChildren();
 const all=document.createElement("option");all.value="ALL";all.textContent="Todas as competições";competition.append(all);
@@ -3008,7 +3042,7 @@ leagues.forEach(name=>{const option=document.createElement("option");option.valu
 competition.value=leagues.includes(current)?current:"ALL";
 }
 const selectedLeague=competition?.value||"ALL";
-const filtered=allPredictions.filter(p=>{
+const filtered=dailyRows.filter(p=>{
 const statusMatches=activeFilter==="ALL"||safeStatus(p.status)===activeFilter;
 const league=(p.league||"Sem competição").trim();
 const leagueMatches=selectedLeague==="ALL"||league===selectedLeague;
@@ -3021,10 +3055,10 @@ predictionVisibleCount=Math.min(filtered.length,start+PREDICTION_PAGE_SIZE);
 if(more)more.hidden=predictionVisibleCount>=filtered.length;
 const clear=document.getElementById("predictionClear");if(clear)clear.disabled=activeFilter==="ALL"&&!term&&selectedLeague==="ALL"&&sort?.value!=="oldest";
 if(count)count.textContent=filtered.length?(predictionVisibleCount===filtered.length?filtered.length+" prognóstico"+(filtered.length===1?"":"s"):predictionVisibleCount+" de "+filtered.length+" prognósticos"):"0 prognósticos";
-if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=allPredictions.length?"Não encontrámos prognósticos com estes critérios. Experimenta alterar a pesquisa ou os filtros.":"Ainda não existem prognósticos publicados.";grid.append(empty);return;}
+if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent=!sbPredHasLoaded?"A carregar prognósticos...":dailyRows.length?"Não encontrámos prognósticos com estes critérios. Experimenta alterar os filtros.":sbPredDayMode==='today'?"Ainda não há prognósticos publicados hoje. As novas previsões aparecerão aqui automaticamente.":"Ainda não existem publicações anteriores.";grid.append(empty);return;}
 filtered.slice(start,predictionVisibleCount).forEach(p=>{
 const s=safeStatus(p.status),card=document.createElement("article");card.className="card sb-pred-card";card.dataset.status=s;
-const tag=document.createElement("span");tag.className="tag status-tag status-"+s.toLowerCase();tag.textContent=s==="PENDING"?"● Pendente":s==="WON"?"✓ Ganha":"× Perdida";const meta=document.createElement("div");meta.className="sb-pred-card-top";meta.append(tag);const date=new Date(p.created_at||"");if(Number.isFinite(date.getTime())){const stamp=document.createElement("time");stamp.dateTime=date.toISOString();stamp.textContent=date.toLocaleDateString("pt-PT",{day:"2-digit",month:"short",year:"numeric"});stamp.title="Data de publicação";meta.append(stamp);}
+const tag=document.createElement("span");tag.className="tag status-tag status-"+s.toLowerCase();tag.textContent=s==="PENDING"?"● Pendente":s==="WON"?"✓ Ganha":"× Perdida";const meta=document.createElement("div");meta.className="sb-pred-card-top";meta.append(tag);const date=new Date(p.created_at||"");if(Number.isFinite(date.getTime())){const stamp=document.createElement("time");stamp.dateTime=date.toISOString();stamp.textContent=date.toLocaleDateString("pt-PT",{timeZone:"Europe/Lisbon",day:"2-digit",month:"short",year:"numeric"});stamp.title="Data de publicação";meta.append(stamp);}
 const match=document.createElement("h3");match.className="match";match.textContent=p.match||"Jogo";const teams=predictionSplitTeams(p.match);if(teams){match.classList.add("prediction-teams");match.replaceChildren();for(const [i,name] of teams.entries()){if(i){const versus=document.createElement("span");versus.className="prediction-vs";versus.textContent="VS";match.append(versus);}const team=document.createElement("span");team.className="prediction-team";const teamName=document.createElement("b");teamName.textContent=name;team.append(teamName);match.append(team);}}
 const league=document.createElement("div");league.className="league";league.textContent=p.league||"Competição";
 const market=document.createElement("span");market.className="prediction-market";market.textContent=p.market||"Mercado não indicado";
@@ -3032,6 +3066,7 @@ const pick=document.createElement("div");pick.className="pick";const selection=d
 const actions=document.createElement("div");actions.className="prediction-comments";const detail=document.createElement("button");detail.type="button";detail.className="comments-toggle sb-pred-detail-action";detail.setAttribute("aria-haspopup","dialog");detail.setAttribute("aria-controls","sbPredictionDetail");const label=document.createElement("span");label.textContent="Detalhes e comentários";const arrow=document.createElement("b");arrow.textContent="→";arrow.setAttribute("aria-hidden","true");detail.append(label,arrow);actions.append(detail);card.append(actions);grid.append(card);predictionBadgeForCard(p,card);detail.addEventListener("click",()=>openPredictionDetail(p,card,detail));
 });
 }
+document.querySelectorAll('[data-pred-day]').forEach(button=>button.addEventListener('click',()=>sbPredDayChange(button.dataset.predDay)));
 document.getElementById("predictionSort")?.addEventListener("change",()=>renderPredictionCards());
 document.getElementById("predictionMore")?.addEventListener("click",()=>renderPredictionCards(true));
 document.getElementById("predictionClear")?.addEventListener("click",()=>{document.getElementById("predictionSearch").value="";document.getElementById("predictionCompetition").value="ALL";document.getElementById("predictionSort").value="recent";document.querySelector("#predictionFilters [data-filter=ALL]").click();});
@@ -3126,14 +3161,24 @@ document.querySelectorAll('#sbResultsFilters button').forEach(button=>button.add
 document.getElementById('sbResultsPrev').addEventListener('click',()=>{if(sbResultsState.page>0){sbResultsState.page--;sbRenderResults();}});
 document.getElementById('sbResultsNext').addEventListener('click',()=>{sbResultsState.page++;sbRenderResults();});
 async function loadPredictions(){
+if(sbPredLoading)return;sbPredLoading=true;sbPredLastFetch=Date.now();
 try{
-const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
+const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{cache:'no-store',headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
 if(!response.ok)throw new Error('HTTP '+response.status);
-const rows=await response.json();allPredictions=rows;renderPredictionCards();renderPublicStats(rows);
+const rows=await response.json();if(!Array.isArray(rows))throw new Error('Resposta inválida');
+const signature=JSON.stringify(rows),changed=!sbPredHasLoaded||signature!==sbPredSignature;
+sbPredHasLoaded=true;sbPredSignature=signature;allPredictions=rows;
+const dayChanged=sbPredUpdateDay();
+if(!changed)return;
+if(!dayChanged)renderPredictionCards();renderPublicStats(rows);
 sbResultsState.rows=rows.filter(p=>['WON','LOST'].includes(safeStatus(p.status)));sbResultsState.loaded=true;sbRenderResults();sbRenderPendingResults(rows);
-}catch(error){console.error(error);document.getElementById("predictionCount").textContent="Dados indisponíveis";document.getElementById("predictionMore").hidden=true;grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';sbResultsState.loaded=false;document.getElementById('sbResultsCount').textContent='Indisponível';resultsBody.replaceChildren(sbResultNode('div','sb-results-empty','Não foi possível carregar os resultados. Tenta atualizar a página.'));document.getElementById('sbResultsFooter').hidden=true;document.getElementById('sbResultsPendingCount').textContent='—';document.getElementById('sbResultsPendingList').replaceChildren(sbResultNode('p','sb-r-pending-empty','Dados indisponíveis.'));}
+}catch(error){console.error(error);if(sbPredHasLoaded)return;document.getElementById("predictionCount").textContent="Dados indisponíveis";document.getElementById("predictionMore").hidden=true;grid.innerHTML='<div class="empty">Não foi possível carregar os prognósticos. Tenta atualizar a página.</div>';sbResultsState.loaded=false;document.getElementById('sbResultsCount').textContent='Indisponível';resultsBody.replaceChildren(sbResultNode('div','sb-results-empty','Não foi possível carregar os resultados. Tenta atualizar a página.'));document.getElementById('sbResultsFooter').hidden=true;document.getElementById('sbResultsPendingCount').textContent='—';document.getElementById('sbResultsPendingList').replaceChildren(sbResultNode('p','sb-r-pending-empty','Dados indisponíveis.'));}finally{sbPredLoading=false;}
 }
+function sbPredAutoRefresh(){const changed=sbPredUpdateDay();if(!document.hidden&&(changed||Date.now()-sbPredLastFetch>=60000))loadPredictions();}
 loadPredictions();
+setInterval(sbPredAutoRefresh,10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sbPredAutoRefresh();});
+window.addEventListener('pageshow',sbPredAutoRefresh);
 (async()=>{
 const params=new URLSearchParams(window.location.hash.slice(1));
 if(params.get('type')==='recovery'){
@@ -6209,4 +6254,14 @@ main.sb-home-page #results .sb-result-row .sb-result-badge{background:#211827!im
 main.sb-home-page #results .sb-result-row strong{background:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
 @media(max-width:900px){main.sb-home-page #results .sb-results-summary>.sb-r-rate{grid-template-columns:minmax(0,1fr) 41px!important}main.sb-home-page #results #sbResultsRing{width:41px!important;height:41px!important;flex-basis:41px!important}}
 @media(max-width:650px){main.sb-home-page #results .sb-results-hero{padding:12px!important}main.sb-home-page #results .sb-results-heading{margin-bottom:11px!important;padding-bottom:11px!important}main.sb-home-page #results .sb-results-summary{gap:8px!important}main.sb-home-page #results .sb-results-summary>.sb-r-metric{grid-template-rows:18px 38px 14px;min-height:106px!important;gap:3px!important;padding:10px 11px!important}main.sb-home-page #results .sb-results-summary .sb-r-label{font-size:12px!important;line-height:18px!important}main.sb-home-page #results .sb-results-summary .sb-r-metric strong{font-size:34px!important;line-height:38px!important}main.sb-home-page #results .sb-results-summary>.sb-r-rate{grid-template-columns:1fr!important;grid-template-rows:1fr!important}main.sb-home-page #results .sb-r-rate>div{grid-template-rows:18px 38px 14px!important;gap:3px!important}main.sb-home-page #results .sb-r-rate small{font-size:10px!important;line-height:14px!important}main.sb-home-page #results .sb-results-panel,main.sb-home-page #results .sb-r-pending{padding:11px!important}main.sb-home-page #results .sb-r-panel-head h3{font-size:15px!important}main.sb-home-page #results .sb-r-pending-row{padding:9px!important}}
+</style>
+
+<style id="sb-pred-daily-view">
+main.sb-home-page #predictions .sb-pred-day-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:8px 10px;border:1px solid #49345e;border-radius:11px;background:#171020}
+main.sb-home-page #predictions .sb-pred-day-tabs{display:flex;gap:6px;align-items:center}
+main.sb-home-page #predictions button.sb-pred-day-tab{min-height:40px;padding:8px 17px!important;color:#d9c3ec!important;background:#180f23!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:8px!important;font-size:13px!important;font-weight:800!important;text-transform:none!important}
+main.sb-home-page #predictions button.sb-pred-day-tab[aria-pressed="true"]{background:linear-gradient(115deg,#51316f,#30213f)!important;border-color:#9468bf!important;color:#fff!important}
+main.sb-home-page #predictions button.sb-pred-day-tab:focus-visible{outline:2px solid #d5abff;outline-offset:2px}
+#sbPredDayLabel{font-size:12px;color:#ceb6e3;text-align:right;font-weight:700}
+@media(max-width:550px){main.sb-home-page #predictions .sb-pred-day-toolbar{gap:7px;padding:7px}main.sb-home-page #predictions button.sb-pred-day-tab{padding:7px 10px!important}#sbPredDayLabel{font-size:11px}}
 </style>
