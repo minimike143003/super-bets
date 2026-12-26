@@ -2226,8 +2226,8 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 </div></section>
 </div></section>
 <section id="communityMembers"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Conhece a comunidade</div><h2>Membros SUPER BETS</h2><p class="sub">Perfis públicos dos membros que escolheram partilhar a sua apresentação.</p></div></div>
-<div class="grid" id="publicProfilesGrid"><div class="empty">A carregar membros...</div></div>
+<div class="sb-directory-head"><div><h2>Comunidade <span>SUPER BETS.</span></h2><p>Perfis públicos dos membros.</p></div><div class="sb-directory-actions"><span id="publicProfilesCount" role="status">A carregar…</span><a href="/profile">O meu perfil →</a></div></div>
+<div id="publicProfilesGrid"><div class="empty">A carregar membros...</div></div><div class="sb-directory-more"><button type="button" id="publicProfilesMore" hidden>Mostrar mais membros</button></div>
 </div></section>
 <section id="results"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Registo público</div><h2>Últimos resultados</h2><p class="sub">Só são contabilizadas previsões marcadas como ganhas ou perdidas.</p></div></div>
@@ -2593,30 +2593,37 @@ async function requestVip(){
  finally{sbVipRequestInFlight=false;}
 }
 async function loadPublicCommunity(){
-const grid=document.getElementById('publicProfilesGrid');
-try{
-const {data,error}=await vipDb.from('profiles').select('username,display_name,bio,avatar_url,created_at').not('username','is',null).order('created_at',{ascending:false}).limit(60);
-if(error)throw error;
-grid.replaceChildren();
-if(!data||!data.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não existem perfis públicos. Sê o primeiro a completar o teu perfil!';grid.append(empty);return;}
-data.forEach(profile=>{
-const card=document.createElement('article');card.className='card';card.style.textAlign='center';
-const avatar=document.createElement('img');avatar.alt='Fotografia de '+(profile.display_name||profile.username);avatar.src=profile.avatar_url||'';avatar.style.cssText='width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid #a855f7;background:#253b14;margin:0 auto 12px;display:block';
-if(!profile.avatar_url){avatar.style.display='none';}
-const name=document.createElement('h3');name.style.cssText='margin:4px 0;font-size:19px';name.textContent=profile.display_name||profile.username;
-const username=document.createElement('div');username.style.cssText='color:#d8b4fe;font-size:13px;font-weight:800';username.textContent='@'+profile.username;
-const profileScore=[!!profile.avatar_url,!!profile.display_name,/^[a-z0-9_]{3,20}$/i.test(profile.username||''),!!(profile.bio&&profile.bio.trim())].filter(Boolean).length*25;
-const profileLevel=['NOVATO','MEMBRO','ATIVO','PRO','ELITE'][Math.min(4,Math.floor(profileScore/25))];
-const levelBadge=document.createElement('span');levelBadge.className='community-level-badge';levelBadge.textContent='✦ '+profileLevel;
-const earnedBadges=[profile.avatar_url?'FOTO':null,(profile.display_name&&profile.username)?'IDENTIDADE':null,profile.bio?'BIO':'',profileScore===100?'COMPLETO':null].filter(Boolean);
-const badges=document.createElement('div');badges.className='community-earned-badges';
-earnedBadges.forEach(label=>{const badge=document.createElement('span');badge.textContent='✓ '+label;badges.append(badge)});
-const bio=document.createElement('p');bio.className='note';bio.style.cssText='min-height:38px';bio.textContent=profile.bio||'Membro da comunidade SUPER BETS.';
-const joined=document.createElement('div');joined.className='league';joined.textContent=profile.created_at?'Perfil criado em '+new Date(profile.created_at).toLocaleDateString('pt-PT'):'Membro SUPER BETS';
-card.append(avatar,name,username,levelBadge);if(earnedBadges.length)card.append(badges);card.append(bio,joined);grid.append(card);
-});
-}catch(error){grid.replaceChildren();const msg=document.createElement('div');msg.className='empty';msg.textContent='Não foi possível carregar a comunidade: '+error.message;grid.append(msg);}
+ const grid=document.getElementById('publicProfilesGrid'),count=document.getElementById('publicProfilesCount'),more=document.getElementById('publicProfilesMore');
+ more.hidden=true;more.onclick=null;count.textContent='A carregar…';
+ try{
+ const {data,error}=await vipDb.from('profiles').select('username,display_name,bio,avatar_url,created_at').not('username','is',null).order('created_at',{ascending:false}).limit(60);
+ if(error)throw error;
+ grid.replaceChildren();
+ const profiles=Array.isArray(data)?data:[];
+ if(!profiles.length){count.textContent='0 membros';const empty=document.createElement('div');empty.className='empty';empty.textContent='Ainda não existem perfis públicos.';grid.append(empty);return;}
+ let visible=0;
+ function addMembers(){
+ const next=profiles.slice(visible,visible+6);
+ next.forEach(profile=>{
+ const item=document.createElement('article');item.className='sb-directory-member';
+ const display=profile.display_name?.trim()||profile.username;
+ const avatarBox=document.createElement('div');avatarBox.className='sb-directory-avatar';const fallback=document.createElement('span');fallback.textContent=(display||'SB').slice(0,2).toLocaleUpperCase('pt-PT');fallback.setAttribute('aria-hidden','true');avatarBox.append(fallback);
+ if(profile.avatar_url){const avatar=document.createElement('img');avatar.alt='';avatar.loading='lazy';avatar.decoding='async';avatar.src=profile.avatar_url;avatar.onerror=()=>avatar.remove();avatarBox.append(avatar);}
+ const identity=document.createElement('div');identity.className='sb-directory-identity';const name=document.createElement('h3');name.textContent=display;const username=document.createElement('span');username.className='sb-directory-username';username.textContent='@'+profile.username;identity.append(name,username);
+ const score=[!!profile.avatar_url,!!profile.display_name?.trim(),/^[a-z0-9_]{3,20}$/i.test(profile.username||''),!!profile.bio?.trim()].filter(Boolean).length*25;
+ const badge=document.createElement('span');badge.className='sb-directory-level';badge.textContent=['NOVATO','MEMBRO','ATIVO','PRO','ELITE'][Math.min(4,Math.floor(score/25))];badge.setAttribute('aria-label','Nível '+badge.textContent);
+ const head=document.createElement('div');head.className='sb-directory-row';head.append(avatarBox,identity,badge);item.append(head);
+ if(profile.bio?.trim()){const bio=document.createElement('p');bio.className='sb-directory-bio';bio.textContent=profile.bio.trim();item.append(bio);}
+ grid.append(item);
+ });
+ visible+=next.length;
+ count.textContent=visible<profiles.length?visible+' de '+profiles.length+(profiles.length===60?' perfis carregados':' membros'):profiles.length===60?'60 perfis apresentados':profiles.length+' '+(profiles.length===1?'membro':'membros');
+ more.hidden=visible>=profiles.length;
+ }
+ more.onclick=addMembers;addMembers();
+ }catch(error){count.textContent='Indisponível';more.hidden=true;grid.replaceChildren();const msg=document.createElement('div');msg.className='empty';msg.textContent='Não foi possível carregar a comunidade. Tenta novamente mais tarde.';grid.append(msg);}
 }
+
 (async()=>{try{const {data:{session},error}=await vipDb.auth.getSession();if(error)throw error;if(session)vipShowUser(session.user);else vipShowGuest();}catch(e){vipShowGuest();sbSetVipGate('guest','Não foi possível verificar a sessão. Tenta iniciar sessão.');}})();
 loadPublicCommunity();
 const sportsNewsQueries={
@@ -5975,4 +5982,35 @@ main.sb-home-page #vip-content .vip-competition-track{background:#3a254e!importa
 main.sb-home-page #vip-content .vip-competition-track span{background:linear-gradient(90deg,#9259c7,#dbb3ff)!important}
 @media(max-width:850px){main.sb-home-page #vip>.wrap>.card.sb-vip-gate{grid-template-columns:1fr!important;gap:12px!important;padding:15px!important}main.sb-home-page #vip #sbVipGate .sb-vip-gate-copy{padding:5px!important}main.sb-home-page #vip-content .sb-member-tools{grid-template-columns:1fr 1fr}main.sb-home-page #vip-content #vipPredictionGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important}}
 @media(max-width:620px){main.sb-home-page #vip>.wrap>.section-head{padding:16px!important}main.sb-home-page #vip>.wrap>.section-head h2{font-size:32px!important}main.sb-home-page #vip #sbVipGate .sb-vip-benefits span{padding:8px 6px!important}main.sb-home-page #vip #sbVipGate .sb-vip-benefits b{font-size:12px}main.sb-home-page #vip #sbVipGate .sb-vip-account-box{padding:12px!important}main.sb-home-page #vip-content>.wrap>.sb-members-head{grid-template-columns:1fr!important;gap:10px!important;padding:13px!important}main.sb-home-page #vip-content>.wrap>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}main.sb-home-page #vip-content>.wrap>.stats .stat:last-child{grid-column:1/-1}main.sb-home-page #vip-content>.wrap>.stats .stat{min-height:72px!important;padding:10px!important}main.sb-home-page #vip-content .sb-member-filters{grid-template-columns:repeat(2,minmax(0,1fr))}main.sb-home-page #vip-content .sb-member-tools{grid-template-columns:1fr 1fr}main.sb-home-page #vip-content .sb-member-tools input,main.sb-home-page #vip-content .sb-member-reset{grid-column:1/-1}main.sb-home-page #vip-content .sb-member-tools input,main.sb-home-page #vip-content .sb-member-tools select{font-size:16px!important}main.sb-home-page #vip-content #vipPredictionGrid,main.sb-home-page #vip-content #vipPredictionGrid:has(>.sb-member-pick:only-child){grid-template-columns:1fr!important}main.sb-home-page #vip-content .vip-advanced{grid-template-columns:1fr!important}main.sb-home-page #vip-content .sb-member-section{scroll-margin-top:135px}}
+</style>
+<style id="sb-community-directory-v3">
+main.sb-home-page #communityMembers{padding:26px 0!important;min-height:0!important;background:linear-gradient(180deg,#12101d,#0d0915)!important;border-top:1px solid #34234a!important;border-bottom:1px solid #34234a!important}
+main.sb-home-page #communityMembers:before,main.sb-home-page #communityMembers:after{display:none!important}
+main.sb-home-page #communityMembers .sb-directory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px;border-bottom:1px solid #4f355f;margin-bottom:12px;background:none!important;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-head>div{min-width:0;background:none!important;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-head h2{color:#fff!important;font-size:clamp(23px,3vw,30px)!important;font-weight:900!important;letter-spacing:-.4px!important;line-height:1.15!important;margin:0 0 4px!important;text-align:left!important}
+main.sb-home-page #communityMembers .sb-directory-head h2 span{color:#d5aaff!important;background:none!important}
+main.sb-home-page #communityMembers .sb-directory-head p{margin:0!important;color:#c5b2d8!important;font-size:13px!important;line-height:1.4!important}
+main.sb-home-page #communityMembers .sb-directory-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
+main.sb-home-page #communityMembers #publicProfilesCount{font-size:12px;font-weight:800;color:#debeff;background:#281a39!important;border:1px solid #674587;border-radius:7px;padding:6px 9px;white-space:nowrap;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-actions a{display:inline-flex;align-items:center;min-height:36px;padding:7px 10px;border:1px solid #674587;border-radius:7px;background:#1f142e!important;color:#ead4ff!important;font-size:12px;font-weight:800;white-space:nowrap}
+main.sb-home-page #communityMembers #publicProfilesGrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:9px!important;align-items:stretch!important;background:none!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important}
+main.sb-home-page #communityMembers #publicProfilesGrid:has(>.sb-directory-member:only-child){grid-template-columns:minmax(0,460px)!important}
+main.sb-home-page #communityMembers #publicProfilesGrid>.sb-directory-member{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:9px!important;min-height:75px!important;width:100%!important;min-width:0!important;margin:0!important;padding:11px 13px!important;background:linear-gradient(130deg,#241831,#171020)!important;border:1px solid #60427e!important;border-radius:11px!important;box-shadow:0 5px 14px #07040e35!important;text-align:left!important;transform:none!important}
+main.sb-home-page #communityMembers #publicProfilesGrid>.sb-directory-member:before,main.sb-home-page #communityMembers #publicProfilesGrid>.sb-directory-member:after{display:none!important}
+main.sb-home-page #communityMembers .sb-directory-row{display:flex;align-items:center;gap:11px;min-width:0;background:none!important;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-avatar{position:relative;display:grid;place-items:center;overflow:hidden;flex:0 0 47px;width:47px;height:47px;border:1px solid #b784e5;border-radius:50%;background:linear-gradient(135deg,#7950a1,#402755)!important;color:#fff4ff;font-size:16px;font-weight:900}
+main.sb-home-page #communityMembers .sb-directory-avatar img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;object-fit:cover!important;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-identity{min-width:0;flex:1;background:none!important;box-shadow:none!important}
+main.sb-home-page #communityMembers .sb-directory-member h3{margin:0 0 2px!important;color:#fff!important;font-size:15px!important;font-weight:850!important;line-height:1.25!important;letter-spacing:0!important;text-align:left!important;overflow-wrap:anywhere!important;background:none!important}
+main.sb-home-page #communityMembers .sb-directory-username{display:block;color:#cda8ee!important;font-size:12px!important;font-weight:700;overflow-wrap:anywhere;background:none!important}
+main.sb-home-page #communityMembers .sb-directory-level{flex-shrink:0;padding:5px 7px;border:1px solid #865bab;border-radius:7px;background:#3a254e!important;color:#e8caff!important;font-size:10px;font-weight:850;white-space:nowrap;letter-spacing:.3px}
+main.sb-home-page #communityMembers .sb-directory-bio{margin:0!important;padding:7px 0 0!important;border:0!important;border-top:1px solid #4d345f!important;background:none!important;background-image:none!important;box-shadow:none!important;color:#dcc8eb!important;font-size:12px!important;line-height:1.45!important;text-align:left!important;overflow-wrap:anywhere!important;white-space:pre-wrap}
+main.sb-home-page #communityMembers #publicProfilesGrid>.empty{grid-column:1/-1!important;padding:14px!important;font-size:12px!important;background:#181122!important;border:1px solid #594074!important;border-radius:9px!important}
+main.sb-home-page #communityMembers .sb-directory-more{display:flex;justify-content:center;margin-top:10px}
+main.sb-home-page #communityMembers .sb-directory-more:has(#publicProfilesMore[hidden]){display:none!important}
+main.sb-home-page #communityMembers #publicProfilesMore{min-height:40px;padding:9px 14px;background:#332247!important;border:1px solid #79539b!important;border-radius:8px;color:#edceff!important;font-size:12px;font-weight:800;cursor:pointer}
+main.sb-home-page #communityMembers #publicProfilesMore[hidden]{display:none!important}
+@media(min-width:1000px){main.sb-home-page #communityMembers #publicProfilesGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))!important}}
+@media(max-width:620px){main.sb-home-page #communityMembers{padding:17px 0!important}main.sb-home-page #communityMembers .sb-directory-head{align-items:flex-start;flex-wrap:wrap;gap:8px}main.sb-home-page #communityMembers .sb-directory-actions{justify-content:flex-start;flex-wrap:wrap}main.sb-home-page #communityMembers .sb-directory-actions a{min-height:40px}main.sb-home-page #communityMembers #publicProfilesGrid{grid-template-columns:1fr!important;gap:7px!important}main.sb-home-page #communityMembers #publicProfilesGrid>.sb-directory-member{padding:10px!important;gap:7px!important}main.sb-home-page #communityMembers .sb-directory-avatar{width:42px;height:42px;flex-basis:42px}}
 </style>
