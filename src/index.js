@@ -275,6 +275,63 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/league") {
+      if (request.method !== "GET") return json({error:"Método não permitido."},405,{"Allow":"GET"});
+      const sport = (url.searchParams.get("sport") || "football").toLowerCase();
+      const slug = (url.searchParams.get("slug") || "").trim().toLowerCase();
+      const section = url.searchParams.get("section") || "table";
+      if (!["football","basketball"].includes(sport) || !/^[a-z0-9][a-z0-9_-]{0,119}$/.test(slug) || !["table","goals","assists","calendar"].includes(section)) return json({error:"Competição ou secção inválida."},400,{"Cache-Control":"no-store"});
+      if (sport !== "football" && ["goals","assists"].includes(section)) return json({error:"Indicador não disponível nesta modalidade."},400,{"Cache-Control":"no-store"});
+      const cache = caches.default;
+      const today = new Date().toISOString().slice(0,10);
+      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today:""),url.origin));
+      const cached = await cache.match(cacheKey);
+      if (cached) return new Response(cached.body,{status:cached.status,headers:cached.headers});
+      const upstream = async (path,params) => {
+        const target = new URL(path,"https://sportscore.com");
+        for (const [k,v] of Object.entries(params)) target.searchParams.set(k,String(v));
+        const response = await fetch(target.toString(),{headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
+        if (!response.ok) {const error = new Error("SportScore HTTP "+response.status);error.status=response.status;throw error;}
+        return response.json();
+      };
+      try {
+        let payload;
+        if (section==="calendar") {
+          const european = sport==="football" && /^uefa-(champions-league|europa-league|europa-conference-league|conference-league)$/.test(slug);
+          const base = Date.parse(today+"T00:00:00Z");
+          const start = european?-28:-10, end = european?70:21;
+          const dates = [];
+          for (let i=start;i<=end;i++){
+            const d=new Date(base+i*86400000);
+            // European club competitions have their regular matchdays on Tue/Wed/Thu.
+            if(european && ![2,3,4].includes(d.getUTCDay()))continue;
+            dates.push(d.toISOString().slice(0,10));
+          }
+          // Bounded calendar lookup: never exceeds the platform's request budget.
+          const batches=new Array(dates.length);let next=0,errors=0;
+          await Promise.all(Array.from({length:Math.min(3,dates.length)},async()=>{
+            while(next<dates.length){
+              const index=next++;
+              try{const data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:dates[index],limit:100});batches[index]=Array.isArray(data.matches)?data.matches:[];}
+              catch{errors++;batches[index]=[];}
+              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,200));
+            }
+          }));
+          if(errors===dates.length)throw new Error("Calendário indisponível");
+          const matches=[...new Map(batches.flat().map(m=>[m.id||m.slug||[m.home,m.away,m.time,m.date].join("|"),m])).values()];
+          payload={matches,from:dates[0],to:dates[dates.length-1],partial:errors>0};
+        }else{
+          const path=section==="table"?"/api/widget/standings/":"/api/widget/topscorers/";
+          const params={sport,slug};if(section!=="table"){params.stat=section;params.limit=30;}
+          try{payload=await upstream(path,params);}catch(error){if(error.status===404)payload=null;else throw error;}
+        }
+        const ttl=section==="calendar"?(payload.partial?120:1800):300;
+        const result=json({sport,slug,section,data:payload,updatedAt:new Date().toISOString()},200,{"Cache-Control":"public, max-age="+ttl+", s-maxage="+ttl});
+        await cache.put(cacheKey,result.clone());return result;
+      } catch(error) {
+        return json({error:"Dados da competição temporariamente indisponíveis.",detail:error.message},502,{"Cache-Control":"no-store"});
+      }
+    }
     if (url.pathname === "/api/live-detail") {
       if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
