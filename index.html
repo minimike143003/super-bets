@@ -2202,11 +2202,11 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 <div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></div><div class="sb-pred-list-head"><h3>Previsões publicadas</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
 </div></section>
 <section id="vip"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Área exclusiva</div><h2>SUPER BETS VIP</h2><p class="sub">Conteúdo premium e análise mais aprofundada.</p></div></div>
-<div class="card vip sb-vip-gate" id="sbVipGate" data-access="checking"><div class="sb-vip-gate-copy"><span class="tag">VIP · POR CONVITE</span><h3>A tua comunidade exclusiva.</h3><p>Previsões reservadas aos membros aprovados, análises desportivas e histórico de desempenho num só lugar.</p><div class="sb-vip-benefits"><span>✓ Previsões VIP</span><span>✓ Análises exclusivas</span><span>✓ Histórico e estatísticas</span></div></div><div class="sb-vip-account-box"><div class="sb-vip-account-heading"><span class="sb-vip-access-icon" aria-hidden="true">VIP</span><div><h4>O teu acesso</h4><p id="sbVipGateStatus" role="status">A verificar a conta…</p></div></div><p id="sbVipGateDescription">O acesso é sempre aprovado manualmente pela administração.</p><button class="btn" id="sbVipGateAction" type="button" disabled>A verificar…</button><a id="sbVipGateProfile" href="profile.html" hidden>Editar perfil <span aria-hidden="true">→</span></a><p class="sb-vip-gate-feedback" id="sbVipGateFeedback" role="status" hidden></p></div></div>
+<div class="section-head"><div><h2>SUPER BETS <span>VIP.</span></h2><p class="sub">Análises e histórico reservados aos membros com acesso aprovado.</p></div></div>
+<div class="card vip sb-vip-gate" id="sbVipGate" data-access="checking"><div class="sb-vip-gate-copy"><span class="tag">VIP · POR CONVITE</span><h3>A tua comunidade exclusiva.</h3><p>Previsões reservadas aos membros aprovados, análises desportivas e histórico de desempenho num só lugar.</p><div class="sb-vip-benefits"><span><b>Previsões</b><small>Seleções publicadas</small></span><span><b>Análises</b><small>Contexto de cada previsão</small></span><span><b>Histórico</b><small>Resultados e desempenho</small></span></div></div><div class="sb-vip-account-box"><div class="sb-vip-account-heading"><span class="sb-vip-access-icon" aria-hidden="true">VIP</span><div><h4>O teu acesso</h4><p id="sbVipGateStatus" role="status">A verificar a conta…</p></div></div><p id="sbVipGateDescription">O acesso é sempre aprovado manualmente pela administração.</p><div class="sb-access-steps" aria-label="Etapas do acesso VIP"><div id="sbAccessStepAccount"><span>1</span><b>Conta</b><small>Por iniciar</small></div><div id="sbAccessStepRequest"><span>2</span><b>Pedido</b><small>Por enviar</small></div><div id="sbAccessStepApproval"><span>3</span><b>Acesso</b><small>Por aprovar</small></div></div><button class="btn" id="sbVipGateAction" type="button" disabled>A verificar…</button><a id="sbVipGateProfile" href="profile.html" hidden>Editar perfil <span aria-hidden="true">→</span></a><p class="sb-vip-gate-feedback" id="sbVipGateFeedback" role="status" hidden></p></div></div>
 
 <section id="vip-content" style="display:none"><div class="wrap">
-<div class="section-head"><div><div class="kicker">Conteúdo reservado a membros aprovados</div><h2>PREVISÕES VIP</h2><p class="sub">Análises exclusivas da comunidade SUPER BETS VIP.</p></div></div>
+<div class="section-head sb-members-head"><div><h2>O teu espaço <span>VIP.</span></h2><p class="sub">Previsões, análises e desempenho num só lugar.</p></div><div class="sb-member-jumps"><a href="#vipHistoryPanel">Previsões</a><a href="#vipPerformancePanel">Desempenho</a></div></div>
 <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 22px">
 <div class="stat"><strong id="vipTotalStat">—</strong><span>Total de previsões</span></div>
 <div class="stat"><strong id="vipWonStat">—</strong><span>Ganhos</span></div>
@@ -2214,14 +2214,16 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 <div class="stat"><strong id="vipPendingStat">—</strong><span>Pendentes</span></div>
 <div class="stat"><strong id="vipRateStat">—</strong><span>Taxa de acerto</span></div>
 </div>
-<div class="section-head" style="margin-top:24px"><div><div class="kicker">Análise avançada</div><h2>Desempenho VIP</h2><p class="sub">Evolução e consistência das previsões concluídas.</p></div></div>
+<div class="section-head sb-member-section" id="vipHistoryPanel"><div><h2>Previsões e análises</h2><p class="sub">Explora o histórico de previsões exclusivas.</p></div></div>
+<div class="vip-filter-controls" id="vipFilterControls"></div><div class="sb-member-list-meta"><strong>Previsões publicadas</strong><span id="vipFilteredCount" role="status">A carregar…</span></div><div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
+<div class="sb-member-more"><button id="vipMoreButton" type="button" hidden>Mostrar mais previsões</button></div>
+<div class="section-head sb-member-section" id="vipPerformancePanel"><div><h2>Desempenho VIP</h2><p class="sub">Evolução e consistência das previsões concluídas.</p></div></div>
 <div class="vip-advanced">
 <div class="vip-advanced-card"><h3>Evolução acumulada</h3><p class="sub">Vitórias menos derrotas, por ordem cronológica.</p><svg id="vipPerformanceChart" class="vip-chart" viewBox="0 0 600 210" role="img" aria-label="Gráfico de evolução acumulada"></svg></div>
 <div class="vip-advanced-card"><h3>Sequências</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><div class="big" id="vipBestWinStreak">—</div><span class="sub">Melhor sequência de vitórias</span></div><div><div class="big" id="vipWorstLoseStreak">—</div><span class="sub">Maior sequência de derrotas</span></div></div><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><div class="big" id="vipAverageOdds">—</div><span class="sub">Odd média · previsões concluídas</span></div></div>
 <div class="vip-advanced-card" style="grid-column:1/-1"><h3>Desempenho por competição</h3><div id="vipCompetitionStats"><p class="sub">A calcular...</p></div></div>
 </div>
-<div class="section-head" style="margin-top:24px"><div><div class="kicker">Desempenho</div><h2>Histórico VIP</h2><p class="sub">Todas as previsões, das mais recentes às mais antigas.</p></div></div>
-<div class="vip-filter-controls" id="vipFilterControls"></div><div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
+</div></section>
 </div></section>
 <section id="communityMembers"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Conhece a comunidade</div><h2>Membros SUPER BETS</h2><p class="sub">Perfis públicos dos membros que escolheram partilhar a sua apresentação.</p></div></div>
@@ -2367,8 +2369,23 @@ function sbHideVipContent(clear=false){
  const section=document.getElementById("vip-content");if(section)section.style.display="none";
  if(clear){
   for(const id of ["vipPredictionGrid","vipFilterControls","vipPerformanceChart","vipCompetitionStats"])document.getElementById(id)?.replaceChildren();
+  const count=document.getElementById("vipFilteredCount"),more=document.getElementById("vipMoreButton");if(count)count.textContent="—";if(more){more.hidden=true;more.onclick=null;}
   for(const id of ["vipTotalStat","vipWonStat","vipLostStat","vipPendingStat","vipRateStat","vipBestWinStreak","vipWorstLoseStreak","vipAverageOdds"]){const el=document.getElementById(id);if(el)el.textContent="—";}
  }
+}
+function sbRenderAccessSteps(state){
+ const steps={
+ checking:[["A verificar","active"],["Por verificar",""],["Por verificar",""]],
+ guest:[["Por iniciar","active"],["Por enviar",""],["Por aprovar",""]],
+ eligible:[["Iniciada","done"],["Por enviar","active"],["Por aprovar",""]],
+ sending:[["Iniciada","done"],["A enviar","active"],["Por aprovar",""]],
+ pending:[["Iniciada","done"],["Enviado","done"],["Em análise","active"]],
+ approved:[["Iniciada","done"],["Validado","done"],["Ativo","done"]],
+ rejected:[["Iniciada","done"],["Recusado","blocked"],["Sem acesso",""]],
+ blocked:[["Iniciada","done"],["—",""],["Bloqueado","blocked"]],
+ error:[["A verificar","active"],["Indisponível",""],["Indisponível",""]]
+ };
+ (steps[state]||steps.error).forEach(([label,phase],i)=>{const node=document.getElementById(["sbAccessStepAccount","sbAccessStepRequest","sbAccessStepApproval"][i]);if(!node)return;node.dataset.phase=phase;node.querySelector("small").textContent=label;node.querySelector("span").textContent=phase==="done"?"✓":String(i+1);});
 }
 function sbSetVipGate(state,feedback=""){
  sbVipGateState=state;
@@ -2390,6 +2407,7 @@ function sbSetVipGate(state,feedback=""){
  document.getElementById("sbVipGateDescription").textContent=item[1];
  action.textContent=item[2];action.disabled=item[3];profile.hidden=!currentVipUser;
  message.hidden=!feedback;message.textContent=feedback;
+ sbRenderAccessSteps(state);
 }
 document.getElementById("sbVipGateAction")?.addEventListener("click",event=>{
  event.stopPropagation();
@@ -2471,49 +2489,52 @@ document.getElementById('vipLostStat').textContent=String(lost);
 document.getElementById('vipPendingStat').textContent=String(pending);
 document.getElementById('vipRateStat').textContent=settled?Math.round(won/settled*100)+'%':'—';
 renderVipAdvancedStats(rows);
-const controls=document.getElementById('vipFilterControls');
-controls.replaceChildren();
-const search=document.createElement('input');search.type='search';search.placeholder='Pesquisar jogo, seleção ou mercado...';search.setAttribute('aria-label','Pesquisar previsões VIP');
-const status=document.createElement('select');status.setAttribute('aria-label','Filtrar por estado');
-[['ALL','Todos os estados'],['PENDING','Pendentes'],['WON','Ganhos'],['LOST','Perdidos']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;status.append(option);});
+const controls=document.getElementById('vipFilterControls');controls.replaceChildren();
+const filters=document.createElement('div');filters.className='sb-member-filters';let currentStatus='ALL';
+const statusLabels=[['ALL','Todas',total],['PENDING','Pendentes',pending],['WON','Ganhas',won],['LOST','Perdidas',lost]];
+statusLabels.forEach(([value,label,qty])=>{const btn=document.createElement('button');btn.type='button';btn.dataset.status=value;btn.setAttribute('aria-pressed',String(value==='ALL'));const name=document.createElement('span');name.textContent=label;const n=document.createElement('b');n.textContent=String(qty);btn.append(name,n);filters.append(btn);btn.addEventListener('click',()=>{currentStatus=value;applyFilters();});});
+const search=document.createElement('input');search.type='search';search.placeholder='Pesquisar jogo, seleção ou mercado…';search.setAttribute('aria-label','Pesquisar previsões VIP');
 const league=document.createElement('select');league.setAttribute('aria-label','Filtrar por competição');
 const allLeague=document.createElement('option');allLeague.value='ALL';allLeague.textContent='Todas as competições';league.append(allLeague);
 [...new Set(rows.map(p=>(p.league||'Sem competição').trim()))].sort((a,b)=>a.localeCompare(b)).forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;league.append(option);});
-controls.append(search,status,league);
+const sort=document.createElement('select');sort.setAttribute('aria-label','Ordenar previsões VIP');[['recent','Mais recentes'],['oldest','Mais antigas']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;sort.append(option);});
+const clear=document.createElement('button');clear.type='button';clear.className='sb-member-reset';clear.textContent='Limpar filtros';
+const tools=document.createElement('div');tools.className='sb-member-tools';tools.append(search,league,sort,clear);controls.append(filters,tools);
+const count=document.getElementById('vipFilteredCount'),more=document.getElementById('vipMoreButton');let filtered=[],visible=0;
+function showNext(reset=false){
+ if(reset){visible=0;grid.replaceChildren();}
+ const next=filtered.slice(visible,visible+18);renderVipPredictionCards(next,visible>0,rows.length>0);
+ visible+=next.length;count.textContent=filtered.length?(visible===filtered.length?filtered.length+' previsões':visible+' de '+filtered.length+' previsões'):'0 previsões';more.hidden=visible>=filtered.length;
+}
 function applyFilters(){
-const term=search.value.trim().toLocaleLowerCase();
-const filtered=rows.filter(p=>{
-const matchesText=[p.match,p.league,p.market,p.selection,p.analysis].filter(Boolean).join(' ').toLocaleLowerCase().includes(term);
-const matchesStatus=status.value==='ALL'||p.status===status.value;
-const matchesLeague=league.value==='ALL'||(p.league||'Sem competição').trim()===league.value;
-return matchesText&&matchesStatus&&matchesLeague;
-});
-renderVipPredictionCards(filtered);
+ const term=predictionNameKey(search.value),selectedLeague=league.value;
+ filtered=rows.filter(p=>(currentStatus==='ALL'||p.status===currentStatus)&&(selectedLeague==='ALL'||(p.league||'Sem competição').trim()===selectedLeague)&&predictionNameKey([p.match,p.league,p.market,p.selection,p.analysis].filter(Boolean).join(' ')).includes(term));
+ if(sort.value==='oldest')filtered.reverse();
+ filters.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.status===currentStatus)));
+ clear.disabled=currentStatus==='ALL'&&!term&&selectedLeague==='ALL'&&sort.value!=='oldest';showNext(true);
 }
-search.addEventListener('input',applyFilters);status.addEventListener('change',applyFilters);league.addEventListener('change',applyFilters);
-if(!rows.length){renderVipPredictionCards([]);return;}
-applyFilters();
+search.addEventListener('input',applyFilters);league.addEventListener('change',applyFilters);sort.addEventListener('change',applyFilters);
+clear.addEventListener('click',()=>{currentStatus='ALL';search.value='';league.value='ALL';sort.value='recent';applyFilters();});
+more.onclick=()=>showNext();applyFilters();
 }
-function renderVipPredictionCards(rows){
-const grid=document.getElementById('vipPredictionGrid');grid.replaceChildren();
-if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Não foram encontradas previsões com estes filtros.';grid.append(empty);return;}
+function renderVipPredictionCards(rows,append=false,hasRows=true){
+const grid=document.getElementById('vipPredictionGrid');if(!append)grid.replaceChildren();
+if(!rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent=hasRows?'Não foram encontradas previsões com estes filtros.':'Ainda não existem previsões VIP publicadas.';grid.append(empty);return;}
 rows.forEach(p=>{
-const card=document.createElement('article');card.className='card vip';card.id='vip-prediction-'+p.id;
-const tag=document.createElement('span');tag.className='tag';tag.textContent=p.status==='PENDING'?'VIP · ATIVA':p.status==='WON'?'VIP · GANHA':'VIP · PERDIDA';
-const match=document.createElement('h3');match.className='match';match.textContent=p.match;
+const card=document.createElement('article');card.className='card sb-member-pick';card.id='vip-prediction-'+p.id;const status=safeStatus(p.status);card.dataset.status=status;
+const top=document.createElement('div');top.className='sb-member-pick-top';const tag=document.createElement('span');tag.className='tag';tag.textContent=status==='PENDING'?'● Pendente':status==='WON'?'✓ Ganha':'× Perdida';top.append(tag);const date=new Date(p.created_at||'');if(Number.isFinite(date.getTime())){const stamp=document.createElement('time');stamp.dateTime=date.toISOString();stamp.textContent=date.toLocaleDateString('pt-PT');stamp.title='Data de publicação';top.append(stamp);}
+const match=document.createElement('h3');match.className='match';match.textContent=p.match||'Jogo';const teams=predictionSplitTeams(p.match);if(teams){match.classList.add('prediction-teams');match.replaceChildren();teams.forEach((name,index)=>{if(index){const vs=document.createElement('span');vs.className='prediction-vs';vs.textContent='VS';match.append(vs);}const team=document.createElement('span');team.className='prediction-team';const b=document.createElement('b');b.textContent=name;team.append(b);match.append(team);});}
 const league=document.createElement('div');league.className='league';league.textContent=p.league||'Competição';
-const market=document.createElement('span');market.className='prediction-market';market.textContent=p.market||'';
-const pick=document.createElement('div');pick.className='pick';const selection=document.createElement('strong');selection.textContent=p.selection;const odds=document.createElement('span');odds.className='odds';odds.textContent='ODD '+p.odds;pick.append(selection,odds);
-card.append(tag,match,league,market,pick);
-if(p.analysis){const analysis=document.createElement('p');analysis.className='note';analysis.textContent=p.analysis;card.append(analysis);}
-grid.append(card);
-predictionBadgeForCard(p,card);
+const pick=document.createElement('div');pick.className='pick';const copy=document.createElement('div');copy.className='sb-member-selection';const market=document.createElement('small');market.textContent=p.market||'Mercado não indicado';const selection=document.createElement('strong');selection.textContent=p.selection||'—';copy.append(market,selection);const odds=document.createElement('span');odds.className='odds';const label=document.createElement('small');label.textContent='ODD';const value=document.createElement('b');value.textContent=p.odds??'—';odds.append(label,value);pick.append(copy,odds);
+card.append(top,league,match,pick);
+if(p.analysis){const details=document.createElement('details');details.className='sb-member-analysis';const summary=document.createElement('summary');summary.textContent='Ler análise';const analysis=document.createElement('p');analysis.textContent=p.analysis;details.append(summary,analysis);card.append(details);}
+grid.append(card);predictionBadgeForCard(p,card);
 });
 }
 function renderVipAdvancedStats(rows){
  const settled=rows.filter(p=>p.status==='WON'||p.status==='LOST').slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
  let currentType='',currentCount=0,bestWins=0,worstLosses=0,running=0;
- const points=[0],competitions={};
+ const points=[0],competitions=Object.create(null);
  settled.forEach(p=>{
   const won=p.status==='WON';
   const type=won?'WON':'LOST';
@@ -2531,9 +2552,9 @@ function renderVipAdvancedStats(rows){
  const svg=document.getElementById('vipPerformanceChart');svg.replaceChildren();
  const ns='http://www.w3.org/2000/svg',W=600,H=210,pad=24,min=Math.min(0,...points),max=Math.max(0,...points),range=Math.max(1,max-min);
  const y=v=>H-pad-((v-min)/range)*(H-2*pad),x=i=>pad+(i/Math.max(1,points.length-1))*(W-2*pad);
- const axis=document.createElementNS(ns,'line');axis.setAttribute('x1',pad);axis.setAttribute('x2',W-pad);axis.setAttribute('y1',y(0));axis.setAttribute('y2',y(0));axis.setAttribute('stroke','#3f5a2b');axis.setAttribute('stroke-dasharray','5 5');svg.append(axis);
+ const axis=document.createElementNS(ns,'line');axis.setAttribute('x1',pad);axis.setAttribute('x2',W-pad);axis.setAttribute('y1',y(0));axis.setAttribute('y2',y(0));axis.setAttribute('stroke','#765397');axis.setAttribute('stroke-dasharray','5 5');svg.append(axis);
  if(settled.length){
-  const poly=document.createElementNS(ns,'polyline');poly.setAttribute('fill','none');poly.setAttribute('stroke','#87c756');poly.setAttribute('stroke-width','4');poly.setAttribute('stroke-linecap','round');poly.setAttribute('stroke-linejoin','round');poly.setAttribute('points',points.map((v,i)=>x(i)+','+y(v)).join(' '));svg.append(poly);
+  const poly=document.createElementNS(ns,'polyline');poly.setAttribute('fill','none');poly.setAttribute('stroke','#c393f4');poly.setAttribute('stroke-width','4');poly.setAttribute('stroke-linecap','round');poly.setAttribute('stroke-linejoin','round');poly.setAttribute('points',points.map((v,i)=>x(i)+','+y(v)).join(' '));svg.append(poly);
   const last=document.createElementNS(ns,'circle');last.setAttribute('cx',x(points.length-1));last.setAttribute('cy',y(points[points.length-1]));last.setAttribute('r','5');last.setAttribute('fill','#d8b4fe');svg.append(last);
   const start=document.createElementNS(ns,'text');start.setAttribute('x',pad);start.setAttribute('y',H-4);start.textContent='Início';svg.append(start);
   const end=document.createElementNS(ns,'text');end.setAttribute('x',W-pad);end.setAttribute('y',H-4);end.setAttribute('text-anchor','end');end.textContent='Mais recente';svg.append(end);
@@ -5846,4 +5867,112 @@ main.sb-home-page #predictions .sb-pred-more-wrap:has(#predictionMore[hidden]){d
 #sbPredictionDetail .sb-pd-composer-controls .btn{min-height:42px!important}
 @media(max-width:850px){main.sb-home-page #predictions #predictionGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important}#sbPredictionDetail{width:calc(100% - 22px)}#sbPredictionDetail .sb-pd-scroll{gap:10px;padding:11px}#sbPredictionDetail .sb-pd-summary,#sbPredictionDetail .sb-pd-discussion{padding:12px!important}}
 @media(max-width:680px){main.sb-home-page #predictions #predictionGrid,main.sb-home-page #predictions #predictionGrid:has(>.sb-pred-card:only-child){grid-template-columns:1fr!important;gap:12px!important}main.sb-home-page #predictions #predictionGrid>.sb-pred-card{padding:13px!important;gap:10px!important}main.sb-home-page #predictions #predictionGrid .prediction-teams{min-height:103px!important;padding:10px 6px!important}main.sb-home-page #predictions #predictionGrid .prediction-team img{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important}main.sb-home-page #predictions #predictionGrid .prediction-team b{font-size:14px!important}#sbPredictionDetail{width:calc(100% - 14px);max-height:92dvh;border-radius:13px}#sbPredictionDetail .sb-pd-shell{max-height:92dvh}#sbPredictionDetail .sb-pd-header{padding:12px!important}#sbPredictionDetail .sb-pd-header h2{font-size:18px!important}#sbPredictionDetail .sb-pd-scroll{grid-template-columns:1fr;gap:10px;padding:10px}#sbPredictionDetail .sb-pd-match{min-height:104px}#sbPredictionDetail .sb-pd-team img{width:40px!important;height:40px!important}#sbPredictionDetail .sb-pd-team strong{font-size:15px!important}#sbPredictionDetail .sb-pd-form textarea{font-size:16px!important}#sbPredictionDetail .sb-pd-comments{max-height:none!important;overflow:visible!important}}
+</style>
+<style id="sb-vip-member-workspace-v4">
+/* Member area — purple surfaces and a single, consistent type hierarchy */
+main.sb-home-page #vip>.wrap>.section-head{display:block!important;min-height:0!important;padding:23px 26px!important;margin:0 0 15px!important;text-align:left!important;border:1px solid #6d498d!important;border-radius:16px!important;background:radial-gradient(ellipse at 98% 0%,#70459855,transparent 58%),linear-gradient(115deg,#251732,#161020)!important}
+main.sb-home-page #vip>.wrap>.section-head:before,main.sb-home-page #vip>.wrap>.section-head:after{display:none!important}
+main.sb-home-page #vip>.wrap>.section-head>div{display:block!important;text-align:left!important;background:transparent!important;box-shadow:none!important;border:0!important}
+main.sb-home-page #vip>.wrap>.section-head h2,main.sb-home-page #vip-content .sb-members-head h2{color:#fff!important;font-size:clamp(29px,4vw,47px)!important;letter-spacing:-.7px!important;line-height:1.04!important;margin:0 0 8px!important;text-align:left!important}
+main.sb-home-page #vip>.wrap>.section-head h2 span,main.sb-home-page #vip-content .sb-members-head h2 span{color:#d5aaff!important;background:transparent!important}
+main.sb-home-page #vip>.wrap>.section-head .sub,main.sb-home-page #vip-content .sb-members-head .sub{font-size:14px!important;color:#d0bbdf!important;margin:0!important;text-align:left!important}
+main.sb-home-page #vip>.wrap>.card.sb-vip-gate{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;align-items:stretch!important;gap:22px!important;padding:22px!important;margin:0 0 10px!important;background:radial-gradient(ellipse at 0% 15%,#73489b50,transparent 66%),linear-gradient(130deg,#271a36,#171020 78%)!important;border-color:#79549b!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-gate-copy{align-content:center!important;gap:13px!important;padding:14px 12px!important;background:transparent!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-gate-copy h3{font-size:clamp(24px,3vw,39px)!important;line-height:1.07!important;text-align:left!important;color:#fff!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-gate-copy p{color:#d3bee6!important;font-size:15px!important;line-height:1.6!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-benefits{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important;margin-top:3px!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-benefits span{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;white-space:normal!important;text-align:left!important;padding:10px!important;background:#241833!important;border:1px solid #684788!important;border-radius:10px!important;color:#f0d9ff!important;box-shadow:none!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-benefits b{font-size:13px;font-weight:850;line-height:1.2;color:#fff;background:none!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-benefits small{font-size:11px;line-height:1.35;color:#cbb3df;background:none!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-account-box{display:flex!important;flex-direction:column;justify-content:center;gap:12px!important;padding:18px!important;border-radius:13px!important;background:linear-gradient(150deg,#241831,#171020)!important}
+main.sb-home-page #vip #sbVipGate .sb-vip-account-heading h4{font-size:18px!important}
+main.sb-home-page #vip #sbVipGate #sbVipGateStatus{font-size:14px!important}
+main.sb-home-page #vip #sbVipGate #sbVipGateDescription{font-size:14px!important}
+main.sb-home-page #vip #sbVipGate .sb-access-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;border-top:1px solid #5b3e76;padding-top:12px}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div{display:grid;gap:4px;justify-items:start;min-width:0;border:1px solid #48335e;border-radius:8px;background:#171020!important;color:#c1a8d7;padding:9px}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div[data-phase=active]{border-color:#a675d2;background:#352348!important}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div[data-phase=done]{border-color:#8260a7;background:#2c1e3d!important}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div[data-phase=blocked]{border-color:#a65d79;background:#392234!important}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid #765198;background:#2e1d40;border-radius:7px;font-size:12px;font-weight:900;color:#cfa9f3}
+main.sb-home-page #vip #sbVipGate .sb-access-steps>div[data-phase=active]>span,main.sb-home-page #vip #sbVipGate .sb-access-steps>div[data-phase=done]>span{background:#7950a1;color:#fff;border-color:#b085d9}
+main.sb-home-page #vip #sbVipGate .sb-access-steps b{font-size:12px;line-height:1.2;color:#f3e7ff}
+main.sb-home-page #vip #sbVipGate .sb-access-steps small{font-size:10px;line-height:1.25;color:#d2bde5;overflow-wrap:anywhere}
+main.sb-home-page #vip #sbVipGate #sbVipGateAction{min-height:48px!important;font-size:13px!important;text-transform:none!important}
+main.sb-home-page #vip-content{padding:22px 0 0!important;margin:0!important;background:transparent!important;border:0!important}
+main.sb-home-page #vip-content[style*="display:none"],main.sb-home-page #vip-content[style*="display: none"]{display:none!important}
+main.sb-home-page #vip-content>.wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+main.sb-home-page #vip-content>.wrap>.sb-members-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important;text-align:left!important;min-height:0!important;padding:21px!important;margin:0 0 13px!important;border:1px solid #745092!important;border-radius:13px!important;background:linear-gradient(120deg,#302043,#1a1324)!important}
+main.sb-home-page #vip-content>.wrap>.sb-members-head:before,main.sb-home-page #vip-content>.wrap>.sb-members-head:after{display:none!important}
+main.sb-home-page #vip-content .sb-members-head>div{background:transparent!important;box-shadow:none!important;border:0!important;text-align:left!important}
+main.sb-home-page #vip-content .sb-members-head h2{font-size:clamp(26px,3.2vw,38px)!important}
+main.sb-home-page #vip-content .sb-member-jumps{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+main.sb-home-page #vip-content .sb-member-jumps a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border:1px solid #8058a3;border-radius:8px;background:#38244d;color:#efd8ff;font-size:12px;font-weight:850}
+main.sb-home-page #vip-content>.wrap>.stats{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:9px!important;margin:0 0 21px!important;background:transparent!important;box-shadow:none!important;border:0!important}
+main.sb-home-page #vip-content>.wrap>.stats .stat{min-height:91px!important;padding:13px!important;background:linear-gradient(145deg,#2c1c3e,#1a1226)!important;border-color:#674587!important;box-shadow:none!important;border-radius:11px!important;gap:8px!important}
+main.sb-home-page #vip-content>.wrap>.stats .stat:before{display:none!important}
+main.sb-home-page #vip-content>.wrap>.stats .stat strong{font-size:clamp(24px,3vw,36px)!important;color:#f5e4ff!important;background:none!important}
+main.sb-home-page #vip-content>.wrap>.stats .stat:nth-child(3) strong{color:#f5b0c5!important}
+main.sb-home-page #vip-content>.wrap>.stats .stat span{font-size:11px!important;font-weight:700!important;letter-spacing:0!important;color:#d1bee1!important;background:none!important;text-transform:none!important}
+main.sb-home-page #vip-content .sb-member-section{display:block!important;min-height:0!important;margin:20px 0 10px!important;padding:0 0 10px!important;background:transparent!important;border:0!important;border-bottom:1px solid #503765!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;scroll-margin-top:100px}
+main.sb-home-page #vip-content .sb-member-section:before,main.sb-home-page #vip-content .sb-member-section:after{display:none!important}
+main.sb-home-page #vip-content .sb-member-section>div{display:block!important;text-align:left!important;background:none!important;border:0!important}
+main.sb-home-page #vip-content .sb-member-section h2{font-size:25px!important;color:#fff!important;letter-spacing:-.35px!important;text-align:left!important;margin:0 0 4px!important}
+main.sb-home-page #vip-content .sb-member-section .sub{font-size:13px!important;color:#cbb6df!important;text-align:left!important;margin:0!important}
+main.sb-home-page #vip-content #vipFilterControls{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:12px!important;border:1px solid #62437f!important;border-radius:12px!important;background:#21162e!important;box-shadow:none!important;margin:0 0 15px!important}
+main.sb-home-page #vip-content .sb-member-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:none!important}
+main.sb-home-page #vip-content .sb-member-filters button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;padding:9px 10px;background:#171020!important;border:1px solid #62437f!important;border-radius:8px;color:#d6c1e7!important;font-size:13px;font-weight:750;cursor:pointer}
+main.sb-home-page #vip-content .sb-member-filters button[aria-pressed=true]{background:linear-gradient(115deg,#68428d,#402558)!important;border-color:#b484e5!important;color:#fff!important}
+main.sb-home-page #vip-content .sb-member-filters b{font-size:17px;color:#edd0ff;background:none!important}
+main.sb-home-page #vip-content .sb-member-tools{display:grid;grid-template-columns:minmax(160px,1.4fr) minmax(130px,1fr) minmax(120px,.8fr) auto;gap:7px;background:none!important}
+main.sb-home-page #vip-content .sb-member-tools input,main.sb-home-page #vip-content .sb-member-tools select{box-sizing:border-box;width:100%!important;min-width:0!important;min-height:45px!important;padding:10px!important;border:1px solid #60407d!important;background:#110d19!important;color:#f3e8ff!important;border-radius:8px!important;font:inherit!important;font-size:13px!important}
+main.sb-home-page #vip-content .sb-member-reset,main.sb-home-page #vip-content #vipMoreButton{min-height:45px;border:1px solid #79539b!important;background:#332247!important;color:#f1dfff!important;border-radius:8px;padding:10px 13px;font-size:12px;font-weight:850;cursor:pointer}
+main.sb-home-page #vip-content .sb-member-reset:disabled{opacity:.5;cursor:default}
+main.sb-home-page #vip-content .sb-member-list-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;background:none!important;margin:0 0 10px;color:#e8d7f4;font-size:13px}
+main.sb-home-page #vip-content .sb-member-list-meta>strong{font-size:16px;color:#fff}
+main.sb-home-page #vip-content #vipFilteredCount{padding:5px 9px;border:1px solid #674587;border-radius:7px;background:#2c1d3f!important;color:#e9cbff;font-size:12px;font-weight:800}
+main.sb-home-page #vip-content #vipPredictionGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))!important;gap:13px!important;margin:0!important;align-items:stretch!important}
+main.sb-home-page #vip-content #vipPredictionGrid:has(>.sb-member-pick:only-child){grid-template-columns:minmax(0,620px)!important;justify-content:center!important}
+main.sb-home-page #vip-content #vipPredictionGrid>.empty{grid-column:1/-1;background:#1a1226!important;color:#cebbdf!important;border-color:#60427d!important}
+main.sb-home-page #vip-content #vipPredictionGrid>.sb-member-pick{display:flex!important;flex-direction:column!important;gap:10px!important;min-height:0!important;padding:16px!important;border-radius:13px!important;border:1px solid #79539b!important;background:radial-gradient(ellipse at 100% 0%,#7547a045,transparent 55%),linear-gradient(145deg,#2a1c3a,#181122)!important;box-shadow:0 10px 25px #07040e55!important;transform:none!important}
+main.sb-home-page #vip-content #vipPredictionGrid>.sb-member-pick:before{width:3px!important;height:100%!important;background:linear-gradient(180deg,#c294f1,transparent 86%)!important}
+main.sb-home-page #vip-content #vipPredictionGrid>.sb-member-pick:after{display:none!important}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick-top,main.sb-home-page #vip-content #vipPredictionGrid .prediction-league-meta,main.sb-home-page #vip-content #vipPredictionGrid .prediction-league-name,main.sb-home-page #vip-content #vipPredictionGrid .prediction-country,main.sb-home-page #vip-content #vipPredictionGrid .prediction-country-flag,main.sb-home-page #vip-content #vipPredictionGrid .prediction-team,main.sb-home-page #vip-content #vipPredictionGrid .prediction-team b,main.sb-home-page #vip-content #vipPredictionGrid .sb-member-selection,main.sb-home-page #vip-content #vipPredictionGrid .sb-member-selection strong,main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick-top time,main.sb-home-page #vip-content #vipPredictionGrid .odds small,main.sb-home-page #vip-content #vipPredictionGrid .odds b{background:transparent!important;background-image:none!important;box-shadow:none!important}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick-top{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:0 0 9px;border-bottom:1px solid #583b72}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick-top .tag{font-size:12px!important;padding:7px 9px!important;margin:0!important;min-height:29px!important;background:#3e2855!important;color:#efd7ff!important;border:1px solid #9368bd!important;border-radius:7px!important;letter-spacing:0!important}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick[data-status=LOST] .tag{background:#402334!important;color:#f9b9ce!important;border-color:#a65d79!important}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-pick-top time{font-size:12px;color:#c1aad7}
+main.sb-home-page #vip-content #vipPredictionGrid .league,main.sb-home-page #vip-content #vipPredictionGrid .prediction-league-meta{background:transparent!important;margin:0!important;padding:0!important;border:0!important;font-size:12px!important;min-height:24px!important;gap:6px!important;color:#d7c3e9!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-league-name{font-size:12px!important;white-space:normal!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-teams{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)!important;background:#171020!important;min-height:104px!important;border-color:#674587!important;border-radius:10px!important;margin:0!important;padding:11px 6px!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-team{gap:7px!important;flex-direction:column!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-team:first-child{grid-column:1!important;grid-row:1!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-team:last-child{grid-column:3!important;grid-row:1!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-team img{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important;flex-basis:38px!important}
+main.sb-home-page #vip-content #vipPredictionGrid .prediction-team b{font-size:14px!important;line-height:1.3!important;color:#fff!important}
+main.sb-home-page #vip-content #vipPredictionGrid .match:not(.prediction-teams){font-size:18px!important;text-align:center!important;padding:15px!important}
+main.sb-home-page #vip-content #vipPredictionGrid .pick{min-height:69px!important;margin:0!important;background:#271936!important;padding:11px!important;border-color:#6d498d!important;border-radius:9px!important}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-selection{min-width:0;display:grid;gap:3px}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-selection small{font-size:12px;color:#cbb3df}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-selection strong{font-size:16px!important;overflow-wrap:anywhere}
+main.sb-home-page #vip-content #vipPredictionGrid .odds{display:grid;gap:3px;text-align:center;min-width:59px;background:#432c5b!important;color:#fff!important;border-color:#9971c3!important;padding:7px 9px!important}
+main.sb-home-page #vip-content #vipPredictionGrid .odds small{font-size:9px;color:#d5b8ee}
+main.sb-home-page #vip-content #vipPredictionGrid .odds b{font-size:19px;line-height:1.1;font-weight:900}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-analysis{background:#1b1426!important;border:1px solid #62447d;border-radius:9px;margin-top:auto;overflow:hidden}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-analysis summary{padding:12px;cursor:pointer;font-size:13px;font-weight:850;color:#edceff;min-height:44px}
+main.sb-home-page #vip-content #vipPredictionGrid .sb-member-analysis p{padding:0 12px 12px;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere;color:#ddcce9!important;font-size:13px;line-height:1.6;background:transparent!important}
+main.sb-home-page #vip-content .sb-member-more{display:flex;justify-content:center;margin:14px 0}
+main.sb-home-page #vip-content .sb-member-more:has(#vipMoreButton[hidden]){display:none!important}
+main.sb-home-page #vip-content #vipMoreButton[hidden]{display:none!important}
+main.sb-home-page #vip-content .vip-advanced{background:transparent!important;border:0!important;box-shadow:none!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;gap:12px!important;margin:0!important}
+main.sb-home-page #vip-content .vip-advanced-card{padding:16px!important;border:1px solid #69488a!important;background:linear-gradient(145deg,#241831,#171020)!important;border-radius:12px!important;box-shadow:none!important}
+main.sb-home-page #vip-content .vip-advanced-card h3{font-size:17px!important;color:#fff!important;margin:0 0 8px!important}
+main.sb-home-page #vip-content .vip-advanced-card h3:before{display:none!important}
+main.sb-home-page #vip-content .vip-advanced-card .sub,main.sb-home-page #vip-content .vip-advanced-card .big,main.sb-home-page #vip-content .vip-advanced-card>div:not(#vipCompetitionStats),main.sb-home-page #vip-content #vipCompetitionStats,main.sb-home-page #vip-content .vip-competition-row{background:transparent!important;background-image:none!important;box-shadow:none!important;color:#d0bade!important}
+main.sb-home-page #vip-content .vip-advanced-card .big{font-size:27px!important;color:#e1baff!important;font-weight:900!important}
+main.sb-home-page #vip-content #vipPerformanceChart{background:#171020!important;border:1px solid #51386b;border-radius:8px}
+main.sb-home-page #vip-content #vipPerformanceChart text{fill:#cdb6e0!important}
+main.sb-home-page #vip-content .vip-competition-track{background:#3a254e!important;border-color:#58396e!important}
+main.sb-home-page #vip-content .vip-competition-track span{background:linear-gradient(90deg,#9259c7,#dbb3ff)!important}
+@media(max-width:850px){main.sb-home-page #vip>.wrap>.card.sb-vip-gate{grid-template-columns:1fr!important;gap:12px!important;padding:15px!important}main.sb-home-page #vip #sbVipGate .sb-vip-gate-copy{padding:5px!important}main.sb-home-page #vip-content .sb-member-tools{grid-template-columns:1fr 1fr}main.sb-home-page #vip-content #vipPredictionGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))!important}}
+@media(max-width:620px){main.sb-home-page #vip>.wrap>.section-head{padding:16px!important}main.sb-home-page #vip>.wrap>.section-head h2{font-size:32px!important}main.sb-home-page #vip #sbVipGate .sb-vip-benefits span{padding:8px 6px!important}main.sb-home-page #vip #sbVipGate .sb-vip-benefits b{font-size:12px}main.sb-home-page #vip #sbVipGate .sb-vip-account-box{padding:12px!important}main.sb-home-page #vip-content>.wrap>.sb-members-head{grid-template-columns:1fr!important;gap:10px!important;padding:13px!important}main.sb-home-page #vip-content>.wrap>.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}main.sb-home-page #vip-content>.wrap>.stats .stat:last-child{grid-column:1/-1}main.sb-home-page #vip-content>.wrap>.stats .stat{min-height:72px!important;padding:10px!important}main.sb-home-page #vip-content .sb-member-filters{grid-template-columns:repeat(2,minmax(0,1fr))}main.sb-home-page #vip-content .sb-member-tools{grid-template-columns:1fr 1fr}main.sb-home-page #vip-content .sb-member-tools input,main.sb-home-page #vip-content .sb-member-reset{grid-column:1/-1}main.sb-home-page #vip-content .sb-member-tools input,main.sb-home-page #vip-content .sb-member-tools select{font-size:16px!important}main.sb-home-page #vip-content #vipPredictionGrid,main.sb-home-page #vip-content #vipPredictionGrid:has(>.sb-member-pick:only-child){grid-template-columns:1fr!important}main.sb-home-page #vip-content .vip-advanced{grid-template-columns:1fr!important}main.sb-home-page #vip-content .sb-member-section{scroll-margin-top:135px}}
 </style>
