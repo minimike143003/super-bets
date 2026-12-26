@@ -66,6 +66,85 @@ h1 span{color:var(--lav)}.page-intro p{margin:0;color:var(--muted);font-size:14p
 .footnote{color:#9d8da8;font-size:10px;text-align:center;margin-top:17px}.powered{font-size:10px;color:#95849f;text-align:center;margin-top:12px}.powered a{color:#c79be1}
 @media(max-width:980px){.nav{flex-wrap:wrap;padding:12px 0}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.live-competition-layout{grid-template-columns:245px minmax(0,1fr)}}
 @media(max-width:720px){.page-intro{align-items:flex-start;flex-direction:column}.live-competition-layout{grid-template-columns:1fr}.live-league-sidebar{position:static}.live-search-tools{grid-template-columns:1fr 1fr}.live-search-box{grid-column:1/-1}.live-search-clear{grid-column:1/-1}.live-day-overview span{font-size:8px}.live-day-overview b{font-size:16px}.nav{gap:9px}.brand{font-size:17px}.nav nav{gap:4px}.nav nav a{padding:8px 9px;font-size:10px}}
+
+/* Alinhamento do cabeçalho e escala visual com a HOME SUPER BETS */
+body{
+ background:radial-gradient(ellipse at 50% -18%,rgba(113,163,53,.10),transparent 42%),#070510!important;
+ background:radial-gradient(ellipse at 50% -15%,rgba(124,35,210,.16),transparent 46%),#070510!important;
+ color:#faf7ff!important;
+}
+header{
+ position:sticky!important;top:0!important;z-index:100!important;
+ height:auto!important;min-height:68px!important;
+ background:rgba(7,5,16,.94)!important;
+ border-bottom:1px solid #30213f!important;
+ backdrop-filter:blur(16px)!important;
+ box-shadow:0 8px 30px #0008!important;
+}
+header>.wrap.nav{
+ width:min(1280px,94%)!important;max-width:1320px!important;
+ min-height:74px!important;height:auto!important;
+ flex-wrap:wrap!important;padding:9px 0!important;gap:10px!important;
+}
+header .brand{
+ gap:11px!important;font-size:15px!important;font-weight:1000!important;
+ font-style:italic!important;letter-spacing:.08em!important;
+ white-space:nowrap!important;
+}
+header .mark{
+ width:42px!important;height:42px!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#d2a7ff,#7c3aed)!important;
+ box-shadow:0 0 28px #9b5cff55!important;color:#160b24!important;
+}
+header nav{
+ order:3!important;width:100%!important;max-width:100%!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:5px!important;overflow-x:auto!important;white-space:nowrap!important;
+ scrollbar-width:none!important;padding-bottom:2px!important;
+}
+header nav::-webkit-scrollbar{display:none!important}
+header nav a{
+ flex:0 0 auto!important;padding:9px 10px!important;
+ color:#cdbbdc!important;font-size:11px!important;font-weight:850!important;
+ letter-spacing:.075em!important;text-transform:uppercase!important;
+ border:1px solid transparent!important;border-radius:5px!important;
+ transition:background .18s,border-color .18s,color .18s!important;
+}
+header nav a:hover,header nav a.active{
+ color:#d5b5ff!important;background:#18101e!important;
+ border-color:#744e8d!important;box-shadow:0 0 14px #8b45c522!important;
+}
+main.wrap{width:min(1120px,92%)!important;margin:0 auto!important;padding-top:34px!important}
+.page-intro{margin-bottom:22px!important}
+.page-intro h1{font-size:clamp(30px,3.8vw,40px)!important;letter-spacing:-.06em!important}
+.page-intro .eyebrow{color:#c28be5!important;letter-spacing:.22em!important}
+.page-intro p{font-size:12px!important;line-height:1.75!important;color:#a99ab5!important}
+/* Logótipos de equipas e competições: dimensões controladas, nunca em tamanho original */
+#matches img,#detailContent img{
+ display:block!important;width:24px!important;height:24px!important;
+ min-width:24px!important;min-height:24px!important;
+ max-width:24px!important;max-height:24px!important;
+ object-fit:contain!important;flex:0 0 24px!important;
+}
+#matches .team-logo,#detailContent .team-logo{
+ width:25px!important;height:25px!important;min-width:25px!important;
+ min-height:25px!important;max-width:25px!important;max-height:25px!important;
+ object-fit:contain!important;flex:0 0 25px!important;
+}
+#matches .league-badge img,#matches .competition-badge img,
+#detailContent .league-badge img,#detailContent .competition-badge img{
+ width:18px!important;height:18px!important;min-width:18px!important;
+ min-height:18px!important;max-width:18px!important;max-height:18px!important;
+ object-fit:contain!important;flex:0 0 18px!important;
+}
+@media(max-width:650px){
+ header>.wrap.nav{width:93%!important;padding:9px 0!important}
+ header .brand{font-size:15px!important}
+ header nav{gap:3px!important}
+ header nav a{padding:8px 9px!important;font-size:9px!important}
+ main.wrap{width:93%!important;padding-top:24px!important}
+ .page-intro h1{font-size:32px!important}
+}
 </style></head><body><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="#home">Início</a><a class="active" href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
