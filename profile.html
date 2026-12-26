@@ -114,6 +114,21 @@ textarea{resize:vertical;min-height:105px}
 .profile-identity-bar{display:grid;grid-template-columns: minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px 24px;margin-bottom:16px;border:1px solid #79549b;border-radius:15px;background:radial-gradient(ellipse at 9% 0%,#8d4bc24d,transparent 58%),linear-gradient(115deg,#2c1b42,#181123 62%);box-shadow:0 12px 28px #08051035}
 .identity-main{display:flex;align-items:center;gap:17px;min-width:0}.identity-avatar{position:relative;width:76px;height:76px;border:2px solid #c797f4;border-radius:50%;display:grid;place-items:center;flex:0 0 76px;background:linear-gradient(145deg,#945ccc,#332044);color:#fff;font-size:26px;font-weight:950;font-style:italic;overflow:hidden}.identity-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.identity-text{min-width:0}.identity-text h2{margin:0;color:white;font-size:clamp(21px,3vw,30px);letter-spacing:-.8px;line-height:1.15;overflow-wrap:anywhere}.identity-text p{margin:4px 0 0;color:#d4b9ee;overflow-wrap:anywhere}.identity-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.identity-actions a{min-height:44px}.profile-checklist button{text-align:left;font-size:12px;padding:7px 8px;min-height:36px;border:1px solid #49335c;border-radius:7px;color:#c5b1d7;background:#181122}.profile-checklist button.done{color:#edd5ff;background:#38244d;border-color:#78529a}.profile-checklist button:hover:not(:disabled){border-color:#cf9aff;color:white}.editor-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.editor-status{display:inline-flex;align-items:center;gap:6px;border:1px solid #584171;background:#21182c;padding:5px 8px;border-radius:7px;font-size:11px;color:#cdb6e0;white-space:nowrap}.editor-status[data-state=dirty]{color:#fff;border-color:#ad76d7;background:#4b2d62}.editor-status[data-state=dirty]::before{content:'';width:7px;height:7px;border-radius:50%;background:#dfa5ff}.profile-save-row .secondary{min-height:44px}.profile-save-row #profileMessage{flex-basis:100%}.avatar-upload input[type=file]{font-size:12px}.avatar-upload input::file-selector-button{min-height:37px}.field-help[data-invalid=true]{color:#f5b5c9}#profileUsername[aria-invalid=true]{border-color:#ec9cb8}.daily-day.today{outline:1px solid #d5a5ff;outline-offset:-1px}.daily-day.done.today{box-shadow:0 0 12px #ae79d533}.preview-cover{height:105px;background:radial-gradient(ellipse at 85% 0%,#b86be28f,transparent 65%),linear-gradient(125deg,#563371,#281a3c 75%)}.preview-avatar-wrap{width:88px;height:88px;margin-top:-44px}
 @media(max-width:620px){.profile-identity-bar{grid-template-columns:1fr;padding:15px;gap:12px;margin-bottom:12px}.identity-avatar{height:60px;width:60px;flex-basis:60px;font-size:20px}.identity-main{gap:12px}.identity-actions{display:grid;grid-template-columns:1fr 1fr}.identity-actions a{font-size:12px;padding:9px}.profile-checklist button{min-height:44px}.editor-heading{flex-wrap:wrap}.profile-save-row #discardProfileButton{width:100%}}
+/* Activity & achievements */
+.member-level-panel .member-level-main strong{font-size:30px}
+.achievement-section{margin:0 0 18px;padding:17px 19px;border:1px solid #654781;border-radius:14px;background:linear-gradient(125deg,#251832,#161020)}
+.achievement-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.achievement-head h2{margin:0;font-size:19px;color:#fff;letter-spacing:-.3px}.achievement-head p{margin:3px 0 0;color:#c5b2d6;font-size:12px}.achievement-count{color:#e9d1ff;border:1px solid #885eae;border-radius:9px;padding:6px 10px;background:#39244e;font-size:12px;font-weight:800;white-space:nowrap}
+#memberBadges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.achievement-card{display:flex;align-items:center;gap:10px;padding:12px 10px;min-width:0;background:#251830;border:1px solid #6e498c;border-radius:10px}
+.achievement-card.locked{background:#171020;border-color:#433052}
+.achievement-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #b581e3;border-radius:11px;background:linear-gradient(145deg,#8b50bf,#462a65);color:#fff;font-size:20px;font-weight:800}.locked .achievement-icon{background:#21172c;border-color:#574169;color:#a38bbd}
+.achievement-info{min-width:0}.achievement-info strong{display:block;color:#f4e4ff;font-size:13px;font-weight:850;line-height:1.3}.achievement-info small{color:#c6b0d8;font-size:11px;display:block;margin-top:3px;line-height:1.4}.achievement-info em{display:block;color:#d9a8ff;font-size:10px;font-weight:800;font-style:normal;margin-top:4px}.locked .achievement-info em{color:#a696b6}
+.daily-checkin .daily-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.daily-metrics>div{background:#171020;border:1px solid #503765;border-radius:8px;padding:7px 9px;min-width:0}.daily-metrics span{display:block;font-size:10px;color:#bda8d0}.daily-metrics strong{color:#f2dfff;font-size:17px;line-height:1.25;font-weight:900}.daily-goal{grid-column:1/-1;font-size:11px;color:#d2b7e9;display:grid;gap:5px}.daily-goal>div{display:flex;justify-content:space-between;gap:6px}.daily-goal-track{height:5px;border-radius:6px;background:#38264c;overflow:hidden}.daily-goal-track span{height:100%;display:block;background:linear-gradient(90deg,#9b60d0,#deb9ff);border-radius:6px;width:0}.daily-checkin-side .btn{min-height:44px;font-size:11px}.daily-note{font-size:11px}
+@media(min-width:621px) and (max-width:1110px){.daily-checkin .daily-metrics{grid-column:1/3}.daily-goal{grid-column:3;grid-row:3}.daily-note{grid-column:1/-1}.daily-week{grid-row:1/3}}
+@media(max-width:850px){#memberBadges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.achievement-section{padding:13px;margin-bottom:12px}.achievement-head{align-items:flex-start}.achievement-head h2{font-size:18px}.achievement-card{padding:10px 8px;gap:7px;align-items:flex-start}.achievement-icon{width:32px;height:32px;flex-basis:32px;font-size:17px}.achievement-info strong{font-size:12px}.achievement-info small{font-size:11px}.achievement-count{font-size:11px;padding:5px 7px}.daily-checkin .daily-metrics,.daily-goal{grid-column:1/-1}.daily-week{grid-row:auto}}
+@media(max-width:350px){#memberBadges{grid-template-columns:1fr}}
 </style>
 </head><body>
 <header class="site-header"><div class="wrap nav">
@@ -134,9 +149,10 @@ textarea{resize:vertical;min-height:105px}
   <div class="profile-progress-track"><span id="profileProgressBar"></span></div>
   <div class="profile-checklist"><button type="button" id="checkAvatar" data-field="profileAvatar">○ Fotografia</button><button type="button" id="checkName" data-field="profileDisplayName">○ Nome</button><button type="button" id="checkUsername" data-field="profileUsername">○ Username</button><button type="button" id="checkBio" data-field="profileBio">○ Biografia</button></div>
 </section>
-<section class="member-level-panel" id="memberLevelPanel" aria-label="Nível de perfil"><div class="member-level-main"><div><h2>Nível do perfil</h2><strong id="memberLevelName">NOVATO</strong><span id="memberLevelCaption">Começa a construir a tua identidade.</span></div><b id="memberXp">0 XP</b></div><div class="member-level-track"><span id="memberLevelBar"></span></div><div class="member-level-next" id="memberLevelNext">Completa os campos para desbloquear novos níveis.</div><div class="member-badges" id="memberBadges"><span class="member-badge locked">◎ Primeira impressão</span><span class="member-badge locked">◎ Identidade</span><span class="member-badge locked">◎ Voz da comunidade</span><span class="member-badge locked">◎ Perfil completo</span></div></section>
-<section class="daily-checkin" id="dailyCheckin"><div class="daily-checkin-copy"><h2>Presença diária</h2><h3 id="dailyTitle">Aparece por aqui todos os dias.</h3><p id="dailyDescription">Regista a tua presença e constrói uma sequência de dias ativos.</p></div><div class="daily-checkin-side"><strong id="dailyStreak">0 <span>DIAS</span></strong><button id="dailyCheckinButton" class="btn" type="button">Marcar presença</button></div><div class="daily-week" id="dailyWeek"></div><p class="daily-note">A sequência é guardada neste dispositivo.</p></section>
+<section class="member-level-panel" id="memberLevelPanel" aria-label="Nível de perfil"><div class="member-level-main"><div><h2>Nível do perfil</h2><strong id="memberLevelName">NOVATO</strong><span id="memberLevelCaption">Começa a construir a tua identidade.</span></div><b id="memberXp">0 XP</b></div><div class="member-level-track"><span id="memberLevelBar"></span></div><div class="member-level-next" id="memberLevelNext">Completa os campos para desbloquear novos níveis.</div></section>
+<section class="daily-checkin" id="dailyCheckin"><div class="daily-checkin-copy"><h2>Presença diária</h2><h3 id="dailyTitle">Aparece por aqui todos os dias.</h3><p id="dailyDescription">Regista a tua presença e constrói uma sequência de dias ativos.</p></div><div class="daily-checkin-side"><strong id="dailyStreak">0 <span>DIAS</span></strong><button id="dailyCheckinButton" class="btn" type="button">Marcar presença</button></div><div class="daily-week" id="dailyWeek" aria-label="Últimos sete dias"></div><div class="daily-metrics"><div><span>Melhor sequência</span><strong id="dailyBest">0 dias</strong></div><div><span>Presenças nos últimos 7 dias</span><strong id="dailyWeeklyCount">0/7</strong></div></div><div class="daily-goal"><div><span id="dailyGoalText">Próxima meta: 3 dias</span><b id="dailyGoalValue">0/3</b></div><div class="daily-goal-track"><span id="dailyGoalBar"></span></div></div><p class="daily-note" id="dailyStorageNote">A sequência é guardada neste dispositivo.</p></section>
 </div>
+<section class="achievement-section" aria-label="Conquistas do perfil"><div class="achievement-head"><div><h2>As tuas conquistas</h2><p>Completa a tua identidade para desbloquear os quatro objetivos. A pré-visualização acompanha as tuas alterações.</p></div><span class="achievement-count" id="achievementCount">0/4</span></div><div id="memberBadges"></div></section>
 <div class="profile-editor-grid" id="profileEditor">
 <section class="profile-fields card"><div class="editor-heading"><div><h2>Editar perfil</h2><p>As informações guardadas aparecem no teu perfil público.</p></div><span class="editor-status" id="editorStatus" role="status">A carregar…</span></div>
 <div class="avatar-editor"><div class="avatar-picture"><span aria-hidden="true">SB</span><img id="profileAvatarPreview" alt="Foto de perfil" style="display:none"></div><div class="avatar-upload"><label for="profileAvatar">Fotografia de perfil</label><input id="profileAvatar" type="file" accept="image/png,image/jpeg,image/webp"><small>JPG, PNG ou WEBP · até 3 MB</small></div></div>
@@ -184,25 +200,48 @@ function updateProfileAvatarViews(){
 el('profileRetryButton').addEventListener('click',()=>{if(currentUser)loadProfile(currentUser);});
 for(const id of ['profileEmail','profilePassword'])el(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();signIn();}});
 
+const dailyMemory=new Map();
+const presenceDayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const dayDistance=(a,b)=>Math.round((Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000);
+function normalizePresence(raw,todayKey){
+ const validDate=k=>typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isFinite(Date.parse(k+'T12:00:00Z'))&&k<=todayKey;
+ const last=validDate(raw?.last)?raw.last:null;
+ const cleanDays=[...new Set((Array.isArray(raw?.days)?raw.days:[]).filter(validDate))].sort().slice(-7);
+ if(last&&!cleanDays.includes(last))cleanDays.push(last);
+ const safeNum=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+ const previous=last?Math.max(1,safeNum(raw?.streak)):0;
+ return {last,streak:last&&dayDistance(todayKey,last)<=1?previous:0,best:Math.max(safeNum(raw?.best),previous),days:cleanDays.sort().slice(-7)};
+}
+function readPresence(key,todayKey){
+ let raw={};try{raw=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ if(dailyMemory.has(key)){const cached=dailyMemory.get(key);if(!raw.last||cached.last>=raw.last)raw=cached;}
+ return normalizePresence(raw,todayKey);
+}
+function advancePresence(state,todayKey){
+ if(state.last===todayKey)return state;
+ const streak=state.last&&dayDistance(todayKey,state.last)===1?state.streak+1:1;
+ return {last:todayKey,streak,best:Math.max(state.best,streak),days:[...new Set([...state.days,todayKey])].sort().slice(-7)};
+}
 function updateDailyCheckin(user){
- const key='superbets_daily_presence_'+user.id;
- const today=new Date();const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
- const todayKey=dayKey(today);let state={last:null,streak:0,days:[]};
- try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
- const lastDate=state.last?new Date(state.last+'T12:00:00'):null;const todayDate=new Date(todayKey+'T12:00:00');
- const diff=lastDate?Math.round((todayDate-lastDate)/86400000):null;
- if(diff>1)state.streak=0;
- const already=state.last===todayKey;
- const streak=already?state.streak:state.streak;
- el('dailyStreak').innerHTML=streak+' <span>DIAS</span>';
- el('dailyTitle').textContent=already?'Presença de hoje confirmada!':'A tua missão de hoje está à espera.';
- el('dailyDescription').textContent=already?'Boa! Volta amanhã para continuares a tua sequência.':'Marca presença hoje e mantém a tua sequência ativa.';
- const btn=el('dailyCheckinButton');btn.disabled=already;btn.textContent=already?'PRESENÇA REGISTADA':'MARCAR PRESENÇA';
- const week=el('dailyWeek');week.replaceChildren();
- const names=['D','S','T','Q','Q','S','S'];
- for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const k=dayKey(d);const item=document.createElement('div');item.className='daily-day'+(state.days.includes(k)?' done':'')+(k===todayKey?' today':'');if(k===todayKey)item.setAttribute('aria-current','date');const label=document.createElement('span');label.textContent=names[d.getDay()];const num=document.createElement('b');num.textContent=String(d.getDate());item.append(label,num);week.append(item)}
- btn.onclick=()=>{if(state.last===todayKey)return;const gap=state.last?Math.round((todayDate-new Date(state.last+'T12:00:00'))/86400000):null;state.streak=gap===1?state.streak+1:1;state.last=todayKey;state.days=[...new Set([...(state.days||[]),todayKey])].slice(-7);try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}updateDailyCheckin(user)};
-}function updateProfileExtras(){
+ const key='superbets_daily_presence_'+user.id,today=new Date(),todayKey=presenceDayKey(today),state=readPresence(key,todayKey),already=state.last===todayKey;
+ const unit=document.createElement('span');unit.textContent=state.streak===1?'DIA':'DIAS';el('dailyStreak').replaceChildren(document.createTextNode(state.streak+' '),unit);
+ el('dailyBest').textContent=state.best+' '+(state.best===1?'dia':'dias');
+ el('dailyTitle').textContent=already?'Presença de hoje confirmada!':'A tua presença de hoje';
+ el('dailyDescription').textContent=already?'Volta amanhã para manteres a sequência.':'Marca presença para somar mais um dia.';
+ const btn=el('dailyCheckinButton');btn.disabled=already;btn.textContent=already?'✓ REGISTADA':'MARCAR PRESENÇA';
+ const week=el('dailyWeek');week.replaceChildren();let daysPresent=0;
+ const names=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+ for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const k=presenceDayKey(d),done=state.days.includes(k),item=document.createElement('div');if(done)daysPresent++;item.className='daily-day'+(done?' done':'')+(k===todayKey?' today':'');if(k===todayKey)item.setAttribute('aria-current','date');item.title=d.toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'})+(done?' · Presença registada':' · Sem presença');item.setAttribute('aria-label',item.title);const label=document.createElement('span');label.textContent=names[d.getDay()];const num=document.createElement('b');num.textContent=String(d.getDate());item.append(label,num);week.append(item)}
+ el('dailyWeeklyCount').textContent=daysPresent+'/7';
+ const goal=[3,7,14,30,60,90].find(n=>n>state.streak)||Math.floor(state.streak/30+1)*30;
+ el('dailyGoalText').textContent='Próxima meta: '+goal+' dias';el('dailyGoalValue').textContent=state.streak+'/'+goal;el('dailyGoalBar').style.width=Math.min(100,state.streak/goal*100)+'%';
+ el('dailyStorageNote').textContent=dailyMemory.has(key)?'Não foi possível guardar neste dispositivo. A presença mantém-se nesta sessão.':'A sequência é guardada neste dispositivo. O recorde é contado a partir do histórico disponível.';
+ btn.onclick=()=>{if(currentUser?.id!==user.id)return;const nowKey=presenceDayKey(new Date()),fresh=readPresence(key,nowKey);if(fresh.last===nowKey){updateDailyCheckin(user);return;}const next=advancePresence(fresh,nowKey);try{localStorage.setItem(key,JSON.stringify(next));dailyMemory.delete(key)}catch(e){dailyMemory.set(key,next)}updateDailyCheckin(user)};
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser)updateDailyCheckin(currentUser);});
+window.addEventListener('storage',e=>{if(currentUser&&e.key==='superbets_daily_presence_'+currentUser.id)updateDailyCheckin(currentUser);});
+setInterval(()=>{if(currentUser&&!document.hidden)updateDailyCheckin(currentUser);},60000);
+function updateProfileExtras(){
  const name=el('profileDisplayName').value.trim(),username=el('profileUsername').value.trim(),bio=el('profileBio').value.trim(),hasAvatar=!!(el('profileAvatar').files?.[0]||currentAvatarUrl);
  const validUsername=/^[a-z0-9_]{3,20}$/i.test(username);
  const checks=[['checkAvatar',hasAvatar],['checkName',!!name],['checkUsername',validUsername],['checkBio',!!bio]];
@@ -213,8 +252,9 @@ function updateDailyCheckin(user){
  const next=level===4?100:(level+1)*25;el('memberLevelBar').style.width=score+'%';
  el('memberLevelNext').textContent=level===4?'Nível máximo desbloqueado.':(next-score)+' XP para o nível seguinte.';
  const earned=[hasAvatar,name&&validUsername,!!bio,score===100];
- const badgeNames=['Primeira impressão','Identidade','Voz da comunidade','Perfil completo'];
- el('memberBadges').replaceChildren(...badgeNames.map((label,i)=>{const b=document.createElement('span');b.className='member-badge '+(earned[i]?'':'locked');b.textContent=(earned[i]?'✦ ':'◎ ')+label;return b}));
+ const badgeNames=[['◉','Primeira impressão','Adiciona uma fotografia.'],['✦','Identidade','Define o nome e username.'],['“','Voz da comunidade','Escreve a tua biografia.'],['◆','Perfil completo','Completa os quatro campos.']];
+ const count=earned.filter(Boolean).length;el('achievementCount').textContent=count+'/4 desbloqueadas';
+ el('memberBadges').replaceChildren(...badgeNames.map(([symbol,label,description],i)=>{const b=document.createElement('div');b.className='achievement-card'+(earned[i]?'':' locked');const icon=document.createElement('span');icon.className='achievement-icon';icon.textContent=symbol;icon.setAttribute('aria-hidden','true');const info=document.createElement('div');info.className='achievement-info';const title=document.createElement('strong');title.textContent=label;const detail=document.createElement('small');detail.textContent=description;const status=document.createElement('em');status.textContent=earned[i]?'✓ Desbloqueada':'Por desbloquear';info.append(title,detail,status);b.append(icon,info);return b}));
  el('previewLevel').textContent='NÍVEL '+level+' · '+levelName;
  el('profileProgressValue').textContent=score+'%';el('profileProgressBar').style.width=score+'%';
  el('profileProgressTitle').textContent=score===100?'Perfil completo! Excelente trabalho.':score>=50?'Estás a construir uma boa presença.':'Vamos completar o teu perfil';
