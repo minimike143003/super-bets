@@ -32,6 +32,14 @@ function validateWatch(items){
 }
 async function endpointHash(endpoint){const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(endpoint));return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,"0")).join("");}
 function equalSecret(x,y){if(typeof x!=="string"||typeof y!=="string"||x.length!==y.length||!x.length)return false;let mismatch=0;for(let i=0;i<x.length;i++)mismatch|=x.charCodeAt(i)^y.charCodeAt(i);return mismatch===0;}
+async function validCron(req,config){
+ const minute=req.headers.get("x-sb-cron-minute")||"",signature=req.headers.get("x-sb-cron-signature")||"";
+ if(!/^\d{1,12}$/.test(minute)||!/^[0-9a-f]{64}$/.test(signature))return false;
+ const bucket=Math.floor(Date.now()/60000);if(Math.abs(bucket-Number(minute))>1)return false;
+ const encoder=new TextEncoder(),key=await crypto.subtle.importKey("raw",encoder.encode(config.cron_secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const mac=await crypto.subtle.sign("HMAC",key,encoder.encode("sb-push:"+minute));
+ return equalSecret(signature,[...new Uint8Array(mac)].map(v=>v.toString(16).padStart(2,"0")).join(""));
+}
 async function settings(){const {data,error}=await db.from("sb_push_settings").select("*").eq("id",1).maybeSingle();if(error||!data)throw Error("Settings unavailable");return data;}
 async function ensureKeys(row){
  if(row.public_key&&row.private_key)return row;
@@ -130,7 +138,7 @@ async function processDevice(row,config,games,latest,now,vipChecks){
 }
 async function dispatch(config){
  const now=new Date().toISOString(),lease=new Date(Date.now()+95000).toISOString();
- const claimed=checked(await db.from("sb_push_settings").update({lease_until:lease,last_tick_at:now}).eq("id",1).lt("lease_until",now).select("id"));
+ const claimed=checked(await db.from("sb_push_settings").update({lease_until:lease,last_tick_at:now}).eq("id",1).lt("lease_until",now).or("last_tick_at.is.null,last_tick_at.lt."+new Date(Date.now()-60000).toISOString()).select("id"));
  if(!claimed?.length)return json({ok:true,skipped:true});
  try{
   config=await ensureKeys(config);
@@ -153,7 +161,7 @@ Deno.serve(async req=>{
   const raw=await req.text();if(raw.length>16000)return json({error:"Pedido demasiado grande"},413);
   let body;try{body=JSON.parse(raw);}catch{return json({error:"Pedido inválido"},400);}
   if(body.action==="dispatch"){
-   const config=await settings();if(!equalSecret(req.headers.get("x-sb-cron-secret"),config.cron_secret))return json({error:"Não autorizado"},401);
+   const config=await settings();if(!await validCron(req,config))return json({error:"Não autorizado"},401);
    return config.enabled?await dispatch(config):json({ok:true,paused:true});
   }
   const user=await authenticated(req);if(!user)return json({error:"Inicia sessão"},401);
