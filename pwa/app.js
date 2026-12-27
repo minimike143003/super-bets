@@ -27,18 +27,28 @@ function observe(m,a,b,status){if((m.matchSport||m.sport||'football')!=='footbal
 function field(o,keys){for(const k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return null;}
 async function poll(){if(!installed||document.hidden||state.polling||!state.prefs.goals||!state.watch.length)return;state.polling=true;try{for(const m of state.watch){if(!isFollowing(m.key)||document.hidden||m.finished)continue;try{const params=new URLSearchParams({sport:'football'});if(m.id)params.set('id',m.id);if(m.slug)params.set('slug',m.slug);const r=await fetch('/api/live-detail?'+params,{cache:'no-store'});if(!r.ok)continue;const data=await r.json(),root=data.match||data.fixture||data.data?.match||data.data||data;const raw=String(field(root,['status','status_type','state','fixture_status','status_text','status_label'])||'').toLowerCase().replace(/[ -]+/g,'_');const status=['live','inplay','in_play','in_progress','1h','2h','ht','halftime','half_time','extra_time','penalties','live_now'].includes(raw)?'live':['finished','ft','ended','complete','completed','after_extra_time','after_penalties','aet','full_time'].includes(raw)?'finished':'';if(status){observe(m,field(root,['home_score','score_home','home_goals']),field(root,['away_score','score_away','away_goals']),status);if(status==='finished'){m.finished=true;save('sb_app_match_watch_v1',state.watch);}}}catch{}}}finally{state.polling=false;}}
 function prefsChanged(){state.prefs.goals=el('sbAppGoals').checked;state.prefs.vip=el('sbAppVip').checked;save('sb_app_alert_prefs_v1',state.prefs);if(state.prefs.goals)poll();queuePushSync();}
-function build(){if(!installed){setupFavorites();return;}if(el('sbAppDock'))return;const dock=document.createElement('nav');dock.id='sbAppDock';dock.setAttribute('aria-label','Navegação da aplicação');const root=location.pathname==='/'||location.pathname==='/index.html'?'':'/';dock.innerHTML='<a href="'+root+'#home" data-app-tab="home">'+icon('home')+'<span>Início</span></a><a href="/jogos" data-app-tab="games">'+icon('games')+'<span>Jogos</span></a><a href="'+root+'#predictions" data-app-tab="picks">'+icon('picks')+'<span>Prognósticos</span></a><a href="'+root+'#vip" data-app-tab="vip">'+icon('vip')+'<span>VIP</span></a><button type="button" id="sbAppMoreBtn" data-app-tab="more" aria-haspopup="dialog">'+icon('more')+'<span>Mais</span></button>';document.body.append(dock);
-const more=document.createElement('dialog');more.id='sbAppMore';more.setAttribute('aria-labelledby','sbAppMoreTitle');more.innerHTML='<div class="sb-app-sheet-head"><h2 id="sbAppMoreTitle">Mais opções</h2><button type="button" id="sbAppMoreClose" aria-label="Fechar menu">×</button></div><div class="sb-app-menu-links"><a href="'+root+'#communityMembers">Comunidade</a><a href="'+root+'#results">Resultados</a><a href="'+root+'#stats">Estatísticas</a><a href="'+root+'#news">Última hora</a><a href="/profile">O meu perfil</a></div><details class="sb-app-alert-panel" id="sbAppAlerts"><summary>Notificações e alertas <span aria-hidden="true">⌄</span></summary><h3>Alertas dos jogos e VIP</h3><label class="sb-app-pref">Golos, vermelhos e VAR nos jogos seguidos<input id="sbAppGoals" type="checkbox"></label><label class="sb-app-pref">Novos prognósticos VIP<input id="sbAppVip" type="checkbox"></label><div class="sb-app-push-panel"><h3>Notificações do telemóvel</h3><p class="sb-app-note" id="sbPushStatus" aria-live="polite">A verificar disponibilidade…</p><button type="button" id="sbPushToggle" disabled>Ativar notificações</button></div><h3>Jogos com alertas (até 5)</h3><a href="/jogos#favoritos">Todos os jogos favoritos</a><div id="sbAppWatchList"></div></details>';document.body.append(more);setupFavorites();
+function build(){if(!installed){setupFavorites();return;}if(el('sbAppDock'))return;const dock=document.createElement('nav');dock.id='sbAppDock';dock.setAttribute('aria-label','Navegação da aplicação');const root=location.pathname==='/'||location.pathname==='/index.html'?'':'/';dock.innerHTML='<a href="'+root+'#home" data-app-tab="home">'+icon('home')+'<span>Início</span></a><a href="/jogos" data-app-tab="games">'+icon('games')+'<span>Jogos</span></a><a href="'+root+'#predictions" data-app-tab="picks">'+icon('picks')+'<span>Prognósticos</span></a><a href="'+root+'#vip" data-app-tab="vip">'+icon('vip')+'<span>VIP</span></a><button type="button" id="sbAppMoreBtn" data-app-tab="more" aria-haspopup="dialog" aria-controls="sbAppMore" aria-expanded="false">'+icon('more')+'<span>Mais</span></button>';document.body.append(dock);
+const backdrop=document.createElement('button');backdrop.id='sbAppMoreBackdrop';backdrop.type='button';backdrop.hidden=true;backdrop.setAttribute('aria-label','Fechar menu');backdrop.tabIndex=-1;document.body.append(backdrop);
+const more=document.createElement('div');more.id='sbAppMore';more.hidden=true;more.setAttribute('role','dialog');more.setAttribute('aria-modal','true');more.setAttribute('aria-labelledby','sbAppMoreTitle');more.innerHTML='<div class="sb-app-sheet-head"><h2 id="sbAppMoreTitle">Mais opções</h2><button type="button" id="sbAppMoreClose" aria-label="Fechar menu">×</button></div><div class="sb-app-menu-links"><a href="'+root+'#communityMembers">Comunidade</a><a href="'+root+'#results">Resultados</a><a href="'+root+'#stats">Estatísticas</a><a href="'+root+'#news">Última hora</a><a href="/profile">O meu perfil</a><a href="/jogos#favoritos">★ Favoritos</a></div><details class="sb-app-alert-panel" id="sbAppAlerts"><summary>Notificações e alertas <span aria-hidden="true">⌄</span></summary><h3>Alertas dos jogos e VIP</h3><label class="sb-app-pref">Golos, vermelhos e VAR nos jogos seguidos<input id="sbAppGoals" type="checkbox"></label><label class="sb-app-pref">Novos prognósticos VIP<input id="sbAppVip" type="checkbox"></label><div class="sb-app-push-panel"><h3>Notificações do telemóvel</h3><p class="sb-app-note" id="sbPushStatus" aria-live="polite">A verificar disponibilidade…</p><button type="button" id="sbPushToggle" disabled>Ativar notificações</button></div><h3>Jogos com alertas (até 5)</h3><div id="sbAppWatchList"></div></details>';document.body.append(more);setupFavorites();
 const alert=document.createElement('div');alert.id='sbAppToast';alert.hidden=true;alert.setAttribute('role','status');alert.setAttribute('aria-live','polite');alert.innerHTML='<div><strong id="sbAppToastTitle"></strong><span id="sbAppToastText"></span></div><button type="button" aria-label="Fechar alerta">×</button>';document.body.append(alert);alert.querySelector('button').onclick=()=>alert.hidden=true;
-el('sbAppMoreBtn').onclick=()=>{paintWatch();more.showModal();if(el('sbAppAlerts').open)refreshPushStatus();};el('sbAppAlerts').addEventListener('toggle',()=>{if(el('sbAppAlerts').open)refreshPushStatus();});el('sbAppMoreClose').onclick=()=>more.close();more.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>more.close()));
+const moreButton=el('sbAppMoreBtn'),closeButton=el('sbAppMoreClose'),alerts=el('sbAppAlerts');
+const closeMore=(restore=false)=>{if(more.hidden)return;more.hidden=true;backdrop.hidden=true;moreButton.setAttribute('aria-expanded','false');if(restore)moreButton.focus({preventScroll:true});};
+const openMore=event=>{if(!more.hidden){closeMore(event.detail===0);return;}paintWatch();alerts.open=false;backdrop.hidden=false;more.hidden=false;more.scrollTop=0;moreButton.setAttribute('aria-expanded','true');if(event.detail===0)closeButton.focus({preventScroll:true});};
+moreButton.addEventListener('click',openMore);
+closeButton.addEventListener('click',e=>closeMore(e.detail===0));
+backdrop.addEventListener('click',()=>closeMore());
+alerts.addEventListener('toggle',()=>{if(alerts.open&&!more.hidden)refreshPushStatus();});
+more.addEventListener('click',event=>{if(event.target.closest('a[href]'))closeMore();});
+document.addEventListener('keydown',event=>{if(more.hidden)return;if(event.key==='Escape'){event.preventDefault();closeMore(true);}else if(event.key==='Tab'){const items=[...more.querySelectorAll('a[href],button:not(:disabled),input:not(:disabled),summary')].filter(n=>n.getClientRects().length&&!n.hidden);const first=items[0],last=items[items.length-1];if(!first)return;if(event.shiftKey&&(document.activeElement===first||!more.contains(document.activeElement))){event.preventDefault();last.focus();}else if(!event.shiftKey&&(document.activeElement===last||!more.contains(document.activeElement))){event.preventDefault();first.focus();}}});
+window.addEventListener('hashchange',()=>closeMore());window.addEventListener('pageshow',()=>closeMore());
 el('sbAppGoals').checked=!!state.prefs.goals;el('sbAppVip').checked=!!state.prefs.vip;el('sbAppGoals').onchange=prefsChanged;el('sbAppVip').onchange=prefsChanged;paintDock();paintWatch();paintFollow();
-el('sbPushToggle').addEventListener('click',togglePush);if(read('sb_push_account_v1',''))setTimeout(()=>{if(!pushInfo&&!pushBusy)refreshPushStatus();},650);
+el('sbPushToggle').addEventListener('click',()=>{if(pushAction==='login'){closeMore();location.assign('/profile');return;}if(pushAction==='retry'){refreshPushStatus();return;}togglePush();});if(read('sb_push_account_v1',''))setTimeout(()=>{if(!pushInfo&&!pushBusy)refreshPushStatus();},650);
 
 }
 
 
 /* Push registration is opt-in. No private VAPID keys are shipped to the app. */
-let pushDb=null,pushInfo=null,pushSession=null,pushSub=null,pushBusy=false,pushTimer=null;
+let pushDb=null,pushInfo=null,pushSession=null,pushSub=null,pushBusy=false,pushTimer=null,pushAction='toggle';
 function pushSupported(){return installed&&'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window;}
 function pushClient(){
  if(pushDb)return pushDb;
@@ -54,23 +64,23 @@ async function pushRequest(action,payload={},session=pushSession){
  if(!response.ok)throw Error('Serviço push indisponível.');
  return response.json();
 }
-function pushStatus(message,buttonText='Ativar notificações',disabled=true){const t=el('sbPushStatus'),b=el('sbPushToggle');if(t)t.textContent=message;if(b){b.textContent=buttonText;b.disabled=disabled;}}
+function pushStatus(message,buttonText='A verificar…',disabled=true,action='toggle'){pushAction=action;const t=el('sbPushStatus'),b=el('sbPushToggle');if(t)t.textContent=message;if(b){b.textContent=buttonText;b.disabled=disabled;b.hidden=action==='hidden';}}
 let pushStatusLoading=false;
 async function refreshPushStatus(){
  if(!el('sbPushToggle')||pushBusy||pushStatusLoading)return;
- if(!pushSupported()){pushStatus('As notificações push precisam de uma aplicação instalada num dispositivo compatível.');return;}
- if(Notification.permission==='denied'){pushStatus('As notificações estão bloqueadas. Podes alterá-las nas definições do dispositivo.');return;}
+ if(!pushSupported()){pushStatus('As notificações push precisam de uma aplicação instalada num dispositivo compatível.','',true,'hidden');return;}
+ if(Notification.permission==='denied'){pushStatus('As notificações estão bloqueadas. Podes alterá-las nas definições do dispositivo.','',true,'hidden');return;}
  pushStatus('A verificar disponibilidade…');pushStatusLoading=true;
  try{
-  pushSession=await pushAuth();if(!pushSession){pushStatus('Inicia sessão na tua conta para receber notificações.');return;}
+  pushSession=await pushAuth();if(!pushSession){pushInfo=null;pushStatus('Inicia sessão na tua conta para receber notificações.','Iniciar sessão',false,'login');return;}
   const registration=await navigator.serviceWorker.getRegistration();pushSub=registration?await registration.pushManager.getSubscription():null;
   const owner=read('sb_push_account_v1','');
   if(pushSub&&owner!==pushSession.user.id){await pushSub.unsubscribe();pushSub=null;save('sb_push_account_v1','');}
   pushInfo=await pushRequest('config',{},pushSession);
-  if(!pushInfo?.ready||typeof pushInfo.publicKey!=='string'){pushStatus('O serviço de notificações ainda está em configuração.');return;}
+  if(!pushInfo?.ready||typeof pushInfo.publicKey!=='string'){pushStatus('O serviço de notificações ainda está em configuração.','Tentar novamente',false,'retry');return;}
   if(pushSub&&owner===pushSession.user.id){pushStatus('Notificações ativadas neste dispositivo.','Desativar notificações',false);}
   else pushStatus('Recebe golos, expulsões, VAR e publicações VIP, mesmo com a app fechada. As ocorrências dependem dos dados de cada jogo.','Ativar notificações',false);
- }catch{pushInfo=null;pushStatus('O serviço de notificações ainda está em configuração.');}finally{pushStatusLoading=false;}
+ }catch{pushInfo=null;pushStatus('Não foi possível verificar as notificações.','Tentar novamente',false,'retry');}finally{pushStatusLoading=false;}
 }
 function pushPublicKey(raw){const padded=raw.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(raw.length/4)*4,'=');return Uint8Array.from(atob(padded),c=>c.charCodeAt(0));}
 function pushPayload(sub){return {subscription:sub.toJSON(),watch:state.watch.filter(m=>(m.sport||'football')==='football'&&!m.finished).slice(0,5).map(m=>({id:m.id||'',slug:m.slug||'',home:m.home,away:m.away})),prefs:{goals:!!state.prefs.goals,vip:!!state.prefs.vip}};}
@@ -83,8 +93,8 @@ async function togglePush(){
   }
   // Request directly from the user's click; never ask permission on page load.
   const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
-  if(permission!=='granted'){pushStatus('Permissão não concedida. Podes ativar nas definições do dispositivo.');return;}
-  pushStatus('A ativar notificações…');
+  if(permission!=='granted'){pushStatus('Permissão não concedida. Podes ativar nas definições do dispositivo.','',true,'hidden');return;}
+  pushStatus('A ativar notificações…','A ativar…');
   const registration=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'});
   const ready=registration.active?registration:await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('A app ainda está a preparar-se.')),8000))]);
   const existing=await ready.pushManager.getSubscription();
@@ -140,18 +150,18 @@ function refreshFavorites(){
  let panel=el('sbMatchFavorites');if(!panel)panel=buildFavoritesPanel(box);
  paintFavoritePanel(panel);
  for(const btn of box.querySelectorAll('button.fixture-card.match-open')){
- if(btn.parentElement.classList.contains('sb-fav-fixture-row'))continue;
+ if(btn.parentElement.classList.contains('sb-fav-fixture-row')||btn.closest('.fixture-list[hidden]'))continue;
  const m=makeMatch(btn.dataset);if(!m||btn.disabled)continue;
  const n=String(btn.dataset.score||'').match(/^(\d+)\s*[:–-]\s*(\d+)$/);
  const wrap=document.createElement('div');wrap.className='sb-fav-fixture-row';btn.before(wrap);wrap.append(btn,star(m,n?score(n[1],n[2]):null));
  }
  for(const b of box.querySelectorAll('.sb-match-star'))paintStar(b,b.dataset.favoriteKey);
- }finally{if(favoriteObserver)favoriteObserver.observe(box,{childList:true,subtree:true});}
+ }finally{if(favoriteObserver)favoriteObserver.observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});}
 }
 function setupFavorites(){
  const box=el('matches');if(!box)return;
  const followButton=el('sbAppFollowMatch');if(followButton){followButton.classList.remove('sb-app-only');followButton.classList.add('sb-fav-detail');followButton.addEventListener('click',follow);}
- favoriteObserver=new MutationObserver(records=>{if(!records.some(r=>r.type==='childList'&&([...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1))))return;if(favoriteQueued)return;favoriteQueued=true;requestAnimationFrame(()=>{favoriteQueued=false;refreshFavorites();});});
+ favoriteObserver=new MutationObserver(records=>{if(!records.some(r=>r.type==='attributes'?r.target.classList.contains('fixture-list'):r.target===box||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('.fixture-card,.fixture-list,.competition-block,.live-fixtures-layout')||n.querySelector('.fixture-card')))))return;if(favoriteQueued)return;favoriteQueued=true;requestAnimationFrame(()=>{favoriteQueued=false;refreshFavorites();});});
  refreshFavorites();if(favoritesOpen)requestAnimationFrame(()=>el('sbMatchFavorites')?.scrollIntoView({block:'start'}));
  window.addEventListener('storage',e=>{if(e.key==='sb_match_favorites_v1'){favorites=read('sb_match_favorites_v1',[]);if(!Array.isArray(favorites))favorites=[];favorites=favorites.filter(x=>x&&typeof x.key==='string'&&typeof x.home==='string'&&typeof x.away==='string');favoriteKeys=new Set(favorites.map(x=>x.key));state.watch=read('sb_app_match_watch_v1',[]);refreshFavorites();paintFollow();paintWatch();}});
 }

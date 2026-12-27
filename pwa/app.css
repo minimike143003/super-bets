@@ -78,3 +78,29 @@ html.sb-app-mode #sbAppDock [aria-current=page]{background:#312140!important;bor
  html.sb-app-mode #sbAppDock{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
  html.sb-app-mode body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Lightweight standalone drawer, without native-dialog top-layer locking. */
+#sbAppMoreBackdrop,#sbAppMore[hidden],#sbAppMore [hidden]{display:none!important}
+html.sb-app-mode #sbAppMoreBackdrop:not([hidden]){display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#05030b99!important;box-shadow:none!important;z-index:2147483600!important;touch-action:manipulation!important}
+html.sb-app-mode #sbAppMore:not([hidden]){display:block!important;position:fixed!important;inset:auto 0 0!important;box-sizing:border-box!important;width:min(100%,520px)!important;max-width:100%!important;max-height:76vh!important;max-height:76dvh!important;margin:0 auto!important;padding:0 12px calc(13px + env(safe-area-inset-bottom,0px))!important;border:1px solid #59416f!important;border-radius:16px 16px 0 0!important;background:#171020!important;color:#f5eaff!important;z-index:2147483601!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y!important;-webkit-overflow-scrolling:touch;box-shadow:none!important;pointer-events:auto!important}
+html.sb-app-mode #sbAppMore .sb-app-sheet-head{position:sticky!important;top:0!important;z-index:2;display:flex;align-items:center;background:#171020!important;padding:10px 0 7px!important;margin:0 0 6px!important}
+#sbAppMore h2{font-size:18px!important;line-height:1.2!important}
+#sbAppMore #sbAppMoreClose{min-width:44px!important;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;font-size:23px!important;line-height:1!important;display:grid!important;place-items:center!important}
+#sbAppMore .sb-app-menu-links{gap:5px!important;margin:0 0 9px!important}
+#sbAppMore .sb-app-menu-links a{display:flex!important;align-items:center!important;min-height:44px!important;padding:7px 10px!important;font-size:13px!important;font-weight:700!important;border-radius:8px!important;background:#20162c!important;color:#e9ddf3!important;touch-action:manipulation!important}
+#sbAppMore .sb-app-alert-panel,#sbAppMore .sb-app-push-panel,#sbAppMore .sb-app-pref,#sbAppMore #sbAppWatchList{background:transparent!important;box-shadow:none!important}
+#sbAppMore .sb-app-alert-panel{margin:0!important;padding:4px 0 0!important;border:0!important;border-top:1px solid #42304f!important;border-radius:0!important}
+#sbAppMore .sb-app-alert-panel>summary{min-height:44px!important;touch-action:manipulation!important;padding:5px 2px!important;font-size:13px!important;color:#f0dcff!important}
+#sbAppMore .sb-app-alert-panel>h3{font-size:13px!important;margin:7px 0 2px!important}
+#sbAppMore .sb-app-push-panel h3{font-size:13px!important;margin:8px 0 2px!important}
+#sbAppMore .sb-app-pref{padding:9px 2px!important;min-height:44px!important;font-size:12px!important;font-weight:600!important;border-color:#392749!important;color:#e9deef!important;touch-action:manipulation!important}
+#sbAppMore .sb-app-pref input{display:block!important;pointer-events:auto!important;flex:0 0 22px!important;width:22px!important;height:22px!important;accent-color:#b67af3!important}
+#sbAppMore .sb-app-note{margin:6px 0 8px!important;font-size:12px!important;color:#c5b2d6!important}
+#sbAppMore #sbPushToggle:not([hidden]){min-height:44px!important;touch-action:manipulation!important;padding:8px 13px!important;font-size:13px!important}
+#sbAppMore #sbPushToggle:disabled{opacity:.55!important;cursor:default!important}
+#sbAppMore #sbPushToggle:not(:disabled){background:#432761!important;border-color:#9368b9!important}
+#sbAppMore #sbPushToggle[hidden]{display:none!important}
+html.sb-app-mode body>header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#0b0812!important;box-shadow:none!important}
+html.sb-app-mode #detailOverlay,html.sb-app-mode #sbPredictionDetail::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.sb-app-mode main.sb-home-page .hero-visual,html.sb-app-mode main.sb-home-page .hero .live{animation:none!important}
+@media(max-width:850px){html.sb-app-mode #sbAppDock a,html.sb-app-mode #sbAppDock button{touch-action:manipulation!important}}
