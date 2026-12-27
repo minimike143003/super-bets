@@ -52,3 +52,13 @@ main.wrap #matches .sb-match-star:focus-visible,#sbMatchFavorites summary:focus-
 #sbAppFollowMatch.sb-fav-detail:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;border:1px solid #78529b!important;border-radius:8px!important;background:#241733!important;color:#e3c9fa!important;padding:7px 10px!important;font:700 12px system-ui!important;white-space:nowrap;box-shadow:none!important}
 #sbAppFollowMatch.sb-fav-detail[aria-pressed=true]{color:#ffdc81!important;border-color:#947044!important;background:#36283b!important}
 @media(max-width:720px){main.wrap #matches .sb-fav-fixture-row{display:block;position:relative}main.wrap #matches .sb-fav-fixture-row>.sb-match-star{position:absolute;top:3px;right:2px;z-index:1;width:40px!important;height:44px!important}main.wrap #matches .sb-fav-fixture-row>.fixture-card .fixture-card-foot{margin-right:45px!important}#sbMatchFavorites .sb-fav-saved-row{grid-template-columns:minmax(0,1fr) 44px}#sbMatchFavorites .sb-match-star{width:40px!important;height:44px!important}}
+
+/* Mobile scoreboard — compact score, independent favourite touch target. */
+@media(max-width:720px){
+ main.wrap #matches button.fixture-card .fixture-main{grid-template-columns:minmax(0,1fr) 50px!important;column-gap:8px!important}
+ main.wrap #matches button.fixture-card .fixture-main .fixture-score{align-self:center!important;justify-self:end!important;width:48px!important;height:30px!important;min-height:30px!important;max-height:30px!important;min-width:0!important;box-sizing:border-box!important;padding:0 3px!important;font-size:15px!important;line-height:1!important;letter-spacing:-.3px!important;border-radius:7px!important;gap:2px!important}
+ main.wrap #matches button.fixture-card.is-upcoming-match .fixture-main .fixture-score{font-size:11px!important}
+ main.wrap #matches button.fixture-card[data-match-sport="basketball"] .fixture-main{grid-template-columns:minmax(0,1fr) 72px!important}
+ main.wrap #matches button.fixture-card[data-match-sport="basketball"] .fixture-main .fixture-score{width:70px!important;font-size:13px!important}
+ main.wrap #matches .sb-fav-fixture-row>.sb-match-star{top:0!important;right:2px!important;align-items:start!important;justify-items:center!important;padding-top:6px!important}
+}
