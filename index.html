@@ -8,6 +8,55 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
 <title>SUPER BETS | Prognósticos</title>
+<script id="sb-view-navigation">
+(()=>{
+ const routes={home:"Início",predictions:"Prognósticos",vip:"VIP",communityMembers:"Comunidade",results:"Resultados",stats:"Estatísticas",news:"Última hora"};
+ const aliases={"vip-content":"vip",vipHistoryPanel:"vip",vipPerformancePanel:"vip"};
+ const root=document.documentElement;
+ const hashId=hash=>String(hash||"").replace(/^#/,"");
+ const viewFor=hash=>{const id=hashId(hash);return Object.prototype.hasOwnProperty.call(routes,id)?id:Object.prototype.hasOwnProperty.call(aliases,id)?aliases[id]:"home";};
+ const select=()=>{
+  const id=viewFor(location.hash);root.dataset.sbView=id;
+  document.title=(id==="home"?"SUPER BETS | Centro desportivo":routes[id]+" | SUPER BETS");
+  document.querySelectorAll("header .nav > nav a").forEach(a=>{if(a.getAttribute("href")==="#"+id)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  return id;
+ };
+ const goTop=()=>window.scrollTo({top:0,left:0,behavior:"instant"});
+ const position=()=>{const nested=aliases[hashId(location.hash)];if(nested){const target=document.getElementById(hashId(location.hash));if(target&&target.getClientRects().length)target.scrollIntoView({block:"start",behavior:"instant"});else goTop();}else goTop();};
+ // Set the active view before HTML is painted. Keep authentication/recovery hashes intact.
+ select();
+ window.addEventListener("hashchange",()=>{select();requestAnimationFrame(position);});
+ document.addEventListener("DOMContentLoaded",()=>{select();if(location.hash&&Object.prototype.hasOwnProperty.call(routes,hashId(location.hash)))requestAnimationFrame(position);});
+ document.addEventListener("click",event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  const a=event.target.closest?.("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+  const url=new URL(a.href,location.href);
+  if(url.origin!==location.origin||url.pathname!==location.pathname||url.search!==location.search)return;
+  const id=hashId(url.hash);
+  if(Object.prototype.hasOwnProperty.call(aliases,id)&&root.dataset.sbView==="vip"){const target=document.getElementById(id);if(target&&target.getClientRects().length){event.preventDefault();target.scrollIntoView({block:"start",behavior:"smooth"});}return;}
+  if(Object.prototype.hasOwnProperty.call(routes,id)&&url.hash===location.hash){event.preventDefault();goTop();}
+ });
+ window.sbNavigateView=(id)=>{if(!Object.prototype.hasOwnProperty.call(routes,id))return;if(location.hash!=="#"+id)location.hash=id;select();};
+})();
+</script>
+<style id="sb-focused-views-v1">
+html[data-sb-view="home"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="home"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="predictions"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="predictions"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="vip"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="vip"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="communityMembers"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="communityMembers"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="results"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="results"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="stats"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="stats"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]),
+html[data-sb-view="news"] main.sb-home-page>section[data-sb-view]:not([data-sb-view="news"]):is(#home,#predictions,#vip,#communityMembers,#results,#stats,#news,#sbAppInstall,[data-sb-view]){display:none!important}
+html[data-sb-view] main.sb-home-page{min-height:calc(100vh - 220px)}
+html[data-sb-view] header .nav>nav a[aria-current="page"]{color:#f1d8ff!important;background:#241531!important;border:1px solid #79539b!important;border-radius:7px!important}
+main.sb-home-page .sb-home-access-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+main.sb-home-page .sb-home-access-grid a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;min-height:48px;border:1px solid #4d365e;border-radius:9px;background:#1a1225;color:#e5c9fa!important;font-size:13px;font-weight:750;text-decoration:none}
+main.sb-home-page .sb-home-access-grid a:hover,main.sb-home-page .sb-home-access-grid a:focus-visible{background:#2d1d40;border-color:#a777ce;color:#fff!important}
+main.sb-home-page .sb-home-access-grid a span:last-child{font-size:17px;color:#c69ae9}
+@media(max-width:720px){main.sb-home-page .sb-home-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main.sb-home-page .sb-home-access-grid a{min-height:46px;padding:10px;font-size:12px}main.sb-home-page .sb-home-access-grid a:last-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html[data-sb-view]{scroll-behavior:auto!important}}
+</style>
+
 <script id="sb-launch-bootstrap">
 (()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('sb_app_opened_v2'))return;sessionStorage.setItem('sb_app_opened_v2','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');document.addEventListener('animationend',e=>{if(e.target.id==='sbAppLaunch'&&e.animationName==='sbLaunchFade')finish();});window.addEventListener('pageshow',e=>{if(e.persisted)finish();});}catch(e){}})();
 </script>
@@ -2257,7 +2306,7 @@ main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionG
 <p id="vipMessage" role="status" aria-live="polite" style="white-space:pre-wrap;color:#d8b4fe;font-size:13px;margin-top:14px"></p></div></div>
 </div></header>
 <main class="sb-home-page">
-<section class="hero sb-home-live-hero sb-home-dashboard" id="home">
+<section class="hero sb-home-live-hero sb-home-dashboard" id="home" data-sb-view="home">
   <div class="hero-content">
     
     <h1>SUPER <span>BETS</span></h1>
@@ -2271,28 +2320,23 @@ main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionG
   </div>
 </section>
 
-<section id="sbAppInstall" aria-label="Instalar SUPER BETS" hidden>
+<section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
  <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
  <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
 </section>
 
-<section class="sb-home-modes" aria-label="Explorar a SUPER BETS">
+<section class="sb-home-modes" data-sb-view="home" aria-label="Explorar a SUPER BETS">
   <div class="wrap">
-    <div class="sb-home-section-label"><span>Explorar a SUPER BETS</span><i></i></div>
-    <div class="sb-home-mode-grid sb-home-shortcuts">
-      <a class="live-mode-tile" href="/jogos"><span class="live-mode-icon" aria-hidden="true">◉</span><span class="live-mode-copy"><b>JOGOS</b><small>Calendário e resultados</small></span><strong class="live-mode-count" aria-hidden="true">→</strong></a>
-      <a class="live-mode-tile" href="#predictions"><span class="live-mode-icon">✦</span><span class="live-mode-copy"><b>PROGNÓSTICOS</b><small>Explora todas as previsões</small></span><strong class="live-mode-count">↗</strong></a>
-      <a class="live-mode-tile" href="#stats"><span class="live-mode-icon">▥</span><span class="live-mode-copy"><b>ESTATÍSTICAS</b><small>Consulta os resultados e desempenho</small></span><strong class="live-mode-count">↗</strong></a>
-      <a class="live-mode-tile" href="#news"><span class="live-mode-icon">▤</span><span class="live-mode-copy"><b>ÚLTIMA HORA</b><small>As novidades do mundo desportivo</small></span><strong class="live-mode-count">↗</strong></a>
-    </div>
+    <div class="sb-home-section-label"><span>Mais áreas</span><i></i></div>
+    <div class="sb-home-access-grid"><a href="#vip"><span>VIP</span><span aria-hidden="true">→</span></a><a href="#results"><span>Resultados</span><span aria-hidden="true">→</span></a><a href="#stats"><span>Estatísticas</span><span aria-hidden="true">→</span></a><a href="#news"><span>Última hora</span><span aria-hidden="true">→</span></a><a href="#communityMembers"><span>Comunidade</span><span aria-hidden="true">→</span></a></div>
   </div>
 </section>
 
-<section id="predictions"><div class="wrap">
+<section id="predictions" data-sb-view="predictions"><div class="wrap">
 <div class="section-head"><div><h2>Prognósticos <span>gratuitos.</span></h2><p class="sub">Consulta os prognósticos do dia ou explora o histórico de publicações.</p></div><a class="sb-pred-stats-link" href="#stats">Consultar estatísticas <span aria-hidden="true">→</span></a></div>
 <div class="sb-pred-day-toolbar" id="sbPredDayToolbar"><div class="sb-pred-day-tabs" role="group" aria-label="Período dos prognósticos"><button type="button" class="sb-pred-day-tab" data-pred-day="today" aria-pressed="true">Hoje</button><button type="button" class="sb-pred-day-tab" data-pred-day="archive" aria-pressed="false">Histórico</button></div><span id="sbPredDayLabel" aria-live="polite"></span></div><div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><details class="sb-pred-extra"><summary><span>Pesquisar e filtrar</span><span aria-hidden="true">⌄</span></summary><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></details></div><div class="sb-pred-list-head"><h3 id="sbPredListTitle">Prognósticos de hoje</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
 </div></section>
-<section id="vip"><div class="wrap">
+<section id="vip" data-sb-view="vip"><div class="wrap">
 <div class="section-head"><div><h2>SUPER BETS <span>VIP.</span></h2><p class="sub">Análises e histórico reservados aos membros com acesso aprovado.</p></div></div>
 <div class="card vip sb-vip-gate" id="sbVipGate" data-access="checking"><div class="sb-vip-gate-copy"><span class="tag">VIP · POR CONVITE</span><h3>A tua comunidade exclusiva.</h3><p>Previsões reservadas aos membros aprovados, análises desportivas e histórico de desempenho num só lugar.</p><div class="sb-vip-benefits"><span><b>Previsões</b><small>Seleções publicadas</small></span><span><b>Análises</b><small>Contexto de cada previsão</small></span><span><b>Histórico</b><small>Resultados e desempenho</small></span></div></div><div class="sb-vip-account-box"><div class="sb-vip-account-heading"><span class="sb-vip-access-icon" aria-hidden="true">VIP</span><div><h4>O teu acesso</h4><p id="sbVipGateStatus" role="status">A verificar a conta…</p></div></div><p id="sbVipGateDescription">O acesso é sempre aprovado manualmente pela administração.</p><div class="sb-access-steps" aria-label="Etapas do acesso VIP"><div id="sbAccessStepAccount"><span>1</span><b>Conta</b><small>Por iniciar</small></div><div id="sbAccessStepRequest"><span>2</span><b>Pedido</b><small>Por enviar</small></div><div id="sbAccessStepApproval"><span>3</span><b>Acesso</b><small>Por aprovar</small></div></div><button class="btn" id="sbVipGateAction" type="button" disabled>A verificar…</button><a id="sbVipGateProfile" href="profile.html" hidden>Editar perfil <span aria-hidden="true">→</span></a><p class="sb-vip-gate-feedback" id="sbVipGateFeedback" role="status" hidden></p></div></div>
 
@@ -2316,11 +2360,11 @@ main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionG
 </div>
 </div></section>
 </div></section>
-<section id="communityMembers"><div class="wrap">
+<section id="communityMembers" data-sb-view="communityMembers"><div class="wrap">
 <div class="sb-directory-head"><div class="sb-directory-intro"><h2>Comunidade <span>SUPER BETS</span></h2><span id="publicProfilesCount" role="status">A carregar…</span></div><div id="publicProfilesPreview" class="sb-directory-preview" aria-hidden="true"></div><button type="button" id="publicProfilesToggle" aria-expanded="false" aria-controls="publicProfilesPanel">Ver membros <span aria-hidden="true">⌄</span></button></div>
 <div id="publicProfilesPanel" hidden><div id="publicProfilesGrid"><div class="empty">A carregar membros...</div></div><div class="sb-directory-footer"><a href="/profile">O meu perfil →</a><div class="sb-directory-pagination" aria-label="Paginação dos membros"><button type="button" id="publicProfilesPrev" aria-label="Página anterior" disabled>‹</button><span id="publicProfilesPage" role="status"></span><button type="button" id="publicProfilesMore" aria-label="Página seguinte" disabled>›</button></div></div></div>
 </div></section>
-<section id="results"><div class="wrap">
+<section id="results" data-sb-view="results"><div class="wrap">
 <div class="sb-results-hero">
 <div class="sb-results-heading"><div><h2>Centro de <span>resultados.</span></h2><p>Histórico público de prognósticos e respetiva validação.</p></div><a href="#stats">Estatísticas completas <span aria-hidden="true">→</span></a></div>
 <div class="sb-results-summary" aria-label="Resumo dos resultados">
@@ -2338,14 +2382,14 @@ main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionG
 </div>
 <aside class="sb-r-pending"><div class="sb-r-panel-head"><h3>A aguardar validação</h3><span id="sbResultsPendingCount">—</span></div><div id="sbResultsPendingList" aria-live="polite"><p>A carregar…</p></div><a href="#predictions">Consultar prognósticos <span aria-hidden="true">→</span></a></aside>
 </div></div></section>
-<section id="stats"><div class="wrap">
+<section id="stats" data-sb-view="stats"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
 <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#070510;color:#faf7ff;border:1px solid #49305f;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
 <div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos no período</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div><div class="stat"><strong id="averageOddsStat">—</strong><span>Odd média · resolvidos</span></div><div class="stat"><strong id="winsLossesStat">—</strong><span>Ganhos / perdas</span></div></div>
 <div class="stats-chart-panel"><div class="stats-chart-heading"><div><span class="kicker">EVOLUÇÃO</span><strong>Desempenho por período</strong><small>Saldo simulado dos prognósticos concluídos</small></div><span class="stats-chart-legend"><i></i> Lucro líquido</span></div><div class="stats-chart" id="publicStatsChart" aria-label="Gráfico de evolução do lucro líquido"></div></div>
 <p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
 </div></section>
-<section id="news" class="news-section"><div class="wrap news-portal">
+<section id="news" data-sb-view="news" class="news-section"><div class="wrap news-portal">
 <div class="news-portal-top"><div><div class="kicker">SUPER BETS · NEWSROOM</div><h2>Todas as notícias</h2><p class="sub">Acompanha as últimas novidades do mundo do desporto.</p></div><div class="news-toolbar"><span class="news-live"><i></i> NOTÍCIAS AO VIVO</span><button class="btn secondary" id="refreshNewsButton" type="button" style="padding:9px 13px;font-size:10px" onclick="loadSportsNews(true)">ATUALIZAR</button></div></div>
 <div class="news-search"><span aria-hidden="true">⌕</span><input id="sportsNewsSearch" type="search" placeholder="Pesquisar notícias..." aria-label="Pesquisar notícias" oninput="filterSportsNewsSearch()"><button type="button" onclick="filterSportsNewsSearch()" aria-label="Pesquisar">➜</button></div>
 <div class="news-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
@@ -2360,7 +2404,7 @@ main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionG
 <div class="news-grid" id="sportsNewsGrid"><div class="empty">A procurar as últimas notícias...</div></div>
 <p class="note">Notícias agregadas a partir de fontes noticiosas. Abre cada notícia para consultar o artigo original.</p>
 </div></section>
-<section><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
+<section data-sb-view="communityMembers"><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>
 <dialog id="sbPredictionDetail" aria-labelledby="sbPredictionDetailTitle"><div class="sb-pd-shell"><div class="sb-pd-header"><div><h2 id="sbPredictionDetailTitle">Detalhes do prognóstico</h2><p id="sbPredictionDetailLeague"></p></div><button id="sbPredictionClose" type="button" aria-label="Fechar detalhes">×</button></div><div class="sb-pd-scroll"><section class="sb-pd-summary" aria-label="Resumo da previsão"><div class="sb-pd-meta"><span id="sbPredictionDetailStatus"></span><time id="sbPredictionDetailDate"></time></div><div class="sb-pd-match" id="sbPredictionDetailMatch"></div><dl class="sb-pd-data"><div><dt>Mercado</dt><dd id="sbPredictionDetailMarket"></dd></div><div><dt>Seleção</dt><dd id="sbPredictionDetailSelection"></dd></div><div><dt>Odd publicada</dt><dd id="sbPredictionDetailOdds"></dd></div></dl></section><section class="sb-pd-discussion" aria-label="Comentários"><div class="sb-pd-discussion-head"><h3>Comentários</h3></div><div id="sbPredictionDiscussion"></div></section></div></div></dialog>
 <footer><div class="wrap"><div class="footer-row"><strong>SUPER BETS</strong><span>Análise desportiva · Comunidade</span><span>© 2026 SUPER BETS</span></div><p class="disclaimer">Apenas maiores de 18 anos. As apostas envolvem risco de perda de dinheiro. Este site não garante ganhos nem constitui aconselhamento financeiro. Aposta apenas onde seja legal e de forma responsável. Se sentires que estás a perder o controlo, procura ajuda especializada.</p></div></footer>
@@ -2463,7 +2507,7 @@ if(!notificationRows.length){const empty=document.createElement('div');empty.cla
 notificationRows.forEach(n=>{const item=document.createElement('div');item.className='notification-item'+(n.read_at?'':' unread');const title=document.createElement('strong');title.textContent=n.title;const message=document.createElement('div');message.textContent=n.message;const date=document.createElement('small');date.textContent=new Date(n.created_at).toLocaleString('pt-PT');item.append(title,message,date);item.style.cursor='pointer';item.title='Clica para abrir a previsão';item.addEventListener('click',()=>openNotification(n));list.append(item);});
 }
 async function markNotificationRead(id){const {error}=await vipDb.from('notifications').update({read_at:new Date().toISOString()}).eq('id',id);if(error){console.error(error);return;}await loadNotifications();}
-async function openNotification(n){if(!n.read_at){const {error}=await vipDb.from('notifications').update({read_at:new Date().toISOString()}).eq('id',n.id);if(error){console.error(error);return;}await loadNotifications();}const panel=document.getElementById('notificationPanel'),trigger=document.getElementById('notificationTrigger');panel.style.display='none';trigger.setAttribute('aria-expanded','false');let target=null;if(n.prediction_id)target=document.getElementById('vip-prediction-'+n.prediction_id);if(!target&&n.type&&n.type.startsWith('FREE_'))target=document.getElementById('predictions');if(!target)target=document.getElementById('vip-content');if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.remove('notification-target-highlight');void target.offsetWidth;target.classList.add('notification-target-highlight');setTimeout(()=>target.classList.remove('notification-target-highlight'),2200);}}
+async function openNotification(n){if(!n.read_at){const {error}=await vipDb.from('notifications').update({read_at:new Date().toISOString()}).eq('id',n.id);if(error){console.error(error);return;}await loadNotifications();}const panel=document.getElementById('notificationPanel'),trigger=document.getElementById('notificationTrigger');panel.style.display='none';trigger.setAttribute('aria-expanded','false');let target=null;if(n.prediction_id)target=document.getElementById('vip-prediction-'+n.prediction_id);if(!target&&n.type&&n.type.startsWith('FREE_'))target=document.getElementById('predictions');if(!target)target=document.getElementById('vip-content');if(target){const view=target.closest('[data-sb-view]')?.dataset.sbView||'vip';window.sbNavigateView?.(view);setTimeout(()=>{if(target.getClientRects().length)target.scrollIntoView({behavior:'smooth',block:'start'});},100);target.classList.remove('notification-target-highlight');void target.offsetWidth;target.classList.add('notification-target-highlight');setTimeout(()=>target.classList.remove('notification-target-highlight'),2200);}}
 async function markAllNotificationsRead(){if(!currentVipUser)return;const {error}=await vipDb.from('notifications').update({read_at:new Date().toISOString()}).eq('user_id',currentVipUser.id).is('read_at',null);if(error){console.error(error);return;}await loadNotifications();}
 function vipShowUser(user){currentVipUser=user;loadNotifications();document.getElementById('vipLoggedOut').style.display='none';document.getElementById('vipLoggedIn').style.display='block';document.getElementById('vipAccount').textContent='Sessão iniciada: '+user.email;updateNavProfile(null,user);refreshVipStatus(user);if(typeof allPredictions!=='undefined')renderPredictionCards();}
 function vipShowGuest(){currentVipUser=null;loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none';if(typeof allPredictions!=='undefined')renderPredictionCards();}
@@ -2770,6 +2814,7 @@ async function loadPublicCommunity(){
  }
  toggle.onclick=()=>{const open=panel.hidden;panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.firstChild.textContent=open?'Fechar membros ':'Ver membros ';};
  prev.onclick=()=>loadPage(page-1);next.onclick=()=>loadPage(page+1);
+ const enter=()=>{if(document.documentElement.dataset.sbView==='communityMembers'&&panel.hidden)toggle.click();};enter();window.addEventListener('hashchange',enter);
  await loadPage(0);
 }
 
@@ -2871,10 +2916,10 @@ async function loadSportsNews(manual=false){
 (function startNewsWhenNeeded(){
  const section=document.getElementById('news');if(!section)return;
  let observer=null;
- const near=()=>{const r=section.getBoundingClientRect();return r.top<window.innerHeight+600&&r.bottom>-200;};
+ const near=()=>{if(document.documentElement.dataset.sbView!=='news')return false;const r=section.getBoundingClientRect();return r.top<window.innerHeight+600&&r.bottom>-200;};
  function activate(){
   if(sbNewsActivated){observer?.disconnect();return;}
-  if(document.hidden)return;
+  if(document.hidden||document.documentElement.dataset.sbView!=='news')return;
   observer?.disconnect();loadSportsNews();
  }
  if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))activate();},{rootMargin:'600px 0px'});observer.observe(section);}
@@ -5903,13 +5948,13 @@ main.sb-home-page .sb-home-shortcuts .live-mode-count{margin-left:auto!important
   hasData=true;
  }
  async function refresh(){
-  if(busy||document.hidden)return;busy=true;lastRequest=Date.now();
+  if(busy||document.hidden||document.documentElement.dataset.sbView!=='home')return;busy=true;lastRequest=Date.now();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{const d=day(),response=await fetch("/api/live?sport=football&status=all&date_from="+encodeURIComponent(d)+"&date_to="+encodeURIComponent(d),{cache:"no-store",signal:controller.signal});if(!response.ok)throw Error("Dados indisponíveis");const data=await response.json();if(!Array.isArray(data.matches))throw Error("Dados indisponíveis");render(data.matches,!!data.partial);}
   catch(e){statusEl.textContent=hasData?"Últimos dados recebidos · atualização indisponível":"Dados temporariamente indisponíveis";if(!hasData){countEl.hidden=true;list.innerHTML='<p class="sb-home-preview-message">Consulta a página Jogos para acompanhar os encontros.</p>';}}
   finally{clearTimeout(timeout);busy=false;}
  }
- refresh();setInterval(refresh,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastRequest>60000)refresh();});
+ refresh();setInterval(refresh,60000);window.addEventListener("hashchange",()=>{if(document.documentElement.dataset.sbView==="home"&&(!hasData||Date.now()-lastRequest>60000))refresh();});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastRequest>60000)refresh();});
 })();
 </script>
 
@@ -6393,3 +6438,4 @@ main.sb-home-page :is(#predictions,#vip-content) button.sb-pred-day-tab:focus-vi
 :is(#sbPredDayLabel,#sbVipDayLabel){font-size:12px;color:#ceb6e3;text-align:right;font-weight:700}
 @media(max-width:550px){main.sb-home-page :is(#predictions,#vip-content) .sb-pred-day-toolbar{gap:7px;padding:7px}main.sb-home-page :is(#predictions,#vip-content) button.sb-pred-day-tab{padding:7px 10px!important}:is(#sbPredDayLabel,#sbVipDayLabel){font-size:11px}}
 </style>
+
