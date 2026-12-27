@@ -408,6 +408,7 @@ export default {
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
       const status = (url.searchParams.get("status") || "live").toLowerCase();
       const coverage = url.searchParams.get("coverage") || "base";
+      const competitionSlug=(url.searchParams.get("competition")||"").trim().toLowerCase();
       const date = url.searchParams.get("date") || new Date().toISOString().slice(0, 10);
       const dateFrom = url.searchParams.get("date_from") || date;
       const dateTo = url.searchParams.get("date_to") || date;
@@ -416,16 +417,16 @@ export default {
       if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
       if (!["live", "upcoming", "finished", "all"].includes(status)) return json({ error: "Estado inválido." }, 400);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateFrom) || !/^\d{4}-\d{2}-\d{2}$/.test(dateTo) || !Number.isFinite(fromMs) || !Number.isFinite(toMs) || dayCount < 1 || dayCount > 7) return json({ error: "Intervalo de datas inválido (máximo 7 dias)." }, 400);
-      if (!["base","priority"].includes(coverage) || (coverage==="priority"&&(sport!=="football"||dayCount>2))) return json({error:"Cobertura inválida."},400);
+      if (!["base","priority","competition"].includes(coverage) || (coverage==="priority"&&(sport!=="football"||dayCount>2)) || (coverage==="competition"&&(dayCount>2||!/^[a-z0-9][a-z0-9_-]{0,119}$/.test(competitionSlug)))) return json({error:"Cobertura inválida."},400);
       const cache = caches.default;
-      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&coverage="+coverage+"&v=3", url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&coverage="+coverage+(coverage==="competition"?"&competition="+competitionSlug:"")+"&v=3", url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
         const dates = Array.from({ length: dayCount }, (_, index) => new Date(fromMs + index * 86400000).toISOString().slice(0, 10));
         const priorityLeagues=["portuguese-primeria-liga","portuguese-league-cup","portuguese-cup","liga-portugal-2","uefa-champions-league","uefa-europa-league","uefa-europa-conference-league","uefa-nations-league","english-premier-league","spanish-la-liga","italian-serie-a","bundesliga","french-ligue-1","netherlands-eredivisie"];
         const states = status === "all" ? ["live", "upcoming", "finished"] : [status];
-        const jobs = coverage==="priority"?dates.flatMap(dayValue=>priorityLeagues.map(competition=>({dayValue,state:status,competition}))):dates.flatMap(dayValue=>states.map(state=>({dayValue,state,competition:""})));
+        const jobs = coverage==="competition"?dates.map(dayValue=>({dayValue,state:status,competition:competitionSlug})):coverage==="priority"?dates.flatMap(dayValue=>priorityLeagues.map(competition=>({dayValue,state:status,competition}))):dates.flatMap(dayValue=>states.map(state=>({dayValue,state,competition:""})));
         const batches = new Array(jobs.length),failures=[];
         const identity=m=>String(m.id||m.match_id||m.fixture_id||m.url||m.slug||[m.home,m.away,m.date,m.time].join("|"));
         let cursor = 0,sourceLimited=false;
@@ -436,7 +437,7 @@ export default {
           if(competition)upstream.searchParams.set("competition",competition);
           upstream.searchParams.set("limit", "200");
           const fetchPage = async target => {
-            const response = await fetch(target.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(coverage==="priority"?7000:12000) });
+            const response = await fetch(target.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(coverage!=="base"?7000:12000) });
             if (!response.ok) {const error = new Error("SportScore HTTP " + response.status); error.status = response.status; throw error;}
             return response.json();
           };
@@ -474,7 +475,7 @@ export default {
         if (failures.length === jobs.length) throw new Error(failures[0] || "SportScore indisponível");
         const matches=[...new Map(batches.flat().map(m=>[identity(m),m])).values()];
         const partial=sourceLimited||failures.length>0;
-        const ttl=coverage==="priority"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):30;
+        const ttl=coverage!=="base"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):30;
         const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, coverage, count: matches.length, partial, sourceLimited, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
         await cache.put(cacheKey, result.clone()); return result;
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }
