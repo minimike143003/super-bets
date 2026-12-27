@@ -1,0 +1,17 @@
+# SUPER BETS — notificações Web Push
+
+A aplicação já permite gerir as preferências, mas não pede a permissão do browser até o serviço estar operacional.
+
+## Instalação (projeto Supabase existente)
+
+1. Aplicar apenas a migração `migrations/20261227000000_sb_push.sql`, no projeto correto. Cria duas tabelas novas, privadas (RLS e permissões service_role); não altera as tabelas atuais.
+2. Publicar a Edge Function `sb-push` a partir de `functions/sb-push/index.ts`, com a opção verify_jwt=false. A função verifica explicitamente o JWT de cada utilizador e autentica o cron com um segredo aleatório privado. Usa as variáveis SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY do próprio ambiente; nunca copiar a chave para o site.
+3. Executar `push-enable.sql` só depois de a função estar publicada. O cron executa a cada dois minutos, gera as chaves VAPID no servidor e mantém-nas privadas.
+4. Confirmar no SQL Editor que existe uma execução recente: `select enabled, last_tick_at, public_key is not null as keys_ready from public.sb_push_settings where id=1;`. Não selecionar nem partilhar a chave privada ou segredo do cron.
+5. Na PWA instalada, iniciar sessão, adicionar um jogo de futebol aos favoritos e ativar as notificações. Testar num dispositivo real, com a app fechada, quando houver uma alteração confirmada do marcador. Testar o aviso VIP com uma conta aprovada e confirmar que contas sem acesso não recebem esse aviso.
+
+## Limites e controlo
+- A fila inicial trata até 25 dispositivos por execução, até cinco jogos de futebol por dispositivo; o serviço consulta os resultados fornecidos pelo próprio site. Não promete notificações imediatas nem cobertura de todos os encontros.
+- Os avisos VIP não incluem o conteúdo protegido. A autorização é verificada antes de enviar.
+- Para pausar o envio sem apagar subscrições: `update public.sb_push_settings set enabled=false where id=1;`.
+- Validar primeiro em ambiente de teste ou com uma conta de teste. A compatibilidade das dependências no runtime Supabase e a entrega efetiva devem ser verificadas nesse ambiente.
