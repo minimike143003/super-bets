@@ -62,3 +62,19 @@ main.wrap #matches .sb-match-star:focus-visible,#sbMatchFavorites summary:focus-
  main.wrap #matches button.fixture-card[data-match-sport="basketball"] .fixture-main .fixture-score{width:70px!important;font-size:13px!important}
  main.wrap #matches .sb-fav-fixture-row>.sb-match-star{top:0!important;right:2px!important;align-items:start!important;justify-items:center!important;padding-top:6px!important}
 }
+
+/* Lightweight standalone navigation and optional settings. */
+html.sb-app-mode #sbAppDock{background:#100b1b!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+html.sb-app-mode #sbAppDock a,html.sb-app-mode #sbAppDock button{min-height:48px!important;border-radius:8px!important;gap:3px!important}
+html.sb-app-mode #sbAppDock [aria-current=page]{background:#312140!important;border-color:transparent!important;color:#e8c9ff!important}
+#sbAppMore .sb-app-alert-panel>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;list-style:none;gap:8px;font-size:14px;font-weight:750;color:#f0dcff;cursor:pointer}
+#sbAppMore .sb-app-alert-panel>summary::-webkit-details-marker{display:none}
+#sbAppMore .sb-app-alert-panel>summary span{color:#d7b4f7;font-size:18px}
+#sbAppMore .sb-app-alert-panel[open]>summary span{transform:rotate(180deg)}
+#sbAppMore .sb-app-alert-panel:not([open])>:not(summary){display:none!important}
+#sbAppMore .sb-app-menu-links{gap:5px;margin-bottom:8px}
+#sbAppMore .sb-app-menu-links a{border-color:#3e2e4e!important;box-shadow:none!important}
+@media(max-width:850px){
+ html.sb-app-mode #sbAppDock{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+ html.sb-app-mode body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+}

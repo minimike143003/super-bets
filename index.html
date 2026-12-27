@@ -8,20 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
 <title>SUPER BETS | Prognósticos</title>
-<script id="sb-launch-bootstrap">
-(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(sessionStorage.getItem('sb_app_opened_v1')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('sb_app_opened_v1','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');window.sbFinishLaunch=()=>{requestAnimationFrame(()=>requestAnimationFrame(finish));};setTimeout(finish,650);window.addEventListener('pageshow',event=>{if(event.persisted)finish();});}catch{}})();
-</script>
-<style id="sb-launch-critical">
-#sbAppLaunch{display:none!important}
-html.sb-app-mode #sbAppLaunch{display:grid!important;position:fixed;inset:0;place-items:center;z-index:2147483646;background:#0b0812;color:#fff;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 180ms ease-out,visibility 0s linear 180ms}
-html.sb-app-mode.sb-app-launching #sbAppLaunch{opacity:1;visibility:visible;transition:none}
-#sbAppLaunch>div{display:grid;justify-items:center;gap:12px}
-#sbAppLaunch .sb-launch-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:linear-gradient(145deg,#d9a8ff,#8732d3);color:#160b22;font:950 italic 30px/1 system-ui,sans-serif;box-shadow:0 10px 40px #a855f733}
-#sbAppLaunch strong{font:950 italic 20px/1 system-ui,sans-serif;letter-spacing:-.7px}
-#sbAppLaunch strong span{color:#c28aff}
-@media(max-width:850px){html.sb-app-mode body>header nav:not(#sbAppDock),html.sb-app-mode body>header .nav-links{display:none!important}}
-@media(prefers-reduced-motion:reduce){html.sb-app-mode #sbAppLaunch{display:none!important}}
-</style>
+<script id="sb-launch-bootstrap">try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.documentElement.classList.add('sb-app-mode');}catch(e){}</script>
 
 <style>
 :root{--bg:#070510;--panel:#100b1b;--panel2:#171025;--blue:#a855f7;--cyan:#d8b4fe;--muted:#b6a8c4;--line:#070510;--white:#faf7ff;--gold:#e7c56d}
@@ -2172,16 +2159,16 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 
 </style>
 
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest?v=sb2">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png?v=sb2">
+<link rel="apple-touch-icon" sizes="180x180" href="/pwa/apple-touch-icon.png?v=sb2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SUPER BETS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/pwa/install.js" defer></script>
-<link rel="stylesheet" href="/pwa/app.css">
-<script src="/pwa/app.js?v=launch-v3" defer></script>
+<link rel="stylesheet" href="/pwa/app.css?v=sb2">
+<script src="/pwa/app.js?v=sb2" defer></script>
 <style id="sb-pwa-install-style">
 #sbAppInstall[hidden],#sbAppInstallHelp[hidden]{display:none!important}
 main.sb-home-page #sbAppInstall{box-sizing:border-box;max-width:1260px;width:calc(100% - 8%);margin:0 auto 15px!important;padding:12px 16px!important;background:linear-gradient(105deg,#20142e,#15101e)!important;border:1px solid #51386b!important;border-radius:12px!important}
@@ -2196,9 +2183,51 @@ main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-co
 #sbAppInstallSteps{margin:4px 0;padding-left:23px;line-height:1.6}#sbAppInstallSteps li+li{margin-top:5px}
 @media(max-width:600px){main.sb-home-page #sbAppInstall{width:calc(100% - 24px);padding:11px!important}.sb-app-install-row{flex-wrap:wrap}#sbAppInstall .sb-app-install-copy{flex:1 1 calc(100% - 70px)}main.sb-home-page #sbAppInstallButton{width:100%;margin-top:2px}}
 </style>
+<style id="sb-home-essentials-v2">
+main.sb-home-page #home.sb-home-dashboard{gap:24px!important;padding:23px 26px!important;margin:15px auto 10px!important;border-radius:14px!important;background:linear-gradient(115deg,#23162f,#181021 70%,#20142d)!important;box-shadow:none!important}
+main.sb-home-page #home.sb-home-dashboard>.hero-content{gap:9px!important}
+main.sb-home-page #home.sb-home-dashboard h1{font-size:clamp(38px,4.6vw,62px)!important;text-shadow:none!important}
+main.sb-home-page #home.sb-home-dashboard h1 span{text-shadow:none!important}
+main.sb-home-page #home.sb-home-dashboard .intro{line-height:1.45!important;font-size:14px!important}
+main.sb-home-page #home.sb-home-dashboard .live-pill{min-height:44px!important}
+main.sb-home-page .sb-home-match-preview{padding:10px!important;border-color:#463155!important;box-shadow:none!important}
+main.sb-home-page .sb-home-preview-matches{gap:0!important}
+main.sb-home-page .sb-home-preview-row{border:0!important;border-bottom:1px solid #392a4a!important;border-radius:0!important;background:transparent!important;padding:7px 3px!important}
+main.sb-home-page .sb-home-preview-row:last-child{border-bottom:0!important}
+main.sb-home-page .sb-home-preview-score{min-height:27px!important;background:#2c1d3e!important;border-color:#604480!important}
+main.sb-home-page .sb-home-modes{padding:3px 0 12px!important}
+main.sb-home-page .sb-home-modes .sb-home-section-label{margin-bottom:6px!important;font-size:13px!important}
+main.sb-home-page .sb-home-shortcuts .live-mode-tile{min-height:53px!important;padding:7px 10px!important;border-color:#3e2d50!important;background:#191222!important}
+main.sb-home-page .sb-home-shortcuts .live-mode-icon{flex-basis:28px!important;width:28px!important;height:28px!important;font-size:15px!important;box-shadow:none!important;background:transparent!important;border:0!important}
+main.sb-home-page .sb-home-shortcuts .live-mode-copy small{display:none!important}
+main.sb-home-page .sb-pred-extra{min-width:0;border-top:1px solid #3c2c50;padding-top:4px}
+main.sb-home-page .sb-pred-extra>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;min-height:44px;cursor:pointer;color:#dcc7ee;font-size:13px;font-weight:700}
+main.sb-home-page .sb-pred-extra>summary::-webkit-details-marker{display:none}
+main.sb-home-page .sb-pred-extra>summary span:last-child{font-size:17px;color:#c399ea}
+main.sb-home-page .sb-pred-extra[open]>summary span:last-child{transform:rotate(180deg)}
+main.sb-home-page .sb-pred-extra:not([open]) .prediction-tools{display:none!important}
+main.sb-home-page .sb-pred-extra>summary:focus-visible{outline:2px solid #d5afff;outline-offset:3px;border-radius:6px}
+main.sb-home-page .hero-visual,main.sb-home-page .hero .live{animation:none!important}
+main.sb-home-page #predictions .sb-pred-discovery,main.sb-home-page #predictionGrid>.card,main.sb-home-page #news .news-card{box-shadow:none!important}
+@supports(content-visibility:auto){main.sb-home-page #news .news-card:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 270px}main.sb-home-page #predictionGrid>.card:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 250px}}
+@media(max-width:720px){
+ main.sb-home-page #home.sb-home-dashboard{padding:12px!important;gap:10px!important;margin:7px auto!important}
+ main.sb-home-page #home.sb-home-dashboard h1{font-size:clamp(33px,10vw,43px)!important}
+ main.sb-home-page #home.sb-home-dashboard .hero-content{gap:6px!important}
+ main.sb-home-page #home.sb-home-dashboard .intro{font-size:13px!important}
+ main.sb-home-page #home.sb-home-dashboard .hero-bottom{gap:5px!important}
+ main.sb-home-page #home.sb-home-dashboard .live-pill{min-height:44px!important;padding:0 10px!important;font-size:10px!important;gap:5px!important}
+ main.sb-home-page .sb-home-preview-head{margin-bottom:4px!important}
+ main.sb-home-page .sb-home-preview-head h2{font-size:15px!important}
+ main.sb-home-page .sb-home-shortcuts .live-mode-tile{min-height:44px!important;padding:5px 7px!important}
+ html.sb-app-mode main.sb-home-page .sb-home-shortcuts .live-mode-tile[href="/jogos"],html.sb-app-mode main.sb-home-page .sb-home-shortcuts .live-mode-tile[href="#predictions"]{display:none!important}
+ html.sb-app-mode main.sb-home-page .sb-home-modes .sb-home-section-label{display:none!important}
+ main.sb-home-page #predictions .section-head{padding:12px!important}
+}
+</style>
 </head>
 <body>
-<div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB</span><strong>SUPER <span>BETS</span></strong></div></div>
+
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
@@ -2216,9 +2245,9 @@ main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-co
 <main class="sb-home-page">
 <section class="hero sb-home-live-hero sb-home-dashboard" id="home">
   <div class="hero-content">
-    <div class="eyebrow"><i aria-hidden="true"></i> O TEU CENTRO DESPORTIVO</div>
+    
     <h1>SUPER <span>BETS</span></h1>
-    <p class="intro">Acompanha o futebol em tempo real, consulta resultados e explora os prognósticos e análises da comunidade.</p>
+    <p class="intro">Jogos em direto, resultados e prognósticos num só lugar.</p>
     <div class="hero-bottom"><a class="live-pill" href="/jogos">EXPLORAR JOGOS <b aria-hidden="true">→</b></a><a class="live-pill home-secondary-pill" href="#predictions">VER PROGNÓSTICOS <b aria-hidden="true">→</b></a></div>
   </div>
   <div class="sb-home-match-preview" aria-label="Jogos em destaque">
@@ -2229,7 +2258,7 @@ main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-co
 </section>
 
 <section id="sbAppInstall" aria-label="Instalar SUPER BETS" hidden>
- <div class="sb-app-install-row"><img src="/pwa/icon-192.png" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
+ <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
  <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
 </section>
 
@@ -2247,7 +2276,7 @@ main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-co
 
 <section id="predictions"><div class="wrap">
 <div class="section-head"><div><h2>Prognósticos <span>gratuitos.</span></h2><p class="sub">Consulta os prognósticos do dia ou explora o histórico de publicações.</p></div><a class="sb-pred-stats-link" href="#stats">Consultar estatísticas <span aria-hidden="true">→</span></a></div>
-<div class="sb-pred-day-toolbar" id="sbPredDayToolbar"><div class="sb-pred-day-tabs" role="group" aria-label="Período dos prognósticos"><button type="button" class="sb-pred-day-tab" data-pred-day="today" aria-pressed="true">Hoje</button><button type="button" class="sb-pred-day-tab" data-pred-day="archive" aria-pressed="false">Histórico</button></div><span id="sbPredDayLabel" aria-live="polite"></span></div><div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></div><div class="sb-pred-list-head"><h3 id="sbPredListTitle">Prognósticos de hoje</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
+<div class="sb-pred-day-toolbar" id="sbPredDayToolbar"><div class="sb-pred-day-tabs" role="group" aria-label="Período dos prognósticos"><button type="button" class="sb-pred-day-tab" data-pred-day="today" aria-pressed="true">Hoje</button><button type="button" class="sb-pred-day-tab" data-pred-day="archive" aria-pressed="false">Histórico</button></div><span id="sbPredDayLabel" aria-live="polite"></span></div><div class="sb-pred-discovery"><div class="filter-bar" id="predictionFilters" role="group" aria-label="Filtrar prognósticos"><button class="filter-btn active" type="button" data-filter="ALL" aria-pressed="true"><span>Todas</span><b data-pred-count="ALL">—</b></button><button class="filter-btn" type="button" data-filter="PENDING" aria-pressed="false"><span>Pendentes</span><b data-pred-count="PENDING">—</b></button><button class="filter-btn" type="button" data-filter="WON" aria-pressed="false"><span>Ganhas</span><b data-pred-count="WON">—</b></button><button class="filter-btn" type="button" data-filter="LOST" aria-pressed="false"><span>Perdidas</span><b data-pred-count="LOST">—</b></button></div><details class="sb-pred-extra"><summary><span>Pesquisar e filtrar</span><span aria-hidden="true">⌄</span></summary><div class="prediction-tools"><label class="prediction-search"><span>⌕</span><input id="predictionSearch" type="search" placeholder="Pesquisar jogo, equipa ou seleção..." aria-label="Pesquisar prognósticos"></label><label class="prediction-competition"><span>COMPETIÇÃO</span><select id="predictionCompetition" aria-label="Filtrar por competição"><option value="ALL">Todas as competições</option></select></label><label class="prediction-competition sb-pred-sort"><span>ORDENAÇÃO</span><select id="predictionSort" aria-label="Ordenar prognósticos"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button id="predictionClear" class="sb-pred-reset" type="button" disabled>Limpar filtros</button></div></details></div><div class="sb-pred-list-head"><h3 id="sbPredListTitle">Prognósticos de hoje</h3><div class="prediction-count" id="predictionCount" aria-live="polite">A carregar...</div></div><div class="grid" id="predictionGrid"><div class="empty">A carregar prognósticos...</div></div><div class="sb-pred-more-wrap"><button id="predictionMore" type="button" hidden>Mostrar mais prognósticos</button></div>
 </div></section>
 <section id="vip"><div class="wrap">
 <div class="section-head"><div><h2>SUPER BETS <span>VIP.</span></h2><p class="sub">Análises e histórico reservados aos membros com acesso aprovado.</p></div></div>
@@ -2769,7 +2798,7 @@ function renderCachedSportsNews(items,category){
  items.forEach(item=>{
   const card=document.createElement('article');card.className='news-card';
   if(item.image){
-   const img=document.createElement('img');img.className='news-card-image';img.alt='';img.loading='lazy';img.src=item.image;
+   const img=document.createElement('img');img.className='news-card-image';img.alt='';img.loading='lazy';img.decoding='async';img.src=item.image;
    img.onerror=()=>{const p=document.createElement('div');p.className='news-card-image-placeholder';p.textContent='SB';img.replaceWith(p);};
    card.append(img);
   }else{const p=document.createElement('div');p.className='news-card-image-placeholder';p.textContent='SB';card.append(p);}
@@ -2799,7 +2828,9 @@ async function fetchSportsNewsCache(category){
  try{localStorage.setItem('superBetsSportsNews:v3:'+category,JSON.stringify(unique));localStorage.setItem('superBetsSportsNews:v3:time:'+category,String(Date.now()));}catch(e){}
  return unique;
 }
+let sbNewsActivated=false;
 async function loadSportsNews(manual=false){
+ sbNewsActivated=true;
  const grid=document.getElementById('sportsNewsGrid'),status=document.getElementById('newsUpdatedAt'),button=document.getElementById('refreshNewsButton');
  if(!grid||!status)return;
  const category=activeSportsNewsCategory;
@@ -2822,26 +2853,23 @@ async function loadSportsNews(manual=false){
   status.textContent=hasCache?'A mostrar as últimas notícias guardadas.':'Fonte de notícias temporariamente indisponível.';
  }finally{if(button){button.disabled=false;button.textContent='ATUALIZAR';}}
 }
-setTimeout(function startNews(){if(!document.hidden)loadSportsNews();else document.addEventListener('visibilitychange',startNews,{once:true});},location.hash==='#news'?0:350);
-// Pré-carrega as outras modalidades em segundo plano para que os filtros abram quase instantaneamente.
-(function prefetchOtherSportsNews(){
- const categories=['football','basketball','tennis','formula1','other'];
- let index=0;
- function next(){
-  if(index>=categories.length)return;
-  if(document.hidden){document.addEventListener('visibilitychange',()=>{if(!document.hidden)next();},{once:true});return;}
-  const category=categories[index++];
-  try{
-   const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v3:'+category)||'null');
-   const savedAt=Number(localStorage.getItem('superBetsSportsNews:v3:time:'+category)||0);
-   if(Array.isArray(cached)&&cached.length&&Date.now()-savedAt<5*60*1000){setTimeout(next,250);return;}
-  }catch(e){}
-  fetchSportsNewsCache(category).catch(()=>{}).finally(()=>setTimeout(next,700));
+// Prioritize the matchday and predictions; fetch news when the reader approaches.
+(function startNewsWhenNeeded(){
+ const section=document.getElementById('news');if(!section)return;
+ let observer=null;
+ const near=()=>{const r=section.getBoundingClientRect();return r.top<window.innerHeight+600&&r.bottom>-200;};
+ function activate(){
+  if(sbNewsActivated){observer?.disconnect();return;}
+  if(document.hidden)return;
+  observer?.disconnect();loadSportsNews();
  }
- // Dá prioridade ao carregamento da categoria principal antes de pré-carregar as restantes.
- setTimeout(next,7000);
+ if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))activate();},{rootMargin:'600px 0px'});observer.observe(section);}
+ else setTimeout(activate,900);
+ if(location.hash==='#news')activate();
+ window.addEventListener('hashchange',()=>{if(location.hash==='#news')activate();});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&near())activate();});
+ setInterval(()=>{if(!document.hidden&&sbNewsActivated&&near())loadSportsNews();},5*60*1000);
 })();
-setInterval(()=>{if(!document.hidden)loadSportsNews();},5*60*1000);
 
 const grid=document.getElementById('predictionGrid');
 const resultsBody=document.getElementById('resultsBody');
