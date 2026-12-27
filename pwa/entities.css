@@ -161,3 +161,16 @@
 @media(max-width:360px){#sbEntityOverlay .se-career-logo{width:29px;height:29px;flex-basis:29px}#sbEntityOverlay .se-career-team{gap:6px}}
 
 #sbEntityOverlay .se-native-transfer{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);align-items:center;gap:7px}#sbEntityOverlay .se-native-transfer>.se-career-team{min-width:0}#sbEntityOverlay .se-native-team{min-width:86px}
+
+/* Career: clear chronological hierarchy, no global site section padding. */
+#sbEntityOverlay .se-career-section{padding:0!important;margin:0!important;min-height:0!important;background:none!important;border:0!important}
+#sbEntityOverlay .se-career-content{gap:15px!important}
+#sbEntityOverlay .se-career-line.is-current{background:#241a31;box-shadow:inset 3px 0 #b881e5}
+#sbEntityOverlay .se-current-label{color:#e0baff;font-weight:750}
+#sbEntityOverlay .se-loan-label{color:#d2b2ec}
+#sbEntityOverlay .se-current-club{display:grid;gap:7px;padding:12px;border:1px solid #6b4987;border-radius:10px;background:#23192f}
+#sbEntityOverlay .se-current-club>.se-current-label{font-size:11px}
+#sbEntityOverlay .se-current-club .se-career-name strong{font-size:15px}
+#sbEntityOverlay .se-current-club .se-career-logo{width:39px;height:39px;flex-basis:39px}
+#sbEntityOverlay .se-career-content>.se-career-intro{font-size:11px!important;line-height:1.45}
+#sbEntityOverlay .se-career-content+.se-note{font-size:11px!important;line-height:1.45;margin:10px 0 0!important}
