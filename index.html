@@ -146,10 +146,11 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/home-base-v1.css">
 <link rel="stylesheet" href="/pwa/app.css?v=sb5">
 <link rel="stylesheet" href="/pwa/home-finish-v1.css">
-<script src="/pwa/app.js?v=sb4" defer></script>
+<script src="/pwa/app.js?v=sb5" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
-<script src="/pwa/home-runtime-v1.js" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v1.css"><script src="/pwa/sports-hub-v1.js" defer></script>
+<script src="/pwa/home-runtime-v2.js" defer></script>
 
 
 </head>
@@ -184,6 +185,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
   </div>
 </section>
 
+<section id="sbPersonalHome" data-sb-view="home" aria-label="Os teus clubes e jogos"></section>
 <section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
  <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
  <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
@@ -259,11 +261,13 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <div class="news-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
 <button class="news-filter active" type="button" data-news-category="all" onclick="selectSportsNewsCategory('all')">TODAS</button>
 <button class="news-filter" type="button" data-news-category="football" onclick="selectSportsNewsCategory('football')">⚽ FUTEBOL</button>
+<button class="news-filter" type="button" data-news-category="transfers" onclick="selectSportsNewsCategory('transfers')">MERCADO</button>
 <button class="news-filter" type="button" data-news-category="basketball" onclick="selectSportsNewsCategory('basketball')">🏀 BASQUETEBOL</button>
 <button class="news-filter" type="button" data-news-category="tennis" onclick="selectSportsNewsCategory('tennis')">🎾 TÉNIS</button>
 <button class="news-filter" type="button" data-news-category="formula1" onclick="selectSportsNewsCategory('formula1')">🏎️ FÓRMULA 1</button>
 <button class="news-filter" type="button" data-news-category="other" onclick="selectSportsNewsCategory('other')">🏆 OUTROS</button>
 </div>
+<div id="sbTransferClubs" hidden><h3>Mercado dos teus clubes</h3><p class="sbh-muted">Consulta os movimentos registados na ficha de cada equipa. As notícias abaixo podem incluir rumores.</p><div class="sbh-market-clubs"></div></div>
 <div class="news-results-head"><strong id="sportsNewsCount">Últimas notícias</strong><span class="news-status" id="newsUpdatedAt" aria-live="polite">A carregar notícias...</span></div>
 <div class="news-grid" id="sportsNewsGrid"><div class="empty">A procurar as últimas notícias...</div></div>
 <p class="note">Notícias agregadas a partir de fontes noticiosas. Abre cada notícia para consultar o artigo original.</p>
@@ -311,6 +315,7 @@ function matchKickoff(g){
  const timeLabel=g=>{const st=state(g);if(st==="live"){const stText=normalize(field(g,["status_text","status_label"]));if(stText.includes("half time")||stText.includes("halftime")||stText.includes("intervalo")||normalize(g.status)==="ht")return "Intervalo";const m=field(g,["minute","elapsed","live_minute","match_minute"]);return m!==""&&/^\d{1,3}$/.test(String(m))?String(m)+"′ · Ao vivo":"Ao vivo";}if(st==="finished")return "Final";const d=new Date(kick(g));return Number.isNaN(d.getTime())?"Por começar":d.toLocaleTimeString("pt-PT",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit"});};
  const team=(g,side)=>{const home=side==="home",n=name(field(g,home?["home","home_name","home_team","team_home"]:["away","away_name","away_team","team_away"]),home?"Casa":"Fora"),raw=field(g,home?["home_logo","home_team_logo"]:["away_logo","away_team_logo"]),logo=typeof raw==="string"&&/^https?:\/\//i.test(raw)?raw:"";return '<span class="sb-home-preview-team '+side+'"><span class="sb-home-preview-crest"><span>'+es(n.slice(0,2).toUpperCase())+'</span>'+(logo?'<img loading="lazy" decoding="async" src="'+es(logo)+'" alt="" onerror="this.remove()">':'')+'</span><b>'+es(n)+'</b></span>';};
  function render(games,partial){
+  window.SBHub?.homeUpdate(games);
   const valid=games.filter(g=>state(g)),order={live:0,upcoming:1,finished:2},seen=new Set(),sorted=[...valid].sort((a,b)=>order[state(a)]-order[state(b)]||rank(a)-rank(b)||String(kick(a)).localeCompare(String(kick(b))));
   const picks=sorted.filter(g=>{const id=String(field(g,["id","slug","match_id"],[comp(g),kick(g),field(g,["home","home_name"]),field(g,["away","away_name"])].join("|")));if(seen.has(id))return false;seen.add(id);return true;}).slice(0,3);
   const live=valid.filter(g=>state(g)==="live").length;

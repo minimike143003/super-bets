@@ -54,8 +54,9 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/games-base-v1.css">
 <link rel="stylesheet" href="/pwa/app.css?v=sb5">
 <link rel="stylesheet" href="/pwa/games-finish-v4.css">
-<script src="/pwa/games-runtime-v4.js" defer></script>
-<script src="/pwa/app.js?v=sb4" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v1.css"><script src="/pwa/sports-hub-v1.js" defer></script>
+<script src="/pwa/games-runtime-v5.js" defer></script>
+<script src="/pwa/app.js?v=sb5" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 <script src="/pwa/games-account-v1.js" defer></script>
@@ -65,7 +66,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 
 
 
-<link rel="stylesheet" href="/pwa/entities.css?v=8"><script defer src="/pwa/entities.js?v=8"></script></head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div><header><div class="wrap nav">
+<link rel="stylesheet" href="/pwa/entities.css?v=8"><script defer src="/pwa/entities.js?v=9"></script></head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
 <div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
@@ -82,6 +83,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
   <div class="sb-impact-intro"><div class="sb-impact-kicker"><span class="sb-impact-emblem" aria-hidden="true">SB</span><span>SUPER BETS <i> / </i> CENTRO DE JOGOS</span></div><h1>Jogos<span>.</span></h1><p>Resultados, calendário e acompanhamento em tempo real.</p><div class="sb-impact-meta"><span id="sbImpactDate">Calendário</span><div class="sync-chip"><i></i><span id="syncState">A LIGAR</span> · <span id="syncSub">Dados desportivos</span></div><button type="button" class="sb-mobile-jump-games" id="sbMobileJumpGames" aria-label="Ir diretamente à lista de jogos">Ver jogos <i aria-hidden="true">↓</i></button></div><div class="sb-clean-overview" aria-label="Resumo da cobertura"><div><b id="liveOverviewTotal">–</b><span>Jogos</span></div><div><b id="liveOverviewNow">–</b><span>Ao vivo</span></div><div><b id="liveOverviewLeagues">–</b><span>Ligas</span></div></div></div>
   
 </section>
+<div id="sbSportsHub" aria-label="Centro desportivo personalizado"></div>
 <div class="sb-matchday-utilities" id="sbMatchdayUtilities" role="group" aria-label="Ligas e filtros" hidden></div>
 <div class="live-competition-layout">
 <aside class="live-league-sidebar" id="sbLeaguePanel" aria-label="Ligas"><button type="button" class="sb-mobile-league-toggle" id="sbMobileLeagueToggle" aria-controls="sbLeaguePanel" aria-expanded="false"><span class="sb-mobile-league-icon" aria-hidden="true">☰</span><span class="sb-mobile-league-copy"><b>Ligas</b><small id="sbMobileLeagueSelection">Todas as ligas</small></span><i aria-hidden="true">⌄</i></button><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>

@@ -1,6 +1,7 @@
 const NEWS_QUERIES = {
   all: "desporto Portugal futebol basquetebol ténis notícias",
   football: "futebol português Liga Portugal notícias",
+  transfers: "mercado de transferências futebol Portugal futebol europeu contratações empréstimos",
   basketball: "basquetebol Portugal NBA EuroLeague Liga Betclic notícias",
   tennis: "ténis Portugal ATP WTA Nuno Borges Francisco Cabral notícias",
   formula1: "Fórmula 1 F1 notícias Portugal",
@@ -208,6 +209,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
   ];
   const keywords = {
     // "Liga Betclic" isolado também aparece em futebol; exigir sinal explícito de basquetebol.
+    transfers: /transfer[eê]ncias?|contrata[cç][aã]o|contrata[cç][oõ]es|refor[cç]o|empr[eé]stimo|mercado de inverno|mercado de ver[aã]o|assina pelo|assinou pelo/i,
     basketball: /basquetebol|basketball|nba|euroleague|euroliga|liga de basquetebol|liga betclic.*basquetebol|basquetebol.*liga betclic/i,
     tennis: /t[eé]nis|tennis|tenistas?|atp|wta|grand slam|roland garros|wimbledon|raquete|davis cup|billie jean king cup/i,
     formula1: /f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
