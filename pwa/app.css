@@ -109,3 +109,18 @@ html.sb-app-mode main.sb-home-page .hero-visual,html.sb-app-mode main.sb-home-pa
 html.sb-app-mode #sbAppDock a[data-sb-navigating],html.sb-app-mode #sbAppDock a:active{background:#39244f!important;color:#f4dfff!important;border-color:#78529b!important}
 html.sb-app-mode #sbAppDock a[data-sb-navigating] svg{opacity:.55}
 @media(prefers-reduced-motion:no-preference){html.sb-app-mode #sbAppDock a[data-sb-navigating] svg{animation:sb-nav-soft .7s ease-in-out infinite alternate}@keyframes sb-nav-soft{from{opacity:.55}to{opacity:1}}}
+
+/* Comfortable bottom navigation: protect the iOS home-indicator area even when
+   Safari reports a zero safe-area inset. Keep all five actions easy to reach. */
+@media(max-width:850px){
+ html.sb-app-mode{--sb-dock-safe:max(16px,env(safe-area-inset-bottom,0px));--sb-dock-space:calc(76px + var(--sb-dock-safe));}
+ @supports(-webkit-touch-callout:none){
+  html.sb-app-mode{--sb-dock-safe:max(26px,env(safe-area-inset-bottom,0px));}
+ }
+ html.sb-app-mode body{padding-bottom:calc(var(--sb-dock-space) + 10px)!important}
+ html.sb-app-mode #sbAppDock{box-sizing:border-box!important;bottom:0!important;padding:7px max(5px,env(safe-area-inset-right,0px)) calc(9px + var(--sb-dock-safe)) max(5px,env(safe-area-inset-left,0px))!important}
+ html.sb-app-mode #sbAppDock a,html.sb-app-mode #sbAppDock button{min-height:56px!important;padding:5px 2px!important;gap:4px!important;font-size:11px!important;line-height:1.15!important}
+ html.sb-app-mode #sbAppDock svg{width:23px;height:23px}
+ html.sb-app-mode #sbAppToast:not([hidden]){bottom:calc(var(--sb-dock-space) + 12px)!important}
+ html.sb-app-mode .sb-mobile-back-filters:not([hidden]){bottom:calc(var(--sb-dock-space) + 12px)!important}
+}
