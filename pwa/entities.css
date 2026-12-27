@@ -63,3 +63,13 @@
 #sbEntityOverlay .se-retry{display:block;margin:12px auto;border:1px solid #9260bd;background:#41275a;padding:12px 20px;border-radius:10px}
 @media(max-width:600px){#sbEntityOverlay{padding:0;align-items:end}#sbEntityOverlay .se-dialog{width:100%;height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);max-height:100dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}#sbEntityOverlay .se-top{padding:8px 14px}#sbEntityOverlay .se-hero{padding:16px;gap:12px}#sbEntityOverlay .se-hero>.se-image{width:60px;height:60px}#sbEntityOverlay .se-tabs{padding:6px 10px}#sbEntityOverlay .se-tabs button{flex:none;padding:9px 12px}#sbEntityOverlay .se-body{padding:12px 14px}#sbEntityOverlay .se-match{padding:11px 9px}#sbEntityOverlay .se-match-teams{gap:7px;grid-template-columns:minmax(0,1fr) 51px minmax(0,1fr)}#sbEntityOverlay .se-match-teams>span{flex-direction:column!important;text-align:center;gap:5px}#sbEntityOverlay .se-match-teams b{font-size:12px}#sbEntityOverlay .se-match-meta{font-size:10px}#sbEntityOverlay .se-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#sbEntityOverlay .se-loading i{animation:none}}
+/* Recent lineups: compact, visually separate confidence levels. */
+#sbEntityOverlay .se-roster-match{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:12px;padding:12px;border:1px solid #6b4c85;border-radius:10px;background:#281a3b;font-size:12px}
+#sbEntityOverlay .se-roster-match span{color:#d1b3ef}
+#sbEntityOverlay .se-roster-match strong{color:#fff}
+#sbEntityOverlay .se-roster-group h4{display:flex;justify-content:space-between;margin:13px 0 7px;font-size:12px;color:#c7afd9;font-weight:700}
+#sbEntityOverlay .se-roster-group h4 span{color:#c79ce9}
+#sbEntityOverlay .se-roster-unverified{border:1px solid #493752;border-radius:12px;padding:12px;margin:12px 0;background:#1a1424}
+#sbEntityOverlay .se-roster-unverified summary{cursor:pointer;font-weight:700;color:#c7b1da;padding:5px 0}
+#sbEntityOverlay .se-roster-unverified summary span{float:right}
+#sbEntityOverlay .se-roster-unverified .se-list{background:#15101e}
