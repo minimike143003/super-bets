@@ -192,3 +192,56 @@
 #sbEntityOverlay .se-roster-results .se-person small{font-size:11px;line-height:1.3}
 #sbEntityOverlay .se-roster-results .se-roster-group h4{margin-top:12px}
 @media(max-width:600px){#sbEntityOverlay .se-roster-controls{grid-template-columns:minmax(0,1fr);gap:7px;margin-bottom:12px}#sbEntityOverlay .se-roster-controls input,#sbEntityOverlay .se-roster-controls select{font-size:16px}#sbEntityOverlay .se-roster-results .se-person>.se-image{width:34px;height:34px}}
+
+/* Individual performance — scoped to the player's statistics tab. */
+#sbEntityOverlay .se-performance{display:flex;flex-direction:column;gap:12px;min-width:0}
+#sbEntityOverlay .se-perf-club{display:flex;align-items:center;width:100%;gap:11px;min-height:58px;padding:10px 12px;text-align:left;background:#20162c;border:1px solid #49345f;border-radius:12px;color:#f7efff}
+#sbEntityOverlay button.se-perf-club:hover{background:#2b1d3b;border-color:#9764c2}
+#sbEntityOverlay .se-perf-club>.se-image{width:37px;height:37px;object-fit:contain}
+#sbEntityOverlay .se-perf-club>span:nth-child(2){min-width:0;flex:1}
+#sbEntityOverlay .se-perf-club small,#sbEntityOverlay .se-perf-club b{display:block;line-height:1.3}
+#sbEntityOverlay .se-perf-club small{color:#bea9d3;font-size:11px}
+#sbEntityOverlay .se-perf-club b{font-size:15px;overflow-wrap:anywhere}
+#sbEntityOverlay .se-perf-club>span:last-child:not(:nth-child(2)){color:#d4a7ff;font-size:22px}
+#sbEntityOverlay .se-perf-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 0}
+#sbEntityOverlay .se-perf-heading h3,#sbEntityOverlay .se-perf-panel h3{font-size:15px;font-weight:750;color:#f9f0ff;line-height:1.35;overflow-wrap:anywhere}
+#sbEntityOverlay .se-perf-heading>span{font-size:11px;color:#d7b8ed;font-weight:650;overflow-wrap:anywhere}
+#sbEntityOverlay .se-perf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sbEntityOverlay .se-perf-metric{min-width:0;display:grid;align-content:space-between;gap:8px;padding:12px;background:#1f1729;border:1px solid #443452;border-radius:11px;min-height:77px}
+#sbEntityOverlay .se-perf-metric small{font-size:11px;color:#c5b0d7;line-height:1.25}
+#sbEntityOverlay .se-perf-metric strong{font-size:clamp(21px,4.8vw,28px);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.7px;overflow-wrap:anywhere}
+#sbEntityOverlay .se-perf-metric.is-rating,#sbEntityOverlay .se-perf-metric.is-goals{border-color:#79549b;background:linear-gradient(145deg,#322044,#20162b)}
+#sbEntityOverlay .se-perf-metric.is-rating strong,#sbEntityOverlay .se-perf-metric.is-goals strong{color:#e1b8ff}
+#sbEntityOverlay .se-perf-panel{display:grid;gap:14px;min-width:0;background:#1b1524;border:1px solid #493654;border-radius:12px;padding:14px}
+#sbEntityOverlay .se-perf-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sbEntityOverlay .se-perf-panel-head p{font-size:11px;color:#bfa9cd;margin-top:3px}
+#sbEntityOverlay .se-perf-total{display:flex;align-items:baseline;gap:5px;color:#d7b0f4;white-space:nowrap}
+#sbEntityOverlay .se-perf-total strong{font-size:25px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-perf-total span{font-size:10px;font-weight:700}
+#sbEntityOverlay .se-perf-bars,#sbEntityOverlay .se-form-rows{display:grid;gap:11px;min-width:0}
+#sbEntityOverlay .se-perf-bar-row{display:grid;gap:5px;min-width:0}
+#sbEntityOverlay .se-perf-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#dfcfee}
+#sbEntityOverlay .se-perf-bar-label b{color:#fff;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-perf-track{height:8px;border-radius:6px;overflow:hidden;background:#36283f}
+#sbEntityOverlay .se-perf-track>span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8543b6,#cf9dfc)}
+#sbEntityOverlay .se-perf-track>span.is-secondary{background:linear-gradient(90deg,#66548f,#a9a0ef)}
+#sbEntityOverlay .se-perf-derived{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sbEntityOverlay .se-perf-derived>.se-perf-metric{min-height:64px;background:#251b32;padding:10px}
+#sbEntityOverlay .se-perf-derived strong{font-size:22px;color:#e3c2ff}
+#sbEntityOverlay .se-perf-note{font-size:11px;color:#c1b0ce;line-height:1.45;margin:0}
+#sbEntityOverlay .se-form-action{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;width:100%;padding:10px 12px;text-align:left;background:#3a2451;color:#f6e9ff;border:1px solid #9566bd;border-radius:9px;font-size:13px;font-weight:700}
+#sbEntityOverlay .se-form-action:hover{background:#4b3264}
+#sbEntityOverlay .se-form-average{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #614780;border-radius:10px;padding:11px;background:#2b1f3a}
+#sbEntityOverlay .se-form-average small{display:block;color:#d0b9e5;font-size:11px;line-height:1.35}
+#sbEntityOverlay .se-form-average strong{display:block;font-size:28px;color:#e5bfff;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-form-average strong span{font-size:13px;color:#c5aed8;font-weight:650}
+#sbEntityOverlay .se-form-average>span{font-size:11px;font-weight:700;color:#e0c3f6;white-space:nowrap}
+#sbEntityOverlay .se-form-row{display:grid;gap:6px}
+#sbEntityOverlay .se-form-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#sbEntityOverlay .se-form-meta strong{display:block;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+#sbEntityOverlay .se-form-meta small{display:block;font-size:10px;color:#bda9cd}
+#sbEntityOverlay .se-form-meta b{font-size:16px;color:#eacbff;font-variant-numeric:tabular-nums;white-space:nowrap}
+#sbEntityOverlay .se-performance>.se-section-head{margin:8px 0 0}
+@media(min-width:650px){#sbEntityOverlay .se-perf-grid{grid-template-columns:repeat(auto-fit,minmax(102px,1fr))}}
+@media(max-width:600px){#sbEntityOverlay .se-performance{gap:10px}#sbEntityOverlay .se-perf-grid{gap:6px}#sbEntityOverlay .se-perf-metric{min-height:74px;padding:10px 9px}#sbEntityOverlay .se-perf-metric small{font-size:10px}#sbEntityOverlay .se-perf-panel{padding:12px;gap:12px}}
+@media(max-width:340px){#sbEntityOverlay .se-perf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

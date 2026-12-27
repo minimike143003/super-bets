@@ -19,7 +19,102 @@ function playerAttr(p,t,sport){return ' data-sb-player="'+esc(p.slug||p.player_s
 function status(m){const k=str(m.status).toLowerCase(),t=str(m.status_text).toLowerCase();if(/finished|ended|complete|full.?time|after_extra_time|after_penalties/.test(k+" "+t)||["ft","aet"].includes(k))return "finished";if(/live|in.?play|in.?progress|half.?time/.test(k+" "+t)||["1h","2h","ht","extra_time","penalties"].includes(k))return "live";return "upcoming";}
 function matches(s,mode,limit=100){const ms=list(s.data?.matches),filtered=ms.filter(m=>mode==="finished"?status(m)==="finished":status(m)!=="finished").sort((a,b)=>(mode==="finished"?-1:1)*(Date.parse(a.time)-Date.parse(b.time)));const shown=filtered.slice(0,limit);s.matchRows||(s.matchRows=[]);return shown.length?'<div class="se-matches">'+shown.map(m=>{const i=s.matchRows.push(m)-1,st=status(m),score=st!=="upcoming"&&m.home_score!=null&&m.away_score!=null?esc(m.home_score)+" : "+esc(m.away_score):"–";return '<button class="se-match" type="button" data-se-match="'+i+'"><span class="se-match-meta"><span>'+esc(m.competition||"")+'</span><span class="'+(st==="live"?"se-live":"")+'">'+(st==="live"?"● "+esc(m.live_minute?m.live_minute+"'":m.status_text||"Ao vivo"):date(m.time)+(st==="finished"?" · FT":""))+'</span></span><span class="se-match-teams"><span>'+pic(m.home_logo,m.home)+'<b>'+esc(m.home)+'</b></span><strong>'+score+'</strong><span>'+pic(m.away_logo,m.away)+'<b>'+esc(m.away)+'</b></span></span></button>';}).join("")+'</div>':empty(mode==="finished"?"Sem resultados disponíveis":"Sem próximos jogos disponíveis","A fonte pode não cobrir todos os encontros.");}
 function heading(t,tab){return '<div class="se-section-head"><h3>'+esc(t)+'</h3>'+(tab?'<button type="button" data-se-tab="'+tab+'">Ver todos ›</button>':'')+'</div>'}
-function statsCards(v){const keys=[["Golos","goals"],["Assistências","assists"],["Jogos","matches"],["Minutos","minutes"],["Avaliação","rating"]];return '<div class="se-stats">'+keys.filter(([,k])=>v?.[k]!==null&&v?.[k]!==undefined&&v[k]!=="").map(([l,k])=>'<div><small>'+l+'</small><strong>'+esc(v[k])+'</strong></div>').join("")+'</div>';}
+/* Individual performance: show only reported numbers and ratios from the same scope. */
+const footballMetrics=[["Jogos",["matches","appearances","games_played"]],["Golos",["goals","goals_total"]],["Assistências",["assists","assists_total"]],["Minutos",["minutes","minutes_played"]],["Avaliação",["rating","average_rating"]],["Remates",["shots","total_shots"]],["Remates à baliza",["shots_on_target"]],["Cartões amarelos",["yellow_cards"]],["Cartões vermelhos",["red_cards"]],["Defesas",["saves","goalkeeper_saves"]],["Desarmes",["tackles"]],["Interceções",["interceptions"]]];
+const basketballMetrics=[["Jogos",["matches","appearances","games_played"]],["Pontos",["points","points_total"]],["Assistências",["assists","assists_total"]],["Ressaltos",["rebounds","total_rebounds"]],["Minutos",["minutes","minutes_played"]],["Avaliação",["rating","average_rating"]],["Roubos de bola",["steals"]],["Desarmes de lançamento",["blocks"]]];
+function statNumber(v,keys){
+ for(const key of keys){const raw=v?.[key];if(typeof raw!=="number"&&typeof raw!=="string")continue;
+  const t=String(raw).trim();if(!/^\d+(?:[.,]\d+)?$/.test(t))continue;
+  const n=Number(t.replace(",","."));if(Number.isFinite(n)&&n>=0)return n;
+ }
+ return null;
+}
+const fmtStat=(n,d=0)=>n.toLocaleString("pt-PT",{maximumFractionDigits:d,minimumFractionDigits:0});
+function metricCard(label,value,cls=""){return '<div class="se-perf-metric '+cls+'"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></div>';}
+function metricBars(rows,kind=""){
+ const max=Math.max(1,...rows.map(r=>r.value));
+ return '<div class="se-perf-bars '+kind+'">'+rows.map(r=>'<div class="se-perf-bar-row"><div class="se-perf-bar-label"><span>'+esc(r.label)+'</span><b>'+esc(fmtStat(r.value,2))+'</b></div><div class="se-perf-track" aria-hidden="true"><span class="'+(r.secondary?'is-secondary':'')+'" style="width:'+Math.min(100,r.value/max*100).toFixed(2)+'%"></span></div></div>').join("")+'</div>';
+}
+function performanceStats(s){
+ const v=s.data?.stats||{},football=s.sport==="football",defs=football?footballMetrics:basketballMetrics;
+ const rows=defs.map(([label,keys])=>({label,value:statNumber(v,keys)})).filter(r=>r.value!==null&&(r.label!=="Avaliação"||r.value>0));
+ const actual=str(v.team),t=s.team||{},slug=v.team_slug||((!actual||norm(actual)===norm(t.name))?t.slug:""),competition=str(v.competition),season=str(v.season||v.season_name||v.year);
+ let out='<div class="se-performance">';
+ if(actual){
+  const logo=v.team_logo||(norm(actual)===norm(t.name)?t.logo:""),inside=pic(logo,actual)+'<span><small>Equipa da estatística</small><b>'+esc(actual)+'</b></span>';
+  out+=valid(slug)?'<button class="se-perf-club" type="button"'+teamAttr({slug,name:actual,logo},s.sport)+'>'+inside+'<span aria-hidden="true">›</span></button>':'<div class="se-perf-club">'+inside+'</div>';
+ }
+ out+='<div class="se-perf-heading"><h3>'+esc(competition||"Estatísticas disponíveis")+'</h3>'+(season?'<span>'+esc(season)+'</span>':'')+'</div>';
+ if(!rows.length)out+=empty("Estatísticas individuais não disponíveis","A fonte não publicou números para este perfil.");
+ else{
+  out+='<div class="se-perf-grid">'+rows.map(r=>metricCard(r.label,fmtStat(r.value,2),r.label==="Avaliação"?"is-rating":r.label==="Golos"?"is-goals":"")).join("")+'</div>';
+  if(football){
+   const goals=statNumber(v,footballMetrics[1][1]),assists=statNumber(v,footballMetrics[2][1]),games=statNumber(v,footballMetrics[0][1]),minutes=statNumber(v,footballMetrics[3][1]);
+   const contributions=[{label:"Golos",value:goals},{label:"Assistências",value:assists,secondary:true}].filter(r=>r.value!==null);
+   if(contributions.length){
+    const both=goals!==null&&assists!==null,total=both?goals+assists:null,derived=[];
+    if(both&&minutes!==null&&minutes>0)derived.push(metricCard("G + A / 90 min",fmtStat(total*90/minutes,2)));
+    if(minutes!==null&&games!==null&&games>0)derived.push(metricCard("Min / jogo",fmtStat(minutes/games,1)));
+    out+='<div class="se-perf-panel"><div class="se-perf-panel-head"><h3>Contributo ofensivo</h3>'+(both?'<div class="se-perf-total"><strong>'+esc(fmtStat(total,2))+'</strong><span>G + A</span></div>':'')+'</div>'+metricBars(contributions)+(derived.length?'<div class="se-perf-derived">'+derived.join("")+'</div>':'')+'</div>';
+   }
+  }
+  out+='<p class="se-perf-note">Números da competição apresentada pela fonte, não totais de carreira.</p>';
+ }
+ if(football&&valid(slug))out+=playerFormPanel(s);
+ if(historyRows(s).length)out+=heading("Por época / competição","career")+history(s);
+ return out+'</div>';
+}
+function formPlayerSlug(p){return str(p?.player_slug||p?.slug||p?.player?.slug);}
+function playerFormIdentity(rows,s){
+ const unique=rows.filter(p=>valid(formPlayerSlug(p))&&formPlayerSlug(p).toLowerCase()===s.slug.toLowerCase());
+ if(unique.length===1)return unique[0];if(unique.length>1)return null;
+ const name=norm(s.data?.player?.name||s.name);
+ const matches=rows.filter(p=>name&&norm(p.name||p.player_name||p.player||p.full_name)===name);
+ return matches.length===1&&!valid(formPlayerSlug(matches[0]))?matches[0]:null;
+}
+function playerMatchRating(payload,slug,s,fixture){
+ const m=payload?.match||payload?.data?.match||payload?.data||payload,l=m?.lineups;
+ if(!l||!(l.confirmed===true||l.confirmed===1||l.confirmed==="true"))return null;
+ const side=m.home_slug===slug?"home":m.away_slug===slug?"away":"";
+ if(!side)return null;
+ const rows=[...list(l[side+"_xi"]),...list(l[side+"_subs"])];
+ const p=playerFormIdentity(rows,s);if(!p)return null;
+ const rating=statNumber(p,["rating","match_rating","player_rating"]);
+ if(rating===null||rating<=0||rating>10)return null;
+ return {rating,time:m.time||fixture.time,opponent:str(side==="home"?m.away||fixture.away:m.home||fixture.home)||"Adversário"};
+}
+function playerFormPanel(s){
+ let panel='<div class="se-perf-panel se-form-panel"><div class="se-perf-panel-head"><div><h3>Forma recente</h3><p>Até 5 jogos terminados da equipa associada</p></div></div>';
+ if(s.formLoading)return panel+'<div class="se-loading" role="status"><i></i> A consultar avaliações…</div></div>';
+ if(s.formError)return panel+'<p class="se-perf-note" role="status">Não foi possível consultar as avaliações agora.</p><button class="se-form-action" type="button" data-se-player-form>↻ Tentar novamente</button></div>';
+ if(!s.formData)return panel+'<button class="se-form-action" type="button" data-se-player-form>Consultar avaliações recentes <span aria-hidden="true">›</span></button></div>';
+ const {rows,attempted,failed}=s.formData;
+ if(!rows.length)return panel+empty("Sem avaliações individuais disponíveis",attempted?"Não foram encontradas avaliações confirmadas do jogador nos "+attempted+" encontros consultados.":"Não existem jogos terminados recentes da equipa na fonte.")+(failed?'<p class="se-perf-note">'+failed+' encontro(s) não puderam ser consultados.</p><button class="se-form-action" type="button" data-se-player-form>↻ Tentar novamente</button>':"")+'</div>';
+ const average=rows.reduce((sum,r)=>sum+r.rating,0)/rows.length;
+ const items=rows.map(r=>'<div class="se-form-row"><div class="se-form-meta"><span><strong>'+esc(r.opponent)+'</strong><small>'+esc(date(r.time))+'</small></span><b>'+esc(fmtStat(r.rating,2))+'</b></div><div class="se-perf-track" aria-hidden="true"><span style="width:'+(r.rating*10).toFixed(1)+'%"></span></div></div>').join("");
+ return panel+'<div class="se-form-average"><div><small>Média das avaliações disponíveis</small><strong>'+esc(fmtStat(average,2))+'<span> / 10</span></strong></div><span>'+rows.length+' / '+attempted+' jogos</span></div><div class="se-form-rows">'+items+'</div><p class="se-perf-note">Apenas avaliações identificadas nos alinhamentos confirmados; jogos sem avaliação não contam para a média.'+(failed?' '+failed+' encontro(s) não puderam ser consultados.':'')+'</p></div>';
+}
+async function loadPlayerForm(s){
+ if(s.kind!=="player"||s.sport!=="football"||s.formLoading)return;
+ const st=s.data?.stats||{},actual=str(st.team),slug=st.team_slug||((!actual||norm(actual)===norm(s.team?.name))?s.team?.slug:"");
+ if(!valid(slug)||!valid(s.slug))return;
+ s.formLoading=true;s.formError="";if(current()===s&&s.tab==="stats")draw();
+ try{
+  const team=await get("team",s.sport,slug);
+  const games=list(team.matches).filter(m=>status(m)==="finished"&&Number.isFinite(Date.parse(m.time))&&Date.parse(m.time)<=Date.now()+60000&&Date.parse(m.time)>=Date.now()-60*86400000).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));
+  const seen=new Set(),recent=[];
+  for(const m of games){const id=String(m.id||m.match_id||String(m.url||"").split("/").filter(Boolean).at(-1)||"");
+   if(!valid(id)||seen.has(id))continue;seen.add(id);recent.push({id,m});if(recent.length===5)break;
+  }
+  const results=await Promise.allSettled(recent.map(async ({id,m})=>{
+   const r=await fetch("/api/live-detail?"+new URLSearchParams({sport:s.sport,id}),{signal:AbortSignal.timeout(10500)});
+   if(!r.ok)throw Error("Avaliação indisponível");
+   return playerMatchRating(await r.json(),slug,s,m);
+  }));
+  const rows=results.filter(r=>r.status==="fulfilled"&&r.value).map(r=>r.value).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time));
+  s.formData={rows,attempted:recent.length,failed:results.filter(r=>r.status==="rejected").length};
+ }catch(e){s.formError=e.message||"Erro na consulta";}finally{s.formLoading=false;if(current()===s&&s.tab==="stats")draw();}
+}
 function historyRows(s){const d=s.data||{},rows=[...list(d.career),...list(d.season_stats)];if(!rows.length&&d.season_stats&&typeof d.season_stats==="object"&&!Array.isArray(d.season_stats)){for(const [season,value] of Object.entries(d.season_stats)){for(const row of Array.isArray(value)?list(value):value&&typeof value==="object"?[value]:[]){if(row.team||row.club||row.competition)rows.push({...row,season:row.season||season});}}}return rows;}
 
 function careerDate(x){if(!x?.label)return "—";const p=x.label.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:p.length===2?p[1]+"/"+p[0]:p[0];}
@@ -208,7 +303,7 @@ if(s.tab==="squad"){if(s.sport==="football"){
  }else{const players=list(d.squad);body.innerHTML=heading("Plantel fornecido · "+players.length)+(players.length?rosterList(players,team,s.sport,"unverified"):empty("Plantel não disponível"));}}
 if(s.tab==="transfers")body.innerHTML=heading("Transferências")+transfers(s);
 }else{
-if(s.tab==="stats"){const actual=str(stats.team),clubSlug=stats.team_slug||(norm(actual)===norm(t.name)?t.slug:"");body.innerHTML=(actual?'<button class="se-person se-club" type="button" '+(valid(clubSlug)?teamAttr({slug:clubSlug,name:actual,logo:stats.team_logo},s.sport):'disabled')+'>'+pic(stats.team_logo,actual)+'<span><b>'+esc(actual)+'</b><small>Equipa atual da estatística</small></span><span>›</span></button>':'')+heading(str(stats.competition)||"Estatísticas disponíveis")+ (Object.keys(stats).length?statsCards(stats):empty("Estatísticas não disponíveis"))+(historyRows(s).length?heading("Por época / competição","career")+history(s):'<p class="se-note">Os números apresentados correspondem à competição devolvida pela fonte; não são totais de carreira.</p>');}
+if(s.tab==="stats")body.innerHTML=performanceStats(s);
 if(s.tab==="career")body.innerHTML=(list(s.careerData?.rows).length?"":heading("Carreira"))+history(s);
 if(s.tab==="transfers")body.innerHTML=heading("Transferências")+transfers(s);
 if(s.tab==="games"){if(s.teamLoading)body.innerHTML='<div class="se-loading"><i></i> A carregar jogos da equipa…</div>';else if(s.teamError)body.innerHTML=empty("Calendário não disponível",s.teamError);else if(s.teamData){const temp={data:s.teamData,matchRows:s.matchRows};body.innerHTML='<p class="se-note">Jogos da equipa atual; não confirmam que o jogador tenha participado.</p>'+heading("Últimos resultados")+matches(temp,"finished")+heading("Próximos jogos")+matches(temp,"upcoming");}else body.innerHTML=empty("Equipa não identificada","Não foi possível associar este jogador a um clube com segurança.");}
@@ -222,6 +317,6 @@ async function teamGames(s){if(s.teamData||s.teamLoading)return;const st=s.data?
 function close(){if(!overlay)return;overlay.remove();overlay=null;stack.length=0;document.body.style.overflow=oldOverflow;if(focus?.isConnected)focus.focus({preventScroll:true});focus=null;}
 function back(){if(stack.length<2)return close();stack.pop();draw();const previous=current(),body=overlay.querySelector(".se-body");body.scrollTop=previous.scroll||0;const trigger=[...body.querySelectorAll("[data-sb-player]")].find(x=>x.dataset.sbPlayer===previous.returnPlayer&&x.dataset.sbName===previous.returnName&&x.getClientRects().length);(trigger||overlay.querySelector(".se-close")).focus({preventScroll:true});}
 function entity(el){const d=el.dataset,sport=d.sbSport==="basketball"?"basketball":"football";if("sbTeam" in d&&valid(d.sbTeam)){open({kind:"team",sport,slug:d.sbTeam,name:d.sbName,logo:d.sbLogo,tab:"overview"},el);return true;}if("sbPlayer" in d){open({kind:"player",sport,slug:d.sbPlayer,name:d.sbName,logo:d.sbLogo,team:{slug:d.sbTeamSlug,name:d.sbTeamName,logo:d.sbTeamLogo},tab:"stats"},el);return true;}return false;}
-document.addEventListener("click",e=>{const el=e.target.closest("[data-sb-team],[data-sb-player]");if(el&&!el.disabled){if(entity(el)){e.preventDefault();e.stopImmediatePropagation();return;}}if(!overlay)return;const b=e.target.closest("button");if(e.target===overlay||b?.hasAttribute("data-se-close")){e.preventDefault();e.stopImmediatePropagation();close();return;}if(!b||!overlay.contains(b))return;e.preventDefault();e.stopImmediatePropagation();const s=current();if(b.hasAttribute("data-se-back"))return back();if(b.hasAttribute("data-se-retry"))return load(s,true);if(b.hasAttribute("data-se-roster-refresh"))return recentRoster(s,true);if(b.hasAttribute("data-se-career-retry"))return loadCareer(s,true);if(b.dataset.seTab){s.tab=b.dataset.seTab;draw();overlay.querySelector(".se-body").scrollTop=0;if(s.tab==="games")teamGames(s);if(s.tab==="squad")recentRoster(s);if(["career","transfers"].includes(s.tab))loadCareer(s);return;}if(b.dataset.seMatch!==undefined){const m=s.matchRows[Number(b.dataset.seMatch)];if(m&&window.SBOpenEntityMatch){close();window.SBOpenEntityMatch(m,s.sport);}}},true);
+document.addEventListener("click",e=>{const el=e.target.closest("[data-sb-team],[data-sb-player]");if(el&&!el.disabled){if(entity(el)){e.preventDefault();e.stopImmediatePropagation();return;}}if(!overlay)return;const b=e.target.closest("button");if(e.target===overlay||b?.hasAttribute("data-se-close")){e.preventDefault();e.stopImmediatePropagation();close();return;}if(!b||!overlay.contains(b))return;e.preventDefault();e.stopImmediatePropagation();const s=current();if(b.hasAttribute("data-se-back"))return back();if(b.hasAttribute("data-se-retry"))return load(s,true);if(b.hasAttribute("data-se-roster-refresh"))return recentRoster(s,true);if(b.hasAttribute("data-se-career-retry"))return loadCareer(s,true);if(b.hasAttribute("data-se-player-form"))return loadPlayerForm(s);if(b.dataset.seTab){s.tab=b.dataset.seTab;draw();overlay.querySelector(".se-body").scrollTop=0;if(s.tab==="games")teamGames(s);if(s.tab==="squad")recentRoster(s);if(["career","transfers"].includes(s.tab))loadCareer(s);return;}if(b.dataset.seMatch!==undefined){const m=s.matchRows[Number(b.dataset.seMatch)];if(m&&window.SBOpenEntityMatch){close();window.SBOpenEntityMatch(m,s.sport);}}},true);
 document.addEventListener("keydown",e=>{if(overlay&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();stack.length>1?back():close();return;}if(overlay&&e.key==="Tab"){const items=[...overlay.querySelectorAll("button:not([disabled]),input:not([disabled]),select:not([disabled]),summary,[tabindex='0']")].filter(x=>x.getClientRects().length);if(items.length){if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}}if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-sb-player][role=button]")){e.preventDefault();e.stopImmediatePropagation();entity(e.target);}},true);
 })();
