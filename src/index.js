@@ -100,8 +100,14 @@ async function wdCareer(name,club,birth){
   const matches=wdCount(wdQual(c,"P1350")),goals=wdCount(wdQual(c,"P1351"));
   const image=wdClaims(team,national?"P41":"P154").map(x=>wdV(x.mainsnak)).find(x=>typeof x==="string"&&x.length<250)||"";
   const short=wdClaims(team,"P1813").map(x=>wdV(x.mainsnak)).find(x=>x?.language==="pt")?.text||"";
-  rows.push({team:label,short,image,start,end,matches,goals,national,asOf:wdTime(wdQual(c,"P585"))});
+  const uefaId=wdClaims(team,"P7361").map(x=>wdV(x.mainsnak)).find(x=>/^[1-9]\d{0,6}$/.test(String(x)))||"";
+  const espnId=wdClaims(team,"P13590").map(x=>wdV(x.mainsnak)).find(x=>/^[1-9]\d{0,8}$/.test(String(x)))||"";
+  const countryId=national?wdClaims(team,"P17").map(x=>wdV(x.mainsnak)?.id).find(wdQ)||"":"";
+  rows.push({team:label,short,image,uefaId,espnId,countryId,start,end,matches,goals,national,asOf:wdTime(wdQual(c,"P585"))});
  }
+ // Country flags for national squads if their own image is missing.
+ const countries=[...new Set(rows.filter(r=>r.national&&!r.image&&r.countryId).map(r=>r.countryId))];
+ if(countries.length){try{const data=await wdEntities(countries,"claims");for(const r of rows){const country=data[r.countryId];if(!r.image&&r.national&&country)r.image=wdClaims(country,"P41").map(x=>wdV(x.mainsnak)).find(x=>typeof x==="string"&&x.length<250)||"";}}catch{}}
  rows.sort((a,b)=>(b.start?.label||b.end?.label||"").localeCompare(a.start?.label||a.end?.label||""));
  return {status:rows.length?"ok":"empty",source:"Wikidata",id:player.id,rows};
 }
@@ -437,7 +443,7 @@ export default {
       const name=(url.searchParams.get("name")||"").trim(),club=(url.searchParams.get("club")||"").trim();
       const rawBirth=url.searchParams.get("birth")||"",birth=/^\d{4}-\d{2}-\d{2}$/.test(rawBirth)?rawBirth:"";
       if(name.length<3||name.length>100||club.length>100||(!club&&!birth)||!/[\p{L}]/u.test(name))return json({error:"Identidade insuficiente."},400,{"Cache-Control":"no-store"});
-      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth,version:"2"}),url.origin));
+      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth,version:"3"}),url.origin));
       const cached=await cache.match(key);if(cached)return cached;
       try{
         const data=await wdCareer(name,club,birth),ttl=data.status==="ok"?86400:3600;
