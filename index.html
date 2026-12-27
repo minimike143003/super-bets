@@ -6,6 +6,21 @@
 <meta name="theme-color" content="#070510">
 <meta name="description" content="SUPER BETS — prognósticos desportivos, análise e resultados transparentes.">
 <title>SUPER BETS | Prognósticos</title>
+<script id="sb-launch-bootstrap">
+(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(sessionStorage.getItem('sb_app_opened_v1')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('sb_app_opened_v1','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');window.sbFinishLaunch=()=>{requestAnimationFrame(()=>requestAnimationFrame(finish));};setTimeout(finish,1100);window.addEventListener('pageshow',event=>{if(event.persisted)finish();});}catch{}})();
+</script>
+<style id="sb-launch-critical">
+#sbAppLaunch{display:none!important}
+html.sb-app-mode #sbAppLaunch{display:grid!important;position:fixed;inset:0;place-items:center;z-index:2147483646;background:#0b0812;color:#fff;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 180ms ease-out,visibility 0s linear 180ms}
+html.sb-app-mode.sb-app-launching #sbAppLaunch{opacity:1;visibility:visible;transition:none}
+#sbAppLaunch>div{display:grid;justify-items:center;gap:12px}
+#sbAppLaunch .sb-launch-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:linear-gradient(145deg,#d9a8ff,#8732d3);color:#160b22;font:950 italic 30px/1 system-ui,sans-serif;box-shadow:0 10px 40px #a855f733}
+#sbAppLaunch strong{font:950 italic 20px/1 system-ui,sans-serif;letter-spacing:-.7px}
+#sbAppLaunch strong span{color:#c28aff}
+@media(max-width:850px){html.sb-app-mode body>header nav:not(#sbAppDock),html.sb-app-mode body>header .nav-links{display:none!important}}
+@media(prefers-reduced-motion:reduce){html.sb-app-mode #sbAppLaunch{display:none!important}}
+</style>
+
 <style>
 :root{--bg:#070510;--panel:#100b1b;--panel2:#171025;--blue:#a855f7;--cyan:#d8b4fe;--muted:#b6a8c4;--line:#070510;--white:#faf7ff;--gold:#e7c56d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#070510 0,transparent 42%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
@@ -2164,7 +2179,7 @@ main.sb-home-page .hero .eyebrow:after{transform:rotate(180deg)}
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/pwa/install.js" defer></script>
 <link rel="stylesheet" href="/pwa/app.css">
-<script src="/pwa/app.js" defer></script>
+<script src="/pwa/app.js?v=launch-v3" defer></script>
 <style id="sb-pwa-install-style">
 #sbAppInstall[hidden],#sbAppInstallHelp[hidden]{display:none!important}
 main.sb-home-page #sbAppInstall{box-sizing:border-box;max-width:1260px;width:calc(100% - 8%);margin:0 auto 15px!important;padding:12px 16px!important;background:linear-gradient(105deg,#20142e,#15101e)!important;border:1px solid #51386b!important;border-radius:12px!important}
@@ -2181,6 +2196,7 @@ main.sb-home-page #sbAppInstallButton{display:flex;align-items:center;justify-co
 </style>
 </head>
 <body>
+<div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB</span><strong>SUPER <span>BETS</span></strong></div></div>
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>

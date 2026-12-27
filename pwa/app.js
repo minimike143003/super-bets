@@ -31,7 +31,7 @@ const more=document.createElement('dialog');more.id='sbAppMore';more.setAttribut
 const alert=document.createElement('div');alert.id='sbAppToast';alert.hidden=true;alert.setAttribute('role','status');alert.setAttribute('aria-live','polite');alert.innerHTML='<div><strong id="sbAppToastTitle"></strong><span id="sbAppToastText"></span></div><button type="button" aria-label="Fechar alerta">×</button>';document.body.append(alert);alert.querySelector('button').onclick=()=>alert.hidden=true;
 el('sbAppMoreBtn').onclick=()=>{paintWatch();more.showModal();};el('sbAppMoreClose').onclick=()=>more.close();more.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>more.close()));
 el('sbAppGoals').checked=!!state.prefs.goals;el('sbAppVip').checked=!!state.prefs.vip;el('sbAppGoals').onchange=prefsChanged;el('sbAppVip').onchange=prefsChanged;paintDock();paintWatch();paintFollow();
-try{if(!sessionStorage.getItem('sb_app_opened_v1')){sessionStorage.setItem('sb_app_opened_v1','1');const splash=document.createElement('div');splash.id='sbAppSplash';splash.setAttribute('aria-hidden','true');splash.innerHTML='<div><img src="/pwa/icon-192.png" alt=""><strong>SUPER <span>BETS</span></strong></div>';document.body.append(splash);setTimeout(()=>splash.remove(),650);}}catch{}
+if(typeof window.sbFinishLaunch==='function')window.sbFinishLaunch();
 }
 
 const isFavorite=k=>favorites.some(x=>x.key===k);
