@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070510"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
-<title>O meu perfil | SUPER BETS</title><script id="sb-launch-bootstrap">try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.documentElement.classList.add('sb-app-mode');}catch(e){}</script>
+<title>O meu perfil | SUPER BETS</title><script id="sb-launch-bootstrap">
+(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('sb_app_opened_v2'))return;sessionStorage.setItem('sb_app_opened_v2','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');document.addEventListener('animationend',e=>{if(e.target.id==='sbAppLaunch'&&e.animationName==='sbLaunchFade')finish();});window.addEventListener('pageshow',e=>{if(e.persisted)finish();});}catch(e){}})();
+</script>
+<style id="sb-launch-critical-v2">
+#sbAppLaunch{display:none!important}
+html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:fixed;inset:0;place-items:center;z-index:2147483646;background:#0b0812;color:#fff;pointer-events:none;animation:sbLaunchFade .52s ease-out both}
+#sbAppLaunch>div{display:grid;justify-items:center;gap:12px;animation:sbLaunchMark .52s cubic-bezier(.16,1,.3,1) both}
+#sbAppLaunch .sb-launch-mark{position:relative;display:grid;place-items:center;width:88px;height:88px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#66309e,#1b0e2d);color:#fff;font:900 italic 32px/1 system-ui,sans-serif;box-shadow:0 6px 24px #a855f733}
+#sbAppLaunch .sb-launch-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sbAppLaunch strong{font:900 italic 20px/1 system-ui,sans-serif;letter-spacing:-.7px}
+#sbAppLaunch strong span{color:#c28aff}
+@keyframes sbLaunchFade{0%,55%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes sbLaunchMark{0%{transform:scale(.88);opacity:.5}52%,100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){html.sb-app-mode.sb-app-launching #sbAppLaunch{display:none!important}}
+</style>
 
 
 
@@ -143,7 +157,7 @@ textarea{resize:vertical;min-height:105px}
 <script src="/pwa/install.js" defer></script>
 <link rel="stylesheet" href="/pwa/app.css?v=sb2">
 <script src="/pwa/app.js?v=sb2" defer></script>
-</head><body>
+</head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="/#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span class="brand-name">SUPER <em>BETS</em></span></a>
 <nav aria-label="Navegação principal"><a href="/#home">Início</a><a href="/jogos">Jogos</a><a href="/#predictions">Prognósticos</a><a href="/#vip">VIP</a><a href="/#communityMembers">Comunidade</a><a href="/#results">Resultados</a><a href="/#stats">Estatísticas</a><a href="/#news">Última hora</a></nav>

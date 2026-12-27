@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#070510"><meta name="description" content="SUPER BETS — jogos, ligas e resultados desportivos."><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
-<title>Jogos | SUPER BETS</title><script id="sb-launch-bootstrap">try{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)document.documentElement.classList.add('sb-app-mode');}catch(e){}</script><style>
+<title>Jogos | SUPER BETS</title><script id="sb-launch-bootstrap">
+(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('sb_app_opened_v2'))return;sessionStorage.setItem('sb_app_opened_v2','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');document.addEventListener('animationend',e=>{if(e.target.id==='sbAppLaunch'&&e.animationName==='sbLaunchFade')finish();});window.addEventListener('pageshow',e=>{if(e.persisted)finish();});}catch(e){}})();
+</script>
+<style id="sb-launch-critical-v2">
+#sbAppLaunch{display:none!important}
+html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:fixed;inset:0;place-items:center;z-index:2147483646;background:#0b0812;color:#fff;pointer-events:none;animation:sbLaunchFade .52s ease-out both}
+#sbAppLaunch>div{display:grid;justify-items:center;gap:12px;animation:sbLaunchMark .52s cubic-bezier(.16,1,.3,1) both}
+#sbAppLaunch .sb-launch-mark{position:relative;display:grid;place-items:center;width:88px;height:88px;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#66309e,#1b0e2d);color:#fff;font:900 italic 32px/1 system-ui,sans-serif;box-shadow:0 6px 24px #a855f733}
+#sbAppLaunch .sb-launch-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sbAppLaunch strong{font:900 italic 20px/1 system-ui,sans-serif;letter-spacing:-.7px}
+#sbAppLaunch strong span{color:#c28aff}
+@keyframes sbLaunchFade{0%,55%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes sbLaunchMark{0%{transform:scale(.88);opacity:.5}52%,100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){html.sb-app-mode.sb-app-launching #sbAppLaunch{display:none!important}}
+</style><style>
 :root:where(:not(body > header, body > header *)){color-scheme:dark;--bg:#070510;--panel:#100b1b;--panel2:#171025;--purple:#a855f7;--purple2:#744e8d;--lav:#d8b4fe;--muted:#b6a8c4;--line:#30213f;--white:#faf7ff}
 *:where(:not(body > header, body > header *)){box-sizing:border-box}
 html:where(:not(body > header, body > header *)){scroll-behavior:smooth}
@@ -2649,7 +2663,7 @@ main.wrap #sbMatchFavorites summary{min-height:44px!important;box-sizing:border-
 }
 @media(prefers-reduced-motion:reduce){main.wrap #sbMobileToolsToggle>i{transition:none!important}}
 </style>
-</head><body><header><div class="wrap nav">
+</head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
 <nav aria-label="Navegação principal"><a href="index.html#home">Início</a><a href="jogos.html" aria-current="page">Jogos</a><a href="index.html#predictions">Prognósticos</a><a href="index.html#vip">VIP</a><a href="index.html#communityMembers">Comunidade</a><a href="index.html#results">Resultados</a><a href="index.html#stats">Estatísticas</a><a href="index.html#news">Última hora</a></nav>
 <div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" onclick="toggleNotifications()" aria-label="Notificações" aria-expanded="false">♧<span class="notification-count" id="notificationCount" style="display:none">0</span></button><div class="notification-panel" id="notificationPanel" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Notificações</strong><button type="button" class="btn secondary" style="padding:6px 9px;font-size:10px" onclick="markAllNotificationsRead()">MARCAR TODAS COMO LIDAS</button></div><div id="notificationsList"><div class="notification-empty">Inicia sessão para veres as tuas notificações.</div></div></div></div>
