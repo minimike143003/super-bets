@@ -12,3 +12,17 @@ self.addEventListener('fetch',event=>{
     status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}
   })));
 });
+
+/* Native web push: display only bounded text and same-origin links. */
+function pushDestination(value){try{const u=new URL(String(value||'/'),self.location.origin);if(u.origin!==self.location.origin)return '/';if(u.pathname==='/'||u.pathname==='/index.html')return u.hash==='#vip'?'/#vip':'/#home';if(u.pathname==='/jogos'||u.pathname==='/jogos.html')return '/jogos#favoritos';}catch{}return '/';}
+self.addEventListener('push',event=>{
+ let p={};try{p=event.data?.json()||{};}catch{}
+ const title=String(p.title||'SUPER BETS').slice(0,90),body=String(p.body||'Tens uma nova atualização.').slice(0,240);
+ const options={body,icon:'/pwa/icon-192.png',badge:'/pwa/icon-192.png',data:{url:pushDestination(p.url)}};
+ if(typeof p.tag==='string'&&p.tag)options.tag=p.tag.slice(0,100);
+ event.waitUntil(self.registration.showNotification(title,options));
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();const target=new URL(pushDestination(event.notification.data?.url),self.location.origin).href;
+ event.waitUntil((async()=>{const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of windows){if(new URL(client.url).origin===self.location.origin&&'focus' in client){try{await client.navigate(target);return await client.focus();}catch{}}}return self.clients.openWindow(target);})());
+});
