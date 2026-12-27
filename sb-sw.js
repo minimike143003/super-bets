@@ -3,7 +3,7 @@ const PAGES=new Set(['/','/index.html','/jogos','/jogos.html','/profile','/profi
 const OFFLINE=`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070510"><title>Sem ligação | SUPER BETS</title><style>body{margin:0;min-height:100vh;min-height:100dvh;background:#0d0916;color:#f6eeff;display:grid;place-items:center;font:16px system-ui,sans-serif}main{box-sizing:border-box;width:min(92%,420px);padding:30px;border:1px solid #634483;border-radius:20px;background:#1a1226;text-align:center}.brand{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:19px;background:linear-gradient(145deg,#d9a8ff,#8732d3);color:#160b22;font-size:30px;font-weight:900;font-style:italic}h1{font-size:24px}p{color:#cdbbdc;line-height:1.55}button{padding:13px 22px;min-height:44px;background:#58357b;border:1px solid #ab79db;border-radius:10px;color:#fff;font:700 15px system-ui;cursor:pointer}</style></head><body><main><span class="brand">SB</span><h1>Sem ligação à internet</h1><p>Os jogos, prognósticos e dados da tua conta precisam de uma ligação ativa. Volta a ligar-te para veres informação atualizada.</p><button type="button" onclick="location.reload()">Tentar novamente</button></main></body></html>`;
 // Only bundled, public documents. Never cache APIs, private profile/admin, auth
 // callbacks, URLs with query strings, or cross-origin responses.
-const SHELL_CACHE='sb-public-shell-v1', SHELL_MAX_AGE=75000;
+const SHELL_CACHE='sb-public-shell-v2', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
 const PUBLIC_SHELLS=new Set(['/','/index.html','/jogos','/jogos.html']);
 const shellURL=u=>u.origin===self.location.origin&&PUBLIC_SHELLS.has(u.pathname)&&!u.search;
 const shellKey=u=>new Request(u.origin+u.pathname,{credentials:'omit'});
@@ -28,7 +28,7 @@ const warmPending=new Map();
 async function warmShell(path){
  const u=new URL(path,self.location.origin);if(!shellURL(u))return;
  if(warmPending.has(path))return warmPending.get(path);
- const work=(async()=>{if(await readShell(u))return;
+ const work=(async()=>{const hit=await readShell(u);if(hit&&Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return;
   try{const response=await fetch(u.href,{credentials:'omit',cache:'no-store',priority:'low'});await storeShell(u,response);}catch{}
  })();warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
 }
@@ -54,7 +54,7 @@ self.addEventListener('fetch',event=>{
  // Expired/missing entries and all non-public routes always wait for the network.
  if(publicPage)event.waitUntil(network.then(response=>storeShell(url,response)).catch(()=>{}));
  event.respondWith((async()=>{
-  if(publicPage){const hit=await readShell(url);if(hit)return hit;}
+  if(publicPage){const hit=await readShell(url);if(hit){if(Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return hit;const fresh=await Promise.race([network.catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),300))]);return fresh?.ok?fresh:hit;}}
   try{return await network;}catch(error){if(!PAGES.has(url.pathname))throw error;
    return new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   }
