@@ -2517,8 +2517,8 @@ main.wrap #matches .fixture-card-open{line-height:1!important;letter-spacing:0!i
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SUPER BETS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<script src="/pwa/install.js" defer></script>
-<link rel="stylesheet" href="/pwa/app.css?v=sb3">
+<script src="/pwa/install.js?v=sb4" defer></script>
+<link rel="stylesheet" href="/pwa/app.css?v=sb4">
 <script src="/pwa/app.js?v=sb3" defer></script>
 <style id="sb-matchday-organized-v17">
 /* Compact center of games: preserve data, navigation and match center. */
@@ -2807,6 +2807,52 @@ main.wrap #matches .fixture-card.is-upcoming-match .fixture-score{background:tra
  main.wrap #sbMatchFavorites summary{padding:6px 9px!important;min-height:44px!important;font-size:13px!important}
  main.wrap #sbMatchFavorites .sb-fav-count{border:0!important;background:transparent!important;font-size:12px!important;color:#d4b8ef!important}
 }
+</style>
+<style id="sb-matchday-flow-v22">
+main.wrap #matches .live-fixtures-layout{gap:16px!important}
+main.wrap #matches .sb-rank-section .live-section-title{padding:3px 4px!important;letter-spacing:0!important}
+main.wrap #matches .sb-rank-section .live-section-title b{font-size:11px!important;color:#b8a7c7!important}
+main.wrap #matches .sb-rank-section .competition-block{border-color:#342a42!important;border-radius:9px!important;overflow:hidden!important}
+main.wrap #matches .sb-rank-section .group-title{background:#1d1628!important;border-bottom:1px solid #34283f!important}
+main.wrap #matches .sb-rank-section .group-title[aria-expanded="false"]{border-bottom:0!important;background:#181220!important}
+main.wrap #matches .sb-rank-section .competition-block .competition-count{color:#b5a2c6!important;font-weight:600!important}
+main.wrap #matches .fixture-list{padding:0 6px!important}
+main.wrap #matches .sb-fav-fixture-row{background:transparent!important;border-bottom-color:#2d2338!important}
+main.wrap #matches .fixture-card{background:transparent!important;transition:background .12s!important}
+main.wrap #matches .fixture-card:hover,main.wrap #matches .fixture-card:focus-visible{background:#241931!important}
+main.wrap #matches .fixture-score{font-variant-numeric:tabular-nums!important}
+main.wrap #matches .sb-fav-fixture-row .sb-match-star{touch-action:manipulation}
+main.wrap #matches .fixture-list[hidden]{display:none!important}
+main.wrap #matches .fixture-card,main.wrap #matches .group-title{touch-action:manipulation}
+main.wrap #matches .live-section-title .section-dot{box-shadow:none!important}
+@media(min-width:721px){
+ main.wrap #matches .sb-rank-section .live-competition-grid{gap:7px!important}
+ main.wrap #matches .sb-rank-section .group-title{min-height:44px!important;padding:7px 12px!important}
+ main.wrap #matches .fixture-card{min-height:62px!important}
+}
+@media(max-width:720px){
+ main.wrap .live-main-column>.sb-games-minimal{padding:4px 5px!important;border-radius:9px!important;box-shadow:none!important}
+ main.wrap .sb-games-minimal .date,main.wrap .sb-games-minimal .filter{min-height:44px!important;border:1px solid transparent!important;box-shadow:none!important}
+ main.wrap .sb-games-minimal .date.active,main.wrap .sb-games-minimal .filter.active{background:#36244c!important;border-color:#785498!important}
+ main.wrap .live-main-column>.panel{background:#14101c!important;box-shadow:none!important;border-color:#372b44!important}
+ main.wrap .live-main-column>.panel .panel-head{padding:4px 8px 6px!important;border-bottom:1px solid #35293f!important;background:#191321!important}
+ main.wrap #refreshLiveButton{background:transparent!important;border-color:#3b2d49!important;box-shadow:none!important}
+ main.wrap #matches{padding:7px!important}
+ main.wrap #matches .live-fixtures-layout{gap:13px!important}
+ main.wrap #matches .sb-rank-section .live-competition-grid{gap:5px!important}
+ main.wrap #matches .sb-rank-section .group-title{padding:6px 9px!important;min-height:44px!important}
+ main.wrap #matches .sb-rank-section .group-title .competition-name{font-size:13px!important}
+ main.wrap #matches .fixture-list{padding:0 4px!important}
+ main.wrap #matches button.fixture-card{min-height:64px!important;column-gap:4px!important;padding:5px 5px!important}
+ main.wrap #matches button.fixture-card .fixture-side b{font-size:13px!important;line-height:1.25!important}
+ main.wrap #matches button.fixture-card .fixture-main .fixture-score{border-color:transparent!important;background:transparent!important;font-size:15px!important}
+ main.wrap #matches button.fixture-card.is-live-match .fixture-main .fixture-score{background:#342147!important;border:1px solid #634587!important}
+ main.wrap #matches button.fixture-card.is-upcoming-match .fixture-main .fixture-score{color:#9783a7!important;font-size:10px!important}
+ main.wrap #matches button.fixture-card .fixture-card-time{font-size:10px!important;color:#ae9bbd!important}
+ main.wrap #matches button.fixture-card.is-live-match .fixture-card-time{color:#d39cfb!important}
+ main.wrap #sbMatchFavorites{border-color:#372c43!important;background:#191321!important;box-shadow:none!important}
+}
+@media(prefers-reduced-motion:reduce){main.wrap #matches .fixture-card{transition:none!important}}
 </style>
 </head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div><header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
@@ -3304,11 +3350,12 @@ function sbPaintMatchdaySpotlight(games,index){
  if(root.innerHTML!==html){root.innerHTML=html;if(wasFocused)root.querySelector(".sb-impact-match")?.focus({preventScroll:true});}
 }
 let sbFoldMinorCompetitions=true;
-const sbFixtureGroupChoices=new Map();
+const sbFixtureGroupChoices=new Map(),sbFixtureDeferredGroups=new Map();
 const sbFixtureFoldAll=document.getElementById("sbFixtureFoldAll");
 function sbSetFixtureGroup(button,open){
  const list=button.parentElement.querySelector(".fixture-list");if(!list)return;
- button.setAttribute("aria-expanded",String(open));list.hidden=!open;
+ if(open&&!list.firstElementChild){const make=sbFixtureDeferredGroups.get(button.dataset.foldKey);if(make)list.innerHTML=make();}
+ button.setAttribute("aria-expanded",String(open));list.hidden=!open;if(!open&&list.firstElementChild)list.replaceChildren();
 }
 function sbSyncFixtureFoldButton(show){
  if(!sbFixtureFoldAll)return;
@@ -3454,7 +3501,7 @@ const sections=rankByCompetition?sbRankedFixtureSections(games,canonicalKey):(st
 {key:"upcoming",title:"A seguir",games:games.filter(g=>statusOf(g)==="upcoming")},
 {key:"finished",title:"Terminados",games:games.filter(g=>statusOf(g)==="finished")}
 ].filter(x=>x.games.length):[{key:status,title:status==="live"?"A decorrer":status==="upcoming"?"A seguir":status==="finished"?"Resultados finais":"Jogos",games}];
-let sbFixtureGroupNumber=0;
+let sbFixtureGroupNumber=0;sbFixtureDeferredGroups.clear();
 const sectionHtml=sections.map(section=>{
 const groups=new Map();
 section.games.forEach(g=>{
@@ -3478,7 +3525,7 @@ const groupsHtml=orderedGroups.map((group,groupIndex)=>{
 const minor=allowMinorFold&&section.key!=="live"&&sbCompetitionPriority(index.info(group.items[0]).canonical)>=100&&!(sections[0]===section&&groupIndex===0);
 const groupId="sb-fixture-group-"+(++sbFixtureGroupNumber),groupChoice=JSON.stringify([sport,section.key,group.name,group.country,group.date,allowMinorFold?"general":"filtered"]);
 const open=sbFixtureGroupChoices.has(groupChoice)?sbFixtureGroupChoices.get(groupChoice):!(allowMinorFold&&sbFoldMinorCompetitions&&minor);
-return '<div class="competition-block"><button type="button" class="group-title sb-fixture-group-toggle" data-fold-key="'+esc(groupChoice)+'" data-minor="'+minor+'" aria-expanded="'+open+'" aria-controls="'+groupId+'">'+competitionBadgeHtml(group.items[0],group.rawName,group.rawCountry)+'<span class="competition-heading-copy"><span class="competition-name">'+esc(group.date?fixtureDayName(group.date):group.name)+'</span>'+((group.date||group.country)?'<span class="competition-country">'+esc(group.date?group.name:sbLeagueCountryName(group.country))+'</span>':'')+'</span><span class="competition-count">'+group.items.length+' '+(group.items.length===1?'jogo':'jogos')+'</span><span class="sb-fixture-chevron" aria-hidden="true">⌄</span></button><div class="fixture-list" id="'+groupId+'"'+(open?'':' hidden')+'>'+[...group.items].sort((a,b)=>{
+const makeFixtures=()=>[...group.items].sort((a,b)=>{
 const order={live:0,upcoming:1,finished:2};const sa=statusOf(a),sb=statusOf(b);
 if((order[sa]??3)!==(order[sb]??3))return (order[sa]??3)-(order[sb]??3);
 const timeOrder=String(matchKickoff(a)).localeCompare(String(matchKickoff(b)));return section.key==="finished"&&competitionFilter?-timeOrder:timeOrder;
@@ -3505,12 +3552,19 @@ const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live
 const liveMinute=clockInfo.minute!==null?String(clockInfo.minute)+"'":(timeLabel||"LIVE");
 const livePaused=liveNow&&clockInfo.paused;
 return '<button type="button" class="match fixture-card match-open'+(liveNow?' is-live-match':finished?' is-finished-match':' is-upcoming-match')+'"'+clockAttrs+' data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'" data-match-sport="'+sport+'" data-home="'+esc(home)+'" data-away="'+esc(away)+'" data-score="'+esc(score)+'" data-home-logo="'+esc(homeLogo)+'" data-away-logo="'+esc(awayLogo)+'" data-competition="'+esc(group.rawName)+'"><span class="fixture-card-head"><span class="fixture-state '+(liveNow?'state-live':finished?'state-finished':'state-upcoming')+'">'+(liveNow?'<i class="fixture-live-dot"></i>EM DIRETO':finished?'TERMINADO':'A SEGUIR')+'</span><span class="fixture-comp">'+esc(group.name)+'</span></span><span class="fixture-main"><span class="fixture-side home-side">'+(homeLogo?'<img class="team-logo" src="'+esc(homeLogo)+'" alt="" loading="lazy" decoding="async">':'<i class="team-placeholder">H</i>')+'<b>'+esc(home)+'</b></span><strong class="fixture-score">'+(liveNow||finished?esc(hs===""?"–":hs)+' <i>:</i> '+esc(as===""?"–":as):'VS')+'</strong><span class="fixture-side away-side">'+(awayLogo?'<img class="team-logo" src="'+esc(awayLogo)+'" alt="" loading="lazy" decoding="async">':'<i class="team-placeholder">A</i>')+'<b>'+esc(away)+'</b></span></span><span class="fixture-card-foot"><span class="fixture-card-time">'+(liveNow?esc(liveMinute)+(livePaused?' · INTERVALO':''):finished?esc(finishedDate):esc(stateLabel))+'</span><span class="fixture-card-open">VER CENTRO DO JOGO <b>↗</b></span></span></button>';
-}).join("")+'</div></div>';}).join("");
+}).join("");
+sbFixtureDeferredGroups.set(groupChoice,makeFixtures);
+return '<div class="competition-block"><button type="button" class="group-title sb-fixture-group-toggle" data-fold-key="'+esc(groupChoice)+'" data-minor="'+minor+'" aria-expanded="'+open+'" aria-controls="'+groupId+'">'+competitionBadgeHtml(group.items[0],group.rawName,group.rawCountry)+'<span class="competition-heading-copy"><span class="competition-name">'+esc(group.date?fixtureDayName(group.date):group.name)+'</span>'+((group.date||group.country)?'<span class="competition-country">'+esc(group.date?group.name:sbLeagueCountryName(group.country))+'</span>':'')+'</span><span class="competition-count">'+group.items.length+' '+(group.items.length===1?'jogo':'jogos')+'</span><span class="sb-fixture-chevron" aria-hidden="true">⌄</span></button><div class="fixture-list" id="'+groupId+'"'+(open?'':' hidden')+'>'+(open?makeFixtures():"")+'</div></div>';}).join("");
 return '<section class="live-section'+(section.ranked?' sb-rank-section sb-rank-'+section.key:'')+'"><div class="live-section-title"><span class="section-dot '+(section.key==="live"?"is-live":section.key==="finished"?"is-finished":"")+'"></span>'+esc(section.title)+'<b>'+section.games.length+'</b></div><div class="live-competition-grid">'+groupsHtml+'</div></section>';
 }).join("");
 const markup='<div class="live-fixtures-layout">'+sectionHtml+'</div>';
 const signature=markup.replace(/data-live-start="\d+"/g,'data-live-start=""');
-if(signature!==lastFixtureMarkup||!box.querySelector(".live-fixtures-layout")){box.innerHTML=markup;lastFixtureMarkup=signature;}
+if(signature!==lastFixtureMarkup||!box.querySelector(".live-fixtures-layout")){
+ const oldLayout=box.querySelector(".live-fixtures-layout");
+ if(oldLayout){oldLayout.insertAdjacentHTML("beforebegin",markup);oldLayout.remove();}
+ else{const panel=box.querySelector("#sbMatchFavorites");if(panel){for(const node of [...box.children])if(node!==panel)node.remove();box.insertAdjacentHTML("beforeend",markup);}else box.innerHTML=markup;}
+ lastFixtureMarkup=signature;
+}
 sbSyncFixtureFoldButton(allowMinorFold&&!!box.querySelector('.sb-fixture-group-toggle[data-minor="true"]'));
 }
 function fetchMatchRange(modality,st,a,b,priority="auto",coverage="base",competition=""){
@@ -3532,13 +3586,36 @@ function loadDailyCatalogue(modality,today){
  });
  dailyCatalogueCache.set(key,entry);while(dailyCatalogueCache.size>4)dailyCatalogueCache.delete(dailyCatalogueCache.keys().next().value);return entry.promise;
 }
+// Short, per-tab snapshot of public fixtures only; always revalidate restored data.
+const sbFixtureReturnKey="sb_public_fixtures_return_v1";
+let sbFixtureSnapshotTimer=0,sbFixtureSnapshotRecord=null;
+function sbSaveReturnFixtures(record){
+ if(record.restored||!activePrimaryKey||!Array.isArray(record.matches)||!record.matches.length)return;
+ sbFixtureSnapshotRecord={key:activePrimaryKey,record};
+ if(sbFixtureSnapshotTimer)return;
+ const flush=()=>{sbFixtureSnapshotTimer=0;const item=sbFixtureSnapshotRecord;sbFixtureSnapshotRecord=null;if(!item)return;
+  try{const r=item.record,raw=JSON.stringify({key:item.key,at:r.at,partial:!!r.partial,sourceLimited:!!r.sourceLimited,matches:r.matches});
+   if(raw.length<700000)sessionStorage.setItem(sbFixtureReturnKey,raw);
+  }catch{}
+ };
+ sbFixtureSnapshotTimer=setTimeout(()=>{if("requestIdleCallback" in window)requestIdleCallback(flush,{timeout:1000});else flush();},180);
+}
+function sbRestoreReturnFixtures(key,now){
+ try{const snap=JSON.parse(sessionStorage.getItem(sbFixtureReturnKey)||"null");
+  if(snap?.key===key&&now-snap.at>=0&&now-snap.at<90000&&Array.isArray(snap.matches)&&snap.matches.length){
+   const record={matches:snap.matches,baseMatches:snap.matches,at:snap.at,partial:snap.partial,sourceLimited:snap.sourceLimited,restored:true};
+   primaryFixtureCache.set(key,record);return record;
+  }
+ }catch{}return null;
+}
 function sbChoosePrimarySnapshot(modality,requestedStatus,selectedDay,now=Date.now()){
- const exact=primaryFixtureCache.get([modality,requestedStatus,selectedDay].join("|"));
+ const snapshotKey=[modality,requestedStatus,selectedDay].join("|");
+ const exact=primaryFixtureCache.get(snapshotKey)||sbRestoreReturnFixtures(snapshotKey,now);
  const all=requestedStatus==="all"?null:primaryFixtureCache.get([modality,"all",selectedDay].join("|"));
- const candidate=all&&!all.partial&&(!exact||all.at>exact.at)?{matches:all.matches.filter(g=>statusOf(g)===requestedStatus),at:all.at,partial:false,derived:true}:exact;
+ const candidate=all&&!all.partial&&(!exact||all.at>exact.at)?{matches:all.matches.filter(g=>statusOf(g)===requestedStatus),at:all.at,partial:false,derived:true,restored:!!all.restored}:exact;
  return candidate&&now-candidate.at<120000?candidate:null;
 }
-function sbPrimaryIsFresh(snapshot,now=Date.now()){return !!snapshot&&now-snapshot.at<(snapshot.partial?5000:15000);}
+function sbPrimaryIsFresh(snapshot,now=Date.now()){return !!snapshot&&!snapshot.restored&&now-snapshot.at<(snapshot.partial?5000:15000);}
 function sbPrimaryLabel(record,cataloguePartial=false){
  if(record.sourceLimited){if(syncSub)syncSub.textContent="Cobertura parcial";label.textContent=record.priorityAdded?"Jogos recuperados · cobertura parcial":record.priorityPending?"A consultar ligas principais…":"Cobertura parcial · fonte limitada";}
  else if(record.partial||cataloguePartial){if(syncSub)syncSub.textContent="Cobertura parcial · a atualizar";label.textContent="Dados parciais · tenta atualizar";}
@@ -3547,7 +3624,7 @@ function sbPrimaryLabel(record,cataloguePartial=false){
 function sbPaintPrimary(record){
  const current=record.matches;leagueUiReady=true;
  const available=lastMatches===current?lastSidebarMatches:mergeFixtures(lastSidebarMatches,current);
- render({matches:current},available);
+ render({matches:current},available);sbSaveReturnFixtures(record);
 }
 function sbMergeRecovered(record){
  const base=record.baseMatches||record.matches;
@@ -3605,7 +3682,7 @@ async function load(force=false){
  const midnightHour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(selectedDay+"T00:00:00Z"));
  const from=midnightHour==="01"?addDaysISO(selectedDay,-1):selectedDay;
  if(changed){
-  if(cached){sbPaintPrimary(cached);label.textContent="A atualizar jogos…";}
+  if(cached){sbPaintPrimary(cached);label.textContent=cached.restored?"Últimos dados · a atualizar…":"A atualizar jogos…";}
   else{lastMatches=[];if(!box.hidden){box.innerHTML='<div class="empty"><div class="empty-icon">◷</div><strong>A carregar jogos…</strong></div>';lastFixtureMarkup="";}}
  }
  if(!force&&sbPrimaryIsFresh(cached)){
@@ -4126,7 +4203,7 @@ document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",
 document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{status=b.dataset.status;leagueBrowse=false;leagueHubTab="fixtures";leagueDateFilter="";try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}document.querySelectorAll("[data-status]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b));});refresh();}));
 document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{day=Number(b.dataset.day);datePinned=true;leagueBrowse=false;leagueHubTab="fixtures";leagueDateFilter="";try{localStorage.setItem("sb_sidebar_mode","all");}catch(e){}document.querySelectorAll("[data-day]").forEach(x=>{x.classList.toggle("active",x===b);x.setAttribute("aria-pressed",String(x===b));});label.textContent="A carregar jogos desta data…";refresh();}));
 refresh();
-setTimeout(prefetchEuroCalendars,3500);
+setTimeout(()=>{if("requestIdleCallback" in window)requestIdleCallback(prefetchEuroCalendars,{timeout:5000});else prefetchEuroCalendars();},6500);
 setInterval(prefetchEuroCalendars,120000);
 })();
 </script>

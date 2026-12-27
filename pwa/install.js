@@ -13,6 +13,18 @@
  window.addEventListener('appinstalled',()=>{installEvent=null;const el=get();if(el)el.hidden=true;});
  const display=window.matchMedia('(display-mode: standalone)');
  if(display.addEventListener)display.addEventListener('change',visibility);
+ // Give immediate visual feedback for real cross-document navigation without
+ // preventing native navigation, trapping gestures, or replaying the splash.
+ let pendingLink=null,feedbackTimer=null;
+ const clearFeedback=()=>{if(pendingLink){pendingLink.removeAttribute('data-sb-navigating');pendingLink.removeAttribute('aria-busy');pendingLink=null;}clearTimeout(feedbackTimer);};
+ document.addEventListener('click',event=>{
+  if(!standalone()||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  const link=event.target.closest?.('#sbAppDock a[href],#sbAppMore a[href]');if(!link)return;
+  const target=new URL(link.href,location.href);
+  if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+  clearFeedback();pendingLink=link;link.setAttribute('data-sb-navigating','');link.setAttribute('aria-busy','true');feedbackTimer=setTimeout(clearFeedback,4500);
+ });
+ window.addEventListener('pageshow',clearFeedback);
  const setup=()=>{
   const el=get();if(!el)return;visibility();
   const button=document.getElementById('sbAppInstallButton'),help=document.getElementById('sbAppInstallHelp'),steps=document.getElementById('sbAppInstallSteps');
@@ -37,6 +49,15 @@
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
  if('serviceWorker' in navigator&&window.isSecureContext){
-  navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'}).catch(error=>console.warn('SUPER BETS PWA:',error));
+  navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'}).then(registration=>{
+   // Warm only the next likely public page after the first screen has settled.
+   if(!standalone()||navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||''))return;
+   const warm=()=>{if(document.hidden)return;const worker=navigator.serviceWorker.controller||registration.active;if(!worker)return;
+    const isGames=/^\/(?:jogos|live)(?:\.html)?\/?$/.test(location.pathname);
+    worker.postMessage({type:'SB_WARM_PUBLIC_PAGE',path:isGames?'/':'/jogos'});
+   };
+   const queue=()=>setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2500});else warm();},1200);
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue,{once:true});else queue();
+  }).catch(error=>console.warn('SUPER BETS PWA:',error));
  }
 })();
