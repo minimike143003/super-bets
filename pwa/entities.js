@@ -134,29 +134,61 @@ async function recentRoster(s,force=false){
   s.roster=await req;s.rosterAt=Date.now();
  }catch(e){if(!s.roster)s.roster={records:[],attempted:0,failed:1};}finally{s.rosterLoading=false;if(current()===s&&s.tab==="squad")draw();}
 }
-function rosterList(players,team,sport,mode){
- const groups=new Map(),order=["Guarda-redes","Defesa","Médio","Avançado","Outros"];
- for(const p of players){const group=positionLabel(p)||"Outros";if(!groups.has(group))groups.set(group,[]);groups.get(group).push(p);}
- return [...groups].sort(([a],[b])=>(order.indexOf(a)<0?9:order.indexOf(a))-(order.indexOf(b)<0?9:order.indexOf(b))).map(([label,rows])=>'<div class="se-roster-group"><h4>'+esc(label)+' <span>'+rows.length+'</span></h4><div class="se-list">'+rows.map(p=>'<button type="button" class="se-person"'+playerAttr(p,team,sport)+'>'+pic(p.logo,p.name)+'<span><b>'+esc(p.name)+'</b><small>'+esc(mode==="latest"?[p.role,p.number!=null?"N.º "+p.number:""].filter(Boolean).join(" · "):mode==="recent"?"Convocado · "+date(p.lastSeen):"Presença atual não confirmada")+'</small></span><span aria-hidden="true">›</span></button>').join("")+'</div></div>').join("");
+const ROSTER_POSITIONS=["Guarda-redes","Defesa","Médio","Avançado","Outros"];
+const rosterPosition=p=>{const label=positionLabel(p);return ROSTER_POSITIONS.includes(label)?label:"Outros";};
+function rosterFilter(players,query,position){
+ const q=norm(query);
+ return players.filter(p=>{
+  const number=String(p.number??p.shirt_number??p.jersey_number??"");
+  return (!position||rosterPosition(p)===position)&&(!q||norm(p.name).includes(q)||(number!==""&&number===q));
+ });
 }
-function rosterView(s,team){
+function rosterList(players,team,sport,mode){
+ const groups=new Map(),order=ROSTER_POSITIONS;
+ for(const p of players){const group=sport==="football"?rosterPosition(p):(positionLabel(p)||"Outros");if(!groups.has(group))groups.set(group,[]);groups.get(group).push(p);}
+ for(const rows of groups.values())rows.sort((a,b)=>{if(mode==="latest"&&a.role!==b.role)return a.role==="Titular"?-1:1;const number=p=>{const v=p.number??p.shirt_number??p.jersey_number;return v!=null&&v!==""&&Number.isFinite(Number(v))?Number(v):999;};return number(a)-number(b)||str(a.name).localeCompare(str(b.name),"pt",{sensitivity:"base"});});
+ return [...groups].sort(([a],[b])=>(order.indexOf(a)<0?9:order.indexOf(a))-(order.indexOf(b)<0?9:order.indexOf(b))).map(([label,rows])=>'<div class="se-roster-group"><h4>'+esc(label)+' <span>'+rows.length+'</span></h4><div class="se-list">'+rows.map(p=>'<button type="button" class="se-person"'+playerAttr(p,team,sport)+'>'+pic(p.logo,p.name)+'<span><b>'+esc(p.name)+'</b><small>'+esc(mode==="latest"?[p.role,p.number!=null?"N.º "+p.number:""].filter(Boolean).join(" · "):mode==="recent"?["Convocado",date(p.lastSeen),p.number!=null?"N.º "+p.number:""].filter(Boolean).join(" · "):["Presença atual não confirmada",(p.number??p.shirt_number??p.jersey_number)!=null?"N.º "+(p.number??p.shirt_number??p.jersey_number):""].filter(Boolean).join(" · "))+'</small></span><span aria-hidden="true">›</span></button>').join("")+'</div></div>').join("");
+}
+function rosterResults(s,team){
  const raw=list(s.data?.squad),records=s.roster?.records||[],latest=records[0],seen=new Set(),recent=[];
- const getInfo=p=>raw.find(r=>playerKey(r)===playerKey(p))||{};
- const enrich=p=>{const base=getInfo(p);return {...p,logo:p.logo||base.logo||"",slug:p.slug||base.slug||""};};
+ const getInfo=p=>{
+  const byKey=raw.find(r=>playerKey(r)===playerKey(p));if(byKey)return byKey;
+  const name=norm(p.name),byName=raw.filter(r=>name&&norm(r.name)===name&&(!valid(p.slug)||!valid(r.slug)));
+  return byName.length===1?byName[0]:{};
+ };
+ const enrich=p=>{const base=getInfo(p);return {...base,...p,number:p.number??p.shirt_number??p.jersey_number??base.number??base.shirt_number??base.jersey_number,position_code:p.position_code||p.position||base.position_code||base.position,logo:p.logo||base.logo||"",slug:p.slug||base.slug||""};};
  const newest=latest?latest.rows.map(enrich).filter(p=>{const k=playerKey(p);if(!k||seen.has(k))return false;seen.add(k);return true;}):[];
- for(const rec of records.slice(1))for(const p of rec.rows){const k=playerKey(p);if(!k||seen.has(k))continue;seen.add(k);recent.push({...enrich(p),lastSeen:rec.time});}
+ for(const rec of records.slice(1))for(const p of rec.rows){const row=enrich(p),k=playerKey(row);if(!k||seen.has(k))continue;seen.add(k);recent.push({...row,lastSeen:rec.time});}
  const unverified=raw.filter(p=>!seen.has(playerKey(p)));
- let out=heading("Convocatória mais recente");
- if(latest)out+='<div class="se-roster-match"><span>Confirmada · '+esc(date(latest.time))+'</span><strong>vs '+esc(latest.opponent)+'</strong><span>'+newest.length+' jogadores</span></div>'+rosterList(newest,team,s.sport,"latest");
- else if(s.rosterLoading)out+='<div class="se-loading" role="status"><i></i> A verificar alinhamentos recentes…</div>';
- else out+=empty("Sem convocatória recente confirmada","Não é possível verificar o plantel atual através dos jogos disponíveis.");
- if(recent.length)out+=heading("Outros convocados recentes")+rosterList(recent,team,s.sport,"recent");
+ const query=s.rosterQuery||"",position=s.rosterPosition||"",filtering=!!(norm(query)||position);
+ const confirmed=rosterFilter(newest,query,position),other=rosterFilter(recent,query,position),uncertain=rosterFilter(unverified,query,position);
+ const all=newest.length+recent.length+unverified.length,visible=confirmed.length+other.length+uncertain.length;
+ let out=filtering?'<p class="se-roster-count" role="status">'+visible+' de '+all+' jogadores</p>':"";
+ if(filtering&&!visible){return out+empty("Nenhum jogador encontrado","Experimenta outro nome, número ou posição.")+(s.rosterLoading?'<p class="se-note">A verificar convocatórias…</p>':"");}
+ if(!filtering||confirmed.length)out+=heading("Convocatória mais recente");
+ if(latest&&(!filtering||confirmed.length))out+='<div class="se-roster-match"><span>Confirmada · '+esc(date(latest.time))+'</span><strong>vs '+esc(latest.opponent)+'</strong><span>'+newest.length+' jogadores</span></div>'+rosterList(confirmed,team,s.sport,"latest");
+ else if(!filtering&&s.rosterLoading)out+='<div class="se-loading" role="status"><i></i> A verificar alinhamentos recentes…</div>';
+ else if(!filtering)out+=empty("Sem convocatória recente confirmada","Não é possível verificar o plantel atual através dos jogos disponíveis.");
+ if(other.length)out+=heading("Outros convocados recentes")+rosterList(other,team,s.sport,"recent");
  if(latest)out+='<p class="se-note">Verificado em '+records.length+' jogo'+(records.length===1?"":"s")+' com alinhamento confirmado nos últimos 45 dias. Uma convocatória não confirma o plantel inscrito, nem uma ausência significa saída do clube.</p>';
  if(s.rosterLoading&&latest)out+='<p class="se-note" role="status">A atualizar convocatórias…</p>';
  if(!s.rosterLoading)out+='<button type="button" class="se-retry" data-se-roster-refresh>↻ Atualizar convocatórias</button>';
- if(unverified.length)out+='<details class="se-roster-unverified"><summary>Lista do fornecedor por confirmar <span>'+unverified.length+'</span></summary><p class="se-note">Pode estar desatualizada; estes jogadores não constam dos alinhamentos recentes verificados.</p>'+rosterList(unverified,team,s.sport,"unverified")+'</details>';
+ if(uncertain.length)out+='<details class="se-roster-unverified"'+(filtering||s.rosterUnverifiedOpen?' open':'')+'><summary>Lista do fornecedor por confirmar <span>'+uncertain.length+'</span></summary><p class="se-note">Pode estar desatualizada; estes jogadores não constam dos alinhamentos recentes verificados.</p>'+rosterList(uncertain,team,s.sport,"unverified")+'</details>';
  return out;
 }
+function rosterView(s,team){
+ return '<div class="se-roster-controls"><label class="se-roster-search"><span class="se-roster-search-icon" aria-hidden="true"></span><input type="search" data-se-roster-search aria-label="Pesquisar jogador por nome ou número" placeholder="Pesquisar jogador…" autocomplete="off" value="'+esc(s.rosterQuery||"")+'"></label><label class="se-roster-select"><span class="se-sr-only">Posição</span><select data-se-roster-position aria-label="Filtrar por posição"><option value="">Todas as posições</option>'+ROSTER_POSITIONS.map(p=>'<option value="'+esc(p)+'"'+(s.rosterPosition===p?' selected':'')+'>'+esc(p)+'</option>').join("")+'</select></label></div><div class="se-roster-results">'+rosterResults(s,team)+'</div>';
+}
+function updateRosterFilters(e){
+ const s=current(),target=e.target;if(!s||s.kind!=="team"||s.tab!=="squad"||!overlay?.contains(target))return;
+ if(target.matches("[data-se-roster-search]"))s.rosterQuery=target.value;
+ else if(target.matches("[data-se-roster-position]"))s.rosterPosition=target.value;
+ else return;
+ const t=s.data?.team||{},result=overlay.querySelector(".se-roster-results");
+ if(result)result.innerHTML=rosterResults(s,{name:t.name||s.name,logo:t.logo||s.logo,slug:t.slug||s.slug});
+}
+document.addEventListener("input",e=>{if(e.target.matches?.("[data-se-roster-search]"))updateRosterFilters(e);});
+document.addEventListener("change",e=>{if(e.target.matches?.("[data-se-roster-position]"))updateRosterFilters(e);});
 function draw(){const s=current();if(!s||!overlay)return;const d=s.data||{},entity=s.kind==="team"?d.team:d.player,name=entity?.name||s.name,logo=entity?.logo||s.logo,t=s.team||{},stats=d.stats||{},tabs=s.kind==="team"?tabsTeam:tabsPlayer;
 overlay.dataset.kind=s.kind;overlay.querySelector(".se-back").hidden=stack.length<2;overlay.querySelector(".se-head-label").textContent=s.kind==="team"?"Clube":"Jogador";
 overlay.querySelector(".se-hero").innerHTML=pic(logo,name)+"<div><h2>"+esc(name)+'</h2><p>'+esc(s.kind==="team"?str(entity?.country):[str(stats.team||t.name),str(stats.competition)].filter(Boolean).join(" · "))+'</p></div>';
@@ -169,7 +201,11 @@ const team={name,logo,slug:entity?.slug||s.slug};
 if(s.tab==="overview")body.innerHTML=heading("Últimos resultados","results")+matches(s,"finished",4)+heading("Próximos jogos","calendar")+matches(s,"upcoming",4);
 if(s.tab==="results")body.innerHTML=heading("Resultados recentes")+matches(s,"finished");
 if(s.tab==="calendar")body.innerHTML=heading("Calendário e jogos em direto")+matches(s,"upcoming");
-if(s.tab==="squad"){if(s.sport==="football")body.innerHTML=rosterView(s,team);else{const players=list(d.squad);body.innerHTML=heading("Plantel fornecido · "+players.length)+(players.length?rosterList(players,team,s.sport,"unverified"):empty("Plantel não disponível"));}}
+if(s.tab==="squad"){if(s.sport==="football"){
+ const existing=body.querySelector(".se-roster-results"),focused=body.contains(document.activeElement)&&document.activeElement?.matches("[data-se-roster-search],[data-se-roster-position]");
+ if(existing&&focused){existing.innerHTML=rosterResults(s,team);return;}
+ body.innerHTML=rosterView(s,team);
+ }else{const players=list(d.squad);body.innerHTML=heading("Plantel fornecido · "+players.length)+(players.length?rosterList(players,team,s.sport,"unverified"):empty("Plantel não disponível"));}}
 if(s.tab==="transfers")body.innerHTML=heading("Transferências")+transfers(s);
 }else{
 if(s.tab==="stats"){const actual=str(stats.team),clubSlug=stats.team_slug||(norm(actual)===norm(t.name)?t.slug:"");body.innerHTML=(actual?'<button class="se-person se-club" type="button" '+(valid(clubSlug)?teamAttr({slug:clubSlug,name:actual,logo:stats.team_logo},s.sport):'disabled')+'>'+pic(stats.team_logo,actual)+'<span><b>'+esc(actual)+'</b><small>Equipa atual da estatística</small></span><span>›</span></button>':'')+heading(str(stats.competition)||"Estatísticas disponíveis")+ (Object.keys(stats).length?statsCards(stats):empty("Estatísticas não disponíveis"))+(historyRows(s).length?heading("Por época / competição","career")+history(s):'<p class="se-note">Os números apresentados correspondem à competição devolvida pela fonte; não são totais de carreira.</p>');}
@@ -180,12 +216,12 @@ if(s.tab==="games"){if(s.teamLoading)body.innerHTML='<div class="se-loading"><i>
 body.insertAdjacentHTML("beforeend",'<p class="se-note">Dados: SportScore · cobertura variável por competição.</p>');
 }
 function create(){overlay=document.createElement("section");overlay.id="sbEntityOverlay";overlay.innerHTML='<div class="se-dialog" role="dialog" aria-modal="true" aria-label="Ficha desportiva"><div class="se-top"><button class="se-back" type="button" data-se-back aria-label="Voltar">‹ Voltar</button><span class="se-head-label"></span><button class="se-close" type="button" data-se-close aria-label="Fechar ficha">×</button></div><div class="se-hero"></div><div class="se-tabs" aria-label="Secções do perfil"></div><div class="se-body" aria-live="polite"></div></div>';overlay.addEventListener("error",e=>{if(e.target.matches?.(".se-career-logo img")){const image=e.target;let next=[];try{next=JSON.parse(image.dataset.seCrestFallback||"[]");}catch{}if(next.length){image.dataset.seCrestFallback=JSON.stringify(next.slice(1));image.src=next[0];}else image.remove();}},true);document.body.append(overlay);}
-function open(s,trigger){if(!overlay){focus=trigger;oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";create();}else if(current())current().scroll=overlay.querySelector(".se-body").scrollTop;stack.push(s);s.loading=true;draw();overlay.querySelector(".se-body").scrollTop=0;overlay.querySelector(".se-close").focus({preventScroll:true});load(s);}
+function open(s,trigger){if(!overlay){focus=trigger;oldOverflow=document.body.style.overflow;document.body.style.overflow="hidden";create();}else if(current()){current().scroll=overlay.querySelector(".se-body").scrollTop;current().rosterUnverifiedOpen=!!overlay.querySelector(".se-roster-unverified[open]");current().returnPlayer=trigger?.dataset?.sbPlayer||"";current().returnName=trigger?.dataset?.sbName||"";}stack.push(s);s.loading=true;draw();overlay.querySelector(".se-body").scrollTop=0;overlay.querySelector(".se-close").focus({preventScroll:true});load(s);}
 async function load(s,force=false){s.loading=true;s.error="";if(current()===s)draw();try{if(s.kind==="player"&&!valid(s.slug)){if(!valid(s.team?.slug))throw Error("A fonte não indicou o identificador deste jogador.");const team=await get("team",s.sport,s.team.slug);const found=list(team.squad).filter(p=>norm(p.name)===norm(s.name)&&valid(p.slug));if(found.length!==1)throw Error("O jogador não foi identificado de forma inequívoca no plantel.");s.slug=found[0].slug;s.logo=found[0].logo||s.logo;}s.data=await get(s.kind,s.sport,s.slug,force);}catch(e){s.error=e.message||"Tenta novamente.";}finally{s.loading=false;if(current()===s){if(s.kind==="team"&&s.tab==="squad"&&s.data)recentRoster(s);else {draw();if(["career","transfers"].includes(s.tab))loadCareer(s);}}}}
 async function teamGames(s){if(s.teamData||s.teamLoading)return;const st=s.data?.stats||{},name=str(st.team),slug=st.team_slug||(norm(name)===norm(s.team?.name)?s.team?.slug:"");if(!valid(slug)){draw();return;}s.teamLoading=true;s.teamError="";draw();try{s.teamData=await get("team",s.sport,slug);}catch(e){s.teamError=e.message;}finally{s.teamLoading=false;if(current()===s&&s.tab==="games")draw();}}
 function close(){if(!overlay)return;overlay.remove();overlay=null;stack.length=0;document.body.style.overflow=oldOverflow;if(focus?.isConnected)focus.focus({preventScroll:true});focus=null;}
-function back(){if(stack.length<2)return close();stack.pop();draw();overlay.querySelector(".se-body").scrollTop=current().scroll||0;overlay.querySelector(".se-close").focus({preventScroll:true});}
+function back(){if(stack.length<2)return close();stack.pop();draw();const previous=current(),body=overlay.querySelector(".se-body");body.scrollTop=previous.scroll||0;const trigger=[...body.querySelectorAll("[data-sb-player]")].find(x=>x.dataset.sbPlayer===previous.returnPlayer&&x.dataset.sbName===previous.returnName&&x.getClientRects().length);(trigger||overlay.querySelector(".se-close")).focus({preventScroll:true});}
 function entity(el){const d=el.dataset,sport=d.sbSport==="basketball"?"basketball":"football";if("sbTeam" in d&&valid(d.sbTeam)){open({kind:"team",sport,slug:d.sbTeam,name:d.sbName,logo:d.sbLogo,tab:"overview"},el);return true;}if("sbPlayer" in d){open({kind:"player",sport,slug:d.sbPlayer,name:d.sbName,logo:d.sbLogo,team:{slug:d.sbTeamSlug,name:d.sbTeamName,logo:d.sbTeamLogo},tab:"stats"},el);return true;}return false;}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-sb-team],[data-sb-player]");if(el&&!el.disabled){if(entity(el)){e.preventDefault();e.stopImmediatePropagation();return;}}if(!overlay)return;const b=e.target.closest("button");if(e.target===overlay||b?.hasAttribute("data-se-close")){e.preventDefault();e.stopImmediatePropagation();close();return;}if(!b||!overlay.contains(b))return;e.preventDefault();e.stopImmediatePropagation();const s=current();if(b.hasAttribute("data-se-back"))return back();if(b.hasAttribute("data-se-retry"))return load(s,true);if(b.hasAttribute("data-se-roster-refresh"))return recentRoster(s,true);if(b.hasAttribute("data-se-career-retry"))return loadCareer(s,true);if(b.dataset.seTab){s.tab=b.dataset.seTab;draw();overlay.querySelector(".se-body").scrollTop=0;if(s.tab==="games")teamGames(s);if(s.tab==="squad")recentRoster(s);if(["career","transfers"].includes(s.tab))loadCareer(s);return;}if(b.dataset.seMatch!==undefined){const m=s.matchRows[Number(b.dataset.seMatch)];if(m&&window.SBOpenEntityMatch){close();window.SBOpenEntityMatch(m,s.sport);}}},true);
-document.addEventListener("keydown",e=>{if(overlay&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();stack.length>1?back():close();return;}if(overlay&&e.key==="Tab"){const items=[...overlay.querySelectorAll("button:not([disabled]),[tabindex='0']")].filter(x=>x.getClientRects().length);if(items.length){if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}}if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-sb-player][role=button]")){e.preventDefault();e.stopImmediatePropagation();entity(e.target);}},true);
+document.addEventListener("keydown",e=>{if(overlay&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();stack.length>1?back():close();return;}if(overlay&&e.key==="Tab"){const items=[...overlay.querySelectorAll("button:not([disabled]),input:not([disabled]),select:not([disabled]),summary,[tabindex='0']")].filter(x=>x.getClientRects().length);if(items.length){if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}}if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-sb-player][role=button]")){e.preventDefault();e.stopImmediatePropagation();entity(e.target);}},true);
 })();
