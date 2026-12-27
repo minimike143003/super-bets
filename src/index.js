@@ -81,7 +81,7 @@ async function wdCareer(name,club,birth){
  const candidates=Object.values(await wdEntities(ids,"labels|aliases|claims")).filter(e=>wdNames(e).some(n=>wdClean(n)===wdClean(name))&&wdClaims(e,"P31").some(c=>wdV(c.mainsnak)?.id==="Q5")&&(wdClaims(e,"P641").some(c=>wdV(c.mainsnak)?.id==="Q2736")||wdClaims(e,"P106").some(c=>wdV(c.mainsnak)?.id==="Q937857")));
  const teams=[...new Set(candidates.flatMap(e=>wdClaims(e,"P54").map(c=>wdV(c.mainsnak)?.id)).filter(wdQ))];
  if(teams.length>50)return {status:"unmatched",rows:[]};
- const labels=await wdEntities(teams,"labels|aliases|descriptions");
+ const labels=await wdEntities(teams,"labels|aliases|descriptions|claims");
  const matched=candidates.filter(e=>{
   const births=wdClaims(e,"P569").map(c=>wdTime(wdV(c.mainsnak))?.label);
   if(birth&&births.length)return births.includes(birth);
@@ -98,7 +98,9 @@ async function wdCareer(name,club,birth){
   const classification=[...Object.values(team?.descriptions||{}).map(v=>v.value),...wdNames(team)].join(" ");
   const national=/national (?:association )?(?:football|soccer|under|men|women)|national team|sele[cç][aã]o|equipa nacional/i.test(classification);
   const matches=wdCount(wdQual(c,"P1350")),goals=wdCount(wdQual(c,"P1351"));
-  rows.push({team:label,start,end,matches,goals,national,asOf:wdTime(wdQual(c,"P585"))});
+  const image=wdClaims(team,national?"P41":"P154").map(x=>wdV(x.mainsnak)).find(x=>typeof x==="string"&&x.length<250)||"";
+  const short=wdClaims(team,"P1813").map(x=>wdV(x.mainsnak)).find(x=>x?.language==="pt")?.text||"";
+  rows.push({team:label,short,image,start,end,matches,goals,national,asOf:wdTime(wdQual(c,"P585"))});
  }
  rows.sort((a,b)=>(b.start?.label||b.end?.label||"").localeCompare(a.start?.label||a.end?.label||""));
  return {status:rows.length?"ok":"empty",source:"Wikidata",id:player.id,rows};
@@ -435,7 +437,7 @@ export default {
       const name=(url.searchParams.get("name")||"").trim(),club=(url.searchParams.get("club")||"").trim();
       const rawBirth=url.searchParams.get("birth")||"",birth=/^\d{4}-\d{2}-\d{2}$/.test(rawBirth)?rawBirth:"";
       if(name.length<3||name.length>100||club.length>100||(!club&&!birth)||!/[\p{L}]/u.test(name))return json({error:"Identidade insuficiente."},400,{"Cache-Control":"no-store"});
-      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth}),url.origin));
+      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth,version:"2"}),url.origin));
       const cached=await cache.match(key);if(cached)return cached;
       try{
         const data=await wdCareer(name,club,birth),ttl=data.status==="ok"?86400:3600;

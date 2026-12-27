@@ -99,3 +99,56 @@
  #sbEntityOverlay .se-stats>div{padding:9px}
  #sbEntityOverlay .se-stats strong{font-size:23px}
 }
+
+/* Player profile v4 — concise navigation and career data table. */
+#sbEntityOverlay[data-kind="player"] .se-top{padding:7px 16px;min-height:48px;background:#15101e}
+#sbEntityOverlay[data-kind="player"] .se-close{min-width:44px;min-height:44px;border:0;background:#22182d;font-size:23px}
+#sbEntityOverlay[data-kind="player"] .se-hero{padding:15px 20px;gap:14px;background:linear-gradient(115deg,#291b3a,#191222 78%);border-bottom:1px solid #342642}
+#sbEntityOverlay[data-kind="player"] .se-hero>div{min-width:0}
+#sbEntityOverlay[data-kind="player"] .se-hero>.se-image{width:63px;height:63px;padding:3px;border-radius:12px;background:#30243c;border-color:#55406b}
+#sbEntityOverlay[data-kind="player"] .se-hero h2{font-size:clamp(21px,4vw,27px);line-height:1.16}
+#sbEntityOverlay[data-kind="player"] .se-hero p{font-size:12px;line-height:1.3}
+#sbEntityOverlay[data-kind="player"] .se-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;padding:0 12px;overflow:visible;background:#17111f;border-bottom:1px solid #3c2c48}
+#sbEntityOverlay[data-kind="player"] .se-tabs button{position:relative;width:100%;min-width:0;min-height:44px;padding:8px 3px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;font-size:12px;white-space:nowrap;line-height:1.25;color:#b9a8cb}
+#sbEntityOverlay[data-kind="player"] .se-tabs button[aria-pressed=true]{color:#e9c9ff;background:#21172e;border-bottom-color:#b77df4}
+#sbEntityOverlay .se-tab-short{display:none}
+#sbEntityOverlay .se-career-content{display:grid;gap:17px}
+#sbEntityOverlay .se-career-section{min-width:0}
+#sbEntityOverlay .se-career-section>h3{font-size:15px;font-weight:750;margin:0 0 8px;line-height:1.35;color:#f2e8fa}
+#sbEntityOverlay .se-career-sheet{border:1px solid #3d3049;border-radius:10px;overflow:hidden;background:#191321}
+#sbEntityOverlay .se-career-head,#sbEntityOverlay .se-career-line{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px;gap:8px;align-items:center;padding:9px 12px}
+#sbEntityOverlay .se-career-head{background:#251a31;color:#c5afd7;font-size:11px;font-weight:650;border-bottom:1px solid #493552}
+#sbEntityOverlay .se-career-head>span:not(:first-child){text-align:center}
+#sbEntityOverlay .se-career-line{min-height:59px;border-bottom:1px solid #30263a}
+#sbEntityOverlay .se-career-line:last-child{border-bottom:0}
+#sbEntityOverlay .se-career-team{display:flex;align-items:center;gap:9px;min-width:0}
+#sbEntityOverlay .se-career-logo{position:relative;display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;background:#2c2335;border-radius:7px;color:#cbb6df;font-size:11px;font-weight:800;overflow:hidden}
+#sbEntityOverlay .se-career-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:3px;background:#eae5f0;border-radius:7px}
+#sbEntityOverlay .se-career-logo.is-national img{object-fit:contain;padding:3px}
+#sbEntityOverlay .se-career-name{min-width:0;display:grid;gap:2px}
+#sbEntityOverlay .se-career-name strong{font-size:14px;line-height:1.25;font-weight:700;color:#f3e8fa;overflow-wrap:anywhere}
+#sbEntityOverlay .se-career-name small{font-size:11px;color:#bba8cb;line-height:1.3}
+#sbEntityOverlay .se-career-name .se-career-date{font-size:10px;color:#9e8ab3}
+#sbEntityOverlay .se-career-value{font-size:15px;font-weight:750;color:#f1e7fa;text-align:center;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-career-goals{color:#d8affb}
+#sbEntityOverlay .se-move-line{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:9px;padding:12px;border-bottom:1px solid #30263a;min-height:59px}
+#sbEntityOverlay .se-move-line:last-child{border-bottom:0}
+#sbEntityOverlay .se-move-line time{font-size:12px;color:#d4b8e9;font-weight:650;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-career-content>.se-career-intro{margin:0}
+@media(min-width:601px){#sbEntityOverlay .se-career-line,#sbEntityOverlay .se-career-head{grid-template-columns:minmax(0,1fr) 80px 80px;padding-left:17px;padding-right:17px}}
+@media(max-width:600px){
+ #sbEntityOverlay[data-kind="player"] .se-top{padding:4px 14px}
+ #sbEntityOverlay[data-kind="player"] .se-hero{padding:11px 14px;gap:12px}
+ #sbEntityOverlay[data-kind="player"] .se-hero>.se-image{width:53px;height:53px}
+ #sbEntityOverlay[data-kind="player"] .se-tabs{padding:0 6px}
+ #sbEntityOverlay[data-kind="player"] .se-tabs button{font-size:11px;min-height:44px;padding:6px 2px}
+ #sbEntityOverlay[data-kind="player"] .se-body{padding:14px 12px}
+ #sbEntityOverlay .se-career-head,#sbEntityOverlay .se-career-line{grid-template-columns:minmax(0,1fr) 45px 43px;gap:5px;padding:8px 9px}
+ #sbEntityOverlay .se-career-line{min-height:54px}
+ #sbEntityOverlay .se-career-logo{width:30px;height:30px;flex-basis:30px}
+ #sbEntityOverlay .se-career-team{gap:7px}
+ #sbEntityOverlay .se-career-name strong{font-size:13px}
+ #sbEntityOverlay .se-career-value{font-size:14px}
+ #sbEntityOverlay .se-career-content{gap:15px}
+}
+@media(max-width:360px){#sbEntityOverlay .se-tab-full{display:none}#sbEntityOverlay .se-tab-short{display:inline}#sbEntityOverlay .se-career-head,#sbEntityOverlay .se-career-line{grid-template-columns:minmax(0,1fr) 39px 39px}#sbEntityOverlay .se-career-logo{width:26px;height:26px;flex-basis:26px}}
