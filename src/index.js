@@ -244,6 +244,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
   if (category !== "all" && category !== "football") {
     const matcher = keywords[category];
     if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
+    if (category === "transfers") items = items.filter(item => {const t=item.title+" "+item.summary, nonFootball=/atletismo|basquetebol|andebol|voleibol|ciclismo|t[eé]nis|rugby|patinagem|futsal/i.test(t), football=/futebolista|futebol\b|\bFIFA\b|liga portugal|premier league/i.test(t); return !nonFootball||football;});
   }
   items = [...new Map(items.map(item => [item.link, item])).values()]
     .sort((a, b) => {
@@ -591,6 +592,7 @@ export default {
     const category = ALLOWED.has(requested) ? requested : "all";
     const cache = caches.default;
     const cacheUrl = new URL("/api/news?category=" + category, url.origin);
+    if (category === "transfers") cacheUrl.searchParams.set("version","2");
     const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 
     try {
