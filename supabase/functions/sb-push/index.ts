@@ -10,7 +10,7 @@ const db=createClient(DB_URL,SERVICE,{auth:{persistSession:false,autoRefreshToke
 const cors={"Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin","Cache-Control":"no-store"};
 const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
 const text=(v,max=100)=>typeof v==="string"?v.slice(0,max):"";
-const safeId=(v,max)=>typeof v==="string"&&v.length<=max&&/^[A-Za-z0-9_-]+$/.test(v)?v:"";
+const safeId=(v,max)=>typeof v==="string"&&v.length<=max&&/^[A-Za-z0-9_-]+$/.test(v)&&!["__proto__","constructor","prototype"].includes(v)?v:"";
 const matchKey=m=>m.id||m.slug;
 const bytes=v=>Uint8Array.from(atob(v.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(v.length/4)*4,"=")),c=>c.charCodeAt(0));
 function validateSubscription(s){
@@ -57,10 +57,11 @@ async function registerDevice(user,payload){
  const hash=await endpointHash(subscription.endpoint);
  const watch=validateWatch(payload.watch);
  const prefs={goals:payload.prefs?.goals===true,vip:payload.prefs?.vip===true};
- const old=checked(await db.from("sb_push_subscriptions").select("user_id").eq("endpoint_hash",hash).maybeSingle());
+ const old=checked(await db.from("sb_push_subscriptions").select("user_id,watch,scores,goals").eq("endpoint_hash",hash).maybeSingle());
  // A different account on the same handset must explicitly subscribe again; never transfer private endpoints.
  if(old&&old.user_id!==user.id)return json({error:"Volta a autorizar neste dispositivo"},409);
- const values={subscription,watch,...prefs,updated_at:new Date().toISOString()};
+ const kept=new Set(validateWatch(old?.watch).map(matchKey));const preserved={};if(old?.goals&&prefs.goals)for(const m of watch){const k=matchKey(m);if(kept.has(k)&&Object.hasOwn(old.scores||{},k))preserved[k]=old.scores[k];}
+ const values={subscription,watch,...prefs,scores:preserved,updated_at:new Date().toISOString()};
  if(old){checked(await db.from("sb_push_subscriptions").update(values).eq("endpoint_hash",hash).eq("user_id",user.id));}
  else{
   // Restrict registrations to a reasonable number of devices per account.
@@ -99,6 +100,84 @@ async function fixtures(){
  const map=new Map();for(const result of fetched)if(result.status==="fulfilled")for(const g of result.value)if(fixtureStatus(g)&&fixtureScore(g))for(const k of fixtureKeys(g))map.set(k,g);
  return map;
 }
+
+const eventText=v=>typeof v==="string"?v.slice(0,120):typeof v==="number"?String(v):"";
+const normalize=v=>eventText(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const eventValue=(e,keys)=>eventText(field(e,keys));
+function matchIncident(e,m,g){
+ const type=normalize(eventValue(e,["type","event_type","incident","name","label","title"]));
+ const detail=normalize(eventValue(e,["description","detail","reason","outcome","comment","decision"]));
+ const all=(type+" "+detail).trim();
+ const isVar=/\bvar\b|\bvideo (assistant|review|referee)\b/.test(all);
+ const cancelled=/\b(disallow(?:ed)?|cancel(?:led|ed)?|overturn(?:ed)?|annul(?:led)?|no goal|golo anulado|gol anulado|goal ruled out)\b/.test(all);
+ const confirmed=!/\b(not confirmed|not allowed|nao confirmado|nao validado)\b/.test(all)&&/\b(confirm(?:ed)?|upheld|allowed|stands|validado|confirmado)\b/.test(all);
+ const isGoal=/\b(goal|golo|gol)\b/.test(all)||e.is_goal===true;
+ const isRed=Number(e.type_id)===4||/\b(red card|second yellow|yellow red|yellow card red|cartao vermelho|segundo amarelo|expulsion|dismissal)\b/.test(type);
+ let kind=null,title="";
+ if(isVar){kind=cancelled&&isGoal?"var-cancelled":confirmed&&isGoal?"var-confirmed":"var";title=kind==="var-cancelled"?"📺 VAR · Golo anulado":kind==="var-confirmed"?"📺 VAR · Golo confirmado":isGoal?"📺 VAR · Golo em revisão":"📺 Revisão VAR";}
+ else if(cancelled&&isGoal){kind="cancelled";title="⚠️ Golo anulado";}
+ else if(isRed){kind="red";title="🟥 Cartão vermelho";}
+ else if(isGoal&&!/\b(missed|saved|failed|attempt|disallow|cancel|check|review)\b/.test(type)){kind="goal";title="⚽ GOLO!";}
+ if(!kind)return null;
+ const minute=eventValue(e,["time","minute","elapsed","clock"]),extra=eventValue(e,["added_time","injury_time","extra_time","stoppage_time"]);
+ const side=normalize(eventValue(e,["side","team_side","team","team_name"]));
+ const home=eventText(g?.home)||m.home,away=eventText(g?.away)||m.away;
+ const team=/^(home|local|1)$/.test(side)?home:/^(away|visitor|2)$/.test(side)?away:eventValue(e,["team_name","team"]);
+ const player=eventValue(e,["player","player_name","athlete","person"]);
+ const identifier=eventValue(e,["id","incident_id","event_id"]);
+ const key=JSON.stringify([kind,identifier||minute,identifier?"":extra,identifier?"":side,identifier?"":normalize(player),kind==="goal"?fixtureScore(e):null]);
+ return {key,kind,title,minute:minute?minute+(extra&&!minute.includes("+")?"+"+extra:"")+"'":"",team,player,score:fixtureScore(e)};
+}
+function matchEvents(g,m){
+ const raw=Array.isArray(g?.incidents)?g.incidents:Array.isArray(g?.events)?g.events:Array.isArray(g?.timeline)?g.timeline:null;
+ if(!raw)return null;const map=new Map();
+ for(const x of raw.slice(0,250)){if(!x||typeof x!=="object")continue;const item=matchIncident(x,m,g);if(item)map.set(item.key,item);}
+ return [...map.values()];
+}
+function scheduled(g){return /^(upcoming|scheduled|not_started|not started|ns)$/.test(eventText(field(g,["status","status_type","state"])).toLowerCase());}
+async function matchDetails(rows){
+ const all=new Map();for(const row of rows)if(row.goals)for(const m of validateWatch(row.watch))all.set(matchKey(m),m);
+ const matches=[...all.values()];
+ // Bound fan-out and rotate the starting point so a larger watch list gets a turn.
+ const offset=matches.length>15?(Math.floor(Date.now()/120000)*15)%matches.length:0;
+ const selected=matches.slice(offset).concat(matches.slice(0,offset)).slice(0,15);
+ const map=new Map();
+ for(let i=0;i<selected.length;i+=5)await Promise.allSettled(selected.slice(i,i+5).map(async m=>{
+  const q=new URLSearchParams({sport:"football"});if(m.id)q.set("id",m.id);if(m.slug)q.set("slug",m.slug);
+  const r=await fetch(SITE+"/api/live-detail?"+q,{signal:AbortSignal.timeout(6000)});if(!r.ok)return;
+  const data=await r.json(),g=data.match||data.fixture||data.data?.match||data.data||data;
+  if(!g||typeof g!=="object")return;
+  const keys=fixtureKeys(g);
+  if(m.id?!keys.includes(m.id):!keys.includes(m.slug)||normalize(g.home)!==normalize(m.home)||normalize(g.away)!==normalize(m.away))return;
+  map.set(matchKey(m),g);
+ }));
+ return map;
+}
+function planMatch(m,previous,g,detail){
+ const old=Array.isArray(previous)?{score:previous,events:null}:previous&&typeof previous==="object"?previous:{score:null,events:null};
+ const status=fixtureStatus(g),isScheduled=scheduled(g),current=fixtureScore(g)||(isScheduled?[0,0]:null);
+ const incidents=detail?matchEvents(detail,m):null;
+ const seen=Array.isArray(old.events)?new Set(old.events):null,newEvents=incidents&&seen?incidents.filter(x=>!seen.has(x.key)):[];
+ const latest=incidents?(seen?[...new Set([...seen,...incidents.map(x=>x.key)])]:incidents.map(x=>x.key)):isScheduled?[]:old.events;
+ const next={score:current||old.score||null,events:Array.isArray(latest)?latest.slice(-300):null};
+ const alerts=[];
+ const matchStatus=status==="live"||status==="finished";
+ if(matchStatus&&current&&Array.isArray(old.score)){
+  const delta=current[0]+current[1]-old.score[0]-old.score[1];
+  if(delta>0){
+   const scorer=(newEvents||[]).filter(x=>x.kind==="goal"&&x.score&&x.score[0]===current[0]&&x.score[1]===current[1]).at(-1);
+   alerts.push({title:"⚽ GOLO!",kind:"goal",minute:scorer?.minute||"",player:scorer?.player||"",team:scorer?.team||"",key:"score-"+current.join("-"),extra:delta>1?delta+" golos desde a última atualização":""});
+  }
+ }
+ if(matchStatus)for(const x of newEvents||[])if(x.kind!=="goal")alerts.push(x);
+ // Only a provider-confirmed VAR event gets a VAR label. Score corrections are not automatically attributed to VAR.
+ if(matchStatus&&current&&Array.isArray(old.score)&&current[0]+current[1]<old.score[0]+old.score[1]&&!alerts.some(x=>x.kind==="cancelled"||x.kind==="var-cancelled"))alerts.push({title:"⚠️ Marcador corrigido",kind:"correction",key:"correction-"+current.join("-")});
+ const home=eventText(g?.home)||m.home,away=eventText(g?.away)||m.away;
+ const scoreline=current?home+" "+current[0]+" – "+current[1]+" "+away:home+" – "+away;
+ const describe=x=>[x.title,x.minute,x.player||x.team,x.extra].filter(Boolean).join(" · ");
+ const first=alerts[0],payload=first?{title:alerts.length===1?first.title:"🔔 "+alerts.length+" ocorrências no jogo",body:scoreline+"\n"+alerts.map(x=>alerts.length===1?[x.minute,x.player||x.team,x.extra].filter(Boolean).join(" · "):describe(x)).filter(Boolean).join("\n").slice(0,420),url:"/jogos#favoritos",tag:"match-"+matchKey(m)+"-"+(first.kind==="goal"||first.kind==="correction"?first.key:encodeURIComponent(first.key).slice(0,160))}:null;
+ return {next,payload,finished:status==="finished"&&!!detail};
+}
 async function vipAllowed(userId){
  try{
  const [membership,ban]=await Promise.all([db.from("vip_members").select("user_id").eq("user_id",userId).maybeSingle(),db.rpc("is_user_vip_banned",{p_user_id:userId})]);
@@ -106,22 +185,20 @@ async function vipAllowed(userId){
  return !!membership.data&&ban.data===false;
  }catch{return null;}
 }
-async function processDevice(row,config,games,latest,now,vipChecks){
- const scores={...row.scores},nextWatch=[],goals=[];
- for(const m of validateWatch(row.watch)){
-  const key=matchKey(m),g=m.id?games.get(m.id):games.get(m.slug),current=g&&fixtureScore(g),previous=scores[key];
-  if(current&&row.goals&&Array.isArray(previous)&&current[0]+current[1]>previous[0]+previous[1])goals.push({key,previous,current,m,g});
-  if(current)scores[key]=current;
-  if(!g||fixtureStatus(g)!=="finished")nextWatch.push(m);
- }
- if(goals.length){
-  const first=goals[0],name=(v,f)=>typeof v==="string"?text(v):text(f);
-  const home=name(field(first.g,["home","home_name","home_team"]),first.m.home),away=name(field(first.g,["away","away_name","away_team"]),first.m.away);
-  const message=home+" "+first.current[0]+" – "+first.current[1]+" "+away+(goals.length>1?" · +"+(goals.length-1)+" jogos":"");
-  let result="retry";try{result=await send(row,config,{title:"⚽ Atualização do marcador",body:message,url:"/jogos#favoritos",tag:"goal-"+first.key+"-"+first.current.join("-")});}catch{}
-  if(result==="expired"){await db.from("sb_push_subscriptions").delete().eq("endpoint_hash",row.endpoint_hash);return;}
-  if(result!=="sent"){for(const goal of goals){scores[goal.key]=goal.previous;if(!nextWatch.some(m=>matchKey(m)===goal.key))nextWatch.push(goal.m);}}
- }
+async function processDevice(row,config,games,details,latest,now,vipChecks){
+ const scores={...row.scores},nextWatch=[],matches=validateWatch(row.watch);
+ const results=await Promise.all(matches.map(async m=>{
+  const key=matchKey(m),g=details.get(key)||(m.id?games.get(m.id):games.get(m.slug)),detail=details.get(key);
+  if(!g||!row.goals)return {m,key,keep:true};
+  const plan=planMatch(m,scores[key],g,detail);
+  if(plan.payload){let result="retry";try{result=await send(row,config,plan.payload);}catch{}
+   if(result==="expired")return {expired:true};
+   if(result!=="sent")return {m,key,keep:true};
+  }
+  return {m,key,next:plan.next,keep:!plan.finished};
+ }));
+ if(results.some(x=>x.expired)){await db.from("sb_push_subscriptions").delete().eq("endpoint_hash",row.endpoint_hash);return;}
+ for(const r of results){if(r.next)scores[r.key]=r.next;if(r.keep)nextWatch.push(r.m);}
  let seen=row.vip_seen_at;
  if(row.vip&&latest&&Date.parse(latest)>Date.parse(seen)){
   if(!vipChecks.has(row.user_id))vipChecks.set(row.user_id,vipAllowed(row.user_id));
@@ -146,9 +223,9 @@ async function dispatch(config){
   if(!rows.length)return json({ok:true,processed:0});
   const latestResult=await db.from("vip_predictions").select("created_at").lte("created_at",now).order("created_at",{ascending:false}).limit(1).maybeSingle();
   const latest=latestResult.error?null:latestResult.data?.created_at;
-  const games=rows.some(r=>r.goals&&r.watch?.length)?await fixtures():new Map();
+  const [games,details]=await Promise.all([rows.some(r=>r.goals&&r.watch?.length)?fixtures():new Map(),matchDetails(rows)]);
   const vipChecks=new Map();
-  for(let i=0;i<rows.length;i+=5)await Promise.allSettled(rows.slice(i,i+5).map(row=>processDevice(row,config,games,latest,now,vipChecks)));
+  for(let i=0;i<rows.length;i+=5)await Promise.allSettled(rows.slice(i,i+5).map(row=>processDevice(row,config,games,details,latest,now,vipChecks)));
   return json({ok:true,processed:rows.length});
  }finally{await db.from("sb_push_settings").update({lease_until:new Date().toISOString()}).eq("id",1).eq("lease_until",lease);}
 }
