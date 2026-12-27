@@ -3,10 +3,31 @@ const PAGES=new Set(['/','/index.html','/jogos','/jogos.html','/profile','/profi
 const OFFLINE=`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070510"><title>Sem ligação | SUPER BETS</title><style>body{margin:0;min-height:100vh;min-height:100dvh;background:#0d0916;color:#f6eeff;display:grid;place-items:center;font:16px system-ui,sans-serif}main{box-sizing:border-box;width:min(92%,420px);padding:30px;border:1px solid #634483;border-radius:20px;background:#1a1226;text-align:center}.brand{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:19px;background:linear-gradient(145deg,#d9a8ff,#8732d3);color:#160b22;font-size:30px;font-weight:900;font-style:italic}h1{font-size:24px}p{color:#cdbbdc;line-height:1.55}button{padding:13px 22px;min-height:44px;background:#58357b;border:1px solid #ab79db;border-radius:10px;color:#fff;font:700 15px system-ui;cursor:pointer}</style></head><body><main><span class="brand">SB</span><h1>Sem ligação à internet</h1><p>Os jogos, prognósticos e dados da tua conta precisam de uma ligação ativa. Volta a ligar-te para veres informação atualizada.</p><button type="button" onclick="location.reload()">Tentar novamente</button></main></body></html>`;
 // Only bundled, public documents. Never cache APIs, private profile/admin, auth
 // callbacks, URLs with query strings, or cross-origin responses.
-const SHELL_CACHE='sb-public-shell-v3', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
+const SHELL_CACHE='sb-public-shell-v4', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
 const PUBLIC_SHELLS=new Set(['/','/index.html','/jogos','/jogos.html']);
 const shellURL=u=>u.origin===self.location.origin&&PUBLIC_SHELLS.has(u.pathname)&&!u.search;
-const shellKey=u=>new Request(u.origin+u.pathname,{credentials:'omit'});
+const canonicalShell=path=>path==='/'||path==='/index.html'?'/':'/jogos';
+const shellKey=u=>new Request(u.origin+canonicalShell(u.pathname),{credentials:'omit'});
+// Versioned static CSS only. Never intercept API calls, account data or arbitrary assets.
+const STYLE_CACHE='sb-style-bundles-v1';
+const STYLE_BUNDLES=new Set(['/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/games-base-v1.css','/pwa/games-finish-v1.css']);
+const stylePending=new Map();
+async function getStyle(url){
+ const key=new Request(url.href,{credentials:'omit'});
+ if(stylePending.has(url.href)){const response=await stylePending.get(url.href);return response.clone();}
+ const work=(async()=>{
+  let cache;try{cache=await caches.open(STYLE_CACHE);const hit=await cache.match(key);if(hit)return hit;}catch{}
+  const response=await fetch(key);
+  if(cache&&response.ok&&!response.redirected&&response.headers.get('Content-Type')?.includes('text/css'))try{await cache.put(key,response.clone());}catch{}
+  return response;
+ })();
+ stylePending.set(url.href,work);
+ try{return (await work).clone();}finally{stylePending.delete(url.href);}
+}
+async function warmStyles(path){
+ const type=canonicalShell(path)==='/'?'home':'games';
+ await Promise.allSettled([...STYLE_BUNDLES].filter(p=>p.includes('/'+type+'-')).map(p=>getStyle(new URL(p,self.location.origin))));
+}
 async function readShell(url){
  try{const cache=await caches.open(SHELL_CACHE),hit=await cache.match(shellKey(url));
   if(!hit)return null;const stored=Number(hit.headers.get('X-SB-Shell-Time'));
@@ -18,7 +39,7 @@ async function storeShell(url,response){
  if(!shellURL(url)||!response.ok||response.redirected||response.status!==200||
     !response.headers.get('Content-Type')?.includes('text/html'))return;
  const finalUrl=response.url?new URL(response.url):url;
- if(!shellURL(finalUrl)||finalUrl.pathname!==url.pathname)return;
+ if(!shellURL(finalUrl)||canonicalShell(finalUrl.pathname)!==canonicalShell(url.pathname))return;
  const copy=response.clone(),headers=new Headers(copy.headers);
  headers.delete('Content-Encoding');headers.delete('Content-Length');headers.set('X-SB-Shell-Time',String(Date.now()));
  const cache=await caches.open(SHELL_CACHE);
@@ -28,8 +49,9 @@ const warmPending=new Map();
 async function warmShell(path){
  const u=new URL(path,self.location.origin);if(!shellURL(u))return;
  if(warmPending.has(path))return warmPending.get(path);
- const work=(async()=>{const hit=await readShell(u);if(hit&&Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return;
-  try{const response=await fetch(u.href,{credentials:'omit',cache:'no-store',priority:'low'});await storeShell(u,response);}catch{}
+ const work=(async()=>{const hit=await readShell(u);if(!hit||Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))>=SHELL_FRESH_AGE){
+  try{const response=await fetch(u.href,{credentials:'omit',cache:'no-store',priority:'low'});await storeShell(u,response);}catch{}}
+  await warmStyles(path);
  })();warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
 }
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
@@ -46,8 +68,10 @@ self.addEventListener('message',event=>{
 });
 self.addEventListener('fetch',event=>{
  const request=event.request;
- if(request.method!=='GET'||request.mode!=='navigate')return;
+ if(request.method!=='GET')return;
  const url=new URL(request.url);if(url.origin!==self.location.origin)return;
+ if(request.destination==='style'&&!url.search&&STYLE_BUNDLES.has(url.pathname)){event.respondWith(getStyle(url).catch(()=>fetch(request)));return;}
+ if(request.mode!=='navigate')return;
  const publicPage=shellURL(url);
  const network=Promise.resolve(event.preloadResponse).catch(()=>null).then(preload=>preload||fetch(request,PAGES.has(url.pathname)?{cache:'no-store'}:undefined));
  // Cache hits return immediately; network preload refreshes the shell for next time.
