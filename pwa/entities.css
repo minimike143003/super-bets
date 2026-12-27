@@ -73,3 +73,29 @@
 #sbEntityOverlay .se-roster-unverified summary{cursor:pointer;font-weight:700;color:#c7b1da;padding:5px 0}
 #sbEntityOverlay .se-roster-unverified summary span{float:right}
 #sbEntityOverlay .se-roster-unverified .se-list{background:#15101e}
+
+/* Player profile: compact history, readable on narrow touch displays. */
+#sbEntityOverlay .se-history-list,#sbEntityOverlay .se-moves{border:1px solid #443253;border-radius:10px;overflow:hidden;background:#1a1424}
+#sbEntityOverlay .se-history-row{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #392e46}
+#sbEntityOverlay .se-history-row:last-child,#sbEntityOverlay .se-move:last-child{border-bottom:0}
+#sbEntityOverlay .se-history-row strong,#sbEntityOverlay .se-move strong{display:block;color:#f3e8fb;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+#sbEntityOverlay .se-history-row small,#sbEntityOverlay .se-move small{display:block;color:#bba6cd;font-size:11px;line-height:1.4;margin-top:3px}
+#sbEntityOverlay .se-history-num{text-align:center;background:#251b32;padding:6px 3px;border-radius:6px;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-history-num b{font-size:15px;color:#e5c4ff}
+#sbEntityOverlay .se-history-num small{margin:0;font-size:10px}
+#sbEntityOverlay .se-move{display:grid;grid-template-columns:78px minmax(0,1fr) 20px;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #392e46}
+#sbEntityOverlay .se-move-date{color:#d7b4f7;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#sbEntityOverlay .se-move-mark{color:#c79ce9;font-size:20px}
+#sbEntityOverlay .se-note a{color:#d5a5ff;text-decoration:underline}
+#sbEntityOverlay .se-career-intro{margin:0 0 12px}
+#sbEntityOverlay .se-stats+.se-empty,#sbEntityOverlay .se-stats+.se-loading{margin-top:12px}
+@media(max-width:600px){
+ #sbEntityOverlay[data-kind="player"] .se-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px 10px;overflow:visible}
+ #sbEntityOverlay[data-kind="player"] .se-tabs button{min-width:0;width:100%;padding:6px 4px;min-height:44px;font-size:12px;white-space:normal;line-height:1.2}
+ #sbEntityOverlay[data-kind="player"] .se-hero{padding:12px 14px}
+ #sbEntityOverlay[data-kind="player"] .se-hero>.se-image{width:53px;height:53px}
+ #sbEntityOverlay .se-history-row{grid-template-columns:minmax(0,1fr) 45px 45px;gap:5px;padding:9px}
+ #sbEntityOverlay .se-history-row strong,#sbEntityOverlay .se-move strong{font-size:13px}
+ #sbEntityOverlay .se-stats>div{padding:9px}
+ #sbEntityOverlay .se-stats strong{font-size:23px}
+}
