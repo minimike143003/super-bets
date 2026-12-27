@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070510">
 <meta name="description" content="SUPER BETS — prognósticos desportivos, análise e resultados transparentes.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
 <title>SUPER BETS | Prognósticos</title>
 <script id="sb-launch-bootstrap">
-(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(sessionStorage.getItem('sb_app_opened_v1')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('sb_app_opened_v1','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');window.sbFinishLaunch=()=>{requestAnimationFrame(()=>requestAnimationFrame(finish));};setTimeout(finish,1100);window.addEventListener('pageshow',event=>{if(event.persisted)finish();});}catch{}})();
+(()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(sessionStorage.getItem('sb_app_opened_v1')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('sb_app_opened_v1','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');window.sbFinishLaunch=()=>{requestAnimationFrame(()=>requestAnimationFrame(finish));};setTimeout(finish,650);window.addEventListener('pageshow',event=>{if(event.persisted)finish();});}catch{}})();
 </script>
 <style id="sb-launch-critical">
 #sbAppLaunch{display:none!important}
@@ -2820,13 +2822,14 @@ async function loadSportsNews(manual=false){
   status.textContent=hasCache?'A mostrar as últimas notícias guardadas.':'Fonte de notícias temporariamente indisponível.';
  }finally{if(button){button.disabled=false;button.textContent='ATUALIZAR';}}
 }
-loadSportsNews();
+setTimeout(function startNews(){if(!document.hidden)loadSportsNews();else document.addEventListener('visibilitychange',startNews,{once:true});},location.hash==='#news'?0:350);
 // Pré-carrega as outras modalidades em segundo plano para que os filtros abram quase instantaneamente.
 (function prefetchOtherSportsNews(){
  const categories=['football','basketball','tennis','formula1','other'];
  let index=0;
  function next(){
   if(index>=categories.length)return;
+  if(document.hidden){document.addEventListener('visibilitychange',()=>{if(!document.hidden)next();},{once:true});return;}
   const category=categories[index++];
   try{
    const cached=JSON.parse(localStorage.getItem('superBetsSportsNews:v3:'+category)||'null');
@@ -2838,7 +2841,7 @@ loadSportsNews();
  // Dá prioridade ao carregamento da categoria principal antes de pré-carregar as restantes.
  setTimeout(next,7000);
 })();
-setInterval(()=>loadSportsNews(),5*60*1000);
+setInterval(()=>{if(!document.hidden)loadSportsNews();},5*60*1000);
 
 const grid=document.getElementById('predictionGrid');
 const resultsBody=document.getElementById('resultsBody');

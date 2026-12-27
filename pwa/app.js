@@ -31,7 +31,7 @@ const more=document.createElement('dialog');more.id='sbAppMore';more.setAttribut
 const alert=document.createElement('div');alert.id='sbAppToast';alert.hidden=true;alert.setAttribute('role','status');alert.setAttribute('aria-live','polite');alert.innerHTML='<div><strong id="sbAppToastTitle"></strong><span id="sbAppToastText"></span></div><button type="button" aria-label="Fechar alerta">×</button>';document.body.append(alert);alert.querySelector('button').onclick=()=>alert.hidden=true;
 el('sbAppMoreBtn').onclick=()=>{paintWatch();more.showModal();refreshPushStatus();};el('sbAppMoreClose').onclick=()=>more.close();more.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>more.close()));
 el('sbAppGoals').checked=!!state.prefs.goals;el('sbAppVip').checked=!!state.prefs.vip;el('sbAppGoals').onchange=prefsChanged;el('sbAppVip').onchange=prefsChanged;paintDock();paintWatch();paintFollow();
-el('sbPushToggle').addEventListener('click',togglePush);if(read('sb_push_account_v1',''))refreshPushStatus();
+el('sbPushToggle').addEventListener('click',togglePush);if(read('sb_push_account_v1',''))setTimeout(()=>{if(!pushInfo&&!pushBusy)refreshPushStatus();},650);
 if(typeof window.sbFinishLaunch==='function')window.sbFinishLaunch();
 }
 
@@ -54,11 +54,12 @@ async function pushRequest(action,payload={},session=pushSession){
  return response.json();
 }
 function pushStatus(message,buttonText='Ativar notificações',disabled=true){const t=el('sbPushStatus'),b=el('sbPushToggle');if(t)t.textContent=message;if(b){b.textContent=buttonText;b.disabled=disabled;}}
+let pushStatusLoading=false;
 async function refreshPushStatus(){
- if(!el('sbPushToggle')||pushBusy)return;
+ if(!el('sbPushToggle')||pushBusy||pushStatusLoading)return;
  if(!pushSupported()){pushStatus('As notificações push precisam de uma aplicação instalada num dispositivo compatível.');return;}
  if(Notification.permission==='denied'){pushStatus('As notificações estão bloqueadas. Podes alterá-las nas definições do dispositivo.');return;}
- pushStatus('A verificar disponibilidade…');
+ pushStatus('A verificar disponibilidade…');pushStatusLoading=true;
  try{
   pushSession=await pushAuth();if(!pushSession){pushStatus('Inicia sessão na tua conta para receber notificações.');return;}
   const registration=await navigator.serviceWorker.getRegistration();pushSub=registration?await registration.pushManager.getSubscription():null;
@@ -68,7 +69,7 @@ async function refreshPushStatus(){
   if(!pushInfo?.ready||typeof pushInfo.publicKey!=='string'){pushStatus('O serviço de notificações ainda está em configuração.');return;}
   if(pushSub&&owner===pushSession.user.id){pushStatus('Notificações ativadas neste dispositivo.','Desativar notificações',false);}
   else pushStatus('Recebe golos, expulsões, VAR e publicações VIP, mesmo com a app fechada. As ocorrências dependem dos dados de cada jogo.','Ativar notificações',false);
- }catch{pushInfo=null;pushStatus('O serviço de notificações ainda está em configuração.');}
+ }catch{pushInfo=null;pushStatus('O serviço de notificações ainda está em configuração.');}finally{pushStatusLoading=false;}
 }
 function pushPublicKey(raw){const padded=raw.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(raw.length/4)*4,'=');return Uint8Array.from(atob(padded),c=>c.charCodeAt(0));}
 function pushPayload(sub){return {subscription:sub.toJSON(),watch:state.watch.filter(m=>(m.sport||'football')==='football'&&!m.finished).slice(0,5).map(m=>({id:m.id||'',slug:m.slug||'',home:m.home,away:m.away})),prefs:{goals:!!state.prefs.goals,vip:!!state.prefs.vip}};}
@@ -111,7 +112,7 @@ function star(m,baseline){
  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFavorite(m,baseline);});
  paintStar(b,m.key);return b;
 }
-function paintStar(b,k){const active=isFavorite(k);b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',active?'Retirar dos favoritos':'Adicionar aos favoritos');b.title=active?'Retirar dos favoritos':'Adicionar aos favoritos';b.textContent=active?'★':'☆';}
+function paintStar(b,k){const active=isFavorite(k);if(b.getAttribute('aria-pressed')===String(active))return;b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',active?'Retirar dos favoritos':'Adicionar aos favoritos');b.title=active?'Retirar dos favoritos':'Adicionar aos favoritos';b.textContent=active?'★':'☆';}
 function buildFavoritesPanel(box){
  const panel=document.createElement('details');panel.id='sbMatchFavorites';panel.open=favoritesOpen;
  const summary=document.createElement('summary');summary.innerHTML='<span class="sb-fav-heading"><span aria-hidden="true">★</span> Jogos favoritos</span><span class="sb-fav-count"></span><span class="sb-fav-chevron" aria-hidden="true">⌄</span>';
@@ -119,6 +120,7 @@ function buildFavoritesPanel(box){
  const list=document.createElement('div');list.className='sb-fav-list';panel.append(list);box.prepend(panel);return panel;
 }
 function paintFavoritePanel(panel){
+ const signature=JSON.stringify(favorites);if(panel.dataset.favoritesSignature===signature)return;panel.dataset.favoritesSignature=signature;
  panel.querySelector('.sb-fav-count').textContent=String(favorites.length);
  const list=panel.querySelector('.sb-fav-list');list.replaceChildren();
  if(!favorites.length){const p=document.createElement('p');p.className='sb-fav-empty';p.textContent='Toca na estrela ao lado de qualquer jogo para o guardar aqui.';list.append(p);return;}
