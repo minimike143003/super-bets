@@ -1,0 +1,201 @@
+/* SUPER BETS — reduce empty space without removing navigation or tools. */
+#sbSportsHub .sbh-compact-toggle{display:none!important}
+#sbPersonalHome .sbh-compact-empty[hidden]{display:none!important}
+#sbPersonalHome.sbh-no-personal .sbh-personal-grid{display:none!important}
+main.sb-home-page #sbPersonalHome .sbh-compact-empty:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #49345f;border-radius:11px;background:#1a1323
+}
+main.sb-home-page #sbPersonalHome .sbh-compact-empty p{margin:0;color:#d4c2e0;font-size:13px;line-height:1.45}
+main.sb-home-page #sbPersonalHome .sbh-compact-empty a{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid #76518f;border-radius:8px;background:#39244d;color:#f2dfff!important;text-decoration:none;font-size:12px;font-weight:750;white-space:nowrap
+}
+main.sb-home-page #sbPersonalHome .sbh-compact-empty a:hover{background:#4a305e;border-color:#ab7bce}
+@media(max-width:850px){
+ #sbSportsHub .sbh-compact-toggle{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:9px;width:100%;margin:8px 0 0;padding:10px 12px!important;min-height:50px;border:1px solid #503865!important;border-radius:10px!important;background:#24182f!important;color:#f0e2fa!important;font:inherit;text-align:left;cursor:pointer
+ }
+ #sbSportsHub .sbh-compact-toggle>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+ #sbSportsHub .sbh-compact-toggle strong{font-size:13px;font-weight:800;line-height:1.2}
+ #sbSportsHub .sbh-compact-toggle small{font-size:10px;color:#c4a4dc;line-height:1.2}
+ #sbSportsHub .sbh-compact-toggle small[hidden]{display:none!important}
+ #sbSportsHub .sbh-compact-count{color:#d8b7f4;padding:5px 8px;border-radius:7px;background:#3a254f;font-size:11px;font-weight:750;white-space:nowrap}
+ #sbSportsHub .sbh-compact-chevron{font-size:15px;line-height:1;justify-self:center;color:#d6b1f3}
+ #sbSportsHub .sbh-compact-toggle[aria-expanded=true] .sbh-compact-chevron{transform:rotate(180deg)}
+ #sbSportsHub:not(.sbh-compact-open) #sbhBoardDetails{display:none!important}
+ #sbSportsHub .sbh-compact-toggle:focus-visible,main.sb-home-page #sbPersonalHome .sbh-compact-empty a:focus-visible{outline:2px solid #e4b7ff;outline-offset:3px}
+ #sbSportsHub .sbh-board{margin-top:8px}
+ #sbSportsHub .sbh-toolbar :is(button,a){touch-action:manipulation}
+}
+@media(max-width:500px){
+ main.sb-home-page #sbPersonalHome .sbh-compact-empty:not([hidden]){flex-direction:column;align-items:stretch;padding:11px;gap:9px}
+ main.sb-home-page #sbPersonalHome .sbh-compact-empty a{width:100%;box-sizing:border-box}
+}
+@media(prefers-reduced-motion:reduce){#sbSportsHub .sbh-compact-toggle,#sbSportsHub .sbh-compact-chevron{transition:none!important}}
+
+/* Home only — recent matches follow the same frame and surface as the dashboard.
+   Override the older global section and link rules without affecting the games page. */
+main.sb-home-page > #sbRecentMatches {
+  box-sizing:border-box!important;
+  width:min(1280px,94%)!important;
+  max-width:1280px!important;
+  min-height:0!important;
+  margin:14px auto!important;
+  padding:15px 18px!important;
+  border:1px solid #5b4080!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#21162f,#17101f 65%)!important;
+  box-shadow:0 10px 24px #08051033!important;
+  overflow:visible!important;
+}
+main.sb-home-page > #sbRecentMatches::before,
+main.sb-home-page > #sbRecentMatches::after {display:none!important;content:none!important}
+main.sb-home-page > #sbRecentMatches .sbj-head {
+  gap:12px;
+  margin:0 0 11px!important;
+  padding:0!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  align-items:center;
+}
+main.sb-home-page > #sbRecentMatches .sbj-title {gap:11px;flex:1;min-width:0;background:none!important}
+main.sb-home-page > #sbRecentMatches .sbj-title > svg {
+  padding:8px;
+  color:#d8b7f5!important;
+  background:#342247!important;
+  border:1px solid #68488a!important;
+  box-shadow:none!important;
+}
+main.sb-home-page > #sbRecentMatches h2 {
+  font-size:clamp(17px,2vw,21px)!important;
+  line-height:1.25!important;
+  font-weight:800!important;
+}
+main.sb-home-page > #sbRecentMatches p {font-size:12px!important;color:#c5b1d9!important}
+main.sb-home-page > #sbRecentMatches :is(.sbj-clear,.sbj-more) {
+  min-height:38px!important;
+  border:1px solid #725391!important;
+  color:#e4c9f8!important;
+  border-radius:8px!important;
+  background:#30203f!important;
+  box-shadow:none!important;
+  padding:7px 12px!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  text-transform:none!important;
+  letter-spacing:normal!important;
+  cursor:pointer;
+}
+main.sb-home-page > #sbRecentMatches .sbj-grid {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:6px!important;
+  width:100%!important;
+  margin:0!important;
+}
+main.sb-home-page > #sbRecentMatches .sbj-card {
+  display:grid!important;
+  grid-template-columns:minmax(115px,0.75fr) minmax(0,2fr) 16px;
+  align-items:center;
+  gap:14px!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  min-height:56px!important;
+  padding:9px 13px!important;
+  margin:0!important;
+  border:1px solid #4d3665!important;
+  border-radius:9px!important;
+  background:#1b1326!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+  transform:none!important;
+}
+main.sb-home-page > #sbRecentMatches .sbj-card::before,
+main.sb-home-page > #sbRecentMatches .sbj-card::after {display:none!important;content:none!important}
+main.sb-home-page > #sbRecentMatches .sbj-meta {
+  display:grid!important;
+  gap:3px!important;
+  justify-content:stretch;
+  color:#c6add9!important;
+  line-height:1.25!important;
+  font-size:11px!important;
+  margin:0!important;
+}
+main.sb-home-page > #sbRecentMatches .sbj-meta span:last-child{color:#a990bc!important}
+main.sb-home-page > #sbRecentMatches .sbj-teams {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+  align-items:center;
+  position:relative;
+  min-width:0;
+}
+main.sb-home-page > #sbRecentMatches .sbj-team {gap:8px;min-width:0}
+main.sb-home-page > #sbRecentMatches .sbj-team strong {
+  font-size:13px!important;
+  line-height:1.3!important;
+  font-weight:750!important;
+  color:#f4e9fc!important;
+  overflow-wrap:anywhere;
+  white-space:normal!important;
+}
+main.sb-home-page > #sbRecentMatches .sbj-crest {
+  width:30px!important;
+  height:30px!important;
+  background:#2e203c!important;
+  border:1px solid #59416f!important;
+  box-shadow:none!important;
+}
+main.sb-home-page > #sbRecentMatches .sbj-arrow {
+  position:static!important;
+  transform:none!important;
+  color:#d3a6f5!important;
+  justify-self:end;
+  font-size:22px!important;
+  line-height:1;
+}
+@media (hover:hover) {
+  main.sb-home-page > #sbRecentMatches .sbj-card:hover,
+  main.sb-home-page > #sbRecentMatches :is(.sbj-clear,.sbj-more):hover {
+    background:#38254b!important;
+    border-color:#ac7dd5!important;
+  }
+}
+main.sb-home-page > #sbRecentMatches .sbj-card:focus-visible {
+  outline:2px solid #dbb2fa!important;
+  outline-offset:2px;
+}
+@media(max-width:720px){
+  main.sb-home-page > #sbRecentMatches {
+    width:calc(100% - 22px)!important;
+    max-width:none!important;
+    margin:10px auto!important;
+    padding:12px!important;
+    border-radius:13px!important;
+  }
+  main.sb-home-page > #sbRecentMatches .sbj-title{gap:8px}
+  main.sb-home-page > #sbRecentMatches .sbj-title>svg{padding:7px}
+  main.sb-home-page > #sbRecentMatches :is(.sbj-clear,.sbj-more){min-height:44px!important}
+  main.sb-home-page > #sbRecentMatches .sbj-card {
+    grid-template-columns:minmax(0,1fr) 14px;
+    gap:7px!important;
+    min-height:70px!important;
+    padding:9px 10px!important;
+  }
+  main.sb-home-page > #sbRecentMatches .sbj-meta {
+    grid-column:1/-1;
+    display:flex!important;
+    justify-content:space-between;
+    align-items:center;
+  }
+  main.sb-home-page > #sbRecentMatches .sbj-teams{gap:8px!important}
+  main.sb-home-page > #sbRecentMatches .sbj-team{gap:6px}
+  main.sb-home-page > #sbRecentMatches .sbj-team strong{font-size:12px!important}
+  main.sb-home-page > #sbRecentMatches .sbj-crest{width:26px!important;height:26px!important}
+}
+@media(max-width:380px){
+  main.sb-home-page > #sbRecentMatches .sbj-title>svg{display:none!important}
+  main.sb-home-page > #sbRecentMatches .sbj-teams{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
+}
