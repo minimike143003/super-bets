@@ -1,0 +1,82 @@
+/* Series and trends use SUPER BETS' own navy/violet visual language. */
+#detailContent #detailPane .sb-series-view{display:grid;gap:12px;min-width:0;color:#f5edff}
+#detailContent #detailPane .sb-series-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px;flex-wrap:wrap}
+#detailContent #detailPane .sb-series-tabs,#detailContent #detailPane .sb-series-limit{display:flex;gap:4px;padding:4px;border:1px solid #473654;border-radius:12px;background:#15101e}
+#detailContent #detailPane .sb-series-tabs{flex:1;min-width:190px}
+#detailContent #detailPane :is(.sb-series-tabs,.sb-series-limit) button{font-family:inherit;line-height:1.3;font-weight:750;font-size:13px;border:1px solid transparent;border-radius:8px;min-height:40px;padding:8px 13px;color:#cbb6dc;background:transparent;cursor:pointer;white-space:nowrap;flex:1}
+#detailContent #detailPane :is(.sb-series-tabs,.sb-series-limit) button.active{background:#39244d;border-color:#8055ae;color:#fff4ff;box-shadow:0 2px 6px #0003}
+#detailContent #detailPane .sb-series-panel{min-width:0;padding:16px!important;margin:0!important;border:1px solid #483457;border-radius:16px;background:linear-gradient(145deg,#21172e,#16111f)}
+#detailContent #detailPane .sb-series-panel>header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0!important;margin:0 0 14px!important;background:none!important;border:0!important;min-height:0!important}
+#detailContent #detailPane .sb-series-panel h3{margin:0;color:#f9f0ff;font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
+#detailContent #detailPane .sb-series-panel header p,#detailContent #detailPane .sb-series-sample{margin:5px 0 0;color:#c6b1d5;font-size:12px;line-height:1.45}
+#detailContent #detailPane .sb-series-streak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#detailContent #detailPane .sb-series-streak{padding:14px 12px!important;border:1px solid #584068;border-radius:12px;min-width:0;background:#191221}
+#detailContent #detailPane .sb-series-streak.right{border-color:#4e465e;background:#18141e}
+#detailContent #detailPane .sb-series-team{display:flex;align-items:center;gap:8px;min-width:0}
+#detailContent #detailPane .sb-series-team b{font-size:13px;font-weight:750;line-height:1.25;color:#f4eaff;min-width:0;overflow-wrap:anywhere}
+#detailContent #detailPane .sb-series-crest{position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;background:#382b47;border:1px solid #5b466a;border-radius:9px;color:#e5c7fa;font-size:10px;font-weight:800;overflow:hidden}
+#detailContent #detailPane .sb-series-crest img{position:absolute!important;inset:2px!important;width:calc(100% - 4px)!important;height:calc(100% - 4px)!important;max-width:none!important;max-height:none!important;object-fit:contain!important;background:#382b47;z-index:1}
+#detailContent #detailPane .sb-series-streak>small{display:block;color:#bfa9ce;font-size:11px;margin:6px 0 10px}
+#detailContent #detailPane .sb-series-streak-main{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:9px 0 12px;border-bottom:1px solid #3e304d}
+#detailContent #detailPane .sb-series-streak-main span{flex:1 0 100%;font-size:11px;color:#c7b1d6}
+#detailContent #detailPane .sb-series-streak-main strong{font-size:30px;font-weight:850;font-variant-numeric:tabular-nums;line-height:1;color:#e5b3ff}
+#detailContent #detailPane .sb-series-streak.right .sb-series-streak-main strong{color:#d2c2e6}
+#detailContent #detailPane .sb-series-streak-main small{color:#bfa9ce;font-size:11px}
+#detailContent #detailPane .sb-series-streak-minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;text-align:center}
+#detailContent #detailPane .sb-series-streak-minis>span{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+#detailContent #detailPane .sb-series-streak-minis small{font-size:10px;color:#c2accf;line-height:1.3}
+#detailContent #detailPane .sb-series-streak-minis b{font-size:16px;color:#f7ecff;font-variant-numeric:tabular-nums}
+#detailContent #detailPane .sb-series-sample{margin:0 0 10px!important;font-size:11px}
+#detailContent #detailPane .sb-series-sample span{color:#af78d9;padding:0 3px}
+#detailContent #detailPane .sb-series-table-head,#detailContent #detailPane .sb-series-row{display:grid;grid-template-columns:minmax(62px,1fr) minmax(110px,1.65fr) minmax(62px,1fr);align-items:center;gap:8px;min-width:0}
+#detailContent #detailPane .sb-series-table-head{background:#30213f;border:1px solid #50375f;border-radius:10px;padding:10px;margin-bottom:4px}
+#detailContent #detailPane .sb-series-table-head>.sb-series-team:last-child{flex-direction:row-reverse;text-align:right}
+#detailContent #detailPane .sb-series-table-head>span:nth-child(2){font-size:10px;color:#c7afd9;text-align:center;font-weight:650;line-height:1.25}
+#detailContent #detailPane .sb-series-row{padding:11px 9px;border-bottom:1px solid #392c47}
+#detailContent #detailPane .sb-series-row:last-child{border-bottom:0}
+#detailContent #detailPane .sb-series-row>span:nth-child(2){font-size:13px;font-weight:650;line-height:1.35;text-align:center;color:#e8dcf3;overflow-wrap:anywhere}
+#detailContent #detailPane .sb-series-ratio{display:grid;justify-items:start;gap:6px;min-width:0;align-items:center;max-width:110px;width:100%;font-variant-numeric:tabular-nums}
+#detailContent #detailPane .sb-series-ratio.right{justify-items:end;justify-self:end}
+#detailContent #detailPane .sb-series-ratio strong{font-size:19px;color:#f6eeff;line-height:1.1;font-weight:800;white-space:nowrap}
+#detailContent #detailPane .sb-series-ratio strong small{font-size:12px;color:#bfa9ce;font-weight:650}
+#detailContent #detailPane .sb-series-mini{display:block;width:100%;height:4px;border-radius:9px;background:#36283e;overflow:hidden}
+#detailContent #detailPane .sb-series-mini i{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,#9a5dce,#d8a4ff);min-width:0}
+#detailContent #detailPane .sb-series-ratio.right .sb-series-mini i{margin-left:auto;background:#a6a0d4}
+#detailContent #detailPane .sb-series-direct-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(66px,100px);gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid #392c47}
+#detailContent #detailPane .sb-series-direct-row:last-child{border:0}
+#detailContent #detailPane .sb-series-direct-row>span:first-child{display:flex;align-items:center;gap:8px;color:#e8dcf3;font-size:13px;font-weight:650;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+#detailContent #detailPane .sb-series-direct-row .sb-series-ratio{justify-items:end}
+#detailContent #detailPane .sb-series-count{flex:none;padding:6px 10px;border:1px solid #62477b;color:#e1c4fb;background:#30213f;border-radius:8px;font-size:12px;font-weight:750}
+#detailContent #detailPane .sb-series-note,#detailContent #detailPane .sb-series-empty{font-size:11px;color:#c0accf;line-height:1.5;margin:12px 0 0!important}
+#detailContent #detailPane .sb-series-empty{padding:14px;border:1px dashed #503a62;border-radius:9px;text-align:center;font-size:13px}
+#detailContent #detailPane .sb-series-footer{margin:0 2px 5px!important}
+#detailContent #detailPane .sb-series-detail-btn{border:1px solid #885eae;border-radius:9px;background:#442b5e;color:#f6e5ff;font-family:inherit;font-size:12px;font-weight:750;min-height:40px;padding:8px 11px;cursor:pointer;flex:none}
+#detailContent #detailPane .sb-series-detail-btn:disabled{opacity:.5;cursor:default}
+#detailContent #detailPane .sb-series-loading{align-self:center;flex:none;color:#cda8ed;font-size:12px;line-height:1.4;font-weight:650}
+#detailContent #detailPane .sb-series-controls button:focus-visible,#detailContent #detailPane .sb-series-detail-btn:focus-visible{outline:2px solid #dcb4ff;outline-offset:2px}
+@media(min-width:740px){
+ #detailContent #detailPane .sb-series-table-head .sb-series-team b{font-size:14px}
+ #detailContent #detailPane .sb-series-streak-main span{flex:0 0 auto;margin-right:auto}
+ #detailContent #detailPane .sb-series-streak-main strong{font-size:35px}
+}
+@media(max-width:600px){
+ #detailContent #detailPane .sb-series-controls{gap:7px;flex-wrap:nowrap}
+ #detailContent #detailPane .sb-series-tabs{min-width:0}
+ #detailContent #detailPane :is(.sb-series-tabs,.sb-series-limit) button{min-height:40px;padding:7px 9px;font-size:12px}
+ #detailContent #detailPane .sb-series-panel{padding:12px!important;border-radius:13px}
+ #detailContent #detailPane .sb-series-streak-grid{gap:7px}
+ #detailContent #detailPane .sb-series-streak{padding:10px 8px!important}
+ #detailContent #detailPane .sb-series-streak-main strong{font-size:25px}
+ #detailContent #detailPane .sb-series-team{gap:5px}
+ #detailContent #detailPane .sb-series-team b{font-size:11px;line-height:1.23}
+ #detailContent #detailPane .sb-series-table-head .sb-series-team{flex-direction:column!important;text-align:center;justify-content:center;align-items:center}
+ #detailContent #detailPane .sb-series-table-head,#detailContent #detailPane .sb-series-row{grid-template-columns:minmax(47px,.87fr) minmax(100px,1.8fr) minmax(47px,.87fr);gap:5px}
+ #detailContent #detailPane .sb-series-table-head{padding:7px 4px}
+ #detailContent #detailPane .sb-series-row{padding:12px 4px}
+ #detailContent #detailPane .sb-series-row>span:nth-child(2){font-size:12px}
+ #detailContent #detailPane .sb-series-ratio strong{font-size:17px}
+ #detailContent #detailPane .sb-series-panel h3{font-size:16px}
+ #detailContent #detailPane .sb-series-detail-header{flex-wrap:wrap}
+ #detailContent #detailPane .sb-series-detail-btn{width:100%;justify-content:center}
+}
+@media(max-width:360px){#detailContent #detailPane .sb-series-streak-minis small{font-size:9px}#detailContent #detailPane :is(.sb-series-tabs,.sb-series-limit) button{padding:6px;font-size:11px}}
