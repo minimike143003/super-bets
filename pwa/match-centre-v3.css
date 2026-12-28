@@ -1,0 +1,81 @@
+/* SUPER BETS — Match centre 2.0. All rules are local to the match detail. */
+#detailContent .mc-event-map,#detailContent .mc-related-quick,#detailContent .mc-related-panel{border:1px solid #483457;border-radius:16px;background:linear-gradient(145deg,#21172e,#16111f);padding:16px;min-width:0;color:#f5ebff}
+#detailContent .mc-event-map{margin-bottom:14px}
+#detailContent .mc-map-head,#detailContent .mc-related-quick,#detailContent .mc-related-head,#detailContent .mc-related-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#detailContent .mc-map-head h3,#detailContent .mc-related-quick h3,#detailContent .mc-related-head h3{margin:0;color:#f7efff;font-size:16px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+#detailContent .mc-map-head p,#detailContent .mc-related-quick p,#detailContent .mc-related-head p,#detailContent .mc-related-intro p{margin:4px 0 0;color:#bda9ce;font-size:12px;line-height:1.45}
+#detailContent .mc-map-head button,#detailContent .mc-related-quick button,#detailContent .mc-related-retry,#detailContent .mc-related-head>a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;border:1px solid #634483;border-radius:9px;padding:8px 11px;background:#30213f;color:#e7c6ff;line-height:1.2;font-family:inherit;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+#detailContent .mc-map-head button:hover,#detailContent .mc-related-quick button:hover,#detailContent .mc-related-retry:hover,#detailContent .mc-related-head>a:hover{background:#48305d;border-color:#a47ad0;color:#fff}
+#detailContent .mc-event-map-grid{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,3.8fr);align-items:stretch;gap:6px 9px;margin:17px 0 13px}
+#detailContent .mc-event-map-team{display:flex;align-items:center;gap:7px;min-width:0;color:#f2e9fa;font-size:12px;line-height:1.22}
+#detailContent .mc-event-map-team img,#detailContent .mc-map-initial{width:24px;height:24px;flex:none;object-fit:contain}
+#detailContent .mc-map-initial{display:grid;place-items:center;border-radius:7px;background:#40304f;color:#dbc1ef;font-size:10px;font-weight:800}
+#detailContent .mc-event-map-team b{overflow-wrap:anywhere;min-width:0}
+#detailContent .mc-event-map-cells,#detailContent .mc-map-axis{display:grid;grid-template-columns:repeat(var(--mc-periods,6),minmax(0,1fr));gap:4px;min-width:0}
+#detailContent .mc-event-map-cell{display:flex;min-width:0;min-height:44px;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:3px;padding:4px 2px;background:#13101b;border:1px solid #3b2d49;border-radius:7px}
+#detailContent .mc-map-axis,#detailContent .mc-map-axis-label{align-items:center;color:#aa97bc;font-size:10px;font-weight:600;line-height:1.1}
+#detailContent .mc-map-axis span{text-align:center;white-space:nowrap;letter-spacing:-.045em}
+#detailContent .mc-map-marker{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:19px;height:19px;border-radius:5px;padding:1px 3px;font:800 11px/1 system-ui,sans-serif;font-style:normal;box-sizing:border-box}
+#detailContent .mc-map-marker b{font-size:10px}
+#detailContent .mc-map-marker.goal{background:#a66aed;color:#160c23}
+#detailContent .mc-map-marker.card{background:#e8bc5c;color:#2b1d05}
+#detailContent .mc-map-marker.sub{background:#6e86b0;color:#081226}
+#detailContent .mc-map-marker.chance{background:#e5a0e9;color:#351139}
+#detailContent .mc-map-empty{font-size:18px;line-height:1;color:#77668a}
+#detailContent .mc-map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:12px;border-top:1px solid #3c2b4a}
+#detailContent .mc-map-legend>span{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#dac9e9}
+#detailContent .mc-map-note{margin:9px 0 0;color:#b6a4c7;font-size:11px;line-height:1.4}
+#detailContent .mc-related-quick{align-items:center;margin-top:12px;background:linear-gradient(115deg,#291a3b,#1a1323)}
+#detailContent .mc-related-quick button{background:#68428b;color:#fff;border-color:#9c6dc7}
+#detailContent .mc-related-view{display:grid;gap:12px;min-width:0}
+#detailContent .mc-related-intro{align-items:center;padding:5px 2px}
+#detailContent .mc-related-intro h2{color:#fff3ff;font-size:21px;line-height:1.25;margin:0;font-weight:850;letter-spacing:-.025em}
+#detailContent .mc-related-head{margin-bottom:14px}
+#detailContent .mc-related-predictions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#detailContent .mc-related-prediction,#detailContent .mc-related-news{min-width:0;color:#f6eeff;text-decoration:none;border:1px solid #44334f;border-radius:10px;background:#17111f;transition:background .15s,border-color .15s}
+#detailContent .mc-related-prediction:hover,#detailContent .mc-related-news:hover{background:#251a33;border-color:#8963ac}
+#detailContent .mc-related-prediction{display:flex;flex-direction:column;gap:10px;padding:12px}
+#detailContent .mc-related-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;color:#baa6cc;font-size:11px}
+#detailContent .mc-related-state{padding:3px 7px;border-radius:5px;background:#342642;color:#e7c8ff;font-size:10px;font-weight:700}
+#detailContent .mc-related-state.won{background:#243d31;color:#c5f2d4}
+#detailContent .mc-related-state.lost{background:#412833;color:#ffc1d0}
+#detailContent .mc-related-prediction>strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#detailContent .mc-related-pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:#22192b;border-radius:6px;padding:9px}
+#detailContent .mc-related-pick>span{display:grid;gap:3px;min-width:0}
+#detailContent .mc-related-pick small{color:#b6a0c9;font-size:10px}
+#detailContent .mc-related-pick b{color:#f2e0ff;font-size:13px;overflow-wrap:anywhere}
+#detailContent .mc-related-action{display:flex;justify-content:space-between;gap:5px;font-size:11px;font-weight:700;color:#d4a9fa;margin-top:auto}
+#detailContent .mc-related-news-list{display:grid;gap:7px}
+#detailContent .mc-related-news{display:flex;gap:11px;align-items:center;padding:9px;min-height:64px}
+#detailContent .mc-related-news img{width:84px;height:60px;border-radius:7px;object-fit:cover;flex:none;background:#2c2236}
+#detailContent .mc-related-news>span{flex:1;min-width:0;display:grid;gap:5px}
+#detailContent .mc-related-news small{font-size:10px;color:#c5a9df}
+#detailContent .mc-related-news strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+#detailContent .mc-related-news>b{color:#c39be0;font-size:14px;margin-right:3px}
+#detailContent .mc-related-empty{border:1px dashed #51405f;border-radius:9px;background:#16101d;padding:18px 12px;text-align:center;color:#c8b7d7;font-size:12px;line-height:1.5}
+#detailContent .mc-map-head button:focus-visible,#detailContent .mc-related-view a:focus-visible,#detailContent .mc-related-quick button:focus-visible,#detailContent .mc-related-retry:focus-visible{outline:2px solid #deb3ff;outline-offset:3px}
+@media(max-width:600px){
+ #detailContent .mc-event-map,#detailContent .mc-related-quick,#detailContent .mc-related-panel{padding:11px;border-radius:12px}
+ #detailContent .mc-event-map-grid{grid-template-columns:minmax(49px,.84fr) minmax(0,4fr);gap:5px 5px}
+ #detailContent .mc-event-map-team{flex-direction:column;justify-content:center;text-align:center;gap:4px;font-size:9px}
+ #detailContent .mc-event-map-team img,#detailContent .mc-map-initial{width:22px;height:22px}
+ #detailContent .mc-event-map-cells,#detailContent .mc-map-axis{gap:2px}
+ #detailContent .mc-event-map-cell{min-height:46px;padding:3px 1px;gap:2px;border-radius:5px}
+ #detailContent .mc-map-marker{min-width:15px;height:17px;font-size:9px;padding:1px 2px;gap:1px}
+ #detailContent .mc-map-marker b{font-size:8px}
+ #detailContent .mc-map-axis,#detailContent .mc-map-axis-label{font-size:8px;letter-spacing:-.06em}
+ #detailContent .mc-map-head h3,#detailContent .mc-related-quick h3,#detailContent .mc-related-head h3{font-size:15px}
+ #detailContent .mc-map-head button,#detailContent .mc-related-head>a,#detailContent .mc-related-quick button,#detailContent .mc-related-retry{min-height:40px;padding:7px 8px;font-size:11px}
+ #detailContent .mc-related-head{flex-wrap:wrap;gap:8px}
+ #detailContent .mc-related-predictions{grid-template-columns:minmax(0,1fr)}
+ #detailContent .mc-related-news img{width:66px;height:51px}
+ #detailContent .mc-related-intro h2{font-size:19px}
+}
+
+/* Override legacy detail-pane resets only on the new cards and editorial thumbnails. */
+#detailContent #detailPane :is(.mc-event-map,.mc-related-quick,.mc-related-panel){padding:16px!important}
+#detailContent #detailPane .mc-related-news img{width:84px!important;height:60px!important;max-width:none!important;max-height:none!important;object-fit:cover!important;flex:0 0 84px!important;min-width:84px!important}
+@media(max-width:600px){
+ #detailContent #detailPane :is(.mc-event-map,.mc-related-quick,.mc-related-panel){padding:12px!important}
+ #detailContent #detailPane .mc-related-news img{width:66px!important;height:51px!important;flex:0 0 66px!important;min-width:66px!important}
+}
