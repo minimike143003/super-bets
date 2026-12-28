@@ -156,12 +156,13 @@ textarea{resize:vertical;min-height:105px}
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/pwa/install-v5.js" defer></script>
 <link rel="stylesheet" href="/pwa/app-v6.css">
-<script src="/pwa/app-v6.js" defer></script>
+<link rel="stylesheet" href="/pwa/notifications-v1.css"><script src="/pwa/notifications-v1.js" defer></script><script src="/pwa/app-v7.js" defer></script>
 </head><body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb2" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 <header class="site-header"><div class="wrap nav">
 <a class="brand" href="/#home" aria-label="SUPER BETS início"><span class="mark">SB</span><span class="brand-name">SUPER <em>BETS</em></span></a>
 <nav aria-label="Navegação principal"><a href="/#home">Início</a><a href="/jogos">Jogos</a><a href="/#predictions">Prognósticos</a><a href="/#vip">VIP</a><a href="/#communityMembers">Comunidade</a><a href="/#results">Resultados</a><a href="/#stats">Estatísticas</a><a href="/#news">Última hora</a></nav>
-<a class="profile-current" href="#profileTop" aria-current="page"><span aria-hidden="true">●</span> O meu perfil</a>
+<div class="sb-nc-profile-actions"><button id="notificationTrigger" class="notification-trigger" type="button" aria-label="Notificações" aria-haspopup="dialog">♧</button>
+<a class="profile-current" href="#profileTop" aria-current="page"><span aria-hidden="true">●</span> O meu perfil</a></div>
 </div></header>
 <main class="wrap" id="profileTop">
 <div class="profile-page-head"><div class="profile-heading"><h1>O meu <span>perfil.</span></h1><p>Personaliza a tua identidade na comunidade SUPER BETS e acompanha a tua atividade.</p></div><div id="profileSession" style="display:none"><div class="session-copy"><span>SESSÃO INICIADA</span><p id="signedInAs" class="sub"></p></div><button class="btn secondary" type="button" onclick="signOut()">Terminar sessão</button></div></div>
@@ -192,7 +193,7 @@ textarea{resize:vertical;min-height:105px}
 </div></main>
 <footer class="site-footer"><div class="wrap"><a href="/#home">SUPER BETS</a><span>O teu centro desportivo.</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);let currentUser=null;let currentAvatarUrl=null;let profilePreviewFile=null,profilePreviewUrl=null,profileLoadRevision=0,profileReady=false,profileSaving=false,savedProfile=null;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);let currentUser=null;document.addEventListener("DOMContentLoaded",()=>window.SBNotifications?.setAccount(db,currentUser),{once:true});let currentAvatarUrl=null;let profilePreviewFile=null,profilePreviewUrl=null,profileLoadRevision=0,profileReady=false,profileSaving=false,savedProfile=null;
 const el=id=>document.getElementById(id);
 const profileFieldIds=['profileDisplayName','profileUsername','profileBio','profileAvatar'];
 function readProfileForm(){return {name:el('profileDisplayName').value.trim(),username:el('profileUsername').value.trim().toLowerCase(),bio:el('profileBio').value.trim()};}
@@ -293,12 +294,12 @@ function updateProfileExtras(){
 ['profileDisplayName','profileUsername','profileBio'].forEach(id=>el(id).addEventListener('input',()=>{el('profileMessage').textContent='';updateProfileExtras();}));
 
 async function showUser(user){
- currentUser=user;profileReady=false;profileSaving=false;savedProfile=null;currentAvatarUrl=null;el('profileAvatar').value='';profileObjectUrl(null);for(const id of ['profileDisplayName','profileUsername','profileBio'])el(id).value='';updateProfileExtras();
+ currentUser=user;window.SBNotifications?.setAccount(db,user);profileReady=false;profileSaving=false;savedProfile=null;currentAvatarUrl=null;el('profileAvatar').value='';profileObjectUrl(null);for(const id of ['profileDisplayName','profileUsername','profileBio'])el(id).value='';updateProfileExtras();
  el('profileAuthLoading').style.display='none';el('authCard').style.display='none';el('vipProfileCard').style.display='block';el('profileGuestMessage').style.display='none';el('profileSession').style.display='flex';el('signedInAs').textContent=user.email||'Conta SUPER BETS';
  updateDailyCheckin(user);await loadProfile(user);
 }
 function showGuest(){
- currentUser=null;profileLoadRevision++;profileReady=false;profileSaving=false;savedProfile=null;currentAvatarUrl=null;el('profileAvatar').value='';profileObjectUrl(null);
+ currentUser=null;window.SBNotifications?.setAccount(db,null);profileLoadRevision++;profileReady=false;profileSaving=false;savedProfile=null;currentAvatarUrl=null;el('profileAvatar').value='';profileObjectUrl(null);
  for(const id of ['profileDisplayName','profileUsername','profileBio'])el(id).value='';updateProfileExtras();el('signedInAs').textContent='';el('profilePassword').value='';el('profileMessage').textContent='';el('authMessage').textContent='';
  el('saveProfileButton').disabled=true;el('profileRetryButton').hidden=true;el('profileAuthLoading').style.display='none';el('authCard').style.display='grid';el('vipProfileCard').style.display='none';el('profileGuestMessage').style.display='block';el('profileSession').style.display='none';
 }
