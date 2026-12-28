@@ -55,7 +55,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/app-v6.css">
 <link rel="stylesheet" href="/pwa/games-finish-v4.css">
 <link rel="stylesheet" href="/pwa/sports-hub-v3.css"><script src="/pwa/sports-hub-v5.js" defer></script>
-<link rel="stylesheet" href="/pwa/match-centre-v3.css"><script src="/supabase-config.js" defer></script><script src="/pwa/match-context-v1.js" defer></script><script src="/pwa/public-fixture-cache-v1.js" defer></script><script src="/pwa/games-runtime-v9.js" defer></script>
+<link rel="stylesheet" href="/pwa/match-centre-v3.css"><script src="/supabase-config.js" defer></script><script src="/pwa/match-context-v1.js" defer></script><script src="/pwa/public-fixture-cache-v1.js" defer></script><link rel="stylesheet" href="/pwa/match-journey-v1.css"><script src="/pwa/match-journey-v1.js" defer></script><script src="/pwa/games-runtime-v10.js" defer></script>
 <script src="/pwa/app-v6.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/pwa/games-account-v1.js" defer></script>
@@ -83,6 +83,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
   
 </section>
 <div id="sbSportsHub" aria-label="Centro desportivo personalizado"></div>
+<section id="sbRecentMatches" aria-label="Jogos consultados recentemente" hidden></section>
 <div class="sb-matchday-utilities" id="sbMatchdayUtilities" role="group" aria-label="Ligas e filtros" hidden></div>
 <div class="live-competition-layout">
 <aside class="live-league-sidebar" id="sbLeaguePanel" aria-label="Ligas"><button type="button" class="sb-mobile-league-toggle" id="sbMobileLeagueToggle" aria-controls="sbLeaguePanel" aria-expanded="false"><span class="sb-mobile-league-icon" aria-hidden="true">☰</span><span class="sb-mobile-league-copy"><b>Ligas</b><small id="sbMobileLeagueSelection">Todas as ligas</small></span><i aria-hidden="true">⌄</i></button><div class="sbx-sidebar-top"><div><span class="sbx-sidebar-kicker">SUPER BETS · EXPLORAR</span><b>Ligas</b></div><span class="sbx-sidebar-total" id="liveLeagueTotal">00</span></div>
@@ -105,7 +106,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <div class="footnote">A disponibilidade de minutos, eventos e estatísticas depende da cobertura de cada partida.</div><div class="powered">Dados desportivos: <a href="https://sportscore.com" target="_blank" rel="noopener">Powered by SportScore</a></div>
 </div></div></main>
 <button type="button" class="sb-mobile-back-filters" id="sbMobileBackFilters" hidden aria-label="Voltar às ligas e filtros"><span aria-hidden="true">↑</span> Filtros</button>
-<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button type="button" class="sb-app-only" id="sbAppFollowMatch" aria-pressed="false" hidden>☆ Seguir jogo</button><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
+<div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><div class="detail-card"><div class="detail-head"><strong id="detailTitle">Detalhes do jogo</strong><button type="button" class="sb-app-only" id="sbAppFollowMatch" aria-pressed="false" hidden>☆ Seguir jogo</button><button class="detail-close" id="detailClose" type="button">FECHAR ✕</button></div><div id="sbMatchShare" hidden><button type="button" id="sbMatchShareNative" hidden>Partilhar jogo</button><button type="button" id="sbMatchShareCopy">Copiar link</button><span id="sbMatchShareStatus" role="status" aria-live="polite"></span><input id="sbMatchShareUrl" type="url" readonly aria-label="Link para partilhar o jogo" hidden></div><div class="detail-content" id="detailContent"><div class="detail-empty">A carregar detalhes…</div></div></div></div>
 
 <script>
 function toggleLiveHeaderPanel(panelId,triggerId){

@@ -1,0 +1,39 @@
+/* Recent matches and sharing actions. Scoped to avoid changing other interface elements. */
+#sbRecentMatches[hidden],#sbMatchShare [hidden],#sbMatchShare[hidden]{display:none!important}
+#sbRecentMatches{box-sizing:border-box;min-width:0;padding:16px;border:1px solid #553b70;border-radius:15px;background:linear-gradient(145deg,#211630,#191223);color:#f5edff;margin:12px 0}
+main.sb-home-page> #sbRecentMatches{width:min(1280px,94%);max-width:1280px;margin:14px auto;min-height:0;box-shadow:none}
+#sbRecentMatches .sbj-head,#sbRecentMatches .sbj-title{display:flex;align-items:center;gap:12px;min-width:0}
+#sbRecentMatches .sbj-head{justify-content:space-between;margin-bottom:12px}
+#sbRecentMatches .sbj-title>svg{flex:none;padding:9px;box-sizing:content-box;border:1px solid #624386;border-radius:11px;color:#dab2ff;background:#352348}
+#sbRecentMatches h2{color:#f5edff!important;font-size:clamp(16px,2vw,21px)!important;font-weight:800;letter-spacing:-.3px;line-height:1.25;margin:0!important;padding:0!important;background:none!important}
+#sbRecentMatches p{font-size:12px;line-height:1.4;color:#c5b3d4;margin:3px 0 0;background:none!important}
+#sbRecentMatches button,#sbMatchShare button{font:700 12px system-ui,sans-serif;cursor:pointer;min-height:38px;border:1px solid #5f457a;border-radius:9px;padding:8px 11px;color:#e8d5fa;background:#281a39;white-space:nowrap;box-shadow:none;text-transform:none}
+#sbRecentMatches .sbj-clear{background:transparent;color:#cdbcdb;flex:none}
+#sbRecentMatches .sbj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#sbRecentMatches .sbj-card{position:relative;display:grid;gap:9px;min-width:0;padding:11px 33px 11px 12px;border:1px solid #463452;border-radius:11px;background:#1a1225;color:#f5edff!important;text-decoration:none!important;transition:border-color .15s,background .15s}
+#sbRecentMatches .sbj-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0;font:500 11px system-ui;color:#bfaacf}
+#sbRecentMatches .sbj-meta span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sbRecentMatches .sbj-meta span:last-child{flex:none}
+#sbRecentMatches .sbj-teams{display:grid;gap:6px;min-width:0}
+#sbRecentMatches .sbj-team{display:flex;align-items:center;gap:9px;min-width:0}
+#sbRecentMatches .sbj-team strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:760;color:#f1e7fa}
+#sbRecentMatches .sbj-crest{position:relative;display:grid;place-items:center;flex:none;width:29px;height:29px;border:1px solid #4d3963;border-radius:7px;background:#2c203a;font-size:10px;font-weight:800;color:#d7b9f1;overflow:hidden}
+#sbRecentMatches .sbj-crest img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;opacity:0}#sbRecentMatches .sbj-crest.has-logo{color:transparent}#sbRecentMatches .sbj-crest.has-logo img{opacity:1}
+#sbRecentMatches .sbj-arrow{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:22px;color:#d3a6f5}
+#sbRecentMatches .sbj-more{display:block;width:100%;margin-top:9px}
+#sbRecentMatches :is(a,button):focus-visible,#sbMatchShare :is(button,input):focus-visible{outline:2px solid #d5a5ff;outline-offset:2px}
+@media(hover:hover){#sbRecentMatches :is(a,button):hover,#sbMatchShare button:hover{border-color:#b282dd;background:#3a2850}}
+#sbRecentCleared{font-size:13px;color:#d9bcee;text-align:center;padding:8px}
+#sbMatchShare{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:9px 18px;background:#1c1328;border-bottom:1px solid #443052}
+#sbMatchShare button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+#sbMatchShareStatus{color:#ddc8f2;font:600 12px system-ui;margin-left:auto;max-width:100%;overflow-wrap:anywhere}
+#sbMatchShareUrl{flex:1 0 100%;width:100%;max-width:100%;box-sizing:border-box;background:#110d1b;border:1px solid #6b468c;border-radius:8px;color:#f3e8ff;font:500 12px system-ui;padding:9px}
+@media(max-width:720px){#sbRecentMatches{padding:12px}#sbRecentMatches .sbj-title{gap:9px}#sbRecentMatches .sbj-title>svg{padding:7px}#sbRecentMatches .sbj-grid{grid-template-columns:1fr;gap:7px}#sbRecentMatches .sbj-card{padding:10px 31px 10px 10px;gap:7px;min-height:65px}#sbRecentMatches .sbj-teams{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#sbRecentMatches .sbj-team strong{font-size:12px}#sbRecentMatches button,#sbMatchShare button{min-height:44px}#sbMatchShare{padding:8px 12px}#sbMatchShareStatus:empty{display:none}}
+@media(max-width:360px){#sbRecentMatches .sbj-teams{grid-template-columns:1fr}#sbRecentMatches .sbj-title>svg{display:none}#sbMatchShare button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){#sbRecentMatches .sbj-card{transition:none}}
+#sbRecentMatches.sbj-collapsed .sbj-head{margin:0}
+#sbRecentMatches .sbj-toggle{margin-left:auto;flex:none}
+#sbRecentMatches .sbj-head:has(.sbj-toggle){flex-wrap:wrap}
+#sbRecentMatches .sbj-head:has(.sbj-toggle) .sbj-title{flex:1 1 190px}
+#sbRecentMatches.sbj-collapsed .sbj-head:has(.sbj-toggle){flex-wrap:nowrap}
+#sbRecentMatches.sbj-collapsed .sbj-title{flex:1 1 auto}
+@media(max-width:400px){#sbRecentMatches.sbj-collapsed .sbj-title>svg{display:none}#sbRecentMatches.sbj-collapsed h2{font-size:15px!important}#sbRecentMatches.sbj-collapsed p{font-size:11px}}

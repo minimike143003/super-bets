@@ -154,7 +154,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 
-<script src="/pwa/home-runtime-v9.js" defer></script>
+<link rel="stylesheet" href="/pwa/match-journey-v1.css"><script src="/pwa/match-journey-v1.js" defer></script><script src="/pwa/home-runtime-v9.js" defer></script>
 
 
 </head>
@@ -189,6 +189,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
   </div>
 </section>
 
+<section id="sbRecentMatches" data-sb-view="home" aria-label="Jogos consultados recentemente" hidden></section>
 <section id="sbPersonalHome" data-sb-view="home" aria-label="Os teus clubes e jogos"></section>
 <section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
  <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="52" height="52" alt=""><div class="sb-app-install-copy"><strong>Leva a SUPER BETS contigo</strong><span>Instala a aplicação para aceder diretamente a partir do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
@@ -366,6 +367,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 
 </body>
 </html>
+
 
 
 
