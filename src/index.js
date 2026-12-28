@@ -10,6 +10,9 @@ const NEWS_QUERIES = {
 
 const ALLOWED = new Set(Object.keys(NEWS_QUERIES));
 const REFRESH_AFTER_MS = 120000;
+const NEWS_CACHE_SECONDS = 86400;
+const NEWS_FEED_FRESH_MS = 120000;
+const NEWS_FEED_TIMEOUT_MS = 4200;
 // UEFA competition matchday dates, 2026/27 (official calendars).
 // Only query the data provider on relevant dates; outside this season, use the normal rolling scan.
 // Sources: uefa.com/uefachampionsleague, /uefaeuropaleague and /uefaconferenceleague season calendar articles.
@@ -222,73 +225,99 @@ function parseFeed(xml) {
   return [...new Map(items.map(item => [item.link, item])).values()];
 }
 
-async function fetchFreshNews(category, cache, cacheKey) {
-  const googleUrl = "https://news.google.com/rss/search?q=" +
-    encodeURIComponent(NEWS_QUERIES[category]) +
-    "&hl=pt-PT&gl=PT&ceid=PT:pt-PT";
-
-  const localFeeds = [
-    "https://www.abola.pt/rss-articles.xml",
-    "https://www.record.pt/rss/",
-    "https://maisfutebol.iol.pt/rss.xml",
-    "https://www.rtp.pt/noticias/rss/desporto"
-  ];
-  const keywords = {
-    // "Liga Betclic" isolado também aparece em futebol; exigir sinal explícito de basquetebol.
-    transfers: /transfer[eê]ncias?|contrata[cç][aã]o|contrata[cç][oõ]es|refor[cç]o|empr[eé]stimo|mercado de inverno|mercado de ver[aã]o|assina pelo|assinou pelo/i,
-    basketball: /basquetebol|basketball|nba|euroleague|euroliga|liga de basquetebol|liga betclic.*basquetebol|basquetebol.*liga betclic/i,
-    tennis: /t[eé]nis|tennis|tenistas?|atp|wta|grand slam|roland garros|wimbledon|raquete|davis cup|billie jean king cup/i,
-    formula1: /f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
-    other: /andebol|voleibol|ciclismo|atletismo|rugby|surf|nata[cç][aã]o|motogp/i
+// Public, shared RSS snapshots are reused across news categories. Never wait for one
+// failing provider before starting the others.
+async function getNewsFeed(feedUrl,cache,origin){
+  const u=new URL("/__sb-news-rss",origin);u.searchParams.set("source",feedUrl);u.searchParams.set("v","1");
+  const key=new Request(u.href,{method:"GET"});let previous=[];
+  try{const hit=await cache.match(key);if(hit){
+    const data=await hit.json();previous=Array.isArray(data.items)?data.items:[];
+    if(previous.length&&Date.now()-Number(data.at||0)<NEWS_FEED_FRESH_MS)return previous;
+  }}catch{}
+  try{
+    const response=await fetch(feedUrl,{headers:{Accept:"application/rss+xml, application/xml, text/xml"},signal:AbortSignal.timeout(NEWS_FEED_TIMEOUT_MS)});
+    if(!response.ok)throw Error("RSS HTTP "+response.status);
+    const xml=decodeNewsFeed(await response.arrayBuffer());
+    if(!/<(?:rss|feed)[\s>]/i.test(xml))throw Error("Feed RSS inválido");
+    const items=parseFeed(xml);if(!items.length)throw Error("Feed vazio");
+    try{await cache.put(key,json({items,at:Date.now()},200,{"Cache-Control":"public, max-age=1200"}));}catch{}
+    return items;
+  }catch(error){if(previous.length)return previous;throw error;}
+}
+const NEWS_KEYWORDS={
+  football:/futebol|futebolista|liga portugal|premier league|liga dos campe[oõ]es|golos?|benfica|sporting|fc porto|sele[cç][aã]o nacional|real madrid|barcelona|manchester|arsenal|liverpool|champions league|serie a|bundesliga|ta[cç]a de portugal/i,
+  transfers:/transfer[eê]ncias?|contrata[cç][aã]o|contrata[cç][oõ]es|refor[cç]o|empr[eé]stimo|mercado de inverno|mercado de ver[aã]o|assina pelo|assinou pelo/i,
+  basketball:/basquetebol|basketball|\bnba\b|euroleague|euroliga|liga de basquetebol|liga betclic.*basquetebol|basquetebol.*liga betclic/i,
+  tennis:/t[eé]nis|tennis|tenistas?|\batp\b|\bwta\b|grand slam|roland garros|wimbledon|raquete|davis cup|billie jean king cup/i,
+  formula1:/f[oó]rmula\s*1|formula\s*1|\bf1\b|grande pr[eé]mio|mclaren|ferrari|red bull racing/i,
+  other:/andebol|voleibol|ciclismo|atletismo|rugby|surf|nata[cç][aã]o|motogp/i
+};
+function newsCategoryMatch(item,category,fromGoogle=false){
+  if(category==="all")return true;
+  const t=item.title+" "+item.summary,matcher=NEWS_KEYWORDS[category];
+  if(category==="football"){
+    if(fromGoogle)return true;
+    const footballPath=/\/futebol(?:\/|-)/i.test(item.link);
+    const nonFootball=/basquetebol|andebol|voleibol|ciclismo|atletismo|t[eé]nis|rugby|futsal|f[oó]rmula\s*1|\bnba\b/i.test(t);
+    return footballPath||(!nonFootball&&matcher.test(t));
+  }
+  if(matcher&&!matcher.test(t))return false;
+  if(category==="transfers"){
+    const nonFootball=/atletismo|basquetebol|andebol|voleibol|ciclismo|t[eé]nis|rugby|patinagem|futsal/i.test(t);
+    return !nonFootball||/futebolista|futebol\b|\bFIFA\b|liga portugal|premier league/i.test(t);
+  }
+  return true;
+}
+function orderedNews(items){
+  const titleKey=item=>{
+    const suffix=" - "+item.source;
+    const title=item.title.toLowerCase().endsWith(suffix.toLowerCase())?item.title.slice(0,-suffix.length):item.title;
+    return title.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
   };
-
-  async function getFeed(url) {
-    const response = await fetch(url, {
-      headers: { "Accept": "application/rss+xml, application/xml, text/xml" },
-      signal: AbortSignal.timeout(6500)
-    });
-    if (!response.ok) throw new Error("RSS HTTP " + response.status);
-    const xml = decodeNewsFeed(await response.arrayBuffer());
-    if (!/<(?:rss|feed)[\s>]/i.test(xml)) throw new Error("Feed RSS inválido");
-    return parseFeed(xml);
+  const links=new Set(),titles=new Set();
+  return items.filter(editorialNews).sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0))
+    .filter(item=>{const title=titleKey(item);if(links.has(item.link)||(title&&titles.has(title)))return false;links.add(item.link);if(title)titles.add(title);return true;}).slice(0,12);
+}
+async function fetchFreshNews(category,cache,cacheKey,origin,ctx,prior=null){
+  const googleUrl="https://news.google.com/rss/search?q="+encodeURIComponent(NEWS_QUERIES[category])+"&hl=pt-PT&gl=PT&ceid=PT:pt-PT";
+  const urls=[googleUrl,"https://www.abola.pt/rss-articles.xml","https://www.record.pt/rss/","https://maisfutebol.iol.pt/rss.xml","https://www.rtp.pt/noticias/rss/desporto"];
+  if(category==="tennis")urls.push("https://www.centralnoticias.pt/?cat=19&feed=rss2");
+  const pending=new Map(urls.map((url,i)=>[i,getNewsFeed(url,cache,origin).then(rows=>({i,rows}),()=>({i,rows:[]}))]));
+  let received=[],items=[],usedSources=0;
+  while(pending.size){
+    const settled=await Promise.race(pending.values());pending.delete(settled.i);
+    const matching=settled.rows.filter(item=>newsCategoryMatch(item,category,settled.i===0));
+    if(matching.length)usedSources++;
+    received.push(...matching);items=orderedNews(received);
+    // When multiple publishers have already returned a full edition, don't hold
+    // the visitor for a slow or unavailable RSS source. Its snapshot still warms.
+    if(items.length>=12&&usedSources>=2&&pending.size){ctx.waitUntil(Promise.allSettled([...pending.values()]));break;}
   }
-
-  let items = [];
-  try {
-    // Google News is configured for Portugal/Portuguese for every category.
-    items = await getFeed(googleUrl);
-  } catch (_) {
-    const results = await Promise.allSettled(localFeeds.map(getFeed));
-    items = results.filter(result => result.status === "fulfilled").flatMap(result => result.value);
-  }
-  if (category === "tennis") {
-    try {
-      const tennisFeed = await getFeed("https://www.centralnoticias.pt/?cat=19&feed=rss2");
-      items = items.concat(tennisFeed);
-    } catch (_) {}
-  }
-  if (category !== "all" && category !== "football") {
-    const matcher = keywords[category];
-    if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
-    if (category === "transfers") items = items.filter(item => {const t=item.title+" "+item.summary, nonFootball=/atletismo|basquetebol|andebol|voleibol|ciclismo|t[eé]nis|rugby|patinagem|futsal/i.test(t), football=/futebolista|futebol\b|\bFIFA\b|liga portugal|premier league/i.test(t); return !nonFootball||football;});
-  }
-  // Order by the real RSS date and remove exact duplicate headlines.
-  const titleKey = item => {
-    const suffix = " - " + item.source;
-    const title = item.title.toLowerCase().endsWith(suffix.toLowerCase()) ? item.title.slice(0, -suffix.length) : item.title;
-    return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  };
-  const seenLinks = new Set(), seenTitles = new Set();
-  items = items.filter(editorialNews).sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
-    .filter(item => {const title = titleKey(item);if (seenLinks.has(item.link) || (title && seenTitles.has(title))) return false;seenLinks.add(item.link);if(title)seenTitles.add(title);return true;})
-    .slice(0, 12);
-  if (!items.length) throw new Error("As fontes alternativas não devolveram notícias para esta modalidade.");
-
-  const response = json({ category, items, updatedAt: new Date().toISOString() }, 200, {
-    "X-News-Cached-At": String(Date.now())
-  });
-  await cache.put(cacheKey, response.clone());
+  if(!items.length)throw Error("As fontes alternativas não devolveram notícias para esta modalidade.");
+  let priorItems=[],previousCheck=0;
+  try{if(prior){const p=await prior.json();priorItems=Array.isArray(p.items)?p.items:[];previousCheck=Number(prior.headers.get("X-News-Images-Checked-At")||0);}}catch{}
+  const known=new Map(priorItems.filter(i=>i.image).map(i=>[i.link,i.image])),previousLinks=new Set(priorItems.map(i=>i.link));
+  items=items.map(i=>!i.image&&known.has(i.link)?{...i,image:known.get(i.link)}:i);
+  const sameMissing=items.filter(i=>!i.image).every(i=>previousLinks.has(i.link));
+  const headers={"Cache-Control":"public, max-age="+NEWS_CACHE_SECONDS,"X-News-Cached-At":String(Date.now())};
+  if(previousCheck&&sameMissing)headers["X-News-Images-Checked-At"]=String(previousCheck);
+  const response=json({category,items,updatedAt:new Date().toISOString()},200,headers);
+  await cache.put(cacheKey,response.clone());
   return response;
+}
+function publicNewsResponse(response,state){
+  const headers=new Headers(response.headers);
+  // Long TTL is internal only; visitors still see fresh data within the normal refresh cycle.
+  headers.set("Cache-Control","public, max-age=15, stale-while-revalidate=30");
+  headers.set("X-News-Cache",state);
+  return new Response(response.body,{status:response.status,headers});
+}
+async function refreshNewsEdition(category,cache,key,origin,ctx,prior,imagesOnly=false){
+  const lockUrl=new URL(key.url);lockUrl.searchParams.set("refresh","1");
+  const lock=new Request(lockUrl.href,{method:"GET"});
+  try{if(await cache.match(lock))return;await cache.put(lock,new Response("refresh",{headers:{"Cache-Control":"public, max-age=25"}}));}catch{}
+  if(!imagesOnly)await fetchFreshNews(category,cache,key,origin,ctx,prior);
+  await enrichCachedNewsImages(category,cache,key);
 }
 
 async function fetchArticleImage(articleUrl) {
@@ -376,8 +405,7 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
   if (!Array.isArray(payload.items)) return;
   const missing = payload.items.map((item, index) => ({ item, index }))
     .filter(entry => !entry.item.image && entry.item.link)
-    .slice(0, 8);
-  if (!missing.length) return;
+    .slice(0, 6);
   const found = await Promise.all(missing.map(entry => fetchArticleImage(entry.item.link)));
   let changed = false;
   found.forEach((image, index) => {
@@ -386,6 +414,9 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
       changed = true;
     }
   });
+  // An older image pass must never overwrite a newer edition.
+  const latest = await cache.match(cacheKey);
+  if (!latest || latest.headers.get("X-News-Cached-At") !== cached.headers.get("X-News-Cached-At")) return;
   const headers = new Headers(cached.headers);
   headers.set("X-News-Images-Checked-At", String(Date.now()));
   if (changed) {
@@ -628,20 +659,14 @@ export default {
       const cached = await cache.match(cacheKey);
       if (cached) {
         const cachedAt = Number(cached.headers.get("X-News-Cached-At") || 0);
-        if (cachedAt && Date.now() - cachedAt > REFRESH_AFTER_MS) {
-          ctx.waitUntil((async () => {
-            await fetchFreshNews(category, cache, cacheKey);
-            await enrichCachedNewsImages(category, cache, cacheKey);
-          })().catch(() => {}));
-        }
-        return new Response(cached.body, {
-          status: cached.status,
-          headers: new Headers(cached.headers)
-        });
+        const stale = !cachedAt || Date.now() - cachedAt > REFRESH_AFTER_MS;
+        if (stale) ctx.waitUntil(refreshNewsEdition(category,cache,cacheKey,url.origin,ctx,cached.clone()).catch(()=>{}));
+        else if (!cached.headers.get("X-News-Images-Checked-At") && Date.now()-cachedAt>20000) ctx.waitUntil(refreshNewsEdition(category,cache,cacheKey,url.origin,ctx,cached.clone(),true).catch(()=>{}));
+        return publicNewsResponse(cached,stale?"STALE":"HIT");
       }
-      const fresh = await fetchFreshNews(category, cache, cacheKey);
-      ctx.waitUntil(enrichCachedNewsImages(category, cache, cacheKey).catch(() => {}));
-      return fresh;
+      const fresh = await fetchFreshNews(category,cache,cacheKey,url.origin,ctx);
+      ctx.waitUntil(enrichCachedNewsImages(category,cache,cacheKey).catch(()=>{}));
+      return publicNewsResponse(fresh,"MISS");
     } catch (error) {
       return json({ error: "Notícias temporariamente indisponíveis.", detail: error.message }, 502, {
         "Cache-Control": "no-store"

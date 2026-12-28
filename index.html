@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
 <title>SUPER BETS | Prognósticos</title>
+<script id="sb-news-early">(()=>{if(location.hash!=="#news")return;const requested=new URLSearchParams(location.search).get("news"),category=requested==="transfers"?"transfers":"all";try{const cached=JSON.parse(localStorage.getItem("superBetsSportsNews:v4:"+category)||"null");if(cached?.items?.length&&Date.now()-Number(cached.fetchedAt||0)<75000&&cached.cacheState!=="STALE")return;}catch{}const request=fetch("/api/news?category="+encodeURIComponent(category),{headers:{accept:"application/json"},signal:AbortSignal.timeout(8500)});request.catch(()=>{});window.SBNewsEarly={category,request};})();</script>
 <script id="sb-view-navigation">
 (()=>{
  const routes={home:"Início",predictions:"Prognósticos",vip:"VIP",communityMembers:"Comunidade",results:"Resultados",stats:"Estatísticas",news:"Última hora"};
@@ -147,10 +148,12 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/app.css?v=sb5">
 <link rel="stylesheet" href="/pwa/home-finish-v1.css">
 <script src="/pwa/app.js?v=sb5" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><script src="/pwa/sports-hub-v3.js" defer></script>
+<script src="/pwa/news-runtime-v1.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
-<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><script src="/pwa/sports-hub-v3.js" defer></script>
-<script src="/pwa/home-runtime-v5.js" defer></script>
+
+<script src="/pwa/home-runtime-v6.js" defer></script>
 
 
 </head>
