@@ -1,0 +1,30 @@
+/* One mark across all public views. Preserve header geometry and wordmark. */
+header a.brand > .mark {
+ position:relative!important;
+ display:grid!important;
+ place-items:center!important;
+ flex-shrink:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ background:#28153f!important;
+ border:0!important;
+ box-shadow:0 3px 14px #a16cdd36!important;
+ isolation:isolate;
+}
+header a.brand > .mark::before,
+header a.brand > .mark::after {
+ content:none!important;display:none!important;
+}
+header a.brand > .mark > img {
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ margin:0!important;
+ padding:0!important;
+ object-fit:contain!important;
+ border:none!important;
+ border-radius:inherit!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
