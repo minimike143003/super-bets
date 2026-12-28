@@ -150,11 +150,11 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <script src="/pwa/app.js?v=sb5" defer></script>
 <link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><script src="/pwa/sports-hub-v4.js" defer></script>
 <script src="/pwa/news-runtime-v1.js" defer></script>
-<link rel="stylesheet" href="/pwa/home-matchday-v1.css"><script src="/pwa/home-matchday-v1.js" defer></script>
+<link rel="stylesheet" href="/pwa/home-matchday-v1.css"><link rel="stylesheet" href="/pwa/public-insights-v1.css"><script src="/pwa/home-matchday-v1.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 
-<script src="/pwa/home-runtime-v6.js" defer></script>
+<script src="/pwa/home-runtime-v7.js" defer></script>
 
 
 </head>
@@ -236,7 +236,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 </div></section>
 <section id="results" data-sb-view="results"><div class="wrap">
 <div class="sb-results-hero">
-<div class="sb-results-heading"><div><h2>Centro de <span>resultados.</span></h2><p>Histórico público de prognósticos e respetiva validação.</p></div><a href="#stats">Estatísticas completas <span aria-hidden="true">→</span></a></div>
+<div class="sb-results-heading"><div><h2>Centro de <span>resultados.</span></h2><p>Histórico público de prognósticos e respetiva validação.</p></div><a href="#stats">Estatísticas completas <span aria-hidden="true">→</span></a></div><div class="sb-insights-period"><div class="sb-period-switch" role="group" aria-label="Período de publicação"><button type="button" data-public-period="7" aria-pressed="false">7 dias</button><button type="button" data-public-period="30" aria-pressed="false">30 dias</button><button type="button" data-public-period="90" aria-pressed="false">90 dias</button><button type="button" data-public-period="all" aria-pressed="true">Todo o histórico</button></div><span id="sbResultsPeriodLabel" class="sb-insights-range">Todo o histórico</span></div>
 <div class="sb-results-summary" aria-label="Resumo dos resultados">
 <div class="sb-r-metric sb-r-completed"><span class="sb-r-label">Concluídos</span><strong id="sbResultsTotal">—</strong></div>
 <div class="sb-r-metric sb-r-won"><span class="sb-r-label"><i aria-hidden="true">✓</i> Ganhas</span><strong id="sbResultsWon" class="sb-result-good">—</strong></div>
@@ -246,7 +246,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <div class="sb-results-workspace">
 <div class="sb-results-panel">
 <div class="sb-r-panel-head"><h3>Histórico de resultados</h3><span id="sbResultsCount" role="status">A carregar…</span></div>
-<div class="sb-results-toolbar" id="sbResultsToolbar"><div id="sbResultsFilters" role="group" aria-label="Filtrar resultados"><button type="button" data-result-filter="ALL" aria-pressed="true">Todos</button><button type="button" data-result-filter="WON" aria-pressed="false">Ganhas</button><button type="button" data-result-filter="LOST" aria-pressed="false">Perdidas</button></div></div>
+<div class="sb-results-toolbar" id="sbResultsToolbar"><div id="sbResultsFilters" role="group" aria-label="Filtrar resultados"><button type="button" data-result-filter="ALL" aria-pressed="true">Todos <span data-result-count="ALL">—</span></button><button type="button" data-result-filter="WON" aria-pressed="false">Ganhas <span data-result-count="WON">—</span></button><button type="button" data-result-filter="LOST" aria-pressed="false">Perdidas <span data-result-count="LOST">—</span></button></div></div><div class="sb-results-discovery"><label class="sb-results-search"><span>Pesquisar</span><input id="sbResultsSearch" type="search" placeholder="Jogo, equipa ou seleção" autocomplete="off"></label><label><span>Competição</span><select id="sbResultsLeague"><option value="">Todas</option></select></label><label><span>Ordenação</span><select id="sbResultsSort"><option value="recent">Mais recentes</option><option value="oldest">Mais antigos</option></select></label><button type="button" id="sbResultsClear" disabled>Limpar</button></div>
 <div id="resultsBody" role="list" aria-label="Resultados publicados"><div class="sb-results-empty" role="status">A carregar resultados…</div></div>
 <div class="sb-results-footer" id="sbResultsFooter" hidden><span id="sbResultsPage"></span><div><button type="button" id="sbResultsPrev" disabled aria-label="Página anterior">‹</button><button type="button" id="sbResultsNext" disabled aria-label="Página seguinte">›</button></div></div>
 </div>
@@ -254,9 +254,9 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 </div></div></section>
 <section id="stats" data-sb-view="stats"><div class="wrap">
 <div class="section-head"><div><div class="kicker">Transparência total</div><h2>Estatísticas</h2><p class="sub">Indicadores calculados a partir dos prognósticos registados.</p></div></div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 16px"><span class="sub">Período das previsões</span><select id="publicStatsPeriod" aria-label="Período das estatísticas" style="min-width:190px;background:#070510;color:#faf7ff;border:1px solid #49305f;border-radius:10px;padding:11px 13px;font:inherit;font-size:13px"><option value="all">Todo o histórico</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></div>
+<div class="sb-insights-period sb-stats-period"><div class="sb-period-switch" role="group" aria-label="Período de publicação"><button type="button" data-public-period="7" aria-pressed="false">7 dias</button><button type="button" data-public-period="30" aria-pressed="false">30 dias</button><button type="button" data-public-period="90" aria-pressed="false">90 dias</button><button type="button" data-public-period="all" aria-pressed="true">Todo o histórico</button></div><a class="sb-insights-link" href="#results">Ver resultados do período <span aria-hidden="true">→</span></a></div><p id="sbStatsPeriodLabel" class="sb-insights-range" role="status">A carregar estatísticas…</p>
 <div class="stats"><div class="stat"><strong id="totalStat">—</strong><span>Prognósticos no período</span></div><div class="stat"><strong id="rateStat">—</strong><span>Taxa de acerto · resolvidos</span></div><div class="stat"><strong id="settledStat">—</strong><span>Resultados concluídos</span></div><div class="stat"><strong id="profitStat">—</strong><span>Lucro líquido simulado</span></div><div class="stat"><strong id="roiStat">—</strong><span>ROI · resultados concluídos</span></div><div class="stat"><strong id="averageOddsStat">—</strong><span>Odd média · resolvidos</span></div><div class="stat"><strong id="winsLossesStat">—</strong><span>Ganhos / perdas</span></div></div>
-<div class="stats-chart-panel"><div class="stats-chart-heading"><div><span class="kicker">EVOLUÇÃO</span><strong>Desempenho por período</strong><small>Saldo simulado dos prognósticos concluídos</small></div><span class="stats-chart-legend"><i></i> Lucro líquido</span></div><div class="stats-chart" id="publicStatsChart" aria-label="Gráfico de evolução do lucro líquido"></div></div>
+<div class="stats-chart-panel sb-signed-chart-panel"><div class="stats-chart-heading"><div><strong>Desempenho por período</strong><small>Saldo líquido simulado · por data de publicação</small></div><div class="sb-chart-key" aria-label="Legenda"><span><i class="sb-chart-positive"></i>Positivo</span><span><i class="sb-chart-negative"></i>Negativo</span></div></div><div class="sb-signed-chart" id="publicStatsChart" role="list" aria-label="Saldo simulado por período"><p class="sb-insights-empty">A carregar estatísticas…</p></div></div><section class="sb-competition-panel" aria-labelledby="sbCompetitionHeading"><div class="sb-competition-head"><div><h3 id="sbCompetitionHeading">Resultados por competição</h3><p>Taxa de acerto e número de prognósticos concluídos.</p></div></div><div id="sbStatsCompetitions" aria-live="polite"><p class="sb-insights-empty">A carregar competições…</p></div><button id="sbStatsMoreCompetitions" type="button" hidden>Mostrar todas as competições</button></section>
 <p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
 </div></section>
 <section id="news" data-sb-view="news" class="news-section"><div class="wrap sbn-newsroom">
