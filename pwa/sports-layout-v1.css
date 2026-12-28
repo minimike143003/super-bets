@@ -157,3 +157,30 @@ html[data-sb-layout=sport] main.wrap>#sbRecentMatches .sbj-grid{grid-template-co
   html[data-sb-layout=sport]:is(.sb-mobile-nav,.sb-app-mode) #sbAppDock :is(a,button)>span{font-size:clamp(9px,2.4vw,12px)!important;letter-spacing:0!important}
 }
 @media(prefers-reduced-motion:reduce){html[data-sb-layout=sport] .sbh-compact-chevron{transition:none!important}}
+/* Final visual tune after reviewing production at desktop width. */
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-entry{grid-template-columns:minmax(0,1fr) 30px!important;gap:2px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-row{grid-template-columns:28px minmax(0,1fr) minmax(25px,auto)!important;padding:6px 3px!important;gap:6px!important;min-height:44px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-row .league-badge{width:28px!important;height:28px!important;min-width:28px!important;border-radius:6px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-copy{min-width:0!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-copy b{font-size:12px!important;line-height:1.28!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-copy small{font-size:10px!important;line-height:1.25!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-counts{min-width:0!important;gap:2px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-counts i{font-size:9px!important;white-space:nowrap!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-league-save{width:30px!important;min-width:0!important;padding:4px!important;min-height:40px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel :is(.sbx-sidebar-modes,.sbx-scope-nav){gap:3px!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel :is(.sbx-sidebar-modes,.sbx-scope-nav) button{padding:5px 1px!important;font-size:10px!important;line-height:1.25!important;letter-spacing:0!important;min-width:0!important;white-space:normal!important}
+html[data-sb-layout=sport] main.wrap #sbLeaguePanel .sbx-group-toggle .sbx-group-name{overflow-wrap:normal!important;word-break:normal!important}
+@media(min-width:1050px){html[data-sb-layout=sport] main.wrap .live-competition-layout{grid-template-columns:minmax(275px,300px) minmax(0,1fr)!important}}
+@media(min-width:851px) and (max-width:1049px){html[data-sb-layout=sport] main.wrap .live-competition-layout{grid-template-columns:265px minmax(0,1fr)!important}}
+html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .sb-home-match-tabs button{background:#1b1424!important;color:#cbb8dc!important;border:1px solid transparent!important;box-shadow:none!important;text-shadow:none!important}
+html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .sb-home-match-tabs button[aria-pressed=true]{background:#433057!important;color:#fff!important;border-color:#9673b8!important}
+html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .sb-home-match-tabs button:focus-visible{outline:2px solid #d5aff6!important;outline-offset:1px!important}
+html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard h1{font-style:normal!important;text-transform:none!important}
+@media(min-width:721px){
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:17px!important}
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard>.hero-content{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;grid-template-areas:"heading actions" "description actions";align-items:center!important;gap:3px 20px!important;padding:0!important}
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard h1{grid-area:heading;font-size:clamp(25px,3vw,34px)!important}
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .intro{grid-area:description;margin:0!important}
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .hero-bottom{grid-area:actions;display:flex!important;gap:7px!important;max-width:none!important;margin:0!important}
+ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .live-pill{min-width:135px!important;gap:12px!important}
+}
