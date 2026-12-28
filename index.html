@@ -149,8 +149,8 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <script src="/pwa/app.js?v=sb5" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
-<link rel="stylesheet" href="/pwa/sports-hub-v2.css"><script src="/pwa/sports-hub-v2.js" defer></script>
-<script src="/pwa/home-runtime-v2.js" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v1.css"><script src="/pwa/sports-hub-v3.js" defer></script>
+<script src="/pwa/home-runtime-v3.js" defer></script>
 
 
 </head>
@@ -255,22 +255,22 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <div class="stats-chart-panel"><div class="stats-chart-heading"><div><span class="kicker">EVOLUÇÃO</span><strong>Desempenho por período</strong><small>Saldo simulado dos prognósticos concluídos</small></div><span class="stats-chart-legend"><i></i> Lucro líquido</span></div><div class="stats-chart" id="publicStatsChart" aria-label="Gráfico de evolução do lucro líquido"></div></div>
 <p class="note" id="publicStatsNote">A taxa de acerto considera apenas previsões classificadas como ganhas ou perdidas. Os valores são simulações com base no valor de aposta registado e não representam ganhos garantidos.</p>
 </div></section>
-<section id="news" data-sb-view="news" class="news-section"><div class="wrap news-portal">
-<div class="news-portal-top"><div><div class="kicker">SUPER BETS · NEWSROOM</div><h2>Todas as notícias</h2><p class="sub">Acompanha as últimas novidades do mundo do desporto.</p></div><div class="news-toolbar"><span class="news-live"><i></i> NOTÍCIAS AO VIVO</span><button class="btn secondary" id="refreshNewsButton" type="button" style="padding:9px 13px;font-size:10px" onclick="loadSportsNews(true)">ATUALIZAR</button></div></div>
-<div class="news-search"><span aria-hidden="true">⌕</span><input id="sportsNewsSearch" type="search" placeholder="Pesquisar notícias..." aria-label="Pesquisar notícias" oninput="filterSportsNewsSearch()"><button type="button" onclick="filterSportsNewsSearch()" aria-label="Pesquisar">➜</button></div>
-<div class="news-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
-<button class="news-filter active" type="button" data-news-category="all" onclick="selectSportsNewsCategory('all')">TODAS</button>
-<button class="news-filter" type="button" data-news-category="football" onclick="selectSportsNewsCategory('football')">⚽ FUTEBOL</button>
-<button class="news-filter" type="button" data-news-category="transfers" onclick="selectSportsNewsCategory('transfers')">MERCADO</button>
-<button class="news-filter" type="button" data-news-category="basketball" onclick="selectSportsNewsCategory('basketball')">🏀 BASQUETEBOL</button>
-<button class="news-filter" type="button" data-news-category="tennis" onclick="selectSportsNewsCategory('tennis')">🎾 TÉNIS</button>
-<button class="news-filter" type="button" data-news-category="formula1" onclick="selectSportsNewsCategory('formula1')">🏎️ FÓRMULA 1</button>
-<button class="news-filter" type="button" data-news-category="other" onclick="selectSportsNewsCategory('other')">🏆 OUTROS</button>
+<section id="news" data-sb-view="news" class="news-section"><div class="wrap sbn-newsroom">
+<div class="sbn-header"><div><h2 class="sbn-title">Notícias</h2><p class="sbn-deck">O que está a acontecer no desporto.</p></div><button id="refreshNewsButton" type="button" class="sbn-refresh" onclick="loadSportsNews(true)" aria-label="Atualizar notícias">↻ Atualizar</button></div>
+<div class="sbn-controls"><label class="sbn-search"><span class="sbn-search-icon" aria-hidden="true"></span><input id="sportsNewsSearch" type="search" placeholder="Pesquisar notícias" aria-label="Pesquisar notícias" oninput="filterSportsNewsSearch()"></label><button id="sbNewsSaved" type="button" class="sbn-saved" aria-pressed="false" onclick="toggleSportsNewsSaved()">☆ Guardadas <span id="sbNewsSavedCount" hidden></span></button></div>
+<div class="sbn-filters" id="newsFilters" role="group" aria-label="Filtrar notícias por modalidade">
+<button class="sbn-filter news-filter active" type="button" data-news-category="all" onclick="selectSportsNewsCategory('all')">Todas</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="football" onclick="selectSportsNewsCategory('football')">Futebol</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="transfers" onclick="selectSportsNewsCategory('transfers')">Mercado</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="basketball" onclick="selectSportsNewsCategory('basketball')">Basquetebol</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="tennis" onclick="selectSportsNewsCategory('tennis')">Ténis</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="formula1" onclick="selectSportsNewsCategory('formula1')">Fórmula 1</button>
+<button class="sbn-filter news-filter" type="button" data-news-category="other" onclick="selectSportsNewsCategory('other')">Outros</button>
 </div>
 <div id="sbTransferClubs" hidden><h3>Mercado dos teus clubes</h3><p class="sbh-muted">Consulta os movimentos registados na ficha de cada equipa. As notícias abaixo podem incluir rumores.</p><div class="sbh-market-clubs"></div></div>
-<div class="news-results-head"><strong id="sportsNewsCount">Últimas notícias</strong><span class="news-status" id="newsUpdatedAt" aria-live="polite">A carregar notícias...</span></div>
-<div class="news-grid" id="sportsNewsGrid"><div class="empty">A procurar as últimas notícias...</div></div>
-<p class="note">Notícias agregadas a partir de fontes noticiosas. Abre cada notícia para consultar o artigo original.</p>
+<div class="sbn-results"><h3 id="sportsNewsCount">Últimas notícias</h3><span id="newsUpdatedAt" aria-live="polite">A carregar…</span></div>
+<div class="sbn-grid" id="sportsNewsGrid" aria-busy="true"><div class="sbn-empty">A procurar as últimas notícias…</div></div>
+<p class="sbn-note">Notícias de fontes externas. Os artigos abrem na publicação original.</p>
 </div></section>
 <section data-sb-view="communityMembers"><div class="wrap"><div class="community"><div><div class="kicker">Faz parte da comunidade</div><h2>Segue a SUPER BETS</h2><p class="sub">Acompanha as novidades e conversa com a comunidade no Telegram.</p></div><a class="btn" href="https://t.me/+EmrsyV9QqoA5ZGRk" target="_blank" rel="noopener">Entrar no Telegram ↗</a></div></div></section>
 </main>

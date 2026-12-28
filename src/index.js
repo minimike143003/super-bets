@@ -182,6 +182,7 @@ function parseFeed(xml) {
       summary: plainText(description, 180),
       image,
       source,
+      publishedAt: Number.isNaN(parsedDate.getTime()) ? null : parsedDate.toISOString(),
       date: Number.isNaN(parsedDate.getTime())
         ? "Recente"
         : parsedDate.toLocaleString("pt-PT", {
@@ -246,12 +247,15 @@ async function fetchFreshNews(category, cache, cacheKey) {
     if (matcher) items = items.filter(item => matcher.test(item.title + " " + item.summary));
     if (category === "transfers") items = items.filter(item => {const t=item.title+" "+item.summary, nonFootball=/atletismo|basquetebol|andebol|voleibol|ciclismo|t[eé]nis|rugby|patinagem|futsal/i.test(t), football=/futebolista|futebol\b|\bFIFA\b|liga portugal|premier league/i.test(t); return !nonFootball||football;});
   }
-  items = [...new Map(items.map(item => [item.link, item])).values()]
-    .sort((a, b) => {
-      const da = Date.parse(a.date);
-      const db = Date.parse(b.date);
-      return (Number.isNaN(db) ? 0 : db) - (Number.isNaN(da) ? 0 : da);
-    })
+  // Order by the real RSS date and remove exact duplicate headlines.
+  const titleKey = item => {
+    const suffix = " - " + item.source;
+    const title = item.title.toLowerCase().endsWith(suffix.toLowerCase()) ? item.title.slice(0, -suffix.length) : item.title;
+    return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  };
+  const seenLinks = new Set(), seenTitles = new Set();
+  items = items.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
+    .filter(item => {const title = titleKey(item);if (seenLinks.has(item.link) || (title && seenTitles.has(title))) return false;seenLinks.add(item.link);if(title)seenTitles.add(title);return true;})
     .slice(0, 12);
   if (!items.length) throw new Error("As fontes alternativas não devolveram notícias para esta modalidade.");
 
@@ -592,7 +596,7 @@ export default {
     const category = ALLOWED.has(requested) ? requested : "all";
     const cache = caches.default;
     const cacheUrl = new URL("/api/news?category=" + category, url.origin);
-    if (category === "transfers") cacheUrl.searchParams.set("version","2");
+    cacheUrl.searchParams.set("version","3");
     const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 
     try {
