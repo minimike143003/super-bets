@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt" data-sb-layout="sport">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -159,13 +159,13 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/match-journey-v1.css"><script src="/pwa/match-journey-v1.js" defer></script><script src="/pwa/home-runtime-v10.js" defer></script>
 
 
-<link rel="stylesheet" href="/pwa/compact-polish-v2.css"><link rel="stylesheet" href="/pwa/brand-icon-v3.css"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css"><script src="/pwa/app-pull-refresh-v1.js" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css"><script src="/pwa/app-health-v1.js" defer></script></head>
+<link rel="stylesheet" href="/pwa/compact-polish-v2.css"><link rel="stylesheet" href="/pwa/brand-icon-v3.css"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css"><script src="/pwa/app-pull-refresh-v1.js" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css"><script src="/pwa/app-health-v1.js" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css"></head>
 <body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb3" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="SUPER BETS início"><span class="mark"><img src="/pwa/icon-192.png?v=sb3" width="48" height="48" alt="" decoding="async"></span><span style="color:#faf7ff">SUPER <span>BETS</span></span></a>
-<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="jogos.html">Jogos</a><a href="#predictions">Prognósticos</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="#news">Última hora</a></nav>
+<nav aria-label="Navegação principal"><a href="#home">Início</a><a href="jogos.html">Jogos</a><a href="#news">Notícias</a><a href="#predictions">Prognósticos</a><a href="#results">Resultados</a><a href="#stats">Estatísticas</a><a href="#vip">VIP</a><a href="#communityMembers">Comunidade</a></nav>
 <div class="notification-wrap"><button class="notification-trigger" id="notificationTrigger" type="button" aria-label="Notificações" aria-haspopup="dialog">♧</button></div>
 <div class="user-menu-wrap">
 <button class="user-menu-trigger" id="userMenuTrigger" type="button" onclick="toggleUserMenu()" aria-expanded="false" aria-controls="userMenuPanel"><img id="navUserAvatar" alt="" src="" style="display:none"><span id="navUserLabel">Entrar / Perfil</span><span aria-hidden="true">⌄</span></button>
@@ -180,12 +180,12 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <section class="hero sb-home-live-hero sb-home-dashboard" id="home" data-sb-view="home">
   <div class="hero-content">
     
-    <h1>SUPER <span>BETS</span></h1>
-    <p class="intro">Jogos em direto, resultados e prognósticos num só lugar.</p>
-    <div class="hero-bottom"><a class="live-pill" href="/jogos">EXPLORAR JOGOS <b aria-hidden="true">→</b></a><a class="live-pill home-secondary-pill" href="#predictions">VER PROGNÓSTICOS <b aria-hidden="true">→</b></a></div>
+    <h1>Centro <span>desportivo</span></h1>
+    <p class="intro">Acompanha os jogos e resultados do dia.</p>
+    <div class="hero-bottom"><a class="live-pill" href="/jogos">Ver jogos <b aria-hidden="true">→</b></a><a class="live-pill home-secondary-pill" href="#predictions">Prognósticos <b aria-hidden="true">→</b></a></div>
   </div>
   <div class="sb-home-match-preview" aria-label="Jogos em destaque">
-    <div class="sb-home-preview-head"><div><h2>Jogos em destaque</h2><p id="sbHomeMatchStatus" role="status">A consultar os encontros de hoje…</p></div><span class="sb-home-preview-count" id="sbHomeMatchCount" hidden></span></div>
+    <div class="sb-home-preview-head"><div><h2>Calendário de jogos</h2><p id="sbHomeMatchStatus" role="status">A consultar os encontros de hoje…</p></div><span class="sb-home-preview-count" id="sbHomeMatchCount" hidden></span></div>
     <div class="sb-home-match-tabs" id="sbHomeMatchTabs" role="group" aria-label="Calendário de jogos"><button type="button" data-home-day="today" aria-pressed="true">Hoje</button><button type="button" data-home-day="live" aria-pressed="false"><i aria-hidden="true"></i>Em direto <span data-home-live-count hidden></span></button><button type="button" data-home-day="tomorrow" aria-pressed="false">Amanhã</button></div><div class="sb-home-preview-matches" id="sbHomeMatchList" aria-busy="true"><p class="sb-home-preview-message">A carregar jogos…</p></div>
     <a class="sb-home-preview-link" id="sbHomeAllMatches" href="/jogos"><span>Ver calendário completo</span> <span aria-hidden="true">→</span></a>
   </div>
@@ -200,7 +200,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 
 <section class="sb-home-modes" data-sb-view="home" aria-label="Explorar a SUPER BETS">
   <div class="wrap">
-    <div class="sb-home-explore-heading"><h2>Explorar a SUPER BETS</h2></div><div class="sb-home-access-grid"><a href="#vip" data-home-area="vip"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>VIP</strong><small>Acesso reservado</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#results" data-home-area="results"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Resultados</strong><small>Histórico de previsões</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#stats" data-home-area="stats"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Estatísticas</strong><small>Taxa de acerto e desempenho</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#news" data-home-area="news"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Última hora</strong><small>Notícias desportivas</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#communityMembers" data-home-area="community"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Comunidade</strong><small>Membros SUPER BETS</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a></div>
+    <div class="sb-home-explore-heading"><h2>Explorar a SUPER BETS</h2></div><div class="sb-home-access-grid"><a href="#news" data-home-area="news"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Última hora</strong><small>Notícias desportivas</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#results" data-home-area="results"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Resultados</strong><small>Histórico de previsões</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#stats" data-home-area="stats"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Estatísticas</strong><small>Taxa de acerto e desempenho</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#vip" data-home-area="vip"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>VIP</strong><small>Acesso reservado</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#communityMembers" data-home-area="community"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Comunidade</strong><small>Membros SUPER BETS</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a></div>
   </div>
 </section>
 
