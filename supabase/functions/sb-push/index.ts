@@ -57,12 +57,12 @@ async function registerDevice(user,payload){
  const hash=await endpointHash(subscription.endpoint);
  const watch=validateWatch(payload.watch);
  const prefs={goals:payload.prefs?.goals===true,vip:payload.prefs?.vip===true};
- const old=checked(await db.from("sb_push_subscriptions").select("user_id,watch,scores,goals").eq("endpoint_hash",hash).maybeSingle());
+ const old=checked(await db.from("sb_push_subscriptions").select("user_id,watch,scores,goals,vip").eq("endpoint_hash",hash).maybeSingle());
  // A different account on the same handset must explicitly subscribe again; never transfer private endpoints.
  if(old&&old.user_id!==user.id)return json({error:"Volta a autorizar neste dispositivo"},409);
  const kept=new Set(validateWatch(old?.watch).map(matchKey));const preserved={};if(old?.goals&&prefs.goals)for(const m of watch){const k=matchKey(m);if(kept.has(k)&&Object.hasOwn(old.scores||{},k))preserved[k]=old.scores[k];}
  const values={subscription,watch,...prefs,scores:preserved,updated_at:new Date().toISOString()};
- if(old){checked(await db.from("sb_push_subscriptions").update(values).eq("endpoint_hash",hash).eq("user_id",user.id));}
+ if(old){if(old.vip!==prefs.vip)values.vip_seen_at=new Date().toISOString();checked(await db.from("sb_push_subscriptions").update(values).eq("endpoint_hash",hash).eq("user_id",user.id));}
  else{
   // Restrict registrations to a reasonable number of devices per account.
   const count=await db.from("sb_push_subscriptions").select("endpoint_hash",{count:"exact",head:true}).eq("user_id",user.id);
@@ -139,7 +139,7 @@ async function matchDetails(rows){
  const all=new Map();for(const row of rows)if(row.goals)for(const m of validateWatch(row.watch))all.set(matchKey(m),m);
  const matches=[...all.values()];
  // Bound fan-out and rotate the starting point so a larger watch list gets a turn.
- const offset=matches.length>15?(Math.floor(Date.now()/120000)*15)%matches.length:0;
+ const offset=matches.length>15?(Math.floor(Date.now()/20000)*15)%matches.length:0;
  const selected=matches.slice(offset).concat(matches.slice(0,offset)).slice(0,15);
  const map=new Map();
  for(let i=0;i<selected.length;i+=5)await Promise.allSettled(selected.slice(i,i+5).map(async m=>{
@@ -185,10 +185,10 @@ async function vipAllowed(userId){
  return !!membership.data&&ban.data===false;
  }catch{return null;}
 }
-async function processDevice(row,config,games,details,latest,now,vipChecks){
+async function processDevice(row,config,games,details,now){
  const scores={...row.scores},nextWatch=[],matches=validateWatch(row.watch);
  const results=await Promise.all(matches.map(async m=>{
-  const key=matchKey(m),g=details.get(key)||(m.id?games.get(m.id):games.get(m.slug)),detail=details.get(key);
+  const key=matchKey(m),detail=details.get(key),fallback=m.id?games.get(m.id):games.get(m.slug),g=detail&&(fixtureScore(detail)||scheduled(detail))?detail:fallback||detail;
   if(!g||!row.goals)return {m,key,keep:true};
   const plan=planMatch(m,scores[key],g,detail);
   if(plan.payload){let result="retry";try{result=await send(row,config,plan.payload);}catch{}
@@ -199,35 +199,57 @@ async function processDevice(row,config,games,details,latest,now,vipChecks){
  }));
  if(results.some(x=>x.expired)){await db.from("sb_push_subscriptions").delete().eq("endpoint_hash",row.endpoint_hash);return;}
  for(const r of results){if(r.next)scores[r.key]=r.next;if(r.keep)nextWatch.push(r.m);}
- let seen=row.vip_seen_at;
- if(row.vip&&latest&&Date.parse(latest)>Date.parse(seen)){
-  if(!vipChecks.has(row.user_id))vipChecks.set(row.user_id,vipAllowed(row.user_id));
-  const allowed=await vipChecks.get(row.user_id);
-  if(allowed===true){
-   let result="retry";try{result=await send(row,config,{title:"SUPER BETS VIP",body:"Está disponível um novo prognóstico VIP.",url:"/#vip",tag:"vip-"+latest});}catch{}
-   if(result==="expired"){await db.from("sb_push_subscriptions").delete().eq("endpoint_hash",row.endpoint_hash);return;}
-   if(result==="sent")seen=latest;
-  }else if(allowed===false)seen=latest;
- }else if(!row.vip&&latest)seen=latest;
  const allowedKeys=new Set(nextWatch.map(matchKey));for(const key of Object.keys(scores))if(!allowedKeys.has(key))delete scores[key];
  // Compare updated_at so an in-flight dispatch never overwrites a newer device preference change.
- checked(await db.from("sb_push_subscriptions").update({watch:nextWatch,scores,vip_seen_at:seen,last_checked_at:now}).eq("endpoint_hash",row.endpoint_hash).eq("updated_at",row.updated_at));
+ checked(await db.from("sb_push_subscriptions").update({watch:nextWatch,scores,last_checked_at:now}).eq("endpoint_hash",row.endpoint_hash).eq("updated_at",row.updated_at));
 }
-async function dispatch(config){
+// VIP delivery uses an independent lease: a slow fixture request cannot delay a new prediction.
+async function dispatchVip(config){
  const now=new Date().toISOString(),lease=new Date(Date.now()+95000).toISOString();
- const claimed=checked(await db.from("sb_push_settings").update({lease_until:lease,last_tick_at:now}).eq("id",1).lt("lease_until",now).or("last_tick_at.is.null,last_tick_at.lt."+new Date(Date.now()-60000).toISOString()).select("id"));
- if(!claimed?.length)return json({ok:true,skipped:true});
+ const claimed=checked(await db.from("sb_push_settings").update({vip_lease_until:lease}).eq("id",1).lt("vip_lease_until",now).select("id"));
+ if(!claimed?.length)return {skipped:true};
  try{
-  config=await ensureKeys(config);
-  const rows=checked(await db.from("sb_push_subscriptions").select("*").order("last_checked_at",{ascending:true,nullsFirst:true}).limit(25))||[];
-  if(!rows.length)return json({ok:true,processed:0});
-  const latestResult=await db.from("vip_predictions").select("created_at").lte("created_at",now).order("created_at",{ascending:false}).limit(1).maybeSingle();
-  const latest=latestResult.error?null:latestResult.data?.created_at;
-  const [games,details]=await Promise.all([rows.some(r=>r.goals&&r.watch?.length)?fixtures():new Map(),matchDetails(rows)]);
+  const latest=checked(await db.from("vip_predictions").select("created_at").lte("created_at",now).order("created_at",{ascending:false}).limit(1).maybeSingle())?.created_at;
+  if(!latest)return {processed:0};
+  const rows=checked(await db.from("sb_push_subscriptions").select("endpoint_hash,user_id,subscription,vip_seen_at").eq("vip",true).lt("vip_seen_at",latest).order("vip_seen_at",{ascending:true}).limit(25))||[];
+  if(!rows.length)return {processed:0};
   const vipChecks=new Map();
-  for(let i=0;i<rows.length;i+=5)await Promise.allSettled(rows.slice(i,i+5).map(row=>processDevice(row,config,games,details,latest,now,vipChecks)));
-  return json({ok:true,processed:rows.length});
+  for(let i=0;i<rows.length;i+=5)await Promise.allSettled(rows.slice(i,i+5).map(async row=>{
+   if(!vipChecks.has(row.user_id))vipChecks.set(row.user_id,vipAllowed(row.user_id));
+   const allowed=await vipChecks.get(row.user_id);
+   if(allowed===null)return;
+   if(allowed){
+    let result="retry";try{result=await send(row,config,{title:"SUPER BETS VIP",body:"Está disponível um novo prognóstico VIP.",url:"/#vip",tag:"vip-"+latest});}catch{}
+    if(result==="expired"){await db.from("sb_push_subscriptions").delete().eq("endpoint_hash",row.endpoint_hash).eq("user_id",row.user_id);return;}
+    if(result!=="sent")return;
+   }
+   // Only update the VIP cursor; game tracking and device preferences are independent.
+   checked(await db.from("sb_push_subscriptions").update({vip_seen_at:latest}).eq("endpoint_hash",row.endpoint_hash).eq("user_id",row.user_id).eq("vip_seen_at",row.vip_seen_at));
+  }));
+  return {processed:rows.length};
+ }finally{await db.from("sb_push_settings").update({vip_lease_until:new Date().toISOString()}).eq("id",1).eq("vip_lease_until",lease);}
+}
+async function dispatchGames(config){
+ const now=new Date().toISOString(),lease=new Date(Date.now()+95000).toISOString();
+ const claimed=checked(await db.from("sb_push_settings").update({lease_until:lease,last_tick_at:now}).eq("id",1).lt("lease_until",now).or("last_tick_at.is.null,last_tick_at.lt."+new Date(Date.now()-12000).toISOString()).select("id"));
+ if(!claimed?.length)return {skipped:true};
+ try{
+  const rows=checked(await db.from("sb_push_subscriptions").select("*").eq("goals",true).neq("watch","[]").order("last_checked_at",{ascending:true,nullsFirst:true}).limit(25))||[];
+  if(!rows.length)return {processed:0};
+  const details=await matchDetails(rows);
+  // Only use broad fixture lookups when a watched match has no usable detail.
+  const missing=rows.some(row=>validateWatch(row.watch).some(m=>{const g=details.get(matchKey(m));return !g||(!fixtureScore(g)&&!scheduled(g));}));
+  const games=missing?await fixtures():new Map();
+  for(let i=0;i<rows.length;i+=5)await Promise.allSettled(rows.slice(i,i+5).map(row=>processDevice(row,config,games,details,now)));
+  return {processed:rows.length};
  }finally{await db.from("sb_push_settings").update({lease_until:new Date().toISOString()}).eq("id",1).eq("lease_until",lease);}
+}
+async function dispatch(config,vipOnly){
+ config=await ensureKeys(config);
+ if(vipOnly)return json({ok:true,vip:await dispatchVip(config)});
+ const [vip,games]=await Promise.allSettled([dispatchVip(config),dispatchGames(config)]);
+ if(vip.status==="rejected"||games.status==="rejected")return json({error:"Uma parte do envio está temporariamente indisponível"},503);
+ return json({ok:true,vip:vip.value,games:games.value});
 }
 Deno.serve(async req=>{
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
@@ -239,7 +261,7 @@ Deno.serve(async req=>{
   let body;try{body=JSON.parse(raw);}catch{return json({error:"Pedido inválido"},400);}
   if(body.action==="dispatch"){
    const config=await settings();if(!await validCron(req,config))return json({error:"Não autorizado"},401);
-   return config.enabled?await dispatch(config):json({ok:true,paused:true});
+   return config.enabled?await dispatch(config,body.reason==="vip"):json({ok:true,paused:true});
   }
   const user=await authenticated(req);if(!user)return json({error:"Inicia sessão"},401);
   if(body.action==="unsubscribe")return await removeDevice(user,body);
@@ -249,3 +271,4 @@ Deno.serve(async req=>{
   return json({error:"Ação inválida"},400);
  }catch{ return json({error:"Serviço de notificações temporariamente indisponível"},503); }
 });
+

@@ -525,7 +525,7 @@ export default {
       if ((!id && !slug) || (id && !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) || (slug && !/^[a-zA-Z0-9_-]{1,160}$/.test(slug))) return json({ error: "Identificador do jogo inválido." }, 400);
       const cache = caches.default;
       const keyValue = (id ? "id=" + id : "") + (id && slug ? "&" : "") + (slug ? "slug=" + slug : "");
-      const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue, url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue + "&cache_version=2", url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
@@ -541,7 +541,11 @@ export default {
           if (!response.ok) { lastError = "SportScore HTTP " + response.status + " (" + candidate.key + ")"; continue; }
           const data = await response.json();
           if (data && !data.error && data.success !== false) {
-            const result = json(data, 200, { "Cache-Control": "public, max-age=30, s-maxage=60" });
+            const match=data.match||data.fixture||data.data?.match||data.data||data;
+            const state=String(match?.status||match?.status_type||match?.state||match?.fixture_status||match?.status_text||match?.status_label||"").toLowerCase().replace(/[ -]+/g,"_");
+            const ended=["finished","ft","ended","complete","completed","after_extra_time","after_penalties","aet","full_time","cancelled","canceled","postponed"].includes(state);
+            const ttl=ended?60:15;
+            const result = json(data, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
             await cache.put(cacheKey, result.clone());
             return result;
           }
@@ -674,3 +678,4 @@ export default {
     }
   }
 };
+
