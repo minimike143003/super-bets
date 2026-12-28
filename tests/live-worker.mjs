@@ -1,0 +1,12 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const code=fs.readFileSync('src/index.js','utf8');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const store=new Map(),calls=[];
+globalThis.caches={default:{async match(key){return store.get(key.url)?.clone();},async put(key,r){store.set(key.url,r.clone());}}};
+globalThis.fetch=async input=>{const u=new URL(String(input));calls.push(u.href);if(u.pathname.includes('/fixtures/')){const st=u.searchParams.get('status');return Response.json({matches:[{id:st==='live'?'42':st==='upcoming'?'43':'44',home:'Home',away:'Away',status:st,home_score:1,away_score:0}]});}if(u.pathname.includes('/widget/match/'))return Response.json({match:{id:'42',status:'live',home:'Home',away:'Away',home_score:1,away_score:0}});throw Error('unexpected '+u);};
+const ctx={waitUntil(){}},env={};const request=p=>worker.fetch(new Request('https://test.invalid'+p),env,ctx);
+const d='2026-12-28',p='/api/live?sport=football&date_from='+d+'&date_to='+d+'&status=';
+let r=await request(p+'live');assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/max-age=8/);let data=await r.json();assert.equal(data.matches.length,1);assert(Number.isFinite(data.matches[0]._sbObservedAt));const timestamp=data.matches[0]._sbObservedAt;assert.equal(calls.length,1);
+r=await request(p+'all');data=await r.json();assert.equal(data.matches.length,3);assert.equal(calls.length,3,'full request reuses live-state bucket');assert.equal(data.matches.find(g=>g.id==='42')._sbObservedAt,timestamp);
+r=await request('/api/live-detail?sport=football&id=42');assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/max-age=6/);data=await r.json();assert(Number.isFinite(data._sbObservedAt));assert.equal(data.match.id,'42');
+console.log('PASS worker: independent state caching, observed time preserved, live details fast cache');

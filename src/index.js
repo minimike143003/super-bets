@@ -428,6 +428,7 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
   }
 }
 
+const liveStatePending=new Map();
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -525,7 +526,7 @@ export default {
       if ((!id && !slug) || (id && !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) || (slug && !/^[a-zA-Z0-9_-]{1,160}$/.test(slug))) return json({ error: "Identificador do jogo inválido." }, 400);
       const cache = caches.default;
       const keyValue = (id ? "id=" + id : "") + (id && slug ? "&" : "") + (slug ? "slug=" + slug : "");
-      const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue + "&cache_version=2", url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/api/live-detail?sport=" + sport + "&" + keyValue + "&cache_version=3", url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
@@ -537,15 +538,17 @@ export default {
           const upstream = new URL("https://sportscore.com/api/widget/match/");
           upstream.searchParams.set("sport", sport);
           upstream.searchParams.set(candidate.key, candidate.value);
-          const response = await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(10000) });
+          const observedAt=Date.now();
+          let response;try{response=await fetch(upstream.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(6500) });}catch(error){lastError=String(error.message||error);continue;}
           if (!response.ok) { lastError = "SportScore HTTP " + response.status + " (" + candidate.key + ")"; continue; }
           const data = await response.json();
           if (data && !data.error && data.success !== false) {
             const match=data.match||data.fixture||data.data?.match||data.data||data;
             const state=String(match?.status||match?.status_type||match?.state||match?.fixture_status||match?.status_text||match?.status_label||"").toLowerCase().replace(/[ -]+/g,"_");
             const ended=["finished","ft","ended","complete","completed","after_extra_time","after_penalties","aet","full_time","cancelled","canceled","postponed"].includes(state);
-            const ttl=ended?60:15;
-            const result = json(data, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
+            const scheduled=/^(upcoming|scheduled|not_started|ns|timed)$/.test(state);
+            const ttl=ended?120:scheduled?30:6;
+            const result = json({...data,_sbObservedAt:observedAt}, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
             await cache.put(cacheKey, result.clone());
             return result;
           }
@@ -572,7 +575,7 @@ export default {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateFrom) || !/^\d{4}-\d{2}-\d{2}$/.test(dateTo) || !Number.isFinite(fromMs) || !Number.isFinite(toMs) || dayCount < 1 || dayCount > 7) return json({ error: "Intervalo de datas inválido (máximo 7 dias)." }, 400);
       if (!["base","priority","competition"].includes(coverage) || (coverage==="priority"&&(sport!=="football"||dayCount>2)) || (coverage==="competition"&&(dayCount>2||!/^[a-z0-9][a-z0-9_-]{0,119}$/.test(competitionSlug)))) return json({error:"Cobertura inválida."},400);
       const cache = caches.default;
-      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&coverage="+coverage+(coverage==="competition"?"&competition="+competitionSlug:"")+"&v=3", url.origin), { method: "GET" });
+      const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&coverage="+coverage+(coverage==="competition"?"&competition="+competitionSlug:"")+"&v=4", url.origin), { method: "GET" });
       try {
         const cached = await cache.match(cacheKey);
         if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
@@ -584,6 +587,10 @@ export default {
         const identity=m=>String(m.id||m.match_id||m.fixture_id||m.url||m.slug||[m.home,m.away,m.date,m.time].join("|"));
         let cursor = 0,sourceLimited=false;
         const fetchFixtures = async ({dayValue, state, competition}) => {
+          const stateKey=new Request(new URL("/api/live-state-cache?"+new URLSearchParams({sport,date:dayValue,state,competition,v:"1"}),url.origin));
+          try{const hit=await cache.match(stateKey);if(hit)return await hit.json();}catch{}
+          const inFlight=liveStatePending.get(stateKey.url);if(inFlight)return inFlight;
+          const task=(async()=>{const observedAt=Date.now();
           const upstream = new URL("https://sportscore.com/api/v1/fixtures/");
           upstream.searchParams.set("sport", sport); upstream.searchParams.set("date", dayValue);
           if(state!=="all")upstream.searchParams.set("status",state);
@@ -616,7 +623,12 @@ export default {
              if(advanced){combined=merged;limited=!!(second.next??second.pagination?.next)||(Number.isFinite(total)?combined.length<total:second.matches.length>=limit);}
             }catch{limited=true;}
           }
-          return {matches:combined,limited};
+          const value={matches:combined.map(m=>({...m,_sbObservedAt:observedAt})),limited};
+          const historical=dayValue<new Date().toISOString().slice(0,10);
+          const ttl=state==="live"?8:state==="upcoming"?60:state==="finished"?historical?180:20:20;
+          try{await cache.put(stateKey,json(value,200,{"Cache-Control":"public, max-age="+ttl}));}catch{}
+          return value;})();
+          liveStatePending.set(stateKey.url,task);try{return await task;}finally{if(liveStatePending.get(stateKey.url)===task)liveStatePending.delete(stateKey.url);}
         };
         await Promise.all(Array.from({length:Math.min(coverage==="priority"?4:5,jobs.length)},async()=>{
           while(cursor<jobs.length){
@@ -628,7 +640,7 @@ export default {
         if (failures.length === jobs.length) throw new Error(failures[0] || "SportScore indisponível");
         const matches=[...new Map(batches.flat().map(m=>[identity(m),m])).values()];
         const partial=sourceLimited||failures.length>0;
-        const ttl=coverage!=="base"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):30;
+        const ttl=status==="live"?8:coverage!=="base"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):status==="all"?12:status==="finished"?20:45;
         const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, coverage, count: matches.length, partial, sourceLimited, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
         await cache.put(cacheKey, result.clone()); return result;
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }

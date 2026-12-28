@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const src=fs.readFileSync('pwa/notifications-v1.js','utf8');
+const notifications=src.slice(0,src.indexOf('function hash(s)'))+'\nfunction paint(){} function toast(){};window.api={observeFixtures,observeEvent,history:()=>history};\n})();';
+let now=Date.now();const FakeDate=class extends Date{static now(){return now;}};
+const m=new Map(),localStorage={getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};
+const window={},document={hidden:false,querySelectorAll:()=>[],getElementById:()=>null};
+const ctx={window,document,localStorage,location:{origin:'https://test.invalid'},Date:FakeDate,URL,URLSearchParams,Intl};
+vm.runInNewContext(notifications,ctx);
+m.set('sb_match_favorites_v1',JSON.stringify([{id:'42',sport:'football'}]));
+const base={id:'42',slug:'home-away',home:'Home',away:'Away',status:'upcoming'};
+const obs=(g,stamp)=>window.api.observeFixtures([{...base,...g,_sbObservedAt:stamp}],'football',now,true);
+obs({},now);now+=10000;obs({status:'live',home_score:1,away_score:0},now);
+let hist=window.api.history();assert.equal(hist.length,2);assert(hist.some(x=>x.kind==='goal'));assert(hist.some(x=>x.kind==='start'));
+now+=10000;obs({status:'live',home_score:0,away_score:0},now-15000);assert.equal(window.api.history().length,2,'stale score cannot cause correction');
+obs({status:'live',home_score:1,away_score:0},now);assert.equal(window.api.history().length,2,'same score no duplicate');
+now+=10000;obs({status:'finished',home_score:1,away_score:0},now);assert.equal(window.api.history().length,3);now+=10000;obs({status:'live',home_score:2,away_score:0},now);assert.equal(window.api.history().length,3,'no reversal from finished');
+// Confirm no synthetic "chance" based solely on a cumulative count and no stale timeline backfill.
+const hub=fs.readFileSync('pwa/sports-hub-v7.js','utf8');const portion=hub.slice(hub.indexOf('function eventKind('),hub.indexOf('let monitorBusy=false;'))+'\neventSnapshot';
+const out=[],eventBaselines=new Map();
+const key=v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),str=v=>String(v??''),first=(o,...keys)=>keys.map(k=>o[k]).find(x=>x!==undefined&&x!==null&&x!=='')??'';
+const sandbox={Date:FakeDate,key,str,first,arr:v=>Array.isArray(v)?v:[],fixture:g=>({...g,status:'live',sport:'football',key:'football:42'}),document:{hidden:false},eventBaselines,addEvent:(...v)=>out.push(v)};
+const snap=vm.runInNewContext(portion,sandbox);const g={home:'Home',away:'Away',minute:60};
+snap(g,'football',[],[0,0],now);now+=10000;snap(g,'football',[],[1,0],now);assert.equal(out.length,0);
+now+=10000;snap(g,'football',[{id:'a',type:'big_chance',minute:45}],null,now);assert.equal(out.length,0);
+now+=10000;snap(g,'football',[{id:'a',type:'big_chance',minute:45},{id:'b',type:'big_chance',minute:60,side:'home'}],null,now);assert.equal(out.length,1);assert.equal(out[0][1],'chance');assert.equal(out[0][3],'Home');
+now+=10000;snap(g,'football',[{id:'b',type:'big_chance',minute:60}],null,now);assert.equal(out.length,1);
+snap(g,'football',[{id:'c',type:'big_chance',minute:60}],null,now-20000);assert.equal(out.length,1);
+console.log('PASS notifications: goal at kickoff, out-of-order scores, dedup, final state; opportunities: explicit only, reject late backfill and stale, dedup');

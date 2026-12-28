@@ -49,7 +49,13 @@ function matchKickoff(g){
  }
  function matchLink(g,d){const {id,slug}=identity(g);if(!id&&!slug)return "";const q=new URLSearchParams({sport:"football",date:d,match:id||slug});if(id)q.set("matchId",id);if(slug)q.set("matchSlug",slug);return "/jogos?"+q;}
  function read(d){if(editions.has(d))return editions.get(d);try{const shared=window.SBFixtureCache?.read(cacheKey(d),300000);if(shared){editions.set(d,shared);return shared;}const raw=sessionStorage.getItem(dayStorage(d));if(!raw||raw.length>=700000)return null;const item=JSON.parse(raw),age=Date.now()-item.at;if(item.key===cacheKey(d)&&age>=0&&age<300000&&Array.isArray(item.matches)){editions.set(d,item);return item;}}catch{}return null;}
- function write(d,matches,data){const prev=read(d);if(prev&&(data.partial||data.sourceLimited)&&prev.matches.length>matches.length)return prev;
+ const fixtureKey=g=>{const x=identity(g);return x.id||x.slug||[comp(g),kick(g),nameOf(g,"home"),nameOf(g,"away")].join("|");};
+ function mergeObserved(oldRows,newRows,retainMissing=false){
+  const old=new Map((oldRows||[]).map(g=>[fixtureKey(g),g])),out=new Map(retainMissing?old:[]);
+  for(const g of newRows){const k=fixtureKey(g),prev=old.get(k);const stale=prev&&((Number(prev._sbObservedAt)||0)>(Number(g._sbObservedAt)||0)||state(prev)==="finished"&&state(g)==="live"||state(prev)==="live"&&state(g)==="upcoming");out.set(k,stale?prev:g);}
+  return [...out.values()];
+ }
+ function write(d,matches,data){const prev=read(d);matches=mergeObserved(prev?.matches,matches,!!(data.partial||data.sourceLimited));
  const item={key:cacheKey(d),at:Date.now(),matches,partial:!!data.partial,sourceLimited:!!data.sourceLimited};editions.set(d,item);for(const k of editions.keys())if(k!==day()&&k!==tomorrow())editions.delete(k);
  try{window.SBFixtureCache?.write(cacheKey(d),item);}catch{}return item;}
  function freshness(item,d){return item&&Date.now()-item.at<(d===day()?60000:300000);}
@@ -88,10 +94,20 @@ function matchKickoff(g){
   if(cached&&!force&&freshness(cached,d))return true;
   try{const item=await fetchEdition(d);if(epoch===requestEpoch)paint(d,item);return true;}catch{if(epoch===requestEpoch)paint(d,read(d),{failed:true});return false;}
  }
+ let pulsePending=false;
+ async function livePulse(){if(pulsePending||document.hidden||navigator.connection?.saveData||navigator.onLine===false||document.documentElement.dataset.sbView!=="home"||mode==="tomorrow")return;
+  const d=day(),item=read(d);if(!item||pending.has(d)||!item.matches.some(g=>state(g)==="live"||state(g)==="upcoming"&&Math.abs(Date.parse(kick(g))-Date.now())<10*60000)&&mode!=="live")return;
+  pulsePending=true;try{const midnight=new Date(d+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight),from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):d;
+    const r=await fetch("/api/live?"+new URLSearchParams({sport:"football",status:"live",date_from:from,date_to:d}),{cache:"no-store",priority:"low",signal:AbortSignal.timeout(9000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.matches))return;
+    window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,false,true);
+    const latest=read(d);if(!latest||d!==day()||!data.matches.length)return;const matches=mergeObserved(latest.matches,data.matches.filter(g=>day(new Date(kick(g)))===d),true);
+    const next={...latest,matches};editions.set(d,next);window.SBHub?.homeUpdate(matches);if(mode!=="tomorrow")paint(d,next);
+  }catch{}finally{pulsePending=false;}
+ }
  window.SBHomePullRefresh=()=>refresh(true);
  tabs.addEventListener("click",event=>{const b=event.target.closest("[data-home-day]");if(!b||!["today","live","tomorrow"].includes(b.dataset.homeDay)||b.dataset.homeDay===mode)return;mode=b.dataset.homeDay;refreshControls();refresh();});
  refreshControls();refresh();
- setInterval(()=>{if(mode!=="tomorrow")refresh();},60000);
+ setInterval(()=>{if(mode!=="tomorrow")refresh();},60000);setInterval(livePulse,10000);
  window.addEventListener("hashchange",()=>{if(document.documentElement.dataset.sbView==="home")refresh();});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 })();
