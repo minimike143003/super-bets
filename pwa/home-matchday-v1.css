@@ -1,0 +1,17 @@
+/* Interactive matchday panel; intentionally scoped to the existing homepage. */
+main.sb-home-page .sb-home-match-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:4px;padding:4px;background:#100b19;border:1px solid #443252;border-radius:10px;margin:9px 0 7px}
+main.sb-home-page .sb-home-match-tabs button{display:flex;justify-content:center;align-items:center;gap:5px;min-width:0;min-height:36px;margin:0;padding:5px 3px;border:1px solid transparent;border-radius:7px;background:transparent;color:#cab6df;box-shadow:none;font:750 11px/1.2 system-ui,sans-serif;cursor:pointer;white-space:nowrap;letter-spacing:0;text-transform:none}
+main.sb-home-page .sb-home-match-tabs button[aria-pressed="true"]{background:#332143;color:#f7e9ff;border-color:#785297}
+main.sb-home-page .sb-home-match-tabs button:hover,main.sb-home-page .sb-home-match-tabs button:focus-visible{color:#fff;border-color:#a675ce;outline:none}
+main.sb-home-page .sb-home-match-tabs button i{height:6px;width:6px;border-radius:50%;background:#c78aff;flex:none}
+main.sb-home-page .sb-home-match-tabs [data-home-live-count]{font-size:10px;display:inline-grid;place-items:center;min-width:17px;height:17px;border-radius:9px;background:#4b3265;color:#f5dcff}
+main.sb-home-page .sb-home-match-tabs [hidden]{display:none!important}
+main.sb-home-page .sb-home-preview-row.sb-home-match-link{position:relative;display:block;padding:9px 19px 9px 5px!important;text-decoration:none!important;color:inherit!important;cursor:pointer;transition:background .15s ease,border-color .15s ease;border-radius:6px!important}
+main.sb-home-page .sb-home-preview-row.sb-home-match-link:hover{background:#332143!important}
+main.sb-home-page .sb-home-preview-row.sb-home-match-link:focus-visible{outline:2px solid #c18cf3;outline-offset:-2px;background:#332143!important}
+main.sb-home-page .sb-home-match-arrow{position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;line-height:1;font-weight:600;color:#d4a9f6}
+main.sb-home-page .sb-home-preview-link span:first-child{font-size:12px}
+main.sb-home-page .sb-home-preview-matches[aria-busy="true"] .sb-home-preview-message{min-height:120px}
+@media(max-width:720px){main.sb-home-page .sb-home-match-tabs button{min-height:42px;font-size:12px}main.sb-home-page .sb-home-preview-row.sb-home-match-link{min-height:59px}main.sb-home-page .sb-home-preview-link{min-height:40px}}
+@media(max-width:360px){main.sb-home-page .sb-home-match-tabs button{font-size:10px;gap:3px}}
+@media(prefers-reduced-motion:reduce){main.sb-home-page .sb-home-preview-row.sb-home-match-link{transition:none}}
