@@ -50,6 +50,24 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
  if('serviceWorker' in navigator&&window.isSecureContext){
   navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'}).then(registration=>{
+   // Desktop hover / keyboard intent warms only public page assets, not match or account APIs.
+   let intentTimer=0,intentLink=null;
+   const constrained=()=>navigator.onLine===false||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
+   const publicRoute=pathname=>/^\/(?:jogos|live)(?:\.html)?\/?$/.test(pathname)?'/jogos':/^\/(?:index\.html)?$/.test(pathname)?'/':null;
+   const intent=event=>{
+    if(constrained()||document.hidden)return;
+    const link=event.target.closest?.('header a[href],#sbAppDock a[href],#sbAppMore a[href]');if(!link)return;
+    if(event.type==='pointerover'&&event.pointerType!=='mouse')return;
+    const u=new URL(link.href,location.href),path=publicRoute(u.pathname);
+    if(u.origin!==location.origin||!path||u.search||path===publicRoute(location.pathname))return;
+    if(intentLink===link)return;clearTimeout(intentTimer);intentLink=link;
+    intentTimer=setTimeout(()=>{if(constrained()||document.hidden)return;(navigator.serviceWorker.controller||registration.active)?.postMessage({type:'SB_WARM_PUBLIC_PAGE',path});},180);
+   };
+   const cancelIntent=event=>{if(intentLink&&event.target.closest?.('a')===intentLink&&!intentLink.contains(event.relatedTarget)){clearTimeout(intentTimer);intentLink=null;}};
+   document.addEventListener('pointerover',intent,{passive:true});
+   document.addEventListener('pointerout',cancelIntent,{passive:true});
+   document.addEventListener('focusin',intent);
+   document.addEventListener('focusout',cancelIntent);
    // Warm only the next likely public page after the first screen has settled.
    if(!standalone()&&(!/^\/(?:index\.html|jogos(?:\.html)?)?\/?$/.test(location.pathname)||!matchMedia('(max-width:720px)').matches))return;
    if(navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||''))return;
@@ -63,3 +81,4 @@
   }).catch(error=>console.warn('SUPER BETS PWA:',error));
  }
 })();
+

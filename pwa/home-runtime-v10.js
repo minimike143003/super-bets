@@ -318,9 +318,9 @@ async function loadVipPredictions(user,revision){
  if(changed||sbVipDayDate!==sbPredLisbonDay())renderVipPredictions(rows);else sbVipPaintSync();
  return true;
 }
-async function sbVipDayAutoRefresh(){
+async function sbVipDayAutoRefresh(force=false){
  const changed=sbVipDayUpdate();
- if(document.hidden||sbVipGateState!=='approved'||!currentVipUser||sbVipDayRefreshInFlight||(!changed&&Date.now()-sbVipDayLastFetch<60000))return;
+ if(document.hidden||sbVipGateState!=='approved'||!currentVipUser||sbVipDayRefreshInFlight||(!force&&!changed&&Date.now()-sbVipDayLastFetch<60000))return;
  const user=currentVipUser,revision=sbVipGateRevision;
  const active=()=>currentVipUser?.id===user.id&&revision===sbVipGateRevision&&sbVipGateState==='approved';
  sbVipDayRefreshInFlight=true;sbVipDayLastFetch=Date.now();
@@ -857,7 +857,7 @@ function sbOpenSharedPrediction(rows){
 async function loadPredictions(){
 if(sbPredLoading)return;sbPredLoading=true;sbPredLastFetch=Date.now();
 try{
-const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{cache:'no-store',headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
+const response=await fetch(`${SUPABASE_URL}/rest/v1/predictions?select=*&order=created_at.desc`,{cache:'no-store',signal:AbortSignal.timeout(12000),headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
 if(!response.ok)throw new Error('HTTP '+response.status);
 const rows=await response.json();if(!Array.isArray(rows))throw new Error('Resposta inválida');
 const signature=JSON.stringify(rows),changed=!sbPredHasLoaded||signature!==sbPredSignature;

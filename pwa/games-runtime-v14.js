@@ -28,11 +28,11 @@ function liveClockInfo(g){
  return {minute,label,paused:paused||/finished|ended|final/i.test(String(field(g,["status"],"")))};
 }
 function tickLiveClocks(){
- if(document.hidden)return;
+ if(document.hidden||navigator.onLine===false)return;
  document.querySelectorAll('[data-live-clock="true"]').forEach(el=>{
   const base=Number(el.dataset.liveBase),started=Number(el.dataset.liveStart);
   if(!Number.isFinite(base)||!Number.isFinite(started))return;
-  const target=el.querySelector(".fixture-card-time")||(!el.children.length?el:null);if(target){const next=(base+Math.max(0,Math.floor((Date.now()-started)/60000)))+"'";if(target.textContent!==next)target.textContent=next;}
+  const target=el.querySelector(".fixture-card-time")||(!el.children.length?el:null);if(target){const next=(base+Math.min(1,Math.max(0,Math.floor((Date.now()-started)/60000))))+"'";if(target.textContent!==next)target.textContent=next;}
  });
 }
 
@@ -471,7 +471,7 @@ function sbMomentMarkup(moment){
  return '<span class="sb-live-moment"><span class="sb-moment-icon" aria-hidden="true">'+(goal?'⚽':'↺')+'</span><strong>'+label+'</strong>'+(moment.team?'<span class="sb-moment-team">'+esc(moment.team)+'</span>':'')+'</span>';
 }
 async function sbPulseLiveFixtures(){
- if(sbLivePulseBusy||document.hidden||sport!=="football"||status!=="all"||date()!==lisbonDay(new Date())||primaryLoadingKey||!lastMatches.some(g=>statusOf(g)==="live"))return;
+ if(sbLivePulseBusy||document.hidden||navigator.onLine===false||sport!=="football"||status!=="all"||date()!==lisbonDay(new Date())||primaryLoadingKey||!lastMatches.some(g=>statusOf(g)==="live"))return;
  const selectedDay=date(),key=activePrimaryKey,generation=loadGeneration,record=primaryFixtureCache.get(key);
  if(!record||record.restored)return;
  sbLivePulseBusy=true;
@@ -1528,7 +1528,7 @@ if(clearFilters)clearFilters.addEventListener("click",()=>{searchTerm="";competi
 function sbPrimaryRefreshDelay(selectedDay,today,st,record){if(selectedDay!==today)return record?.partial||record?.sourceLimited?180000:300000;return st==="live"?29000:st==="all"?59000:89000;}
 function sbDuePrimary(){return Date.now()-lastPrimaryStarted>=sbPrimaryRefreshDelay(date(),lisbonDay(new Date()),status,primaryFixtureCache.get(activePrimaryKey));}
 function sbResumeMatchday(){if(detailSession||document.hidden||primaryLoadingKey)return;if(sbDuePrimary()||!primaryFixtureCache.has(activePrimaryKey)){load();return;}const r=primaryFixtureCache.get(activePrimaryKey),d=date(),today=lisbonDay(new Date()),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(d+"T00:00:00Z")),from=hour==="01"?addDaysISO(d,-1):d;sbRecoverLeagueDay(r,loadGeneration);sbRefreshPriority(sport,status,from,d,loadGeneration,r);sbRefreshCatalogue(sport,today,loadGeneration,r);}
-function refresh(force=false){if(!timer)timer=setInterval(()=>{if(document.hidden||detailSession)return;if(sbDuePrimary())load();else sbPulseLiveFixtures();},30000);return load(force);}
+function refresh(force=false){if(!timer)timer=setInterval(()=>{if(document.hidden||detailSession||navigator.onLine===false)return;if(sbDuePrimary())load();else sbPulseLiveFixtures();},30000);return load(force);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden)return;tickLiveClocks();if(detailSession){if(detailSession.status!=="finished"&&Date.now()-(detailSession.lastDetailFetch||0)>=35000)refreshDetail();}else sbResumeMatchday();});
 window.addEventListener("pageshow",e=>{if(e.persisted&&!document.hidden&&!detailSession)sbResumeMatchday();});
 const refreshButton=document.getElementById("refreshLiveButton");

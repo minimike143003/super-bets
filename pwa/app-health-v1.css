@@ -1,0 +1,13 @@
+/* Visible only when connectivity changes or a newer app version is ready. */
+#sbConnectionBar[hidden]{display:none!important}
+#sbConnectionBar:not([hidden]){display:block!important;box-sizing:border-box;width:100%;margin:0!important;padding:0!important;background:#20142d;color:#eedeff;border-top:1px solid #554069;font:600 12px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left}
+#sbConnectionBar[data-state="offline"]{background:#251d2c;border-color:#6e5268;color:#f3e1ef}
+#sbConnectionBar .sb-health-inner{display:flex;align-items:center;justify-content:center;gap:8px;max-width:1200px;margin:0 auto;padding:7px 14px;min-height:34px;box-sizing:border-box}
+#sbConnectionBar .sb-health-symbol{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#c9a1f5;box-shadow:0 0 0 3px #c9a1f51c}
+#sbConnectionBar[data-state="offline"] .sb-health-symbol{background:#e2af85;box-shadow:0 0 0 3px #e2af851c}
+#sbConnectionBar .sb-health-message{min-width:0;overflow-wrap:anywhere}
+#sbConnectionBar .sb-health-action[hidden]{display:none!important}
+#sbConnectionBar .sb-health-action:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:32px;padding:4px 12px;margin:0;border:1px solid #8965b3;border-radius:7px;background:#57327c;color:#fff;font:700 12px/1.2 system-ui,sans-serif;cursor:pointer;text-transform:none;box-shadow:none}
+#sbConnectionBar .sb-health-action:focus-visible{outline:2px solid #e4c4ff;outline-offset:2px}
+@media(max-width:600px){#sbConnectionBar .sb-health-inner{justify-content:flex-start;padding:6px 12px;gap:7px;min-height:34px}#sbConnectionBar .sb-health-message{flex:1}#sbConnectionBar .sb-health-action:not([hidden]){min-height:36px}}
+html.sb-connection-offline #detailOverlay.open .detail-sync-status::after{content:" · Sem ligação";color:#e2af85;font-weight:650}
