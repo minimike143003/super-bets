@@ -142,6 +142,31 @@ function plainText(value, maxLength = 220) {
     .slice(0, maxLength);
 }
 
+function newsPublisher(link, supplied) {
+  try {
+    const host=new URL(link).hostname.toLowerCase().replace(/^www\./,"");
+    if(host==="abola.pt"||host.endsWith(".abola.pt"))return "A Bola";
+    if(host==="record.pt"||host.endsWith(".record.pt"))return "Record";
+    if(host==="maisfutebol.iol.pt")return "Maisfutebol";
+    if(host==="rtp.pt"||host.endsWith(".rtp.pt"))return "RTP";
+  }catch{}
+  return supplied||"Google Notícias";
+}
+function editorialNews(item) {
+  let path="";try{path=new URL(item.link).pathname.toLowerCase();}catch{return false;}
+  return !/(?:^|\/)(?:whatsapp|newsletter|publicidade|subscrever|google-search|promocoes)(?:\/|$)/i.test(path)
+    && !/(?:\bno whatsapp\b.*\b(?:essencial|notícias|aqui)\b|está cansado que o google lhe mostre notícias|subscrev[ae].*newsletter)/i.test(item.title);
+}
+function decodeNewsFeed(bytes) {
+  const view=new Uint8Array(bytes),utf8=new TextDecoder("utf-8").decode(view);
+  if(!utf8.includes("\uFFFD"))return utf8;
+  // Some Portuguese publisher feeds still use Windows-1252/ISO-8859-1.
+  const xmlEncoding=utf8.slice(0,200).match(/encoding=["']([^"']+)/i)?.[1]?.toLowerCase()||"";
+  if(xmlEncoding.includes("utf-8")||xmlEncoding.includes("utf8"))return utf8;
+  try{return new TextDecoder("windows-1252").decode(view);}catch{}
+  const controls="€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ";
+  return Array.from(view,b=>b>=128&&b<=159?controls[b-128]:String.fromCharCode(b)).join("");
+}
 function parseFeed(xml) {
   const blocks = xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) || [];
   const items = [];
@@ -181,7 +206,7 @@ function parseFeed(xml) {
       title,
       summary: plainText(description, 180),
       image,
-      source,
+      source: newsPublisher(safeLink, source),
       publishedAt: Number.isNaN(parsedDate.getTime()) ? null : parsedDate.toISOString(),
       date: Number.isNaN(parsedDate.getTime())
         ? "Recente"
@@ -223,7 +248,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
       signal: AbortSignal.timeout(6500)
     });
     if (!response.ok) throw new Error("RSS HTTP " + response.status);
-    const xml = await response.text();
+    const xml = decodeNewsFeed(await response.arrayBuffer());
     if (!/<(?:rss|feed)[\s>]/i.test(xml)) throw new Error("Feed RSS inválido");
     return parseFeed(xml);
   }
@@ -254,7 +279,7 @@ async function fetchFreshNews(category, cache, cacheKey) {
     return title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   };
   const seenLinks = new Set(), seenTitles = new Set();
-  items = items.sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
+  items = items.filter(editorialNews).sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
     .filter(item => {const title = titleKey(item);if (seenLinks.has(item.link) || (title && seenTitles.has(title))) return false;seenLinks.add(item.link);if(title)seenTitles.add(title);return true;})
     .slice(0, 12);
   if (!items.length) throw new Error("As fontes alternativas não devolveram notícias para esta modalidade.");
@@ -596,7 +621,7 @@ export default {
     const category = ALLOWED.has(requested) ? requested : "all";
     const cache = caches.default;
     const cacheUrl = new URL("/api/news?category=" + category, url.origin);
-    cacheUrl.searchParams.set("version","3");
+    cacheUrl.searchParams.set("version","4");
     const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 
     try {
