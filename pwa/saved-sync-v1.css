@@ -1,0 +1,11 @@
+/* Quiet account-sync affordance; does not change the existing favorites layout. */
+.sb-saved-sync[hidden],.sb-saved-sync button[hidden]{display:none!important}
+.sb-saved-sync:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:9px 0 0;padding:0;color:#c5aed8;font-size:12px;line-height:1.35;font-weight:600}
+.sb-saved-sync-label{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.sb-saved-sync-label::before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a78ac1}
+.sb-saved-sync[data-state="done"] .sb-saved-sync-label::before{background:#d6a7ff;box-shadow:0 0 0 3px #d6a7ff20}
+.sb-saved-sync[data-state="offline"] .sb-saved-sync-label::before,.sb-saved-sync[data-state="error"] .sb-saved-sync-label::before{background:#efba89}
+.sb-saved-sync button:not([hidden]){display:inline-flex;justify-content:center;align-items:center;min-height:32px;padding:5px 11px;background:#2c1e3c;color:#e5c9fa!important;border:1px solid #6c4a87;border-radius:8px;font-size:12px;font-weight:750;cursor:pointer;line-height:1.2}
+.sb-saved-sync button:focus-visible{outline:2px solid #e0b6ff;outline-offset:2px}
+#sbSportsHub > .sb-saved-sync{border-top:1px solid #453452;padding:10px 0 0;margin-top:12px}
+@media(max-width:600px){.sb-saved-sync{font-size:11px;gap:5px 8px}.sb-saved-sync button:not([hidden]){min-height:36px}}
