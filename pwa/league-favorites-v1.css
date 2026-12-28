@@ -1,0 +1,23 @@
+/* Compact competition shortcuts — no empty panel and no duplicate fixture cards. */
+#sbLeagueShortcuts[hidden]{display:none!important}
+.sb-lf-section{min-width:0;width:100%;box-sizing:border-box;color:#f5ebff}
+#sbLeagueShortcuts:not([hidden]){display:block!important;padding:12px 14px;margin:12px 0;border:1px solid #543966;border-radius:12px;background:#1a1227}
+#sbPersonalHome .sb-lf-home{border-top:1px solid #47315e;padding-top:12px;margin-top:12px}
+.sb-lf-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px}
+.sb-lf-heading h3{margin:0!important;padding:0!important;color:#f2e7fb!important;font-size:13px!important;font-weight:800!important;line-height:1.35!important}
+.sb-lf-all{display:inline-flex!important;align-items:center;background:transparent!important;color:#d9b8f5!important;border:0!important;padding:3px 0!important;min-height:26px;white-space:nowrap;font-size:11px!important;font-weight:750!important;line-height:1.2!important;text-decoration:none!important;cursor:pointer;box-shadow:none!important}
+.sb-lf-scroll{display:flex;align-items:stretch;gap:7px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#69478e transparent;padding:1px 1px 5px}
+.sb-lf-chip{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:flex-start;gap:8px;flex:0 0 auto;min-height:39px;max-width:230px;padding:5px 10px 5px 6px!important;margin:0!important;background:#241831!important;border:1px solid #554064!important;border-radius:8px!important;color:#e8d5fa!important;text-decoration:none!important;box-shadow:none!important;font:700 12px/1.2 system-ui,sans-serif!important;white-space:nowrap;cursor:pointer}
+.sb-lf-chip:hover,.sb-lf-chip.is-active{background:#3a2450!important;border-color:#a675ce!important;color:#fff!important}
+.sb-lf-chip:focus-visible,.sb-lf-all:focus-visible,.sb-league-hub-favorite:focus-visible{outline:2px solid #dcb0ff;outline-offset:2px}
+.sb-lf-crest{width:26px;height:26px;flex:0 0 26px;position:relative;display:grid;place-items:center;border-radius:6px;background:#342344;color:#cda8ec;font-size:9px;font-weight:800;overflow:hidden}
+.sb-lf-crest img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;background:#fff;border-radius:4px;opacity:0}
+.sb-lf-crest.has-logo img{opacity:1}.sb-lf-name{overflow:hidden;text-overflow:ellipsis;max-width:175px}
+.sb-lf-live{padding:3px 5px;border-radius:5px;background:#503068;color:#f5d6ff;font-size:10px;font-weight:800}
+.sb-league-hub-favorite{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;min-height:35px;padding:5px 10px!important;border:1px solid #68477e!important;border-radius:8px!important;background:#251830!important;color:#d9b6f4!important;font-size:12px!important;font-weight:750!important;cursor:pointer}
+.sb-league-hub-favorite[aria-pressed="true"]{background:#3b2550!important;border-color:#b17bd5!important;color:#f2d3ff!important}
+@media(max-width:720px){#sbLeagueShortcuts:not([hidden]){padding:10px 11px;margin:9px 0}.sb-lf-heading{margin-bottom:7px}.sb-lf-chip{min-height:41px;max-width:205px}.sb-lf-name{max-width:150px}.sb-lf-all{min-height:30px}}
+#leagueHub .lh-header:has(.sb-league-hub-favorite){flex-wrap:wrap}
+#leagueHub .lh-heading{min-width:0}
+.sb-rank-favorite .live-section-title{color:#e9c8ff}
+@media(max-width:720px){.sb-league-hub-favorite{min-height:40px}}
