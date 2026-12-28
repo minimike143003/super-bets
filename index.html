@@ -148,9 +148,9 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/app.css?v=sb5">
 <link rel="stylesheet" href="/pwa/home-finish-v1.css">
 <script src="/pwa/app.js?v=sb5" defer></script>
-<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><script src="/pwa/sports-hub-v4.js" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><script src="/pwa/sports-hub-v5.js" defer></script>
 <script src="/pwa/news-runtime-v1.js" defer></script>
-<link rel="stylesheet" href="/pwa/home-matchday-v1.css"><link rel="stylesheet" href="/pwa/public-insights-v1.css"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css"><script src="/pwa/home-matchday-v1.js" defer></script>
+<link rel="stylesheet" href="/pwa/home-matchday-v1.css"><link rel="stylesheet" href="/pwa/home-personal-v1.css"><link rel="stylesheet" href="/pwa/public-insights-v1.css"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css"><script src="/pwa/home-matchday-v1.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 
@@ -191,14 +191,13 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 
 <section id="sbPersonalHome" data-sb-view="home" aria-label="Os teus clubes e jogos"></section>
 <section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
- <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="48" height="48" alt=""><div class="sb-app-install-copy"><strong>SUPER BETS no teu telemóvel</strong><span>Abre a aplicação diretamente do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
+ <div class="sb-app-install-row"><img src="/pwa/icon-192.png?v=sb2" width="52" height="52" alt=""><div class="sb-app-install-copy"><strong>Leva a SUPER BETS contigo</strong><span>Instala a aplicação para aceder diretamente a partir do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
  <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
 </section>
 
 <section class="sb-home-modes" data-sb-view="home" aria-label="Explorar a SUPER BETS">
   <div class="wrap">
-    <div class="sb-home-section-label"><span>Mais áreas</span><i></i></div>
-    <div class="sb-home-access-grid"><a href="#vip"><span>VIP</span><span aria-hidden="true">→</span></a><a href="#results"><span>Resultados</span><span aria-hidden="true">→</span></a><a href="#stats"><span>Estatísticas</span><span aria-hidden="true">→</span></a><a href="#news"><span>Última hora</span><span aria-hidden="true">→</span></a><a href="#communityMembers"><span>Comunidade</span><span aria-hidden="true">→</span></a></div>
+    <div class="sb-home-explore-heading"><h2>Explorar a SUPER BETS</h2></div><div class="sb-home-access-grid"><a href="#vip" data-home-area="vip"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>VIP</strong><small>Acesso reservado</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#results" data-home-area="results"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Resultados</strong><small>Histórico de previsões</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#stats" data-home-area="stats"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Estatísticas</strong><small>Taxa de acerto e desempenho</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#news" data-home-area="news"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Última hora</strong><small>Notícias desportivas</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a><a href="#communityMembers" data-home-area="community"><span class="sb-home-area-icon" aria-hidden="true"></span><span class="sb-home-area-copy"><strong>Comunidade</strong><small>Membros SUPER BETS</small></span><span class="sb-home-area-arrow" aria-hidden="true">›</span></a></div>
   </div>
 </section>
 
