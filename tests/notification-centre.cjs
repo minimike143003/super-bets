@@ -39,11 +39,12 @@ const api=context.window.ncTest,$=id=>doc.getElementById(id);
 api.init();api.open(trigger);assert.equal(doc.activeElement.id,'sbNcTitle');assert.equal($('sbNotificationCentre').open,true);
 const filters=$('sbNcFilters'),filter=k=>filters.querySelector('[data-filter='+k+']'),list=$('sbNcList'),cards=()=>list.querySelectorAll('.sb-nc-row');
 assert.equal(filters.querySelectorAll('[data-filter]').length,7);
+for(const key of ['game','news','prediction','vip','account'])assert.equal(filter(key).querySelector('svg').getAttribute('data-nc-icon'),key);
 assert.equal(filter('vip').hidden,true);
 assert.equal($('sbNcMarkAll').disabled,true);
 assert.equal($('sbNcUnreadCount').hidden,true);
 const accountRows=[
- {id:'f',type:'FREE_PUBLISHED',title:'Novo prognóstico gratuito',message:'Exemplo',created_at:'2026-03-29T23:15:00Z',prediction_id:123},
+ {id:'f',type:'NEW_FREE_PREDICTION',title:'Novo prognóstico gratuito',message:'Exemplo',created_at:'2026-03-29T23:15:00Z',prediction_id:null},
  {id:'v',type:'VIP_APPROVED',title:'Acesso VIP aprovado',message:'Exemplo',created_at:'2026-03-29T22:30:00Z'},
  {id:'a',type:'WELCOME',title:'Bem-vindo',message:'Exemplo',created_at:'2026-03-27T12:00:00Z',read_at:'2026-03-28T10:00:00Z'},
  {id:'p',type:'NEW_PREDICTION',title:'Nova previsão VIP',message:'Exemplo',created_at:'2026-03-27T11:00:00Z',prediction_id:'vip-1',read_at:'2026-03-28T10:00:00Z'}
@@ -58,8 +59,17 @@ const operations=[];const db={from(table){assert.equal(table,'notifications');co
  assert.equal($('sbNcSummary').textContent,'3 notificações por ler');
  assert.equal($('sbNcUnreadCount').textContent,'3');assert.equal(filter('vip').hidden,false);
  assert.equal(api.noticeDayLabel(Date.parse('2026-03-29T23:15:00Z')),'Hoje');
+ for(const [type,category,glyph] of [
+  ['NEW_FREE_PREDICTION','prediction','prediction'],['FREE_PREDICTION_RESULT','prediction','predictionResult'],
+  ['VIP_APPROVED','vip','vip'],['VIP_REJECTED','vip','vipDenied'],['NEW_PREDICTION','vip','vipPrediction'],
+  ['VIP_PREDICTION_RESULT','vip','vipResult'],['WELCOME','account','account']
+ ]){const n={category:'account',kind:type,predictionId:type==='NEW_PREDICTION'?'vip-1':null};assert.equal(api.noticeCategory(n),category);assert.equal(api.rowIcon(n),glyph);}
+ assert.equal(api.accountURL({category:'account',kind:'NEW_FREE_PREDICTION',predictionId:123}),'/?prediction=123#predictions');
+ assert.equal(api.accountURL({category:'account',kind:'FREE_PREDICTION_RESULT',predictionId:null}),'/'+'#predictions');
+ for(const key of ['start','goal','final','red','penalty','chance','correction'])assert.equal(api.rowIcon({category:'game',kind:key}),key);
+ assert.equal(api.rowIcon({category:'news',kind:'news'}),'news');
  assert.equal(api.noticeDayLabel(Date.parse('2026-12-31T23:00:00Z'),Date.parse('2027-01-01T10:00:00Z')),'Ontem');
- await filter('prediction').click();assert.equal(cards().length,1);assert.equal(cards()[0].dataset.category,'prediction');assert.equal(cards()[0].querySelector('.sb-nc-row-link').href,'/?prediction=123#predictions');assert.equal(filter('prediction').getAttribute('aria-pressed'),'true');
+ await filter('prediction').click();assert.equal(cards().length,1);assert.equal(cards()[0].dataset.category,'prediction');assert.equal(cards()[0].querySelector('.sb-nc-row-link').href,'/#predictions');assert.equal(cards()[0].querySelector('.sb-nc-row-icon').className,'sb-nc-row-icon');assert.equal(cards()[0].querySelector('svg').getAttribute('data-nc-icon'),'prediction');assert.equal(filter('prediction').getAttribute('aria-pressed'),'true');
  await filter('vip').click();assert.equal(cards().length,2);assert.equal($('sbNcVipPrefs').hidden,false);
  await filter('account').click();assert.equal(cards().length,1);assert.equal(cards()[0].dataset.category,'account');
  await filter('unread').click();assert.equal(cards().length,3);assert.equal($('sbNcVipPrefs').hidden,true);
@@ -71,6 +81,6 @@ const operations=[];const db={from(table){assert.equal(table,'notifications');co
  api.close();assert.equal(doc.activeElement,trigger);
  api.seed([],[],'',null);api.open(trigger);await filter('vip').click();assert.equal(cards().length,0);assert.equal($('sbNcVipPrefs').hidden,true);
  for(const shell of ['index.html','jogos.html','profile.html']){const html=fs.readFileSync(shell,'utf8');assert.match(html,/\/pwa\/notifications-v1\.css\?v=[a-f0-9]+/);assert.match(html,/\/pwa\/notifications-v1\.js\?v=[a-f0-9]+/);}
- assert.doesNotMatch(source,/<(?:header|footer) class="sb-nc-/);assert.match(css,/#sbNotificationCentre button\{[\s\S]*?background:none!important;color:var\(--nc-text\)!important;border:0!important/);assert.match(css,/\.sb-nc-categories\{display:flex;flex-wrap:wrap/);assert.match(css,/#sbNotificationCentre#sbNotificationCentre \[hidden\]\{display:none!important\}/);
+ assert.doesNotMatch(source,/<(?:header|footer) class="sb-nc-/);assert.match(css,/#sbNotificationCentre button\{[\s\S]*?background:none!important;color:var\(--nc-text\)!important;border:0!important/);assert.match(css,/\.sb-nc-categories\{display:flex;flex-wrap:wrap/);assert.match(css,/#sbNotificationCentre#sbNotificationCentre \[hidden\]\{display:none!important\}/);assert.match(css,/#sbNotificationCentre svg path,#sbNcToast svg path\{stroke:currentColor!important;fill:none!important\}/);assert.doesNotMatch(source,/sb-nc-row-icon '\+category/);
  console.log('PASS notification centre: shared shell assets, account type labels, day groups (Lisbon/DST), filters, unread count, local/account marking, mark all, settings, focus, isolated global styles.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

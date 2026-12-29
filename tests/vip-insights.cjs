@@ -44,5 +44,5 @@ ids.sbVipGate.dataset.access='guest';ids.sbVipAlertsLink.handlers.click();assert
 ids.sbVipGate.dataset.access='approved';ids.sbVipAlertsLink.handlers.click();assert.equal(opened,1);
 const vipClassifier=notifications.match(/function isVipNotice\(n\)\{[^}]+\}/)[0];
 const isVip=vm.runInNewContext('('+vipClassifier+')');
-assert(isVip({category:'account',kind:'VIP_APPROVED'}));assert(isVip({category:'account',kind:'NEW_PREDICTION',predictionId:1}));assert(!isVip({category:'account',kind:'FREE_PUBLISHED',predictionId:1}));assert(!isVip({category:'game',kind:'VIP',predictionId:2}));assert(!isVip({category:'account',kind:'WELCOME'}));
+assert(isVip({category:'account',kind:'VIP_APPROVED'}));assert(isVip({category:'account',kind:'NEW_PREDICTION',predictionId:1}));assert(!isVip({category:'account',kind:'FREE_PUBLISHED',predictionId:1}));assert(!isVip({category:'account',kind:'NEW_FREE_PREDICTION',predictionId:1}));assert(!isVip({category:'account',kind:'FREE_PREDICTION_RESULT',predictionId:1}));assert(!isVip({category:'game',kind:'VIP',predictionId:2}));assert(!isVip({category:'account',kind:'WELCOME'}));
 console.log('PASS VIP insights: Lisbon calendar weeks and DST/year rollover, publication date grouping, real totals and empty states, reset on revoke, member-only alert shortcut, VIP-only account classification.');

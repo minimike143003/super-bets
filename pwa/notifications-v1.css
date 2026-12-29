@@ -79,11 +79,11 @@ html.sb-nc-open{overflow:hidden}
  background:#322442;color:#ddc1ff;margin-top:1px
 }
 #sbNotificationCentre .sb-nc-row-icon>svg{width:19px;height:19px;display:block;stroke:currentColor!important;fill:none!important}
-#sbNotificationCentre .sb-nc-row-icon.game{background:#243044;border-color:#4c657e;color:#b1d6f4}
-#sbNotificationCentre .sb-nc-row-icon.news{background:#382747;border-color:#78548c;color:#e7bcf8}
-#sbNotificationCentre .sb-nc-row-icon.prediction{background:#302343;border-color:#7757a0;color:#d9b8ff}
-#sbNotificationCentre .sb-nc-row-icon.vip{background:#382643;border-color:#a17bb6;color:#f1d0ff}
-#sbNotificationCentre .sb-nc-row-icon.account{background:#28243f;border-color:#645a8a;color:#d2c8fd}
+#sbNotificationCentre [data-category=game] .sb-nc-row-icon{background:#243044;border-color:#4c657e;color:#b1d6f4}
+#sbNotificationCentre [data-category=news] .sb-nc-row-icon{background:#382747;border-color:#78548c;color:#e7bcf8}
+#sbNotificationCentre [data-category=prediction] .sb-nc-row-icon{background:#302343;border-color:#7757a0;color:#d9b8ff}
+#sbNotificationCentre [data-category=vip] .sb-nc-row-icon{background:#382643;border-color:#a17bb6;color:#f1d0ff}
+#sbNotificationCentre [data-category=account] .sb-nc-row-icon{background:#28243f;border-color:#645a8a;color:#d2c8fd}
 #sbNotificationCentre .sb-nc-row-copy{min-width:0;flex:1;text-align:left}
 #sbNotificationCentre .sb-nc-row-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px;font-size:11px;line-height:1.25;color:#bba9cc}
 #sbNotificationCentre .sb-nc-row-category{display:inline-flex;align-items:center;gap:5px;font-weight:720;min-width:0;color:#cbb7e3}
@@ -183,3 +183,38 @@ html.sb-nc-open{overflow:hidden}
 @media(max-width:360px){.site-header .sb-nc-profile-actions{gap:4px}.site-header .sb-nc-profile-actions .profile-current{font-size:10px;padding:8px 6px}}
 /* Hidden controls must win even over the scoped !important component resets. */
 #sbNotificationCentre#sbNotificationCentre [hidden]{display:none!important}
+
+/* Per-notice symbols use scoped data attributes, never site-wide .vip/.news classes. */
+#sbNotificationCentre svg path,#sbNcToast svg path{stroke:currentColor!important;fill:none!important}
+#sbNotificationCentre .sb-nc-row-icon{padding:0!important;position:relative;overflow:visible;isolation:isolate;box-shadow:none!important}
+#sbNotificationCentre .sb-nc-row-icon::before,#sbNotificationCentre .sb-nc-row-icon::after{content:none!important;display:none!important}
+#sbNotificationCentre .sb-nc-row-icon>svg{width:21px!important;height:21px!important;flex:none;margin:0!important}
+#sbNotificationCentre [data-category=prediction] .sb-nc-row-icon{background:#2c2345!important;border-color:#8865b4!important;color:#d9bdff!important}
+#sbNotificationCentre [data-icon=predictionResult] .sb-nc-row-icon{background:#243148!important;border-color:#54729d!important;color:#c1d9ff!important}
+#sbNotificationCentre [data-category=vip] .sb-nc-row-icon{background:#3a2b38!important;border-color:#a88467!important;color:#f5d399!important}
+#sbNotificationCentre [data-icon=vipPrediction] .sb-nc-row-icon{background:#362849!important;border-color:#9c76c2!important;color:#ead0ff!important}
+#sbNotificationCentre [data-icon=vipResult] .sb-nc-row-icon{background:#342b47!important;border-color:#8f79bb!important;color:#e3d3ff!important}
+#sbNotificationCentre :is([data-icon=vipDenied],[data-icon=red]) .sb-nc-row-icon{background:#3c2333!important;border-color:#a9607c!important;color:#ffc1d1!important}
+#sbNotificationCentre :is([data-icon=chance],[data-icon=penalty]) .sb-nc-row-icon{background:#382d39!important;border-color:#9e8059!important;color:#f6d79e!important}
+#sbNotificationCentre [data-icon=correction] .sb-nc-row-icon{background:#2c2942!important;border-color:#746ba5!important;color:#d7ceff!important}
+#sbNotificationCentre .sb-nc-categories .sb-nc-filter{gap:5px}
+#sbNotificationCentre .sb-nc-category-icon{width:16px!important;height:16px!important;flex:none;color:#cdb6e8}
+#sbNotificationCentre [data-filter=game] .sb-nc-category-icon{color:#b6d8fa}
+#sbNotificationCentre [data-filter=news] .sb-nc-category-icon{color:#e8c1f5}
+#sbNotificationCentre [data-filter=prediction] .sb-nc-category-icon{color:#d9bcff}
+#sbNotificationCentre [data-filter=vip] .sb-nc-category-icon{color:#f5d399}
+#sbNotificationCentre [data-filter=account] .sb-nc-category-icon{color:#d2c8fd}
+#sbNcToast>[data-nc-icon=vip]{color:#f5d399}
+#sbNcToast>[data-nc-icon=predictionResult]{color:#c1d9ff}
+#sbNcToast>:is([data-nc-icon=vipDenied],[data-nc-icon=red]){color:#ffc1d1}
+@media(min-width:721px){
+ #sbNotificationCentre .sb-nc-categories .sb-nc-filter{padding-inline:7px!important;font-size:11px!important;gap:4px}
+}
+@media(max-width:720px){
+ #sbNotificationCentre .sb-nc-categories .sb-nc-filter{flex-direction:column;gap:4px;min-height:51px;line-height:1.15!important;padding:5px 8px!important}
+ #sbNotificationCentre .sb-nc-category-icon{width:17px!important;height:17px!important}
+}
+@media(max-width:360px){
+ #sbNotificationCentre .sb-nc-categories .sb-nc-filter{padding-inline:5px!important;font-size:11px!important}
+ #sbNotificationCentre .sb-nc-row-icon>svg{width:19px!important;height:19px!important}
+}
