@@ -471,3 +471,14 @@ main.wrap #matches button.fixture-card[data-moment-kind="goal"][data-moment-side
 #detailContent .sb-mc-pitch-rating{position:absolute;bottom:-4px;right:-5px;padding:2px 4px;border-radius:4px;background:#d7b1fa;color:#231233;font-size:10px;font-weight:800;line-height:1.2;z-index:2;box-shadow:0 1px 3px #140b1b66}
 @media(min-width:1000px){#detailContent .sb-mc-player-panel{padding:15px 18px!important}#detailContent .sb-mc-player-row{gap:14px}}
 @media(max-width:720px){#detailContent .detail-tab{flex:0 0 auto!important;padding:9px 11px!important;font-size:11px!important}#detailContent .sb-mc-period{justify-content:flex-start;padding-left:4px}#detailContent .sb-mc-period span{font-size:10px}#detailContent .sb-mc-stat-group h4{font-size:11px}#detailContent .sb-mc-player-copy b{font-size:13px}#detailContent .sb-mc-player-panel{padding:9px!important}#detailContent .sb-mc-player-row{gap:8px}#detailContent .sb-mc-player-impact b{white-space:normal}}
+
+/* Keep the warning for the wider calendar separate from the selected day. */
+main.wrap #sbLeaguePanel #sbCatalogueStatus{margin:5px 0 7px!important;padding:7px 8px!important;border:1px solid #6c5087!important;border-radius:7px!important;background:#241a32!important;color:#e3c9f8!important;font-size:11px!important;line-height:1.35!important}
+main.wrap #sbLeaguePanel #sbCatalogueStatus[hidden]{display:none!important}
+/* The logo fills its existing plate rather than being squeezed to 18px.
+   If a provider fails, the same-sized purple plate keeps the initials visible. */
+main.wrap #matches .group-title .league-badge.has-logo,
+main.wrap #sbLeaguePanel .sbx-league-row .league-badge.has-logo{padding:3px!important;background:#e8e4ed!important}
+main.wrap #matches .group-title .league-badge img,
+main.wrap #sbLeaguePanel .sbx-league-row .league-badge img{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+main.wrap #matches button.fixture-card .team-placeholder{font-size:9px!important;letter-spacing:-.3px!important}
