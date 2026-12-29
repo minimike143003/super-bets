@@ -1,6 +1,9 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';
+import fs from 'node:fs';import {createHmac,createHash,webcrypto} from 'node:crypto';import assert from 'node:assert/strict';
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync('src/index.js','utf8')).toString('base64'));
 const token='123456789:THIS_IS_A_FAKE_TEST_TOKEN_123456789',admin='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',bearer='Bearer '+ 'a'.repeat(40),rows=new Map(),calls=[];let authorized=true,sendFails=false,ambiguous=false,readIssue='';
+globalThis.crypto??=webcrypto;
+const proof=createHmac('sha256',token).update('super-bets:scheduled-telegram:machine-v1').digest('hex'),proofHash=createHash('sha256').update(proof).digest('hex');
+let machineRegistered=false;const jobs=new Map();
 const prediction={id:123,match:'A < B & C',league:'League',market:'Market',selection:'A & B',odds:1.75,status:'PENDING',created_at:'2026-12-29T01:00:00Z'};
 const reply=(data,status=200)=>Response.json(data,{status});
 globalThis.fetch=async (input,opts={})=>{
@@ -19,7 +22,11 @@ globalThis.fetch=async (input,opts={})=>{
   throw Error('unexpected Telegram method '+endpoint);
  }
  if(u.host==='img.thesports.com'){assert.match(u.pathname,/^\/football\/team\/[a-f0-9]{32}\.png$/);assert.equal(opts.redirect,'manual');return new Response(Uint8Array.from([137,80,78,71,13,10,26,10,...Array(20).fill(0)]),{headers:{'Content-Type':'image/png'}});}
- assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');assert.equal(opts.headers.Authorization,bearer);
+ assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');
+ if(u.pathname==='/rest/v1/rpc/sb_admin_register_telegram_dispatch'){assert.equal(opts.headers.Authorization,bearer);assert.deepEqual(body,{p_hash:proofHash});machineRegistered=true;return reply(true);}
+ if(u.pathname==='/rest/v1/rpc/sb_telegram_claim_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!machineRegistered||!job||job.claimed||rows.has(String(job.p.id)))return reply(null);job.claimed=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:'sending'});return reply(job.p);}
+ if(u.pathname==='/rest/v1/rpc/sb_telegram_finish_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!job?.claimed||job.finished)return reply(false);job.finished=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:body.p_state,message_id:body.p_message_id,message_kind:body.p_kind,last_status:body.p_state==='posted'?job.p.status:null});return reply(true);}
+ assert.equal(opts.headers.Authorization,bearer);
  if(u.pathname==='/auth/v1/user')return reply({id:admin});
  if(u.pathname==='/rest/v1/admin_users')return reply(authorized?[{user_id:admin}]:[]);
  if(u.pathname==='/rest/v1/predictions'){return reply([{...prediction,id:Number(u.searchParams.get('id').slice(3))}]);}
@@ -64,3 +71,21 @@ r=await call(crest,null,{auth:false});assert.equal(r.status,401);
 r=await call('crest?path=https://evil.invalid/anything');assert.equal(r.status,400);
 r=await call(crest);assert.equal(r.status,200);assert.equal(r.headers.get('Content-Type'),'image/png');assert.equal((await r.arrayBuffer()).byteLength,28);
 console.log('PASS Telegram: server-side administrator authorization, fixed public channel and database data, connection, escaped content, duplicate protection, same-message result, no automatic retry after uncertain send, JPEG upload, edit captions, restricted crest fetch.');
+
+// The automatic endpoint requires single-use tickets and a bot-derived proof.
+const autoCall=(ticket,extra={})=>worker.fetch(new Request('https://test.invalid/api/telegram/scheduled-dispatch',{method:'POST',headers:{'x-sb-schedule-ticket':ticket,...extra},body:JSON.stringify({chat_id:'@Wrong',text:'not trusted'})}),{TELEGRAM_BOT_TOKEN:token},{});
+const ticket1='1'.repeat(64),ticket2='2'.repeat(64),ticket3='3'.repeat(64),ticket4='4'.repeat(64),ticket5='5'.repeat(64);
+r=await call('scheduled-setup',{}, {auth:false});assert.equal(r.status,401);assert.equal(machineRegistered,false);
+authorized=false;r=await call('scheduled-setup',{});assert.equal(r.status,403);assert.equal(machineRegistered,false);authorized=true;
+r=await call('scheduled-setup',{});assert.deepEqual(await r.json(),{ok:true});assert(machineRegistered);
+jobs.set(ticket1,{p:{...prediction,id:201,status:'PENDING',card}});ambiguous=false;let messages=calls.length;
+r=await autoCall('bad');assert.equal(r.status,401);assert.equal(calls.length,messages);
+r=await autoCall(ticket1,{Origin:'https://test.invalid'});assert.equal(r.status,403);assert.equal(calls.length,messages);
+r=await autoCall(ticket1);assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,state:'posted',kind:'photo'});assert.equal(rows.get('201').state,'posted');assert.equal(rows.get('201').message_id,88);assert.equal(calls.at(-1).body.chat_id,'@SuperBetsPT');assert(!calls.at(-1).body.caption.includes('not trusted'));messages=calls.length;
+r=await autoCall(ticket1);assert.equal(r.status,401);assert.equal(calls.length,messages);
+prediction.status='PENDING';r=await call('prediction',{id:201,action:'publish'});assert.equal((await r.json()).unchanged,true);assert.equal(calls.length,messages);
+jobs.set(ticket2,{p:{...prediction,id:202,status:'PENDING',card:'broken'}});r=await autoCall(ticket2);assert.equal(r.status,200);assert.equal((await r.json()).kind,'text');assert.equal(rows.get('202').state,'posted');
+jobs.set(ticket3,{p:{...prediction,id:203,status:'PENDING'}});ambiguous=true;r=await autoCall(ticket3);assert.equal(r.status,502);assert.equal(rows.get('203').state,'uncertain');messages=calls.length;r=await autoCall(ticket3);assert.equal(r.status,401);assert.equal(calls.length,messages);ambiguous=false;
+jobs.set(ticket4,{p:{...prediction,id:204,status:'PENDING'}});readIssue='deny';r=await autoCall(ticket4);assert.equal(r.status,503);assert.equal(rows.get('204').state,'failed');readIssue='';
+jobs.set(ticket5,{p:{...prediction,id:205,status:'PENDING'}});rows.set('205',{state:'posted',message_id:123,last_status:'PENDING'});messages=calls.length;r=await autoCall(ticket5);assert.equal(r.status,401);assert.equal(calls.length,messages);
+console.log('PASS automatic Telegram: authenticated setup, machine proof, one-time ticket, fixed destination, scheduled JPEG + text fallback, manual/automatic registry dedup, uncertain send never retried, bot refusal reported.');

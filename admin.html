@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=9e04c0bc7c59">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=866aef56e359">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -93,15 +93,17 @@
       </section>
       <section id="view-schedule" class="view" hidden>
         <button class="text-button ops-back" data-go="manage" type="button">← Central de gestão</button>
-        <div class="page-head"><div><h1>Agenda de publicações</h1><p class="muted">Publica automaticamente no site e na app, mesmo quando estás offline.</p></div></div>
+        <div class="page-head"><div><h1>Agenda de publicações</h1><p class="muted">Publica automaticamente no site, na app e no Telegram, mesmo quando estás offline.</p></div></div>
         <div class="ops-split">
-          <form id="scheduleForm" class="panel ops-form"><h2>Novo agendamento</h2><p class="muted">A hora é de Portugal continental. O Telegram é publicado separadamente após a publicação no site.</p>
+          <form id="scheduleForm" class="panel ops-form"><h2>Novo agendamento</h2><p class="muted">A hora é de Portugal continental. Os prognósticos públicos podem sair também no canal oficial, assim que forem publicados.</p>
             <div class="formgrid"><div><label for="scheduleType">Área</label><select id="scheduleType"><option value="FREE">Público</option><option value="VIP">VIP</option></select></div><div><label for="scheduleDate">Hora de publicação</label><input id="scheduleDate" type="datetime-local" required></div>
               <div class="wide"><label for="scheduleMatch">Jogo</label><input id="scheduleMatch" required maxlength="160" placeholder="Ex.: Benfica vs Porto"></div>
               <div><label for="scheduleLeague">Competição</label><input id="scheduleLeague" maxlength="130"></div><div><label for="scheduleMarket">Mercado</label><input id="scheduleMarket" required maxlength="130"></div><div><label for="scheduleSelection">Seleção</label><input id="scheduleSelection" required maxlength="130"></div><div><label for="scheduleOdds">Odd</label><input id="scheduleOdds" inputmode="decimal" required placeholder="1.80"></div>
               <div id="scheduleStakeWrap"><label for="scheduleStake">Valor de referência</label><select id="scheduleStake"><option value="5">5 €</option><option value="10" selected>10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
               <div id="scheduleAnalysisWrap" class="wide" hidden><label for="scheduleAnalysis">Análise VIP</label><textarea id="scheduleAnalysis" rows="3" maxlength="3000" placeholder="Contexto e análise do jogo"></textarea></div>
-            </div><button class="primary fill ops-mutation" id="scheduleSubmit" type="submit">Guardar na agenda</button><p class="feedback" id="scheduleFeedback" role="status"></p>
+            </div>
+            <div class="tg-compose" id="scheduleTelegramWrap"><label class="tg-optin"><input id="scheduleTelegramAuto" type="checkbox" checked><span>Publicar automaticamente no Telegram <small>Canal oficial · @SuperBetsPT</small></span></label><div class="tg-format" id="scheduleTelegramFormatWrap"><label for="scheduleTelegramFormat">Formato</label><select id="scheduleTelegramFormat"><option value="photo">Cartão + mensagem</option><option value="text">Só mensagem de texto</option></select></div><p class="muted ops-hint">O cartão é preparado ao guardar. Se não estiver disponível, é enviada uma mensagem de texto. O resultado atualiza a publicação existente.</p></div>
+            <button class="primary fill ops-mutation" id="scheduleSubmit" type="submit">Guardar na agenda</button><p class="feedback" id="scheduleFeedback" role="status"></p>
           </form>
           <section class="panel"><div class="panel-head"><div><h2>Publicações agendadas</h2><p id="scheduleCount" class="muted">Por carregar</p></div><button type="button" id="scheduleRefresh" class="secondary">↻</button></div>
             <label for="scheduleFilter">Estado</label><select id="scheduleFilter"><option value="SCHEDULED">Por publicar</option><option value="PUBLISHED">Publicadas</option><option value="CANCELLED">Canceladas</option><option value="all">Todas</option></select>
@@ -138,6 +140,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=c009681c0e48"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=7178779cc0bf"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>

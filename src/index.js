@@ -580,6 +580,53 @@ async function tgPrediction(request,env,bearer){
  if(!await tgPatch(id,bearer,'sending',{state:'posted',message_id:messageId,last_status:payload.status,message_kind:kind}))return tgReply({error:'A mensagem foi enviada, mas o registo não foi confirmado. Não repitas o envio.'},502);
  return tgReply({ok:true,state:'posted',messageId,kind,url:'https://t.me/SuperBetsPT/'+messageId});
 }
+// Scheduled delivery is machine-to-machine. Only a one-time ticket issued by the
+// database for a committed PUBLIC prediction can reserve the existing registry.
+// Nothing from the HTTP body or query string controls the message or destination.
+// Derive a dedicated machine credential from the bot secret without exposing it.
+const tgHex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+async function tgScheduledProof(env){
+ const token=String(env.TELEGRAM_BOT_TOKEN||'').trim();
+ if(!/^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(token))return null;
+ const encoder=new TextEncoder(),key=await crypto.subtle.importKey('raw',encoder.encode(token),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ return tgHex(await crypto.subtle.sign('HMAC',key,encoder.encode('super-bets:scheduled-telegram:machine-v1')));
+}
+async function tgScheduledSetup(env,bearer){
+ const proof=await tgScheduledProof(env);if(!proof)return tgReply({error:'O bot do Telegram não está configurado.'},503);
+ const hash=tgHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(proof)));
+ const r=await tgDb('/rest/v1/rpc/sb_admin_register_telegram_dispatch',bearer,'POST',{p_hash:hash});
+ if(!r.ok||r.data!==true)return tgReply({error:'Não foi possível preparar o envio automático.'},502);
+ return tgReply({ok:true});
+}
+async function tgScheduledDispatch(request,env){
+ if(request.method!=='POST')return tgReply({error:'Método não permitido.'},405,{Allow:'POST'});
+ if(request.headers.has('Origin'))return tgReply({error:'Origem não autorizada.'},403);
+ const ticket=request.headers.get('x-sb-schedule-ticket')||'';
+ if(!/^[a-f0-9]{64}$/.test(ticket))return tgReply({error:'Pedido não autorizado.'},401);
+ const bearer='Bearer '+TG_ANON;
+ try{
+  const proof=await tgScheduledProof(env);if(!proof)return tgReply({error:'Bot indisponível.'},503);
+  const claim=await tgDb('/rest/v1/rpc/sb_telegram_claim_scheduled',bearer,'POST',{p_ticket:ticket,p_proof:proof});
+  if(!claim.ok)return tgReply({error:'Não foi possível confirmar a reserva.'},502);
+  const p=claim.data;if(!p||!/^\d{1,15}$/.test(String(p.id)))return tgReply({error:'Pedido expirado, inválido ou já processado.'},401);
+  const payload=tgPayload(p),photo=payload&&p.card?tgCardPhoto(p.card):null,kind=photo?'photo':'text';
+  const finish=async(state,messageId=null)=>{
+   const result=await tgDb('/rest/v1/rpc/sb_telegram_finish_scheduled',bearer,'POST',{p_ticket:ticket,p_proof:proof,p_state:state,p_message_id:messageId,p_kind:kind});
+   return result.ok&&result.data===true;
+  };
+  if(!payload){await finish('failed');return tgReply({error:'Prognóstico inválido.',state:'failed'},422);}
+  const connection=await tgConnection(env);
+  if(!connection.connected){const ok=await finish('failed');return tgReply({error:'Ligação ao canal indisponível.',state:ok?'failed':'uncertain'},503);}
+  const sent=photo?await tgCall(env,'sendPhoto',{...tgPhotoFields(p,payload),photo}):await tgCall(env,'sendMessage',payload.message);
+  if(!sent.ok||!Number.isSafeInteger(sent.result?.message_id)||sent.result.message_id<=0){
+   const state=sent.ok||!sent.known?'uncertain':'failed';
+   const ok=await finish(state);return tgReply({error:'Envio não confirmado.',state:ok?state:'uncertain'},502);
+  }
+  if(!await finish('posted',sent.result.message_id))return tgReply({error:'Registo não confirmado. Não repetir o envio.',state:'uncertain'},502);
+  // Do not return ticket, Telegram message content, user data or token.
+  return tgReply({ok:true,state:'posted',kind});
+ }catch{return tgReply({error:'Não foi possível concluir a operação em segurança.'},502);}
+}
 // Public, non-sensitive health signal: no token, Telegram IDs, error details or
 // writable operation. Canonical cache key + single in-flight check limit traffic.
 let tgHealthPending=null;
@@ -595,12 +642,13 @@ async function tgHealth(request,env,url){
 }
 async function tgRoute(request,env,url){
  if(url.pathname==='/api/telegram/health')return tgHealth(request,env,url);
- const status=url.pathname==='/api/telegram/status',prediction=url.pathname==='/api/telegram/prediction',crest=url.pathname==='/api/telegram/crest';
- if(!status&&!prediction&&!crest)return tgReply({error:'Não encontrado.'},404);
+ if(url.pathname==='/api/telegram/scheduled-dispatch')return tgScheduledDispatch(request,env);
+ const status=url.pathname==='/api/telegram/status',prediction=url.pathname==='/api/telegram/prediction',crest=url.pathname==='/api/telegram/crest',setup=url.pathname==='/api/telegram/scheduled-setup';
+ if(!status&&!prediction&&!crest&&!setup)return tgReply({error:'Não encontrado.'},404);
  if(request.method!==((status||crest)?'GET':'POST'))return tgReply({error:'Método não permitido.'},405,{Allow:(status||crest)?'GET':'POST'});
  if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return tgReply({error:'Origem não autorizada.'},403);
  try{const admin=await tgAdmin(request);if(admin.error)return admin.error;
-  return status?tgReply(await tgConnection(env)):crest?await tgCrest(url):await tgPrediction(request,env,admin.bearer);
+  return status?tgReply(await tgConnection(env)):crest?await tgCrest(url):setup?await tgScheduledSetup(env,admin.bearer):await tgPrediction(request,env,admin.bearer);
  }catch{return tgReply({error:'Não foi possível concluir a operação em segurança. Verifica o estado antes de repetir.'},502);}
 }
 
