@@ -9,7 +9,7 @@ const user=()=>typeof currentVipUser==='undefined'?null:currentVipUser;
 const allowed=state=>['eligible','pending','rejected'].includes(state);
 const excluded=state=>['approved','blocked'].includes(state);
 let revision=0,key='',offer=null,record=null,mode='loading',busy=false;
-function set(label,text='',disabled=false,next='loading'){action.textContent=label;action.disabled=disabled;status.textContent=text;mode=next;}
+function set(label,text='',disabled=false,next='loading'){action.textContent=label;action.disabled=disabled;status.textContent=text;mode=next;panel.dataset.mode=next;}
 function checked(r){if(r.error)throw r.error;return r.data;}
 async function sync(force=false,note=''){
   const state=gate.dataset.access,person=user(),id=person?.id||'',next=[route(),state,id].join('|');
@@ -32,9 +32,9 @@ async function sync(force=false,note=''){
     priceText.textContent=euro.format(offer.price_cents/100);
     if(excluded(state)&&!record){panel.hidden=true;return;}
     panel.hidden=false;panel.dataset.existing=String(excluded(state));
-    if(record){const price=euro.format(record.price_cents/100);set('Retirar interesse',note||'Interesse registado pelo preço previsto de '+price+'/mês. Sem pagamento ou compromisso.',false,'withdraw');}
-    else if(state==='guest')set('Entrar para registar interesse',note||'Utiliza a tua conta SUPER BETS.',false,'account');
-    else if(allowed(state))set('Registar interesse',note||'Apenas para manifestares interesse no plano.',false,'register');
+    if(record){const added=record.price_cents===offer.price_cents?'O teu registo foi guardado. Nenhum pagamento efetuado.':'Interesse registado pelo preço anterior de '+euro.format(record.price_cents/100)+'/mês. Nenhum pagamento efetuado.';set('Retirar interesse',note||added,false,'withdraw');}
+    else if(state==='guest')set('Entrar para registar interesse',note||'Entra com a tua conta para guardar o interesse.',false,'account');
+    else if(allowed(state))set('Registar interesse',note||'',false,'register');
   }catch{if(valid()&&!excluded(state)){panel.hidden=false;set('Tentar novamente','Não foi possível consultar o plano. Não foi registada nenhuma compra.',false,'retry');}}
 }
 async function onAction(){
@@ -56,7 +56,7 @@ async function onAction(){
       const r=checked(await vipDb.from('sb_vip_interest').delete().eq('user_id',id).select('user_id'));
       if(!Array.isArray(r)||r.length!==1||r[0].user_id!==id)throw Error('Remoção não confirmada');
     }
-    if(valid())sync(true,kind==='register'?'Interesse registado. Não foi efetuada nenhuma compra.':'Interesse retirado. Não tens qualquer compromisso.');
+    if(valid())sync(true,kind==='register'?'O teu registo foi guardado. Nenhum pagamento efetuado.':'Interesse retirado. Não tens qualquer compromisso.');
   }catch{if(valid())sync(true,'Não foi possível confirmar a operação. Confirma o estado antes de repetir.');}
 }
 action.addEventListener('click',onAction);
