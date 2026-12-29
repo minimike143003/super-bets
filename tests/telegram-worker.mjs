@@ -89,3 +89,8 @@ jobs.set(ticket3,{p:{...prediction,id:203,status:'PENDING'}});ambiguous=true;r=a
 jobs.set(ticket4,{p:{...prediction,id:204,status:'PENDING'}});readIssue='deny';r=await autoCall(ticket4);assert.equal(r.status,503);assert.equal(rows.get('204').state,'failed');readIssue='';
 jobs.set(ticket5,{p:{...prediction,id:205,status:'PENDING'}});rows.set('205',{state:'posted',message_id:123,last_status:'PENDING'});messages=calls.length;r=await autoCall(ticket5);assert.equal(r.status,401);assert.equal(calls.length,messages);
 console.log('PASS automatic Telegram: authenticated setup, machine proof, one-time ticket, fixed destination, scheduled JPEG + text fallback, manual/automatic registry dedup, uncertain send never retried, bot refusal reported.');
+
+Object.assign(prediction,{prediction_mode:'LIVE',live_moment:'65′ <teste>',live_home_score:0,live_away_score:1,status:'PENDING'});
+r=await call('prediction',{id:301,action:'publish'});assert.equal(r.status,200);assert.match(calls.at(-1).body.text,/Ao vivo · 65′ &lt;teste&gt; · 0–1 na publicação/);
+r=await call('prediction',{id:302,action:'publish',card});assert.equal(r.status,200);assert.match(calls.at(-1).body.caption,/Ao vivo · 65′ &lt;teste&gt; · 0–1 na publicação/);
+prediction.status='WON';r=await call('prediction',{id:302,action:'sync'});assert.equal(r.status,200);assert.match(calls.at(-1).body.caption,/Ao vivo.*0–1 na publicação/);assert.match(calls.at(-1).body.caption,/Ganha/);console.log('PASS live Telegram: text, photo and result sync preserve publication snapshot.');

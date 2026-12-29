@@ -35,3 +35,7 @@ label{display:block;font-size:13px;font-weight:650;color:#d9cbe6;margin:0 0 7px}
 .sb-business-target progress::-moz-progress-bar{background:#b179ef;border-radius:20px}
 .sb-business-target #businessTarget{margin:12px 0 20px;font-size:13px}
 .ops-tile[data-go=business] .ops-icon{font-size:22px;font-weight:800}
+
+/* Live publication snapshot */
+.live-compose{border:1px solid #92516d;background:#2c182b;border-radius:12px;padding:14px;display:grid;gap:8px}.live-compose[hidden]{display:none}.live-compose>strong{color:#ffb5c5}.live-compose p{margin:0;font-size:13px}.live-compose-fields{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}.compose-panel textarea{width:100%;font:inherit;color:var(--text);background:#0e0a16;border:1px solid var(--line-hi);border-radius:10px;padding:12px;resize:vertical}.list-controls:has(#resultAudience){grid-template-columns:minmax(0,1fr) repeat(2,minmax(100px,160px))}@media(max-width:600px){.list-controls:has(#resultAudience){grid-template-columns:1fr 1fr}.list-controls:has(#resultAudience) .search-wrap{grid-column:1/-1}.live-compose-fields{grid-template-columns:1fr 1fr}.live-compose-fields>div:first-child{grid-column:1/-1}}
+.live-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;padding-bottom:10px;border-bottom:1px solid #77435e}.live-picker .wide{grid-column:1/-1}.live-picker small{display:block;margin-top:5px}.live-picker button{min-height:44px;white-space:normal}

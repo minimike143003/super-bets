@@ -26,7 +26,7 @@ async function request(key,fetcher,force=false){const hit=cache.get(key);if(!for
 async function predictions(force){
  return request("public-predictions",async()=>{
   if(typeof SUPABASE_URL==="undefined"||typeof SUPABASE_ANON_KEY==="undefined")throw Error("Configuração indisponível");
-  const url=SUPABASE_URL+"/rest/v1/predictions?select=id,match,league,market,selection,odds,status,created_at&order=created_at.desc&limit=250";
+  const url=SUPABASE_URL+"/rest/v1/predictions?select=id,match,league,market,selection,odds,status,created_at,prediction_mode,live_moment,live_home_score,live_away_score&order=created_at.desc&limit=250";
   const r=await fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY},signal:AbortSignal.timeout(7000)});
   if(!r.ok)throw Error("Publicações indisponíveis");const rows=await r.json();if(!Array.isArray(rows))throw Error("Resposta inválida");return rows;
  },force);
@@ -39,7 +39,7 @@ const statusLabel=s=>({WON:"Ganha",LOST:"Perdida",PENDING:"Pendente"}[String(s||
 const statusClass=s=>({WON:"won",LOST:"lost",PENDING:"pending"}[String(s||"").toUpperCase()]||"unknown");
 function predictionCard(p){
  const id=String(p.id??""),link=/^[a-zA-Z0-9_-]{1,120}$/.test(id)?"/?prediction="+encodeURIComponent(id)+"#predictions":"/#predictions";
- return '<a class="mc-related-prediction" href="'+esc(link)+'"><div class="mc-related-meta"><span>'+esc(formatDate(p.created_at))+'</span><span class="mc-related-state '+statusClass(p.status)+'">'+esc(statusLabel(p.status))+'</span></div><strong>'+esc(p.match||"Prognóstico")+'</strong><div class="mc-related-pick"><span><small>'+esc(p.market||"Mercado")+'</small><b>'+esc(p.selection||"—")+'</b></span><span><small>Odd</small><b>'+esc(p.odds??"—")+'</b></span></div><span class="mc-related-action">Ver publicação <span aria-hidden="true">›</span></span></a>';
+ return '<a class="mc-related-prediction" href="'+esc(link)+'"><div class="mc-related-meta"><span>'+esc([formatDate(p.created_at),p.prediction_mode==='LIVE'?'Ao vivo · '+p.live_moment+' · '+p.live_home_score+'–'+p.live_away_score+' na publicação':'Pré-jogo'].filter(Boolean).join(' · '))+'</span><span class="mc-related-state '+statusClass(p.status)+'">'+esc(statusLabel(p.status))+'</span></div><strong>'+esc(p.match||"Prognóstico")+'</strong><div class="mc-related-pick"><span><small>'+esc(p.market||"Mercado")+'</small><b>'+esc(p.selection||"—")+'</b></span><span><small>Odd</small><b>'+esc(p.odds??"—")+'</b></span></div><span class="mc-related-action">Ver publicação <span aria-hidden="true">›</span></span></a>';
 }
 function newsCard(p){
  const url=safeLink(p.link),image=safeLink(p.image);

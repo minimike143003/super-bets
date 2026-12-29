@@ -59,10 +59,10 @@ function draw(canvas,p,assets={}){
  const glow=ctx.createRadialGradient(910,30,20,910,30,650);glow.addColorStop(0,'#8440b956');glow.addColorStop(1,'#8440b900');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
  ctx.strokeStyle='#55366e';ctx.lineWidth=2;rr(ctx,18,18,W-36,H-36,24);ctx.stroke();
  ctx.save();rr(ctx,48,42,76,76,18);ctx.clip();ctx.fillStyle='#452569';ctx.fillRect(48,42,76,76);if(!contained(ctx,assets.brand,48,42,76,76))text(ctx,'SB',86,80,{size:31,weight:900,italic:true,align:'center'});ctx.restore();
- text(ctx,'SUPER BETS',142,65,{size:39,weight:900,italic:true});text(ctx,'PROGNÓSTICO PÚBLICO',144,105,{size:19,weight:700,color:'#caa3ef'});
+ text(ctx,'SUPER BETS',142,65,{size:39,weight:900,italic:true});text(ctx,p.prediction_mode==='LIVE'?'PROGNÓSTICO AO VIVO':'PROGNÓSTICO PÚBLICO',144,105,{size:19,weight:700,color:p.prediction_mode==='LIVE'?'#ffb5c5':'#caa3ef'});
  text(ctx,'PUBLICADO',1023,64,{size:18,weight:700,color:'#b7a3d0',align:'right'});text(ctx,stamp(p.created_at),1023,100,{size:28,weight:800,align:'right'});
  panel(ctx,42,144,996,355,'#1c142a','#513868',24);
- fitted(ctx,p.league||'Competição',540,184,920,{size:29,min:20,maxLines:1,color:'#ceb5eb',align:'center',weight:700});
+ fitted(ctx,p.prediction_mode==='LIVE'?[p.league||'Competição',clean(p.live_moment),`${p.live_home_score}–${p.live_away_score} na publicação`].filter(Boolean).join(' · '):p.league||'Competição',540,184,920,{size:29,min:20,maxLines:1,color:'#ceb5eb',align:'center',weight:700});
  ctx.strokeStyle='#3d2c50';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(76,216);ctx.lineTo(1004,216);ctx.stroke();
  const pair=teams(p.match);
  if(pair){crest(ctx,assets.home,pair[0],286,313);crest(ctx,assets.away,pair[1],794,313);panel(ctx,495,284,90,58,'#2c2140','#4f3868',20);text(ctx,'VS',540,313,{size:25,weight:850,align:'center',color:'#d7b4f7'});fitted(ctx,pair[0],286,448,430,{size:41,min:27,maxLines:2,align:'center'});fitted(ctx,pair[1],794,448,430,{size:41,min:27,maxLines:2,align:'center'});}

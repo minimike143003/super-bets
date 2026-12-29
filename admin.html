@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=d39f32474c6d">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=32732f9ab854">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -58,23 +58,27 @@
         <section class="panel quick-panel"><h2>Acesso rápido</h2><div class="quick-grid"><button class="quick-link" type="button" data-go="results"><strong>Gerir resultados</strong><small>Atualizar estados dos prognósticos</small><span aria-hidden="true">→</span></button><button class="quick-link" type="button" data-go="manage"><strong>Central de gestão</strong><small>Agenda, membros VIP e notificações</small><span aria-hidden="true">→</span></button><a class="quick-link" href="/" target="_blank" rel="noopener noreferrer"><strong>Abrir SUPER BETS</strong><small>Ver o site tal como os utilizadores</small><span aria-hidden="true">↗</span></a></div></section>
       </section>
       <section id="view-publish" class="view" hidden>
-        <div class="page-head"><div><h1>Publicar prognóstico</h1><p class="muted">Publica no site e, se quiseres, no canal público.</p></div><button type="button" class="secondary" data-go="schedule">Agendar publicação →</button></div>
+        <div class="page-head"><div><h1>Publicar prognóstico</h1><p class="muted">Publica prognósticos pré-jogo ou ao vivo, públicos ou VIP.</p></div><button type="button" class="secondary" data-go="schedule">Agendar publicação →</button></div>
         <form class="panel compose-panel" id="publishForm">
           <h2>Dados do prognóstico</h2><div class="formgrid">
+            <div><label for="publishMode">Momento da publicação</label><select id="publishMode"><option value="PRE">Pré-jogo</option><option value="LIVE">🔴 Ao vivo</option></select></div>
+            <div><label for="publishAudience">Acesso</label><select id="publishAudience"><option value="FREE">Público</option><option value="VIP">VIP · Reservado</option></select></div>
+            <div class="wide live-compose" id="liveCompose" hidden><strong>● Jogo ao vivo</strong><p class="muted">Regista o momento e o resultado atuais. Estes dados ficam guardados tal como estavam na publicação.</p><div class="live-picker"><div><label for="liveSport">Modalidade</label><select id="liveSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><button id="liveFixtureRefresh" type="button" class="secondary">Consultar jogos em direto</button><div class="wide"><label for="liveFixture">Escolher jogo (opcional)</label><select id="liveFixture" disabled><option value="">Consulta os jogos ou preenche manualmente</option></select><small id="livePickerMessage" class="muted" role="status">Confirma sempre o resultado e o minuto antes de publicar.</small></div></div><div class="live-compose-fields"><div><label for="liveMoment">Minuto / período</label><input id="liveMoment" placeholder="Ex.: 65′ ou Intervalo" maxlength="24"></div><div><label for="liveHome">Golos/pontos casa</label><input id="liveHome" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div><div><label for="liveAway">Golos/pontos fora</label><input id="liveAway" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div></div></div>
             <div class="wide"><label for="team">Jogo</label><input id="team" required placeholder="Ex.: Benfica vs Porto" maxlength="160"></div>
             <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga" maxlength="130"></div>
             <div><label for="market">Mercado</label><input id="market" required placeholder="Ex.: Resultado final" maxlength="130"></div>
             <div><label for="selection">Seleção</label><input id="selection" required placeholder="Ex.: Vitória do Benfica" maxlength="130"></div>
             <div><label for="odds">Odd</label><input id="odds" required placeholder="Ex.: 1.80" inputmode="decimal"></div>
-            <div><label for="stake">Valor de referência</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
+            <div id="publishStake"><label for="stake">Valor de referência</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
+            <div class="wide" id="publishAnalysisWrap" hidden><label for="publishAnalysis">Análise VIP (opcional)</label><textarea id="publishAnalysis" maxlength="2000" rows="3" placeholder="Escreve a tua análise do jogo…"></textarea></div>
           </div>
-          <div class="tg-compose"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><div class="tg-format"><label for="telegramFormat">Formato no Telegram</label><select id="telegramFormat"><option value="photo" selected>Cartão gráfico + mensagem</option><option value="text">Só mensagem de texto</option></select></div><details id="telegramPreviewDetails"><summary>Pré-visualizar publicação</summary><div id="telegramGraphicPreview"><canvas id="telegramCardCanvas" width="1080" height="800" aria-label="Pré-visualização do cartão de prognóstico"></canvas><small id="telegramCardHint" role="status">Os emblemas são encontrados automaticamente quando disponíveis.</small></div><pre id="telegramPreview"></pre><p class="muted">O estado aparece na mensagem e atualiza-se quando guardas o resultado.</p></details></div>
+          <div class="tg-compose" id="publishTelegram"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><div class="tg-format"><label for="telegramFormat">Formato no Telegram</label><select id="telegramFormat"><option value="photo" selected>Cartão gráfico + mensagem</option><option value="text">Só mensagem de texto</option></select></div><details id="telegramPreviewDetails"><summary>Pré-visualizar publicação</summary><div id="telegramGraphicPreview"><canvas id="telegramCardCanvas" width="1080" height="800" aria-label="Pré-visualização do cartão de prognóstico"></canvas><small id="telegramCardHint" role="status">Os emblemas são encontrados automaticamente quando disponíveis.</small></div><pre id="telegramPreview"></pre><p class="muted">O estado aparece na mensagem e atualiza-se quando guardas o resultado.</p></details></div>
           <button class="primary fill" id="publishButton" type="submit">Publicar prognóstico</button><p id="message" class="feedback" role="status"></p>
         </form>
       </section>
       <section id="view-results" class="view" hidden>
         <div class="page-head"><div><h1>Resultados</h1><p class="muted">Pesquisa os prognósticos e atualiza o resultado oficial.</p></div><button class="primary" type="button" data-go="publish">＋ Novo prognóstico</button></div>
-        <div class="panel list-panel"><div class="list-controls"><div class="search-wrap"><label for="resultSearch">Pesquisar</label><input id="resultSearch" type="search" placeholder="Jogo, competição ou seleção"></div><div><label for="resultFilter">Estado</label><select id="resultFilter"><option value="all">Todos</option><option value="PENDING">Pendentes</option><option value="WON">Ganhos</option><option value="LOST">Perdidos</option></select></div></div><p id="resultCount" class="muted count-line" role="status"></p><div id="resultsList" class="record-list"></div><div class="pagination" id="resultsPagination"></div></div>
+        <div class="panel list-panel"><div class="list-controls"><div class="search-wrap"><label for="resultSearch">Pesquisar</label><input id="resultSearch" type="search" placeholder="Jogo, competição ou seleção"></div><div><label for="resultAudience">Acesso</label><select id="resultAudience"><option value="FREE">Públicos</option><option value="VIP">VIP</option></select></div><div><label for="resultFilter">Estado</label><select id="resultFilter"><option value="all">Todos</option><option value="PENDING">Pendentes</option><option value="WON">Ganhos</option><option value="LOST">Perdidos</option></select></div></div><p id="resultCount" class="muted count-line" role="status"></p><div id="resultsList" class="record-list"></div><div class="pagination" id="resultsPagination"></div></div>
       </section>
       <section id="view-telegram" class="view" hidden>
         <div class="page-head"><div><h1>Telegram</h1><p class="muted">Gere as publicações e os resultados do canal oficial.</p></div><a class="primary" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">Abrir canal ↗</a></div>
@@ -154,6 +158,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=deddf43d83fa"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=b6af526c32ed"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>

@@ -488,12 +488,13 @@ async function tgConnection(env){
 }
 const tgText=value=>String(value??'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,350);
 const tgEscape=value=>tgText(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const tgLiveContext=p=>p.prediction_mode==='LIVE'?'🔴 Ao vivo · '+tgEscape(p.live_moment)+' · '+tgEscape(p.live_home_score)+'–'+tgEscape(p.live_away_score)+' na publicação':'';
 function tgPayload(p){
  const status=String(p.status||'').toUpperCase(),odd=Number(p.odds);
  if(!['PENDING','WON','LOST'].includes(status)||!tgText(p.match)||!tgText(p.selection)||!Number.isFinite(odd)||odd<=1)return null;
  const state={PENDING:'🟣 Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[status];
  const date=new Date(p.created_at||'');const stamp=Number.isFinite(date.getTime())?date.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}):'';
- const lines=['💜 <b>SUPER BETS</b>','<b>Prognóstico público</b>'+(stamp?' · '+stamp:''),'',`⚽ <b>${tgEscape(p.match)}</b>`,p.league?tgEscape(p.league):'', '', p.market?`Mercado: ${tgEscape(p.market)}`:'',`Seleção: <b>${tgEscape(p.selection)}</b>`,`Odd publicada: <b>${odd.toFixed(2)}</b>`, '',`Estado: <b>${state}</b>`,'','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
+ const lines=['💜 <b>SUPER BETS</b>','<b>Prognóstico público</b>'+(stamp?' · '+stamp:''),'',`⚽ <b>${tgEscape(p.match)}</b>`,p.league?tgEscape(p.league):'',tgLiveContext(p), '', p.market?`Mercado: ${tgEscape(p.market)}`:'',`Seleção: <b>${tgEscape(p.selection)}</b>`,`Odd publicada: <b>${odd.toFixed(2)}</b>`, '',`Estado: <b>${state}</b>`,'','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
  const link='https://super-bets.minimike143003.workers.dev/?prediction='+encodeURIComponent(String(p.id))+'#predictions';
  return {status,message:{chat_id:TG_CHANNEL,text:lines.join('\n'),parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Ver prognóstico na SUPER BETS',url:link}]]}}};
 }
@@ -520,7 +521,7 @@ function tgPhotoFields(p,payload){
  const short=v=>tgEscape(tgText(v).slice(0,130));
  const state={PENDING:'🟣 Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[payload.status];
  const stamp=new Date(p.created_at||'');const date=Number.isFinite(stamp.getTime())?stamp.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}):'';
- const lines=['💜 <b>SUPER BETS · Prognóstico público</b>'+(date?' · '+date:''),'',`<b>${short(p.match)}</b>`,p.league?short(p.league):'',p.market?`Mercado: ${short(p.market)}`:'',`Seleção: <b>${short(p.selection)}</b> · Odd: <b>${Number(p.odds).toFixed(2)}</b>`,'',`Estado: <b>${state}</b>`,'18+ · Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
+ const lines=['💜 <b>SUPER BETS · Prognóstico público</b>'+(date?' · '+date:''),'',`<b>${short(p.match)}</b>`,p.league?short(p.league):'',tgLiveContext(p),p.market?`Mercado: ${short(p.market)}`:'',`Seleção: <b>${short(p.selection)}</b> · Odd: <b>${Number(p.odds).toFixed(2)}</b>`,'',`Estado: <b>${state}</b>`,'18+ · Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
  return {chat_id:TG_CHANNEL,caption:lines.join('\n'),parse_mode:'HTML',reply_markup:payload.message.reply_markup};
 }
 async function tgCrest(url){
@@ -546,7 +547,7 @@ async function tgPrediction(request,env,bearer){
  const id=String(input?.id??'');const action=input?.action;
  if(!/^[1-9]\d{0,14}$/.test(id)||!['publish','sync'].includes(action))return tgReply({error:'Identificador ou ação inválida.'},400);
  // No client-provided text, odds, status, destination, VIP records or arbitrary URLs.
- const prediction=await tgDb('/rest/v1/predictions?select=id,match,league,market,selection,odds,status,created_at&id=eq.'+id,bearer);
+ const prediction=await tgDb('/rest/v1/predictions?select=id,match,league,market,selection,odds,status,created_at,prediction_mode,live_moment,live_home_score,live_away_score&id=eq.'+id,bearer);
  if(!prediction.ok||!Array.isArray(prediction.data))return tgReply({error:'Não foi possível consultar os prognósticos públicos.'},502);
  const p=prediction.data[0];if(!p||String(p.id)!==id)return tgReply({error:'Prognóstico público não encontrado.'},404);
  const payload=tgPayload(p);if(!payload)return tgReply({error:'O prognóstico não tem os dados necessários para publicação.'},422);
