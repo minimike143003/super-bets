@@ -3,7 +3,7 @@ const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(f
 const token='123456789:THIS_IS_A_FAKE_TEST_TOKEN_123456789',admin='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',bearer='Bearer '+ 'a'.repeat(40),rows=new Map(),calls=[];let authorized=true,sendFails=false,ambiguous=false,readIssue='';
 globalThis.crypto??=webcrypto;
 const proof=createHmac('sha256',token).update('super-bets:scheduled-telegram:machine-v1').digest('hex'),proofHash=createHash('sha256').update(proof).digest('hex');
-let machineRegistered=false;const jobs=new Map();
+let machineRegistered=false;const jobs=new Map();let pinnedWelcome=null,pinFails=false;
 const prediction={id:123,match:'A < B & C',league:'League',market:'Market',selection:'A & B',odds:1.75,status:'PENDING',created_at:'2026-12-29T01:00:00Z'};
 const reply=(data,status=200)=>Response.json(data,{status});
 globalThis.fetch=async (input,opts={})=>{
@@ -15,6 +15,8 @@ globalThis.fetch=async (input,opts={})=>{
   if(endpoint==='getMe'&&readIssue==='format')return new Response('non-JSON '+token,{status:502});
   if(endpoint==='getMe')return reply({ok:true,result:{is_bot:true,username:'SuperBetsPT_bot',id:123456789}});
   if(endpoint==='getChatMember'){assert.equal(body.chat_id,'@SuperBetsPT');return reply({ok:true,result:{status:'administrator',can_post_messages:true,can_edit_messages:true}});}
+  if(endpoint==='getChat'){assert.equal(body.chat_id,'@SuperBetsPT');return reply({ok:true,result:{pinned_message:pinnedWelcome}});}
+  if(endpoint==='pinChatMessage'){assert.equal(body.chat_id,'@SuperBetsPT');if(pinFails)return reply({ok:false,description:'Forbidden'},403);const last=calls.filter(x=>x.endpoint==='sendPhoto').at(-1);pinnedWelcome={message_id:body.message_id,caption:last.body.caption};return reply({ok:true,result:true});}
   if(endpoint==='sendMessage'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:77}});}
   if(endpoint==='editMessageText')return reply({ok:true,result:{message_id:77}});
   if(endpoint==='sendPhoto'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:88}});}
@@ -94,3 +96,12 @@ Object.assign(prediction,{prediction_mode:'LIVE',live_moment:'65′ <teste>',liv
 r=await call('prediction',{id:301,action:'publish'});assert.equal(r.status,200);assert.match(calls.at(-1).body.text,/Ao vivo · 65′ &lt;teste&gt; · 0–1 na publicação/);
 r=await call('prediction',{id:302,action:'publish',card});assert.equal(r.status,200);assert.match(calls.at(-1).body.caption,/Ao vivo · 65′ &lt;teste&gt; · 0–1 na publicação/);
 prediction.status='WON';r=await call('prediction',{id:302,action:'sync'});assert.equal(r.status,200);assert.match(calls.at(-1).body.caption,/Ao vivo.*0–1 na publicação/);assert.match(calls.at(-1).body.caption,/Ganha/);console.log('PASS live Telegram: text, photo and result sync preserve publication snapshot.');
+
+// The pinned welcome post accepts no destination, caption, URL or media from the client.
+const welcomeImage=fs.readFileSync('pwa/telegram-welcome-v1.jpg');const welcomeEnv={TELEGRAM_BOT_TOKEN:token,ASSETS:{fetch:async req=>{assert.equal(new URL(req.url).pathname,'/pwa/telegram-welcome-v1.jpg');return new Response(welcomeImage,{headers:{'Content-Type':'image/jpeg'}});}}};
+const welcomeCall=(body,authenticated=true)=>worker.fetch(new Request('https://test.invalid/api/telegram/welcome',{method:'POST',headers:{'Content-Type':'application/json',...(authenticated?{Authorization:bearer}:{})},body:JSON.stringify(body)}),welcomeEnv,{});
+let welcomeCount=calls.length;r=await welcomeCall({action:'publish_and_pin'},false);assert.equal(r.status,401);assert.equal(calls.length,welcomeCount);authorized=false;r=await welcomeCall({action:'publish_and_pin'});assert.equal(r.status,403);assert.equal(calls.length,welcomeCount);authorized=true;r=await welcomeCall({action:'send'});assert.equal(r.status,400);assert.equal(calls.length,welcomeCount);
+r=await welcomeCall({action:'publish_and_pin',chat_id:'@Wrong',caption:'not trusted',url:'https://fake.invalid'});assert.equal(r.status,200);assert.equal((await r.json()).pinned,true);const welcomePost=calls.findLast(x=>x.endpoint==='sendPhoto');assert.equal(welcomePost.body.chat_id,'@SuperBetsPT');assert.match(welcomePost.body.caption,/SUPER BETS — Canal oficial/);assert(!welcomePost.body.caption.includes('not trusted'));assert.deepEqual(JSON.parse(welcomePost.body.reply_markup),{inline_keyboard:[[{text:'🚀 ABRIR SUPER BETS',url:'https://super-bets.minimike143003.workers.dev/#home'}]]});assert.equal(calls.at(-1).endpoint,'pinChatMessage');assert.equal(calls.at(-1).body.message_id,88);assert.equal(welcomePost.body.disable_notification,'true');
+welcomeCount=calls.filter(x=>x.endpoint==='sendPhoto').length;r=await welcomeCall({action:'publish_and_pin'});assert.equal((await r.json()).unchanged,true);assert.equal(calls.filter(x=>x.endpoint==='sendPhoto').length,welcomeCount);
+pinnedWelcome=null;pinFails=true;r=await welcomeCall({action:'publish_and_pin'});const partial=await r.json();assert.equal(partial.pinned,false);assert.equal(partial.messageId,88);assert.equal(partial.url,'https://t.me/SuperBetsPT/88');pinFails=false;ambiguous=true;const pinCount=calls.filter(x=>x.endpoint==='pinChatMessage').length;r=await welcomeCall({action:'publish_and_pin'});assert.equal(r.status,502);assert.equal((await r.json()).uncertain,true);assert.equal(calls.filter(x=>x.endpoint==='pinChatMessage').length,pinCount);ambiguous=false;
+console.log('PASS pinned welcome: admin-only, immutable destination and button, original photo, pin, duplicate check, partial delivery and no retries.');

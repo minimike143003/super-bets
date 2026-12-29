@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=32732f9ab854">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=8b48e09f3bd2">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -83,6 +83,7 @@
       <section id="view-telegram" class="view" hidden>
         <div class="page-head"><div><h1>Telegram</h1><p class="muted">Gere as publicações e os resultados do canal oficial.</p></div><a class="primary" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">Abrir canal ↗</a></div>
         <div class="panel telegram-status-panel"><div class="connection-banner"><span id="telegramDot" class="service-dot"></span><div><h2>@SuperBetsPT</h2><p id="telegramConnection" class="muted" role="status">A ligação ainda não foi verificada.</p></div></div><button class="secondary" id="telegramCheck" type="button">Verificar ligação</button></div>
+        <section class="panel tg-welcome-panel"><div class="panel-head"><div><h2>Mensagem afixada</h2><p class="muted">Apresentação do canal oficial com botão para abrir a SUPER BETS.</p></div></div><div class="tg-welcome-layout"><img src="/pwa/telegram-welcome-v1.jpg" alt="SUPER BETS · Jogos em direto e prognósticos" width="1254" height="1254" loading="lazy" decoding="async"><div class="tg-welcome-copy"><strong>💜 SUPER BETS — Canal oficial</strong><p>⚽ Jogos em direto, resultados e notícias.<br>📋 Prognósticos pré-jogo e ao vivo.<br>👑 Área VIP com conteúdo reservado.</p><small class="muted">18+ | Sem garantia de ganhos. Joga com responsabilidade.</small><a class="secondary tg-welcome-preview" href="/" target="_blank" rel="noopener noreferrer">🚀 ABRIR SUPER BETS</a><button type="button" class="primary" id="welcomePinButton">Enviar e afixar no Telegram</button><p class="feedback" id="welcomePinStatus" role="status"></p><a id="welcomePinLink" class="text-link" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer" hidden>Ver mensagem no Telegram ↗</a></div></div></section>
         <div class="metric-grid telegram-metrics"><button class="metric metric-action" type="button" data-tg-filter="posted"><span class="metric-label">Publicados</span><b id="tgPosted">—</b><span class="metric-detail">Mensagens confirmadas</span></button><button class="metric metric-action" type="button" data-tg-filter="sync"><span class="metric-label">Por sincronizar</span><b id="tgSync" class="amber">—</b><span class="metric-detail">Resultado alterado no site</span></button><button class="metric metric-action" type="button" data-tg-filter="missing"><span class="metric-label">Por publicar</span><b id="tgMissing">—</b><span class="metric-detail">Disponíveis para envio</span></button><button class="metric metric-action" type="button" data-tg-filter="attention"><span class="metric-label">A verificar</span><b id="tgAttention">—</b><span class="metric-detail">Falhas ou envios por confirmar</span></button></div>
         <div class="panel list-panel"><div class="panel-head"><h2>Histórico de publicações</h2><div class="tg-history-format"><label for="telegramHistoryFormat">Formato de novos envios</label><select id="telegramHistoryFormat"><option value="photo">Cartão + mensagem</option><option value="text">Só texto</option></select></div></div><div class="list-controls"><div class="search-wrap"><label for="telegramSearch">Pesquisar</label><input id="telegramSearch" type="search" placeholder="Jogo ou competição"></div><div><label for="telegramFilter">Publicação</label><select id="telegramFilter"><option value="all">Todos</option><option value="posted">Publicados</option><option value="sync">Por sincronizar</option><option value="missing">Por publicar</option><option value="attention">A verificar</option></select></div></div><p id="telegramCount" class="muted count-line" role="status"></p><div id="telegramList" class="record-list"></div><div class="pagination" id="telegramPagination"></div></div>
       </section>
@@ -158,6 +159,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=b6af526c32ed"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=a498acc37d3f"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>
