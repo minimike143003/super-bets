@@ -33,7 +33,7 @@ function sbNewsCard(item,kind,saved){
  const a=sbNewsEl("a","sbn-story-link");a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",title+" — "+source);
  const image=sbNewsUrl(item.image);
  if(image){
-  card.classList.add("sbn-has-image");const media=sbNewsEl("div","sbn-media"),img=sbNewsEl("img","");img.alt="";img.loading=lead||compact?"eager":"lazy";img.decoding="async";img.referrerPolicy="no-referrer";
+  card.classList.add("sbn-has-image");const media=sbNewsEl("div","sbn-media"),img=sbNewsEl("img","");img.alt="";img.loading=lead?"eager":"lazy";if("fetchPriority" in img)img.fetchPriority=lead?"high":"auto";img.decoding="async";img.referrerPolicy="no-referrer";
   img.addEventListener("load",()=>media.classList.add("sbn-media-loaded"),{once:true});
   img.addEventListener("error",()=>{media.remove();card.classList.remove("sbn-has-image");},{once:true});media.append(img);a.append(media);img.src=image;
  }
@@ -151,7 +151,7 @@ async function loadSportsNews(manual=false){
  }finally{if(version===sbNewsRequest){grid.setAttribute("aria-busy","false");if(button){button.disabled=false;button.textContent="↻ Atualizar";}}}
 }
 function sbNewsPrefetch(category){
- if(!sportsNewsQueries[category]||document.hidden||navigator.connection?.saveData)return;
+ if(!sportsNewsQueries[category]||document.hidden||navigator.onLine===false||navigator.connection?.saveData)return;
  if(sbNewsFresh(sbNewsReadEdition(category))||sbNewsPending.has(category))return;
  fetchSportsNewsCache(category,false,"low").catch(()=>{});
 }

@@ -184,3 +184,21 @@ html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard h1{font-sty
  html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .hero-bottom{grid-area:actions;display:flex!important;gap:7px!important;max-width:none!important;margin:0!important}
  html[data-sb-layout=sport] main.sb-home-page #home.sb-home-dashboard .live-pill{min-width:135px!important;gap:12px!important}
 }
+
+/* Faster paths to matches: keep core actions visible, tuck secondary tools away. */
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(110px,auto) minmax(120px,auto)!important;gap:6px!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-search-launch{min-width:0!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-search-launch>span:nth-child(2){min-width:0;white-space:normal!important;text-align:left!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-tools-toggle{justify-content:space-between!important;gap:8px!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-tools-toggle[aria-expanded=true]{background:#352447!important;border-color:#765894!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-tools-toggle[aria-expanded=true] .sbh-tools-chevron{transform:rotate(180deg)}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools[hidden]{display:none!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools:not([hidden]){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0;padding:7px;border:1px solid var(--sb-layout-rule);border-radius:8px;background:var(--sb-layout-surface)}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools :is(button,a){min-height:40px!important;padding:7px 6px!important;white-space:normal!important;font-size:12px!important;text-align:center!important;box-shadow:none!important;border-color:var(--sb-layout-rule)!important;border-radius:7px!important}
+html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools button[aria-pressed=true]{background:#433057!important;border-color:#765894!important}
+@media(max-width:720px){
+ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-toolbar .sbh-search-launch{grid-column:1/-1!important}
+ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-toolbar :is(button,a){min-height:44px!important;font-size:12px!important;padding:7px 10px!important}
+ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools :is(button,a){min-height:44px!important;font-size:11px!important}
+}

@@ -58,6 +58,55 @@ main.sb-home-page .sb-home-access-grid a span:last-child{font-size:17px;color:#c
 @media(prefers-reduced-motion:reduce){html[data-sb-view]{scroll-behavior:auto!important}}
 </style>
 
+<script id="sb-fixture-start-v1">
+/* SUPER BETS — begin only the selected public calendar request during HTML parsing.
+   Inlined in the two shells so it needs no additional network request. The runtime
+   consumes this exact request once; unrelated views, account links and detail links
+   never initiate a speculative calendar fetch. */
+(()=>{
+"use strict";
+try{
+ const path=location.pathname,home=/^\/(?:index\.html)?$/.test(path),games=/^\/(?:jogos|jogos\.html)\/?$/.test(path);
+ if(!home&&!games||document.hidden||navigator.onLine===false)return;
+ const q=new URLSearchParams(location.search);
+ if(home&&(location.hash&&location.hash!=="#home"||location.search))return;
+ if(games&&[...q.keys()].some(k=>!["sport","status","date"].includes(k)))return;
+ if(games&&location.hash&&location.hash!=="#favoritos")return;
+ const formatter=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"});
+ const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const today=parts.year+"-"+parts.month+"-"+parts.day;
+ let date=today,sport="football",status="all";
+ if(games){
+  if(q.get("sport")==="basketball")sport="basketball";
+  if(["all","live","upcoming","finished"].includes(q.get("status")))status=q.get("status");
+  const requested=q.get("date");
+  if(requested&&/^\d{4}-\d{2}-\d{2}$/.test(requested)){
+   const delta=Math.round((Date.parse(requested+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/86400000);
+   if(Number.isInteger(delta)&&delta>=-1&&delta<=2)date=new Date(Date.parse(today+"T12:00:00Z")+delta*86400000).toISOString().slice(0,10);
+  }
+ }else{
+  // Do not request in advance if the homepage already has a fresh per-tab edition.
+  try{
+   const raw=sessionStorage.getItem("sb_public_fixture_snapshot_v2:index");
+   if(raw){const rows=JSON.parse(raw);if(Array.isArray(rows)&&rows.some(x=>x.key==="football|all|"+today&&Date.now()-x.at>=0&&Date.now()-x.at<60000))return;}
+   else if(sessionStorage.getItem("sb_public_fixtures_return_v1"))return;
+  }catch{}
+ }
+ const midnight=new Date(date+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight);
+ const from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):date;
+ const url="/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+date;
+ const started=Date.now(),controller=new AbortController(),timeout=home?12000:15000,timer=setTimeout(()=>controller.abort(),timeout);
+ const request=fetch(url,{cache:"no-store",priority:"high",signal:controller.signal});
+ // Avoid unhandled failures if the user leaves before the deferred runtime starts.
+ request.catch(()=>clearTimeout(timer));
+ let taken=false;
+ window.SBFirstFixtures=Object.freeze({take(path){
+  if(taken||path!==url||Date.now()-started>=timeout)return null;
+  taken=true;return request;
+ }});
+}catch{}
+})();
+</script>
 <script id="sb-launch-bootstrap">
 (()=>{try{const root=document.documentElement;if(!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true))return;root.classList.add('sb-app-mode');if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('sb_app_opened_v2'))return;sessionStorage.setItem('sb_app_opened_v2','1');root.classList.add('sb-app-launching');const finish=()=>root.classList.remove('sb-app-launching');document.addEventListener('animationend',e=>{if(e.target.id==='sbAppLaunch'&&e.animationName==='sbLaunchFade')finish();});window.addEventListener('pageshow',e=>{if(e.persisted)finish();});}catch(e){}})();
 </script>
@@ -145,21 +194,21 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SUPER BETS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<script src="/pwa/install-v5.js" defer></script>
-<link rel="stylesheet" href="/pwa/home-base-v1.css">
-<link rel="stylesheet" href="/pwa/app-v6.css">
-<link rel="stylesheet" href="/pwa/home-finish-v1.css">
-<link rel="stylesheet" href="/pwa/notifications-v1.css"><link rel="stylesheet" href="/pwa/saved-sync-v1.css"><script src="/pwa/saved-sync-v1.js" defer></script><script src="/pwa/notifications-v1.js" defer></script><script src="/pwa/app-v7.js?v=3b62f13" defer></script>
-<link rel="stylesheet" href="/pwa/sports-hub-v3.css"><link rel="stylesheet" href="/pwa/newsroom-v4.css"><link rel="stylesheet" href="/pwa/league-favorites-v1.css"><script src="/pwa/league-favorites-v1.js" defer></script><script src="/pwa/sports-hub-v7.js" defer></script>
-<script src="/pwa/news-runtime-v3.js" defer></script>
-<link rel="stylesheet" href="/pwa/home-matchday-v1.css"><link rel="stylesheet" href="/pwa/home-personal-v1.css"><link rel="stylesheet" href="/pwa/public-insights-v1.css"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css"><script src="/pwa/public-fixture-cache-v1.js" defer></script><script src="/pwa/home-matchday-v4.js" defer></script>
+<script src="/pwa/install-v5.js?v=7e7958c3f74e" defer></script>
+<link rel="stylesheet" href="/pwa/home-base-v1.css?v=4b3d8cf478ff">
+<link rel="stylesheet" href="/pwa/app-v6.css?v=3621ac160b02">
+<link rel="stylesheet" href="/pwa/home-finish-v1.css?v=0148989e1ad5">
+<link rel="stylesheet" href="/pwa/notifications-v1.css?v=668912c04e20"><link rel="stylesheet" href="/pwa/saved-sync-v1.css?v=4e1928f240ca"><script src="/pwa/saved-sync-v1.js?v=c52a6998c951" defer></script><script src="/pwa/notifications-v1.js?v=ccd605413278" defer></script><script src="/pwa/app-v7.js?v=3cb8ff1109ec" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v3.css?v=a041f16dbf04"><link rel="stylesheet" href="/pwa/newsroom-v4.css?v=107fcbed6cf1"><link rel="stylesheet" href="/pwa/league-favorites-v1.css?v=3115b0a2b3a3"><script src="/pwa/league-favorites-v1.js?v=5bcc3aa56015" defer></script><script src="/pwa/sports-hub-v7.js?v=04728ea67a33" defer></script>
+<script src="/pwa/news-runtime-v3.js?v=a5578cc61f1c" defer></script>
+<link rel="stylesheet" href="/pwa/home-matchday-v1.css?v=e2e8fb18ecde"><link rel="stylesheet" href="/pwa/home-personal-v1.css?v=3d3c1a646c3e"><link rel="stylesheet" href="/pwa/public-insights-v1.css?v=64f42bfdafa8"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css?v=05328f9b8a3b"><script src="/pwa/public-fixture-cache-v1.js?v=a5843f0ed94f" defer></script><script src="/pwa/home-matchday-v4.js?v=6a387ceb3dbf" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 
-<link rel="stylesheet" href="/pwa/match-journey-v1.css"><script src="/pwa/match-journey-v1.js" defer></script><script src="/pwa/home-runtime-v10.js" defer></script>
+<link rel="stylesheet" href="/pwa/match-journey-v1.css?v=d00e8db4d717"><script src="/pwa/match-journey-v1.js?v=fb9a1626a263" defer></script><script src="/pwa/home-runtime-v10.js?v=ef48dd337145" defer></script>
 
 
-<link rel="stylesheet" href="/pwa/compact-polish-v2.css"><link rel="stylesheet" href="/pwa/brand-icon-v3.css"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css"><script src="/pwa/app-pull-refresh-v1.js" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css"><script src="/pwa/app-health-v1.js" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=layout2"></head>
+<link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=92e6970374f6"></head>
 <body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb3" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>

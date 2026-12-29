@@ -2,15 +2,42 @@
 const PAGES=new Set(['/','/index.html','/jogos','/jogos.html','/profile','/profile.html','/live','/live.html']);
 const OFFLINE=`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070510"><title>Sem ligação | SUPER BETS</title><style>body{margin:0;min-height:100vh;min-height:100dvh;background:#0d0916;color:#f6eeff;display:grid;place-items:center;font:16px system-ui,sans-serif}main{box-sizing:border-box;width:min(92%,420px);padding:30px;border:1px solid #634483;border-radius:20px;background:#1a1226;text-align:center}.brand{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:19px;background:linear-gradient(145deg,#d9a8ff,#8732d3);color:#160b22;font-size:30px;font-weight:900;font-style:italic}h1{font-size:24px}p{color:#cdbbdc;line-height:1.55}button{padding:13px 22px;min-height:44px;background:#58357b;border:1px solid #ab79db;border-radius:10px;color:#fff;font:700 15px system-ui;cursor:pointer}</style></head><body><main><span class="brand">SB</span><h1>Sem ligação à internet</h1><p>Os jogos, prognósticos e dados da tua conta precisam de uma ligação ativa. Volta a ligar-te para veres informação atualizada.</p><button type="button" onclick="location.reload()">Tentar novamente</button></main></body></html>`;
 // Only bundled, public documents. Never cache APIs, private profile/admin, auth
-// callbacks, URLs with query strings, or cross-origin responses.
-const SHELL_CACHE='sb-public-shell-v45', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
+// callbacks, or cross-origin responses. Strictly public deep links may READ
+// the canonical static shell, but their responses are never written to it.
+const SHELL_CACHE='sb-public-shell-v46-3bbbbda9a5a4', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
 const PUBLIC_SHELLS=new Set(['/','/index.html','/jogos','/jogos.html']);
 const shellURL=u=>u.origin===self.location.origin&&PUBLIC_SHELLS.has(u.pathname)&&!u.search;
 const canonicalShell=path=>path==='/'||path==='/index.html'?'/':'/jogos';
+// Only recognised sports parameters use an existing public shell. Unknown,
+// duplicated, credential/recovery and account parameters always use the network.
+function publicQueryShell(u){
+ if(u.origin!==self.location.origin||!PUBLIC_SHELLS.has(u.pathname)||!u.search||u.search.length>700)return null;
+ const root=canonicalShell(u.pathname)==='/',seen=new Set();
+ const slug=/^[a-zA-Z0-9_-]{1,160}$/;
+ for(const [key,value] of u.searchParams){
+  if(seen.has(key)||!value)return null;seen.add(key);
+  if(root){if(key!=='news'||value!=='transfers')return null;continue;}
+  const valid=key==='sport'?['football','basketball'].includes(value):
+   key==='date'?/^\d{4}-\d{2}-\d{2}$/.test(value):
+   key==='status'?['all','live','upcoming','finished'].includes(value):
+   ['match','matchId','matchSlug','club','player'].includes(key)?slug.test(value):
+   key==='league'?/^[\p{L}\p{N} ._'’|&()/-]{1,150}$/u.test(value):
+   key==='leagueview'?value==='favorites':
+   key==='hub'?['mine','search','compare'].includes(value):
+   key==='tab'?['overview','matches','fixtures','results','standings','squad','transfers','stats','summary','h2h','lineups','odds','statistics'].includes(value):false;
+  if(!valid)return null;
+ }
+ return new URL(canonicalShell(u.pathname),u.origin);
+}
+
 const shellKey=u=>new Request(u.origin+canonicalShell(u.pathname),{credentials:'omit'});
 // Versioned public static CSS and JavaScript only. Never intercept API calls, account data or arbitrary assets.
-const STYLE_CACHE='sb-style-bundles-v32', STYLE_FRESH_AGE=300000;
+const STYLE_CACHE='sb-style-bundles-v33-6dae9e7da642', STYLE_FRESH_AGE=300000;
 const STYLE_BUNDLES=new Set(['/pwa/sports-layout-v1.css','/pwa/app-v7.js','/pwa/notifications-v1.js','/pwa/notifications-v1.css','/pwa/app-v6.css','/pwa/install-v5.js','/pwa/public-fixture-cache-v1.js','/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/games-base-v1.css','/pwa/games-finish-v4.css','/pwa/home-runtime-v10.js','/pwa/home-matchday-v3.js','/pwa/home-matchday-v1.css','/pwa/home-personal-v1.css','/pwa/public-insights-v1.css','/pwa/predictions-vip-v1.css','/pwa/news-runtime-v3.js','/pwa/newsroom-v4.css','/pwa/games-runtime-v14.js','/pwa/match-series-v2.js','/pwa/match-series-v2.css','/pwa/match-journey-v1.js','/pwa/match-journey-v1.css','/pwa/match-context-v1.js','/pwa/match-centre-v3.css','/pwa/games-account-v2.js','/pwa/sports-hub-v3.css','/pwa/sports-hub-v7.js','/pwa/compact-polish-v1.css','/pwa/compact-polish-v2.css','/pwa/brand-icon-v3.css','/pwa/home-matchday-v4.js','/pwa/app-pull-refresh-v1.css','/pwa/app-pull-refresh-v1.js','/pwa/app-health-v1.css','/pwa/app-health-v1.js','/pwa/saved-sync-v1.js','/pwa/saved-sync-v1.css','/pwa/league-favorites-v1.js','/pwa/league-favorites-v1.css']);
+// Fingerprints are Git blob prefixes: only exact, known public asset URLs are immutable.
+const ASSET_VERSIONS=Object.freeze({"/pwa/app-health-v1.css":"95cb0d6b093f","/pwa/app-health-v1.js":"3591c100994b","/pwa/app-pull-refresh-v1.css":"b3bf535bee7c","/pwa/app-pull-refresh-v1.js":"8b2108f7a957","/pwa/app-v6.css":"3621ac160b02","/pwa/app-v7.js":"3cb8ff1109ec","/pwa/brand-icon-v3.css":"e7758a31591c","/pwa/compact-polish-v1.css":"4577f804146d","/pwa/compact-polish-v2.css":"5750f66ec119","/pwa/entities.css":"e4d18d98401b","/pwa/entities.js":"bbbc3e54af24","/pwa/games-account-v2.js":"6606072170ce","/pwa/games-base-v1.css":"aa44429495ba","/pwa/games-finish-v4.css":"c48bfb576361","/pwa/games-runtime-v14.js":"43f1515e0e1e","/pwa/home-base-v1.css":"4b3d8cf478ff","/pwa/home-finish-v1.css":"0148989e1ad5","/pwa/home-matchday-v1.css":"e2e8fb18ecde","/pwa/home-matchday-v4.js":"6a387ceb3dbf","/pwa/home-personal-v1.css":"3d3c1a646c3e","/pwa/home-runtime-v10.js":"ef48dd337145","/pwa/install-v5.js":"7e7958c3f74e","/pwa/league-favorites-v1.css":"3115b0a2b3a3","/pwa/league-favorites-v1.js":"5bcc3aa56015","/pwa/match-centre-v3.css":"7a5867b8d3da","/pwa/match-context-v1.js":"c886a264fb10","/pwa/match-journey-v1.css":"d00e8db4d717","/pwa/match-journey-v1.js":"fb9a1626a263","/pwa/match-series-v2.css":"3b9a1dda777d","/pwa/match-series-v2.js":"604b4daf7e10","/pwa/news-runtime-v3.js":"a5578cc61f1c","/pwa/newsroom-v4.css":"107fcbed6cf1","/pwa/notifications-v1.css":"668912c04e20","/pwa/notifications-v1.js":"ccd605413278","/pwa/predictions-vip-v1.css":"05328f9b8a3b","/pwa/public-fixture-cache-v1.js":"a5843f0ed94f","/pwa/public-insights-v1.css":"64f42bfdafa8","/pwa/saved-sync-v1.css":"4e1928f240ca","/pwa/saved-sync-v1.js":"c52a6998c951","/pwa/sports-hub-v3.css":"a041f16dbf04","/pwa/sports-hub-v7.js":"04728ea67a33","/pwa/sports-layout-v1.css":"92e6970374f6"});
+const versionedAsset=u=>Object.prototype.hasOwnProperty.call(ASSET_VERSIONS,u.pathname)&&u.search==='?v='+ASSET_VERSIONS[u.pathname];
+const versionedPath=p=>ASSET_VERSIONS[p]?p+'?v='+ASSET_VERSIONS[p]:p;
 const stylePending=new Map();
 // Public CSS/JS are cached by exact URL, with bounded freshness. Never migrate
 // older bundles by filename: the same path may have changed between releases.
@@ -36,6 +63,9 @@ async function getStyle(url,priority='auto'){
  let cache,hit;
  try{cache=await caches.open(STYLE_CACHE);hit=await cache.match(assetKey(url));}catch{}
  if(!hit)return {response:await networkStyle(url,priority,cache),background:Promise.resolve()};
+ // A content fingerprint changes with every asset edit. Return the exact cached
+ // revision instantly; the bounded legacy policy remains for unversioned scripts.
+ if(versionedAsset(url))return {response:hit,background:Promise.resolve()};
  const at=Number(hit.headers.get('X-SB-Asset-Time'));
  if(at>0&&Date.now()-at>=0&&Date.now()-at<STYLE_FRESH_AGE)return {response:hit,background:Promise.resolve()};
  const background=networkStyle(url,'low',cache).then(response=>response.ok?response:null).catch(()=>null);
@@ -46,7 +76,7 @@ async function getStyle(url,priority='auto'){
 async function warmStyles(path){
  const type=canonicalShell(path)==='/'?'home':'games';
  const bundle=type==='home'?['/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/home-runtime-v10.js']:['/pwa/games-base-v1.css','/pwa/games-finish-v4.css','/pwa/games-runtime-v14.js'];
- await Promise.allSettled(bundle.map(async p=>{const result=await getStyle(new URL(p,self.location.origin),'low');await result.background;}));
+ await Promise.allSettled(bundle.map(async p=>{const result=await getStyle(new URL(versionedPath(p),self.location.origin),'low');await result.background;}));
 }
 async function cleanStyleCache(){
  for(const key of await caches.keys())if(key.startsWith('sb-style-bundles-')&&key!==STYLE_CACHE)await caches.delete(key);
@@ -68,14 +98,24 @@ async function storeShell(url,response){
  const cache=await caches.open(SHELL_CACHE);
  await cache.put(shellKey(url),new Response(copy.body,{status:200,headers}));
 }
+const documentWarmPending=new Map();
+async function warmPublicDocument(u){
+ if(!shellURL(u))return;
+ const key=canonicalShell(u.pathname);
+ if(documentWarmPending.has(key))return documentWarmPending.get(key);
+ const work=(async()=>{
+  const hit=await readShell(u);
+  if(hit&&Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return;
+  try{const response=await fetch(u.href,{credentials:'omit',cache:'no-store',priority:'low'});await storeShell(u,response);}catch{}
+ })();
+ documentWarmPending.set(key,work);
+ try{await work;}finally{documentWarmPending.delete(key);}
+}
 const warmPending=new Map();
 async function warmShell(path){
  const u=new URL(path,self.location.origin);if(!shellURL(u))return;
  if(warmPending.has(path))return warmPending.get(path);
- const work=(async()=>{const hit=await readShell(u);if(!hit||Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))>=SHELL_FRESH_AGE){
-  try{const response=await fetch(u.href,{credentials:'omit',cache:'no-store',priority:'low'});await storeShell(u,response);}catch{}}
-  await warmStyles(path);
- })();warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
+ const work=(async()=>{await warmPublicDocument(u);await warmStyles(path);})();warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
 }
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -94,19 +134,25 @@ self.addEventListener('fetch',event=>{
  const request=event.request;
  if(request.method!=='GET')return;
  const url=new URL(request.url);if(url.origin!==self.location.origin)return;
- if((request.destination==='style'||request.destination==='script')&&((!url.search&&STYLE_BUNDLES.has(url.pathname))||(url.pathname==='/pwa/sports-layout-v1.css'&&url.search==='?v=layout2')||(url.pathname==='/pwa/app-v7.js'&&url.search==='?v=3b62f13')||(url.pathname==='/pwa/entities.css'&&url.search==='?v=8')||(url.pathname==='/pwa/entities.js'&&url.search==='?v=9'))){
+ if((request.destination==='style'||request.destination==='script')&&(versionedAsset(url)||(!url.search&&STYLE_BUNDLES.has(url.pathname)))){
   const result=getStyle(url);
   event.respondWith(result.then(x=>x.response).catch(()=>fetch(request)));
   event.waitUntil(result.then(x=>x.background).catch(()=>{}));
   return;
  }
  if(request.mode!=='navigate')return;
- const publicPage=shellURL(url);
+ const publicPage=shellURL(url),queryShell=publicQueryShell(url);
  const network=Promise.resolve(event.preloadResponse).catch(()=>null).then(preload=>preload||fetch(request,PAGES.has(url.pathname)?{cache:'no-store'}:undefined));
  // Cache hits return immediately; network preload refreshes the shell for next time.
  // Expired/missing entries and all non-public routes always wait for the network.
  if(publicPage)event.waitUntil(network.then(response=>storeShell(url,response)).catch(()=>{}));
+ // Deep links reuse only the already-cached canonical document. On a cold visit
+ // the real navigation proceeds; warm the canonical URL separately in the background.
+ const queryHit=queryShell?readShell(queryShell):null;
+ if(queryHit)network.catch(()=>{});
+ if(queryHit)event.waitUntil(queryHit.then(hit=>hit?warmPublicDocument(queryShell):network.then(response=>response.ok?warmPublicDocument(queryShell):null)).catch(()=>{}));
  event.respondWith((async()=>{
+  if(queryHit&&request.cache!=='reload'&&request.cache!=='no-cache'){const hit=await queryHit;if(hit)return hit;}
   if(publicPage){const hit=await readShell(url);if(hit){if(request.cache==="reload"||request.cache==="no-cache"){try{const fresh=await network;return fresh.ok?fresh:hit;}catch{return hit;}}if(Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return hit;const fresh=await Promise.race([network.catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),300))]);return fresh?.ok?fresh:hit;}}
   try{return await network;}catch(error){if(!PAGES.has(url.pathname))throw error;
    return new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});

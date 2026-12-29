@@ -1,0 +1,69 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const bootstrap=fs.readFileSync('pwa/fixture-start-v1.js','utf8');
+const sw=fs.readFileSync('sb-sw.js','utf8');
+const origin='https://test.invalid';
+function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
+ const window={},calls=[],timers=[];
+ class Clock extends Date{constructor(...v){super(...(v.length?v:[date]));}static now(){return Date.parse(date);}}
+ const response=Promise.resolve(new Response('{"matches":[]}',{headers:{'Content-Type':'application/json'}}));
+ const u=new URL(path,origin);
+ vm.runInNewContext(bootstrap,{window,location:{pathname:u.pathname,search:u.search,hash:u.hash},document:{hidden:false,...extra.document},navigator:{onLine:true,...extra.navigator},sessionStorage:{getItem:k=>storage[k]||null},Intl,Date:Clock,URLSearchParams,AbortController,fetch:(url,opts)=>{calls.push({url,opts});return response;},setTimeout:f=>{timers.push(f);return timers.length;},clearTimeout(){}});
+ return {window,calls,response};
+}
+(async()=>{
+ let b=early('/#home');
+ assert.equal(b.calls.length,1);const url='/api/live?sport=football&status=all&date_from=2026-12-28&date_to=2026-12-28';
+ assert.equal(b.calls[0].url,url);assert.equal(b.window.SBFirstFixtures.take('/wrong'),null);assert.equal(b.window.SBFirstFixtures.take(url),b.response);assert.equal(b.window.SBFirstFixtures.take(url),null,'first request can be consumed only once');
+ b=early('/jogos?date=2026-07-04&sport=basketball&status=live','2026-07-03T15:00:00Z');assert.equal(b.calls[0].url,'/api/live?sport=basketball&status=live&date_from=2026-07-03&date_to=2026-07-04','Lisbon summer midnight range');
+ for(const path of ['/#news','/#vip','/#predictions','/profile','/jogos?match=abc','/jogos?club=abc','/jogos?league=abc','/jogos?access_token=secret'])assert.equal(early(path).calls.length,0,path);
+ assert.equal(early('/jogos','2026-12-28T15:00:00Z',{}, {document:{hidden:true}}).calls.length,0);
+ assert.equal(early('/#home','2026-12-28T15:00:00Z',{'sb_public_fixture_snapshot_v2:index':JSON.stringify([{key:'football|all|2026-12-28',at:Date.parse('2026-12-28T14:59:30Z')}])}).calls.length,0,'fresh home snapshot prevents unnecessary prefetch');
+ // Exercise the real service worker handlers against a mock cache/network.
+ const cacheNames=new Map(),networkCalls=[],handlers={};
+ const self={location:{origin},addEventListener:(name,cb)=>{(handlers[name]??=[]).push(cb);}};
+ const caches={async open(name){if(!cacheNames.has(name))cacheNames.set(name,new Map());const map=cacheNames.get(name);return {async match(req){return map.get(req.url)?.clone();},async put(req,res){map.set(req.url,res.clone());},async delete(req){return map.delete(req.url);}};},async keys(){return [...cacheNames.keys()];},async delete(name){return cacheNames.delete(name);}};
+ let rejectNetwork=false;
+ const fetch=async input=>{const url=typeof input==='string'?input:input.url;networkCalls.push(url);if(rejectNetwork)throw Error('offline');return new Response('network '+url,{headers:{'Content-Type':url.includes('.css')?'text/css':'text/html'}});};
+ const ctx={self,caches,fetch,URL,Request,Response,Headers,Date,Promise,setTimeout,clearTimeout,console};
+ vm.createContext(ctx);vm.runInContext(sw,ctx);
+ const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell})',ctx);
+ for(const p of ['/jogos?date=2026-12-28','/jogos?sport=basketball&match=abc123&matchId=abc123&matchSlug=home-away','/jogos?league=Liga+Portugal%7CPortugal','/?news=transfers'])assert(api.publicQueryShell(new URL(p,origin)),p);
+ for(const p of ['/profile?date=2026-12-28','/jogos?token=secret','/jogos?code=secret','/jogos?match=x&match=y','/jogos?match=../../evil','/jogos?date=2026-12-28&redirect=other','/?news=transfers&code=secret','/?prediction=abc'])assert.equal(api.publicQueryShell(new URL(p,origin)),null,p);
+ const canonical=new URL('/jogos',origin);
+ const stored=new Response('public shell',{headers:{'Content-Type':'text/html'}});
+ await api.storeShell(canonical,stored);
+ const exactCache=await caches.open(api.SHELL_CACHE);
+ assert.equal(await (await exactCache.match(api.shellKey(canonical))).text(),'public shell');
+ // Never put query navigation content into the canonical shell.
+ await api.storeShell(new URL('/jogos?match=x',origin),new Response('query',{headers:{'Content-Type':'text/html'}}));
+ assert.equal(await (await api.readShell(canonical)).text(),'public shell');
+ function nav(path,cache='default'){
+  const waits=[];let result;const request={method:'GET',mode:'navigate',destination:'document',url:new URL(path,origin).href,cache};
+  handlers.fetch[0]({request,preloadResponse:Promise.resolve(null),respondWith:v=>result=v,waitUntil:v=>waits.push(v)});
+  return {result,waits};
+ }
+ rejectNetwork=true;
+ let navResult=nav('/jogos?match=abc&date=2026-12-28');
+ assert.equal(await (await navResult.result).text(),'public shell','public match deep link uses cached canonical static shell even offline');
+ await Promise.allSettled(navResult.waits);
+ navResult=nav('/jogos?code=secret');assert.equal((await navResult.result).status,503,'auth parameter must not use public shell');
+ rejectNetwork=false;
+ navResult=nav('/jogos?match=abc','reload');assert.match(await (await navResult.result).text(),/^network /,'explicit reload still fetches actual link');
+ await Promise.allSettled(navResult.waits);
+ const css='/pwa/sports-layout-v1.css',asset=new URL(css+'?v='+api.ASSET_VERSIONS[css],origin);
+ assert(api.versionedAsset(asset));assert(!api.versionedAsset(new URL(css+'?v=made-up',origin)));
+ const ac=await caches.open(api.STYLE_CACHE);
+ await ac.put(new Request(asset.href,{credentials:'omit'}),new Response('cached CSS',{headers:{'Content-Type':'text/css','X-SB-Asset-Time':String(Date.now()-86400000)}}));
+ const before=networkCalls.length;
+ const got=await api.getStyle(asset);
+ assert.equal(await got.response.text(),'cached CSS');await got.background;
+ assert.equal(networkCalls.length,before,'fingerprinted static asset uses zero revalidation requests');
+ // Every public HTML file's local stylesheet/script points at its exact declared fingerprint.
+ for(const path of ['index.html','jogos.html','profile.html']){
+  const html=fs.readFileSync(path,'utf8');
+  for(const m of html.matchAll(/(?:src|href)="(\/pwa\/[^"?]+\.(?:js|css))\?v=([a-f0-9]{12})"/g))assert.equal(api.ASSET_VERSIONS[m[1]],m[2],path+' '+m[1]);
+  assert(!/(?:src|href)="\/pwa\/[^"?]+\.(?:js|css)"/.test(html),'unversioned public script or stylesheet: '+path);
+  if(path!=='profile.html')assert(html.includes('<script id="sb-fixture-start-v1">\n'+bootstrap+'</script>'),'bootstrap synchronized: '+path);
+ }
+ console.log('PASS performance: one early request, exact date/sport/status, no speculative private/detail fetch, public deep links reuse static shell only, immutable asset cache, all HTML fingerprints synchronized.');
+})().catch(err=>{console.error(err);process.exitCode=1;});

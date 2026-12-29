@@ -83,7 +83,7 @@ function matchKickoff(g){
   if(pending.has(d))return pending.get(d);
   const work=(async()=>{
    const midnight=new Date(d+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight),from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):d;
-   const response=await fetch("/api/live?sport=football&status=all&date_from="+encodeURIComponent(from)+"&date_to="+encodeURIComponent(d),{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!response.ok)throw Error("Dados indisponíveis");const data=await response.json();if(!Array.isArray(data.matches))throw Error("Dados indisponíveis");
+   const url="/api/live?sport=football&status=all&date_from="+encodeURIComponent(from)+"&date_to="+encodeURIComponent(d);const early=window.SBFirstFixtures?.take(url);const response=await (early||fetch(url,{cache:"no-store",signal:AbortSignal.timeout(12000)}));if(!response.ok)throw Error("Dados indisponíveis");const data=await response.json();if(!Array.isArray(data.matches))throw Error("Dados indisponíveis");
    if(d===day())window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,true);
    const matches=data.matches.filter(g=>day(new Date(kick(g)))===d),item=write(d,matches,data);
    if(d===day())window.SBHub?.homeUpdate(item.matches);

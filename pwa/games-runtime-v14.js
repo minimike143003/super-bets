@@ -799,7 +799,7 @@ function fetchMatchRange(modality,st,a,b,priority="auto",coverage="base",competi
  const key=[modality,st,a,b,coverage,competition].join("|"),existing=fixtureRangePending.get(key);if(existing)return existing;
  const query="/api/live?sport="+modality+"&status="+st+"&date_from="+a+"&date_to="+b+(coverage==="base"?"":"&coverage="+coverage)+(competition?"&competition="+encodeURIComponent(competition):"");
  const promise=(async()=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),coverage==="priority"?35000:15000);
- try{const response=await fetch(query,{cache:"no-store",priority,signal:controller.signal});
+ try{const early=coverage==="base"&&!competition?window.SBFirstFixtures?.take(query):null;const response=await (early||fetch(query,{cache:"no-store",priority,signal:controller.signal}));
  const data=await response.json();if(!response.ok)throw new Error(data.error||"Erro ao carregar jogos");if(Array.isArray(data.matches))window.SBNotifications?.observeFixtures(data.matches,modality,data.updatedAt,st==="all"&&a<=lisbonDay(new Date())&&b===lisbonDay(new Date())&&coverage==="base"&&!competition,st==="live"&&b===lisbonDay(new Date())&&coverage==="base"&&!competition);return {matches:Array.isArray(data.matches)?data.matches:[],partial:!!data.partial,sourceLimited:!!data.sourceLimited,coverage:data.coverage||"base",sourceAt:sbMomentSnapshotTime(data.updatedAt)};}
  finally{clearTimeout(timeout);}})();
  fixtureRangePending.set(key,promise);promise.then(()=>fixtureRangePending.delete(key),()=>fixtureRangePending.delete(key));return promise;
