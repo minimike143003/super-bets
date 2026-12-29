@@ -1497,7 +1497,7 @@ detailContent.innerHTML=html;
 for(const badge of detailContent.querySelectorAll(".sbh-detail-alert[data-expires]"))setTimeout(()=>{if(badge.isConnected)badge.remove();},Math.max(0,Number(badge.dataset.expires)-Date.now()));
 
 let currentTab=activeTab;
-const renderContext=()=>{const pane=detailContent.querySelector("#detailPane");if(!pane)return;if(currentTab==="form")pane.innerHTML=mcFormHtml(ctx,session);else if(["table","goals"].includes(currentTab)){pane.innerHTML=mcTableHtml(ctx,session,currentTab);mcApplyLeaderFilters(session,currentTab);}};
+const renderContext=()=>{const pane=detailContent.querySelector("#detailPane");if(!pane)return;const focus=sbCaptureDetailFocus(pane);if(currentTab==="form")pane.innerHTML=mcFormHtml(ctx,session);else if(["table","goals"].includes(currentTab)){pane.innerHTML=mcTableHtml(ctx,session,currentTab);mcApplyLeaderFilters(session,currentTab);}sbRestoreDetailFocus(pane,focus);};
 if(session)session.renderContext=renderContext;
 const renderRelated=()=>{if(detailSession!==session||detailContent.querySelector("[data-detail-tab].active")?.dataset.detailTab!=="related")return;const pane=detailContent.querySelector("#detailPane");if(pane)pane.innerHTML=getPane("related");};
 const activate=(key,fromUser=false)=>{if(!Object.hasOwn(paneBuilders,key)&&!contextTabs.some(([k])=>k===key))key="overview";currentTab=key;const tabs=detailContent.querySelector(".detail-tabs"),pane=detailContent.querySelector("#detailPane");let selected=null;detailContent.querySelectorAll("[data-detail-tab]").forEach(x=>{const on=x.dataset.detailTab===key;x.classList.toggle("active",on);x.setAttribute("aria-pressed",String(on));if(on)selected=x;});if(contextTabs.some(([k])=>k===key)){renderContext();mcFetchContext(ctx,session,key);}else{const markup=getPane(key);if(pane.dataset.renderedTab!==key||key==="tab0"||fromUser)pane.innerHTML=markup;}pane.dataset.renderedTab=key;if(key==="related")window.SBMatchContext?.load(ctx,session,renderRelated);if(selected&&tabs){const r=selected.getBoundingClientRect(),t=tabs.getBoundingClientRect();if(r.left<t.left)tabs.scrollLeft-=t.left-r.left+5;else if(r.right>t.right)tabs.scrollLeft+=r.right-t.right+5;}if(fromUser&&tabs){const card=detailOverlay.querySelector(".detail-card"),delta=pane.getBoundingClientRect().top-tabs.getBoundingClientRect().bottom-8;if(delta<0)card.scrollTop=Math.max(0,card.scrollTop+delta);}};
@@ -1508,17 +1508,57 @@ detailContent.onclick=e=>{const seriesView=e.target.closest("[data-mc-series-vie
 return statusOf(root);
 }
 let detailSession=null,detailTimer=null;
+// The provider can publish events and statistics beside the match object.
+// Compare the entire response, ignoring only freshness metadata, not content.
+function sbDetailSignature(data){return JSON.stringify(data,(k,v)=>k==="_sbObservedAt"||k==="updatedAt"?undefined:v);}
+function sbDetailIdentityMismatch(root,id,slug){
+ const explicitId=field(root,["id","match_id","fixture_id","event_id"],""),explicitSlug=field(root,["slug","match_slug"],"");
+ return !!((id&&explicitId!==""&&String(explicitId)!==String(id))||(!id&&slug&&explicitSlug!==""&&String(explicitSlug)!==String(slug)));
+}
+function sbDetailDelay(session){return session.status==="live"?(navigator.connection?.saveData?25000:9000):session.status==="upcoming"||session.status==="finished"?25000:15000;}
+function sbCanPollDetail(session){return detailSession===session&&!document.hidden&&navigator.onLine!==false&&(!session.loaded||session.status!=="finished");}
+function sbScheduleDetail(session,delay=sbDetailDelay(session)){
+ clearTimeout(detailTimer);detailTimer=null;
+ if(sbCanPollDetail(session))detailTimer=setTimeout(()=>{detailTimer=null;if(detailSession===session)refreshDetail();},Math.max(0,delay));
+}
+function sbResumeDetail(){
+ const session=detailSession;if(!session||session.loading||!sbCanPollDetail(session))return;
+ const elapsed=Date.now()-(session.lastDetailFetch||0),delay=sbDetailDelay(session);
+ if(!session.lastDetailFetch||elapsed>=delay)refreshDetail();else sbScheduleDetail(session,delay-elapsed);
+}
+// Preserve keyboard position, mobile tab strip and text field while data refreshes.
+function sbCaptureDetailFocus(container){
+ const el=document.activeElement;if(!el||!container.contains(el))return null;
+ const key=["data-mc-leader-search","data-detail-tab","data-mc-mine","data-mc-event-filter","data-mc-event-order","data-mc-series-view","data-mc-series-limit","data-detail-refresh"].find(k=>el.hasAttribute(k));
+ if(!key)return null;
+ return {key,value:el.getAttribute(key),start:typeof el.selectionStart==="number"?el.selectionStart:null,end:typeof el.selectionEnd==="number"?el.selectionEnd:null};
+}
+function sbRestoreDetailFocus(container,state){
+ if(!state)return;
+ const el=[...container.querySelectorAll("["+state.key+"]")].find(x=>x.getAttribute(state.key)===state.value);
+ if(!el)return;el.focus({preventScroll:true});if(state.start!==null&&typeof el.setSelectionRange==="function")try{el.setSelectionRange(state.start,state.end);}catch{}
+}
 function closeDetail(){
  if(!detailSession)return;
- const session=detailSession;detailSession=null;window.SBApp?.clearMatch();window.SBMatchJourney?.close();clearTimeout(detailTimer);session.controller?.abort();session.contextController?.abort();
+ const session=detailSession;detailSession=null;window.SBApp?.clearMatch();window.SBMatchJourney?.close();clearTimeout(detailTimer);detailTimer=null;session.controller?.abort();session.contextController?.abort();
  detailOverlay.classList.remove("open");document.body.style.overflow=session.oldOverflow;
- if(session.focus.isConnected)session.focus.focus();else window.SBMatchJourney?.restoreFocus(session.focus);
+ if(session.focus.isConnected)session.focus.focus({preventScroll:true});else{
+  const ds=session.btn.dataset;
+  const replacement=[...document.querySelectorAll(".match-open[data-match-id]")].find(el=>!el.disabled&&el.getClientRects().length&&el.dataset.matchSport===ds.matchSport&&(ds.matchId?el.dataset.matchId===ds.matchId:el.dataset.matchSlug===ds.matchSlug));
+  if(replacement)replacement.focus({preventScroll:true});else window.SBMatchJourney?.restoreFocus(session.focus);
+ }
  sbQueueMobileBackFilters();
  setTimeout(()=>{if(!detailSession&&!document.hidden)sbResumeMatchday();},0);
 }
 async function refreshDetail(){
  const session=detailSession;if(!session||session.loading)return;
- clearTimeout(detailTimer);if(document.hidden){detailTimer=setTimeout(refreshDetail,35000);return;}
+ clearTimeout(detailTimer);detailTimer=null;if(document.hidden)return;
+ if(navigator.onLine===false){
+  const sync=detailContent.querySelector(".detail-sync-status");
+  if(sync)sync.textContent="Sem ligação · últimos dados mantidos";
+  else if(!session.loaded&&!session.hasPreview){detailTitle.textContent="Sem ligação";detailContent.innerHTML='<div class="detail-empty"><b>Sem ligação à internet.</b><p>Os detalhes serão carregados quando a ligação regressar.</p><button type="button" data-detail-refresh class="detail-refresh">TENTAR NOVAMENTE</button></div>';detailContent.onclick=e=>{if(e.target.closest("[data-detail-refresh]"))refreshDetail();};}
+  return;
+ }
  session.loading=true;session.lastDetailFetch=Date.now();session.controller=new AbortController();const timeout=setTimeout(()=>session.controller.abort(),15000);
  const sync=detailContent.querySelector(".detail-sync-status");if(sync)sync.textContent=session.hasPreview&&!session.loaded?"Últimos dados · a confirmar…":"A atualizar dados…";
  const refreshButton=detailContent.querySelector("[data-detail-refresh]");if(refreshButton)refreshButton.disabled=true;
@@ -1529,15 +1569,17 @@ async function refreshDetail(){
  const path="/api/live-detail?"+query,early=window.SBFirstMatch?.take(path,session.controller.signal);
  const r=await (early||(window.SBLiveTransport?.fetch||fetch)(path,{cache:"no-store",priority:"high",signal:session.controller.signal}));const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");
  if(detailSession!==session)return;
- const notificationRoot=data.match||data.fixture||data.data?.match||data.data||data;const notificationId=field(notificationRoot,["id","match_id","fixture_id"],id||"");if(notificationRoot&&(!id||String(notificationId)===String(id)))window.SBNotifications?.observeFixtures([{...notificationRoot,id:id||notificationId,slug:slug||notificationRoot.slug,home_slug:notificationRoot.home_slug||session.btn.dataset.homeSlug,away_slug:notificationRoot.away_slug||session.btn.dataset.awaySlug}],sport,data._sbObservedAt||data.updatedAt,false);
+ const notificationRoot=data.match||data.fixture||data.data?.match||data.data||data;
+ if(sbDetailIdentityMismatch(notificationRoot,id,slug))throw new Error("A fonte devolveu outra partida. Tenta novamente.");
+ const notificationId=field(notificationRoot,["id","match_id","fixture_id"],id||"");if(notificationRoot&&(!id||String(notificationId)===String(id)))window.SBNotifications?.observeFixtures([{...notificationRoot,id:id||notificationId,slug:slug||notificationRoot.slug,home_slug:notificationRoot.home_slug||session.btn.dataset.homeSlug,away_slug:notificationRoot.away_slug||session.btn.dataset.awaySlug}],sport,data._sbObservedAt||data.updatedAt,false);
  window.SBFixtureCache?.writeDetail(sport||"football",id||"",slug||"",data,statusOf(notificationRoot));
  const active=detailContent.querySelector(".detail-tab.active")?.dataset.detailTab||"overview";
- const card=detailOverlay.querySelector(".detail-card"),scroll=card.scrollTop;const signature=JSON.stringify(data.match||data.fixture||data.data||data,(k,v)=>k==="_sbObservedAt"||k==="updatedAt"?undefined:v);if(session.loaded&&session.detailSignature===signature){for(const badge of detailContent.querySelectorAll(".sbh-detail-alert[data-expires]"))if(Number(badge.dataset.expires)<=Date.now())badge.remove();if(sync)sync.textContent="Dados SportScore · "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});if(refreshButton)refreshButton.disabled=false;}else{session.detailSignature=signature;session.status=showDetail(data,session.btn,active);session.loaded=true;card.scrollTop=scroll;}
+ const card=detailOverlay.querySelector(".detail-card"),scroll=card.scrollTop;const signature=sbDetailSignature(data);if(session.loaded&&session.detailSignature===signature){for(const badge of detailContent.querySelectorAll(".sbh-detail-alert[data-expires]"))if(Number(badge.dataset.expires)<=Date.now())badge.remove();if(sync)sync.textContent="Dados SportScore · "+new Date().toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit"});if(refreshButton)refreshButton.disabled=false;}else{const focus=sbCaptureDetailFocus(detailContent),tabScroll=detailContent.querySelector(".detail-tabs")?.scrollLeft;session.status=showDetail(data,session.btn,active);session.detailSignature=signature;session.loaded=true;const tabs=detailContent.querySelector(".detail-tabs");if(tabs&&tabScroll!==undefined)tabs.scrollLeft=tabScroll;sbRestoreDetailFocus(detailContent,focus);card.scrollTop=scroll;}
  }catch(e){
  if(detailSession!==session)return;
  if(session.loaded||session.hasPreview){if(sync)sync.textContent="Não foi possível atualizar · últimos dados mantidos";if(refreshButton)refreshButton.disabled=false;}
  else{detailTitle.textContent="Detalhes indisponíveis";detailContent.innerHTML='<div class="detail-empty"><b>Não foi possível carregar a partida.</b><p>'+esc(e.message)+'</p><button type="button" data-detail-refresh class="detail-refresh">TENTAR NOVAMENTE</button></div>';detailContent.onclick=e=>{if(e.target.closest("[data-detail-refresh]"))refreshDetail();};}
- }finally{clearTimeout(timeout);session.loading=false;if(detailSession===session&&(!session.loaded||session.status!=="finished"))detailTimer=setTimeout(refreshDetail,session.status==="live"?(navigator.connection?.saveData?25000:9000):session.status==="upcoming"||session.status==="finished"?25000:15000);}
+ }finally{clearTimeout(timeout);session.loading=false;if(detailSession===session)sbScheduleDetail(session);}
 }
 function openDetail(btn,trigger,entityPreview){
  if(detailSession)closeDetail();
@@ -1644,8 +1686,10 @@ function sbPrimaryRefreshDelay(selectedDay,today,st,record){if(selectedDay!==tod
 function sbDuePrimary(){return Date.now()-lastPrimaryStarted>=sbPrimaryRefreshDelay(date(),lisbonDay(new Date()),status,primaryFixtureCache.get(activePrimaryKey));}
 function sbResumeMatchday(){if(detailSession||document.hidden||primaryLoadingKey)return;if(sbDuePrimary()||!primaryFixtureCache.has(activePrimaryKey)){load();return;}const r=primaryFixtureCache.get(activePrimaryKey),d=date(),today=lisbonDay(new Date()),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(d+"T00:00:00Z")),from=hour==="01"?addDaysISO(d,-1):d;sbRecoverLeagueDay(r,loadGeneration);sbRefreshPriority(sport,status,from,d,loadGeneration,r);sbRefreshCatalogue(sport,today,loadGeneration,r);}
 function refresh(force=false){if(!timer)timer=setInterval(()=>{if(document.hidden||detailSession||navigator.onLine===false)return;if(sbDuePrimary())load();else if(!navigator.connection?.saveData)sbPulseLiveFixtures();},10000);return detailSession?Promise.resolve():load(force);}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)return;tickLiveClocks();if(detailSession){if(detailSession.status!=="finished"&&Date.now()-(detailSession.lastDetailFetch||0)>=9000)refreshDetail();}else sbResumeMatchday();});
-window.addEventListener("pageshow",e=>{if(e.persisted&&!document.hidden&&!detailSession)sbResumeMatchday();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(detailTimer);detailTimer=null;return;}tickLiveClocks();if(detailSession)sbResumeDetail();else sbResumeMatchday();});
+window.addEventListener("offline",()=>{clearTimeout(detailTimer);detailTimer=null;});
+window.addEventListener("online",()=>{if(detailSession)sbResumeDetail();else sbResumeMatchday();});
+window.addEventListener("pageshow",e=>{if(e.persisted&&!document.hidden){if(detailSession)sbResumeDetail();else sbResumeMatchday();}});
 const refreshButton=document.getElementById("refreshLiveButton");
 if(refreshButton)refreshButton.addEventListener("click",async()=>{if(refreshButton.classList.contains("is-refreshing"))return;refreshButton.classList.add("is-refreshing");refreshButton.setAttribute("aria-busy","true");try{await refresh(true);}finally{refreshButton.classList.remove("is-refreshing");refreshButton.removeAttribute("aria-busy");}});
 setInterval(tickLiveClocks,10000);
