@@ -99,3 +99,15 @@ html[data-sb-view="home"] #home #sbHomeVipPromo{position:relative;display:flex!i
 @media(max-width:350px){
  #home #sbHomeVipPromo .sb-prm-link{flex:1 0 100%;width:100%}
 }
+/* The compact homepage shell uses a named grid for heading, intro and actions.
+   Span both tracks; on desktop the banner becomes a single horizontal strip. */
+html[data-sb-view="home"] #home #sbHomeVipPromo{grid-column:1/-1!important}
+@media(min-width:721px){
+ html[data-sb-view="home"] #home #sbHomeVipPromo{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"promohead promoconversion" "promocopy promoconversion" "promonote promoconversion";align-items:center;column-gap:22px;row-gap:5px;padding:13px 15px!important}
+ #home #sbHomeVipPromo .sb-prm-top{grid-area:promohead}
+ #home #sbHomeVipPromo .sb-prm-copy{grid-area:promocopy}
+ #home #sbHomeVipPromo .sb-prm-note{grid-area:promonote;font-size:11px!important}
+ #home #sbHomeVipPromo .sb-prm-bottom{grid-area:promoconversion;align-self:stretch;justify-content:flex-end;align-content:center;flex-wrap:wrap;gap:12px;padding:0 0 0 16px!important;border-top:0!important;border-left:1px solid #9777b44c!important}
+ #home #sbHomeVipPromo .sb-prm-cost{flex:1 0 auto}
+ #home #sbHomeVipPromo .sb-prm-link{flex:1 0 auto;min-width:132px}
+}
