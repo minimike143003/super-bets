@@ -1,0 +1,46 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const read=f=>fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8');
+const source=read('pwa/vip-library-v1.js'),runtime=read('pwa/home-runtime-v10.js'),html=read('index.html');
+const storage=new Map();
+const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};
+const launch=store=>{const window={localStorage:store};vm.runInNewContext(source,{window});return window.SBVipLibrary;};
+const a=launch(localStorage),rows=[{id:'p1',analysis:'PRIVATE DATA'},{id:'p2'},{id:'p3'}];
+const ids=items=>Array.from(items,r=>r.id);
+assert.equal(a.toggle('member-a','p1'),null);
+a.activate('member-a',rows);assert(a.persistent());assert.equal(a.toggle('member-b','p1'),null);assert.equal(a.toggle('member-a','unknown'),null);
+assert.equal(a.toggle('member-a','p1'),true);assert.equal(a.toggle('member-a','p3'),true);assert.deepEqual(ids(a.list(rows)),['p1','p3']);
+assert.equal(storage.size,1);assert.equal([...storage.values()][0],'["p1","p3"]');
+assert(![...storage.values()][0].includes('PRIVATE DATA'));
+a.activate('member-a',[rows[1],rows[2]]);assert(!a.has('p1'));assert.equal(a.toggle('member-a','p1'),null);assert.deepEqual(ids(a.list(rows)),['p3']);
+a.reset();assert.deepEqual(ids(a.list(rows)),[]);assert.equal(a.toggle('member-a','p3'),null);
+a.activate('member-b',rows);assert.deepEqual(ids(a.list(rows)),[]);assert(a.toggle('member-b','p2'));
+a.reset();a.activate('member-a',rows);assert.deepEqual(ids(a.list(rows)),['p1','p3']);
+const fresh=launch(localStorage);fresh.activate('member-a',rows);assert(fresh.has('p1'));assert.equal(fresh.toggle('member-a','p1'),false);
+const blocked=launch({getItem(){throw Error('disabled')},setItem(){throw Error('disabled')}});
+blocked.activate('member-a',rows);assert(!blocked.persistent());assert(blocked.toggle('member-a','p1'));assert(blocked.has('p1'));blocked.reset();assert(!blocked.has('p1'));
+const quota=launch({getItem(){return '[]'},setItem(){throw Error('quota')}});quota.activate('member-a',rows);assert(quota.persistent());assert(quota.toggle('member-a','p1'));assert(!quota.persistent());
+assert.match(runtime,/window\.SBVipLibrary\?\.reset\(\)/);
+assert.match(runtime,/if\(!active\(\)\)return false;if\(error\)throw error;[\s\S]*?window\.SBVipLibrary\?\.activate\(user\.id,rows\)/);
+assert.match(runtime,/if\(sbVipGateState!==\x27approved\x27\|\|!currentVipUser\|\|!Array\.isArray\(sbVipDayData\)\)return;/);
+assert.match(html,/data-vip-day="saved"/);
+assert(html.indexOf('/pwa/vip-library-v1.js')<html.indexOf('/pwa/home-runtime-v10.js'));
+console.log('PASS VIP library: verified account/row scoping, logout/revocation reset, per-account persistence, missing rows, storage failure, IDs only, routing.');
+// Exercise the real card renderer and click handlers with a minimal DOM.
+function node(tag='div'){
+ return {tag,children:[],dataset:{},attrs:{},events:{},textContent:'',className:'',classList:{add(){}},append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this.events[k]=v},querySelector(selector){const match=n=>selector==='.'+n.className;for(const child of this.children){if(match(child))return child;const sub=child.querySelector(selector);if(sub)return sub;}return null;},focus(){this.focused=true;}};
+}
+const grid=node(),count=node(),feedback=node(),dayLabel=node(),tab=node('button');
+const dom={getElementById:id=>({vipPredictionGrid:grid,sbVipSavedCount:count,sbVipBookmarkStatus:feedback,sbVipDayLabel:dayLabel})[id],querySelector:()=>tab,createElement:tag=>node(tag)};
+const data=[{id:'p1',match:'Teste',status:'WON',analysis:'Texto',created_at:'2026-12-29T10:00:00Z'},{id:'p2',match:'Teste 2',status:'PENDING'}];
+const book=launch({getItem:()=>null,setItem(){}});
+book.activate('member-a',data);
+const ctx={document:dom,window:{SBVipLibrary:book},sbVipGateState:'approved',currentVipUser:{id:'member-a'},sbVipDayData:data,sbVipDayMode:'today',sbVipDayDate:'2026-12-29',sbVipBrowse:{expanded:new Set()},safeStatus:s=>s,predictionSplitTeams:()=>null,predictionBadgeForCard(){},sbPredDayRows:r=>r,sbVipDayChange(){},Date};
+ctx.renderVipPredictions=rows=>ctx.renderVipPredictionCards(book.list(rows),false,book.list(rows).length>0);
+vm.createContext(ctx);
+vm.runInContext(runtime.slice(runtime.indexOf('function sbVipPaintSaved('),runtime.indexOf('function renderVipPredictions('))+runtime.slice(runtime.indexOf('function sbVipHasAnalysis('),runtime.indexOf('function renderVipAdvancedStats(')),ctx);
+ctx.renderVipPredictionCards(data);
+const button=grid.querySelector('.sb-vip-bookmark');assert.equal(button.attrs['aria-pressed'],'false');button.events.click();assert.equal(button.attrs['aria-pressed'],'true');assert.equal(count.textContent,'1');assert(book.has('p1'));
+ctx.sbVipGateState='blocked';button.events.click();assert(book.has('p1'),'blocked gate must refuse toggle even if a stale button is invoked');
+ctx.sbVipGateState='approved';ctx.sbVipDayMode='saved';ctx.renderVipPredictions(data);
+const savedButton=grid.querySelector('.sb-vip-bookmark');savedButton.events.click();assert(!book.has('p1'));assert.equal(count.textContent,'0');assert(grid.querySelector('.empty sb-pro-pred-empty sb-vip-saved-empty'));assert(tab.focused);assert.equal(dayLabel.textContent,'Guardadas neste dispositivo');
+console.log('PASS real card renderer: save/remove state, count, saved empty view, focus restoration and blocked gate.');

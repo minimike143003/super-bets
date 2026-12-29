@@ -46,3 +46,18 @@ main.sb-home-page #vip-content .sb-mbr-alltime{margin:0 0 11px!important}
 @media(max-width:540px){
   main.sb-home-page #vip-content .sb-mbr-alert-link{grid-column:1/-1;min-height:42px}
 }
+
+/* Personal library: easily reachable from the member's existing prediction list. */
+main.sb-home-page #vip-content .sb-pred-day-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+main.sb-home-page #vip-content .sb-vip-saved-tab[aria-pressed=true]{border-color:#b991e6!important;background:#50346c!important}
+main.sb-home-page #vip-content .sb-vip-bookmark{
+ display:flex!important;align-items:center;justify-content:center;gap:7px;min-height:44px;width:100%;padding:8px 12px!important;
+ border:1px solid #6c4d88!important;border-radius:9px!important;background:#241a30!important;color:#e3cff7!important;
+ box-shadow:none!important;text-transform:none!important;font-size:13px!important;font-weight:750!important;letter-spacing:0!important;
+}
+main.sb-home-page #vip-content .sb-vip-bookmark[aria-pressed=true]{border-color:#b48dde!important;background:#4a3164!important;color:#faf1ff!important}
+main.sb-home-page #vip-content .sb-vip-bookmark-icon{font-size:21px;line-height:1;color:#e0bbff}
+main.sb-home-page #vip-content :is(.sb-vip-bookmark,.sb-vip-saved-tab):focus-visible{outline:2px solid #e0bbff;outline-offset:3px}
+main.sb-home-page #vip-content .sb-vip-bookmark-status{font-size:12px;color:#dfc5f6;line-height:1.5;text-align:left;margin:0 0 8px}
+main.sb-home-page #vip-content .sb-vip-bookmark-status:empty{margin:0}
+@media(max-width:540px){main.sb-home-page #vip-content .sb-pred-day-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
