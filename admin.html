@@ -1,339 +1,95 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070510">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0812"><meta name="robots" content="noindex,nofollow">
 <title>SUPER BETS | Administração</title>
-<style>
-:root{--bg:#070b16;--blue:#36a5ff;--cyan:#78d5ff;--muted:#91a2bc;--line:#263c5c;--white:#f4f8ff;--green:#49dfa0;--red:#ff8585;--gold:#e7c56d}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0,#17345d 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}.container{max-width:980px;margin:35px auto}.brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:950;letter-spacing:1.5px;font-size:24px}.mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#58c5ff,#1766dc);color:#061326;font-size:24px;font-style:italic}.brand span:last-child{color:var(--cyan)}.eyebrow{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin:13px 0 28px}.card{background:linear-gradient(145deg,#14223b,#0d1628);border:1px solid var(--line);padding:24px;border-radius:18px;margin-top:17px;box-shadow:0 15px 40px #0003}h1{font-size:22px;margin:0 0 6px}h2{font-size:18px;margin:0 0 16px}.hint{font-size:13px;color:var(--muted);margin:0 0 17px}label{display:block;font-size:12px;color:#c3d4eb;font-weight:700;margin:13px 0 6px}input,select{width:100%;padding:13px;border:1px solid #2b4264;border-radius:9px;background:#091426;color:white;font:inherit;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #36a5ff20}button{background:linear-gradient(110deg,#56c7ff,#2878f2);color:#061326;padding:12px 16px;border:0;border-radius:9px;font-weight:950;letter-spacing:.4px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:19px}.secondary{background:#152943;color:var(--white);border:1px solid #345174}.danger{background:#48212c;color:#ffdce1;border:1px solid #83404e}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px}.wide{grid-column:1/-1}#message,#loginMessage{white-space:pre-wrap;font-size:13px;color:var(--cyan);line-height:1.5;min-height:18px}.hidden{display:none!important}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:760px;background:#0d1628}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}td select{min-width:130px;padding:9px}.status{font-weight:900}.won{color:var(--green)}.lost{color:var(--red)}.pending{color:var(--gold)}.rowactions{display:flex;gap:7px;align-items:center}.rowactions button{padding:9px 11px}.back{display:inline-block;margin-top:18px;color:var(--cyan)}@media(max-width:620px){body{padding:14px}.container{margin:20px auto}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.card{padding:18px}.topline{align-items:flex-start}}
-</style><style id="sb-purple-admin-legacy-rebuild-v2">
-body{background:radial-gradient(ellipse at 50% 0,#51217a55,transparent 48%),#090711!important;color:#f7f2ff!important}
-.brand span:last-child{color:#c99aff!important}.mark{background:linear-gradient(145deg,#d2a7ff,#7c3aed)!important;color:#160b24!important}
-.eyebrow{color:#bba9cc!important}
-.card{background:linear-gradient(145deg,#21152e,#120d1b)!important;border:1px solid #49305f!important;border-radius:19px!important;box-shadow:0 18px 48px #0005!important}
-input,select,textarea{background:#0d0914!important;border:1px solid #493361!important;color:#f7f2ff!important;border-radius:10px!important}
-button,.btn{background:linear-gradient(115deg,#c59aff,#8745ed)!important;color:#160b24!important;border:0!important;border-radius:10px!important;font-weight:900!important}
-button.secondary,.btn.secondary{background:#171020!important;color:#eee5ff!important;border:1px solid #493361!important}
-table{border-color:#39264e!important}th{background:#211431!important;color:#d9bdff!important}td{border-color:#30213f!important}
-</style><style id="sb-unified-live-design-v1">
-
-/* Matchday layout: strong hero, four mode tiles, competition rail + fixtures */
-html{background:#090711}
-body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#090711;color:#f6f1ff}
-.live-hero,.live-hero-section,.hero-live{background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%);border:1px solid #553474;border-radius:26px;box-shadow:0 24px 70px #0007}
-.live-mode-tile{min-height:112px;border:1px solid #49305f!important;border-radius:17px!important;background:linear-gradient(145deg,#21152e,#130e1c)!important;box-shadow:0 12px 30px #0004;transition:transform .18s,border-color .18s,background .18s}
-.live-mode-tile:hover{transform:translateY(-3px);border-color:#a66be3!important}
-.live-mode-tile.active{border-color:#b987f2!important;background:linear-gradient(135deg,#40205d,#21132f)!important;box-shadow:0 10px 28px #8e4dcc33}
-.live-mode-icon{background:#342047!important;border:1px solid #634184!important;color:#d4adff!important}
-.live-mode-copy b{color:#f5edff!important;letter-spacing:.8px}
-.live-mode-copy small{color:#b6a3ca!important}
-.live-mode-count{color:#d7b4ff!important}
-.stats-strip{gap:12px!important;margin:16px 0 24px!important}
-.stat-tile{background:#171020!important;border:1px solid #39264e!important;border-radius:15px!important;padding:16px 18px!important}
-.stat-value{color:#d2a9ff!important}
-.live-radar{border:1px solid #49305f!important;border-radius:21px!important;background:linear-gradient(145deg,#1d1329,#100b18)!important;box-shadow:0 18px 48px #0005;padding:24px!important;margin:0 0 26px!important}
-.live-radar-kicker,.section-kicker{color:#c99aff!important;letter-spacing:1.8px!important}
-.live-radar-head h2{color:#fff!important;font-size:clamp(25px,3.5vw,36px)!important}
-.live-radar-count{background:#2b1740!important;border:1px solid #65428a!important;border-radius:14px!important}
-.live-radar-count b{color:#d4adff!important}
-.live-radar-track{gap:12px!important}
-.live-radar-track>*{border:1px solid #49305f!important;background:#1a1225!important;border-radius:15px!important}
-.live-competition-layout{display:grid!important;grid-template-columns:minmax(245px,290px) minmax(0,1fr)!important;gap:18px!important;align-items:start!important}
-.live-league-sidebar{position:sticky;top:18px;border:1px solid #3d2a50!important;border-radius:19px!important;background:linear-gradient(180deg,#191122,#100b18)!important;box-shadow:0 16px 42px #0005!important;padding:17px!important}
-.sbx-sidebar-kicker{color:#c99aff!important}
-.sbx-sidebar-top b{color:#f5edff!important}
-.sbx-sidebar-total{background:#2a193b!important;color:#d5b5ff!important;border:1px solid #563875!important}
-.sbx-sidebar-search,.live-search-box,.live-competition-select{background:#0e0a15!important;border:1px solid #443057!important;border-radius:11px!important}
-.sbx-sidebar-search input,.live-search-box input,.live-competition-select select{color:#f5edff!important}
-.sbx-sidebar-overview{color:#bba9cc!important}
-.sbx-all-leagues,.sbx-league-list button{border-radius:11px!important}
-.sbx-all-leagues{background:#20152c!important;border:1px solid #49305f!important;color:#f2eaff!important}
-.sbx-all-leagues.is-active{background:#39204f!important;border-color:#a36bdc!important}
-.live-main-column{min-width:0}
-.live-day-overview{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-bottom:15px!important}
-.live-day-overview>div{background:#171020!important;border:1px solid #39264e!important;border-radius:13px!important;padding:13px 15px!important}
-.live-day-overview span{color:#b5a2c9!important;letter-spacing:1px!important}
-.live-day-overview b{color:#d2a9ff!important;font-size:23px!important}
-.control-panel{background:#15101e!important;border:1px solid #39264e!important;border-radius:18px!important;padding:16px!important;margin-bottom:15px!important}
-.toolbar{gap:12px!important}
-.tabs,.filters,.datebar{gap:7px!important}
-.tab,.filter,.date{border:1px solid #49305f!important;background:#21162e!important;color:#cdbbdd!important;border-radius:10px!important;padding:10px 13px!important}
-.tab.active,.filter.active,.date.active{background:linear-gradient(120deg,#c59aff,#8745ed)!important;border-color:#c59aff!important;color:#170c24!important;font-weight:900!important}
-.live-search-tools{gap:10px!important;margin-top:13px!important}
-.live-search-clear,.live-manual-refresh{background:#2b193d!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:10px!important}
-.live-competition-rail{border-top:1px solid #38264b!important;margin-top:15px!important;padding-top:13px!important}
-.live-competition-caption{color:#bd9cda!important}
-.live-competition-chip{background:#21162e!important;border:1px solid #49305f!important;color:#d7c6e7!important;border-radius:99px!important}
-.live-competition-chip.active{background:#8c4ed0!important;color:#fff!important;border-color:#b98bea!important}
-.panel{background:#120d1b!important;border:1px solid #3c2950!important;border-radius:18px!important;overflow:hidden!important;box-shadow:0 18px 48px #0005!important}
-.panel-head{background:#1c1328!important;border-bottom:1px solid #39264e!important;padding:17px 19px!important}
-.panel-head strong{color:#f5edff!important}
-.panel-head small{color:#b5a2c9!important}
-#matches{padding:10px!important}
-#matches .match-card,#matches .fixture-card,#matches .game-card{background:linear-gradient(145deg,#1d1528,#130e1c)!important;border:1px solid #39264e!important;border-radius:14px!important;margin:9px 0!important}
-#matches .match-card:hover,#matches .fixture-card:hover,#matches .game-card:hover{border-color:#8759b1!important}
-.footnote,.powered{color:#a995bd!important}
-@media(max-width:850px){.live-competition-layout{grid-template-columns:1fr!important}.live-league-sidebar{position:relative;top:auto}.live-day-overview{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-@media(max-width:560px){#liveModeTiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.live-mode-tile{min-height:100px!important;padding:12px!important}.live-day-overview>div{padding:10px!important}.live-day-overview b{font-size:19px!important}.live-radar{padding:17px!important}}
-
-
-/* SUPER BETS — identidade visual unificada baseada no Centro Em Direto */
-:root{color-scheme:dark;--sb-bg:#090711;--sb-panel:#171020;--sb-panel-deep:#100b18;--sb-border:#39264e;--sb-purple:#a855f7;--sb-lilac:#d8b4fe;--sb-muted:#b5a2c9}
-html{background:#090711!important}
-body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#090711!important;color:#f6f1ff!important}
-body:before{opacity:.08!important;background-image:linear-gradient(#a855f710 1px,transparent 1px),linear-gradient(90deg,#a855f710 1px,transparent 1px)!important}
-main{color:#f6f1ff}
-main .wrap,.container{color:#f6f1ff}
-main .hero,main .sb-hero-rebuilt,.hero{border:1px solid #553474!important;border-radius:22px!important;background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%)!important;box-shadow:0 24px 70px #0007!important}
-main .hero h1,main .sb-hero-rebuilt h1,.hero h1{color:#fff!important}
-main .hero p,main .sb-hero-rebuilt p,.hero .intro{color:#c4b1d6!important}
-main .card,main .stat,main .table-wrap,main .prediction-card,main .news-card,main .vip-advanced-card,main .panel,main .content-card,main .stat-card,main .metric-card,main .vip,main .vip-content,main .vip-advanced{background:linear-gradient(145deg,#21152e,#130e1c)!important;border:1px solid #49305f!important;border-radius:16px!important;box-shadow:0 14px 36px #0005!important;color:#f6f1ff!important}
-main .section-head h2,main h2,main h3,main h4{color:#fff!important}
-main .section-head p,main .sub,main .hint,main .note,main .muted{color:#b5a2c9!important}
-main .section-head .kicker,main .kicker,main .eyebrow,main .section-kicker{color:#c99aff!important}
-main .control-panel,main .toolbar-wrap{background:#15101e!important;border:1px solid #39264e!important;border-radius:16px!important}
-main .tabs,main .filters,main .datebar{gap:7px!important}
-main .tab,main .filter,main .filter-btn,main .date,main .news-filter,main .prediction-filter{border:1px solid #49305f!important;background:#21162e!important;color:#cdbbdd!important;border-radius:10px!important}
-main .tab.active,main .filter.active,main .filter-btn.active,main .date.active,main .news-filter.active,main .prediction-filter.active{background:linear-gradient(120deg,#c59aff,#8745ed)!important;border-color:#c59aff!important;color:#170c24!important;font-weight:900!important}
-main button:not(.secondary):not(.user-menu-wrap button),main .btn:not(.secondary),main .primary,main .button-primary{background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;border:1px solid #a855f7!important;color:#fff!important;border-radius:10px!important;box-shadow:0 6px 20px #8b2bd033!important}
-main button.secondary,main .btn.secondary,main .secondary{background:#21162e!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:10px!important;box-shadow:none!important}
-main input,main select,main textarea{background:#0e0a15!important;border:1px solid #443057!important;border-radius:10px!important;color:#f5edff!important}
-main input:focus,main select:focus,main textarea:focus{border-color:#b987f2!important;box-shadow:0 0 0 3px #a855f722!important}
-main table{background:#130e1c!important;border-color:#39264e!important}
-main table thead,main table th{background:#1c1328!important;color:#d8b4fe!important}
-main table td,main table th{border-color:#39264e!important;color:#eee7f6!important}
-main a:not(.btn):hover{color:#e6cfff}
-main .tag,main .badge,main .status-tag,main .prediction-status{background:#2b193d!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:99px}
-main hr{border-color:#39264e!important}
-footer{border-color:#39264e!important;color:#a995bd!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
-::selection{background:#8b2bd055;color:#fff}
-@media(max-width:760px){main{padding-top:25px}main .hero,main .sb-hero-rebuilt,.hero{border-radius:18px!important}main .card,main .stat,main .prediction-card,main .news-card{border-radius:14px!important}}
-
-</style>
-
-<style id="sb-matchday-sitewide-final">
-
-/* SUPER BETS — MATCHDAY DESIGN SYSTEM / FINAL SITE-WIDE PASS */
-:root{color-scheme:dark;--sb-bg:#090711;--sb-surface:#171020;--sb-surface-2:#21152e;--sb-line:#49305f;--sb-line-soft:#39264e;--sb-purple:#a855f7;--sb-lilac:#d8b4fe;--sb-text:#f6f1ff;--sb-muted:#b5a2c9}
-html{background:#090711!important}
-body{background:radial-gradient(ellipse at 50% -12%,#51217a44,transparent 42%),#090711!important;color:var(--sb-text)!important}
-body:before{opacity:.055!important;background-image:linear-gradient(#a855f710 1px,transparent 1px),linear-gradient(90deg,#a855f710 1px,transparent 1px)!important}
-header,.topbar,.site-header{background:rgba(9,7,17,.94)!important;border-bottom:1px solid #39264e!important;backdrop-filter:blur(18px)}
-header .nav{min-height:76px}
-header nav{gap:7px!important}
-header nav a{border-radius:10px;padding:10px 12px;color:#cdbbdd!important;transition:background .18s,color .18s}
-header nav a:hover,header nav a.active{background:#281936!important;color:#f5eaff!important}
-main{color:var(--sb-text)!important}
-main.wrap,.wrap,main.container,.container{max-width:1240px}
-main>section,main>div.section,main section.section{scroll-margin-top:100px}
-main .hero,main .sb-hero-rebuilt,.hero{position:relative;overflow:hidden;border:1px solid #654184!important;border-radius:24px!important;background:linear-gradient(115deg,#251039 0%,#120c1d 56%,#32164b 100%)!important;box-shadow:0 24px 70px #0007!important}
-main .hero:after,main .sb-hero-rebuilt:after{content:"";position:absolute;inset:auto -10% -70% 40%;height:230px;background:radial-gradient(ellipse,#a855f72a,transparent 68%);pointer-events:none}
-main .hero h1,main .sb-hero-rebuilt h1,.hero h1{color:#fff!important;letter-spacing:-.035em}
-main .hero p,main .sb-hero-rebuilt p,.hero .intro{color:#c4b1d6!important}
-main h1,main h2,main h3,main h4{color:#fff!important;letter-spacing:-.02em}
-main .section-head,main .section-heading,.section-head{margin-bottom:22px}
-main .section-head h2,main .section-heading h2{font-size:clamp(25px,3vw,34px)!important}
-main .section-head p,main .section-heading p,main .sub,main .hint,main .note,main .muted{color:var(--sb-muted)!important}
-main .section-head .kicker,main .kicker,main .eyebrow,main .section-kicker{color:#c99aff!important;letter-spacing:1.6px!important;font-weight:800}
-main .card,main .stat,main .table-wrap,main .prediction-card,main .news-card,main .vip-advanced-card,main .panel,main .content-card,main .stat-card,main .metric-card,main .vip,main .vip-content,main .vip-advanced,main .profile-card,main .profile-preview-card,main .profile-progress,main .achievement,.container>.card,.container section.card{background:linear-gradient(145deg,#21152e,#130e1c)!important;border:1px solid #49305f!important;border-radius:17px!important;box-shadow:0 14px 36px #0005!important;color:var(--sb-text)!important}
-main .card:hover,main .content-card:hover,main .news-card:hover{border-color:#76509a!important}
-main .control-panel,main .toolbar-wrap,main .filters-wrap{background:#15101e!important;border:1px solid #39264e!important;border-radius:16px!important;padding:16px}
-main .tabs,main .filters,main .datebar{gap:8px!important}
-main .tab,main .filter,main .filter-btn,main .date,main .news-filter,main .prediction-filter{border:1px solid #49305f!important;background:#21162e!important;color:#cdbbdd!important;border-radius:10px!important;transition:.18s}
-main .tab.active,main .filter.active,main .filter-btn.active,main .date.active,main .news-filter.active,main .prediction-filter.active{background:linear-gradient(120deg,#c59aff,#8745ed)!important;border-color:#c59aff!important;color:#170c24!important;font-weight:900!important}
-main button:not(.secondary):not(.user-menu-wrap button),main .btn:not(.secondary),main .primary,main .button-primary{background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;border:1px solid #a855f7!important;color:#fff!important;border-radius:10px!important;box-shadow:0 6px 20px #8b2bd033!important}
-main button.secondary,main .btn.secondary,main .secondary{background:#21162e!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:10px!important;box-shadow:none!important}
-main input,main select,main textarea{background:#0e0a15!important;border:1px solid #443057!important;border-radius:10px!important;color:#f5edff!important}
-main input:focus,main select:focus,main textarea:focus{border-color:#b987f2!important;box-shadow:0 0 0 3px #a855f722!important}
-main table{background:#130e1c!important;border-color:#39264e!important;border-radius:12px;overflow:hidden}
-main table thead,main table th{background:#1c1328!important;color:#d8b4fe!important}
-main table td,main table th{border-color:#39264e!important;color:#eee7f6!important}
-main .tag,main .badge,main .status-tag,main .prediction-status{background:#2b193d!important;border:1px solid #67458a!important;color:#e3ceff!important;border-radius:99px}
-main hr{border-color:#39264e!important}
-main a:not(.btn):hover{color:#e6cfff}
-main .grid,main .stats-grid,main .features-grid,main .cards-grid{gap:16px}
-main .stat-card,main .metric-card{min-height:112px}
-main .stat-value,main .metric-value{color:#d2a9ff!important}
-main .progress-track,main .profile-progress-track{background:#281735!important}
-main .progress-fill,main .profile-progress-fill{background:linear-gradient(90deg,#7e22ce,#d8b4fe)!important}
-footer{border-color:#39264e!important;color:#a995bd!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
-::selection{background:#8b2bd055;color:#fff}
-@media(max-width:760px){header .nav{min-height:64px}header nav{overflow-x:auto;max-width:100%;padding:7px 0}main{padding-top:22px}main .hero,main .sb-hero-rebuilt,.hero{border-radius:18px!important}main .card,main .stat,main .prediction-card,main .news-card{border-radius:14px!important}}
-
-</style>
+<link rel="icon" href="/pwa/icon-maskable-512.png">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=97dbb11c33a9">
 </head>
-<body><main class="container">
-<div class="brand"><img class="mark" src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS</span></div><div class="eyebrow">PAINEL PRIVADO DE ADMINISTRAÇÃO</div>
-<section class="card" id="loginCard"><h1>Entrar na administração</h1><p class="hint">Acesso reservado à conta de administrador autorizada.</p>
-<label for="email">Email</label><input id="email" type="email" autocomplete="username" placeholder="O teu email de administrador">
-<label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" placeholder="A tua palavra-passe">
-<button class="primary" id="loginButton" onclick="login()">ENTRAR</button><p id="loginMessage" role="status"></p>
-</section>
-<section id="adminPanel" class="hidden">
-<div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
-<div class="card tg-panel"><div class="topline"><div><h2>Telegram · Canal oficial</h2><p class="hint">Publica prognósticos públicos e sincroniza os resultados na mesma mensagem.</p></div><a class="tg-channel" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">@SuperBetsPT ↗</a></div><div class="tg-connection"><p id="telegramConnection" role="status">A ligação ainda não foi verificada.</p><button class="secondary" id="telegramCheck" type="button" onclick="checkTelegram()">Verificar ligação</button></div></div>
-<div class="card"><h2>Publicar prognóstico</h2><div class="formgrid">
-<div class="wide"><label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto"></div>
-<div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga"></div>
-<div><label for="market">Mercado</label><input id="market" placeholder="Ex.: Resultado final"></div>
-<div><label for="selection">Seleção</label><input id="selection" placeholder="Ex.: Vitória do Benfica"></div>
-<div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
-<div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
-</div><div class="tg-compose"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><div class="tg-format"><label for="telegramFormat">Formato no Telegram</label><select id="telegramFormat"><option value="photo" selected>Cartão gráfico + mensagem</option><option value="text">Só mensagem de texto</option></select></div><details id="telegramPreviewDetails"><summary>Pré-visualizar publicação</summary><div id="telegramGraphicPreview"><canvas id="telegramCardCanvas" width="1080" height="800" aria-label="Pré-visualização do cartão de prognóstico"></canvas><small id="telegramCardHint" role="status">Os emblemas são encontrados automaticamente quando disponíveis.</small></div><pre id="telegramPreview"></pre><p class="hint tg-caption-note">O estado aparece na mensagem e atualiza-se automaticamente quando guardas o resultado.</p></details></div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
-<div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
-<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th><th>Telegram</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="8">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
-</section>
-<a class="back" href="/">← Voltar ao site público</a>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script>
-<script>
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const loginCard=document.getElementById('loginCard'),adminPanel=document.getElementById('adminPanel');
-function say(id,message){document.getElementById(id).textContent=message}
-function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden');checkTelegram()}
-function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden')}
-async function verifyAdmin(user){
-const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
-if(error)throw error;if(!data)throw new Error('Esta conta não tem permissões de administrador.');
-return true;
-}
-let telegramRows=new Map();
-const telegramChannel='https://t.me/SuperBetsPT';
-async function telegramRequest(path,body){
- const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw Error('Sessão expirada. Entra novamente.');
- const response=await fetch('/api/telegram/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(55000)});
- const result=await response.json();if(!response.ok)throw Error(result.error||'Telegram indisponível.');return result;
-}
-async function checkTelegram(){
- const button=document.getElementById('telegramCheck');button.disabled=true;say('telegramConnection','A verificar o bot e as permissões no canal…');
- try{const r=await telegramRequest('status');say('telegramConnection',r.connected?'✓ Ligado — o bot pode publicar e editar mensagens.':(r.error||'Ainda não está ligado.'));}
- catch(error){say('telegramConnection',error.message);}finally{button.disabled=false;}
-}
-let telegramPreviewTimer=null,telegramPreviewVersion=0;
-function telegramFormRecord(){const field=id=>document.getElementById(id).value.trim();return {match:field('team'),league:field('league'),market:field('market'),selection:field('selection'),odds:field('odds').replace(',','.'),status:'PENDING',created_at:new Date().toISOString()};}
-function telegramPreview(){
- const p=telegramFormRecord(),odd=Number(p.odds);
- document.getElementById('telegramPreview').textContent=['💜 SUPER BETS · Prognóstico público','',p.match||'Jogo',p.league||'Competição','', 'Mercado: '+(p.market||'—'),'Seleção: '+(p.selection||'—'),'Odd publicada: '+(Number.isFinite(odd)&&odd>1?odd.toFixed(2):'—'),'','🟣 Pendente','','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].join('\n');
- const details=document.getElementById('telegramPreviewDetails'),photo=document.getElementById('telegramFormat').value==='photo',graphic=document.getElementById('telegramGraphicPreview');graphic.hidden=!photo;
- clearTimeout(telegramPreviewTimer);const revision=++telegramPreviewVersion;if(!details.open||!photo||!window.SBTelegramCard)return;
- const canvas=document.getElementById('telegramCardCanvas');window.SBTelegramCard.draw(canvas,p,{});say('telegramCardHint','A preparar o cartão…');
- telegramPreviewTimer=setTimeout(async()=>{try{const {data:{session}}=await db.auth.getSession();const temp=document.createElement('canvas');const assets=await window.SBTelegramCard.render(temp,p,session?.access_token,{lookup:!!window.SBTelegramCard.teams(p.match)});if(revision!==telegramPreviewVersion||!details.open)return;canvas.width=temp.width;canvas.height=temp.height;canvas.getContext('2d').drawImage(temp,0,0);say('telegramCardHint',assets.matched?'✓ Emblemas verificados no calendário de jogos.':'Os emblemas indisponíveis são substituídos pelas iniciais dos clubes.');}catch{if(revision===telegramPreviewVersion)say('telegramCardHint','A pré-visualização está simplificada.');}},350);
-}
-['team','league','market','selection','odds','telegramFormat'].forEach(id=>document.getElementById(id).addEventListener('input',telegramPreview));document.getElementById('telegramPreviewDetails').addEventListener('toggle',telegramPreview);telegramPreview();
-async function telegramSendRecord(p){
- const input={id:p.id,action:'publish'},wantCard=document.getElementById('telegramFormat').value==='photo';let fallback=false;
- if(wantCard){try{if(!window.SBTelegramCard)throw Error('Renderer unavailable');const {data:{session}}=await db.auth.getSession();input.card=await window.SBTelegramCard.encode(p,session?.access_token);}catch{fallback=true;}}
- const result=await telegramRequest('prediction',input);return {...result,fallback};
-}
-async function telegramPublishExisting(p,button){
- const already=telegramRows.get(String(p.id))?.state==='posted';if(!confirm(already?'Sincronizar o resultado da publicação no Telegram?':'Publicar este prognóstico público no canal SUPER BETS | Oficial?'))return;
- button.disabled=true;say('listMessage','A enviar para o Telegram…');
- try{const result=already?await telegramRequest('prediction',{id:p.id,action:'sync'}):await telegramSendRecord(p);await loadPredictions();say('listMessage',result.unchanged?'Já estava publicado no Telegram.':result.kind==='photo'?'✓ Cartão publicado no Telegram.':result.fallback?'✓ Mensagem de texto publicada (cartão indisponível).':'✓ Publicação sincronizada com o Telegram.');}
- catch(error){await loadPredictions();say('listMessage','Telegram: '+error.message);}
- finally{button.disabled=false;}
-}
-function telegramCell(p){
- const td=document.createElement('td'),row=telegramRows.get(String(p.id)),label=document.createElement('small');label.className='tg-row-status';td.append(label);
- if(row?.state==='posted'&&row.message_id){label.textContent=row.last_status===String(p.status).toUpperCase()?(row.message_kind==='photo'?'✓ Cartão publicado':'✓ Texto publicado'):'Resultado por sincronizar';const link=document.createElement('a');link.href=telegramChannel+'/'+row.message_id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver mensagem ↗';td.append(link);if(row.last_status!==String(p.status).toUpperCase()){const sync=document.createElement('button');sync.type='button';sync.className='secondary tg-small';sync.textContent='Sincronizar';sync.onclick=()=>telegramPublishExisting(p,sync);td.append(sync);}}
- else if(['sending','uncertain','editing'].includes(row?.state)){label.textContent='Por confirmar';label.title='Verifica o canal antes de repetir qualquer envio.';}
- else {label.textContent=row?.state==='failed'?'Envio falhou':'Por publicar';const button=document.createElement('button');button.type='button';button.className='secondary tg-small';button.textContent='Publicar';button.onclick=()=>telegramPublishExisting(p,button);td.append(button);}
- return td;
-}
-
-async function login(){
-const button=document.getElementById('loginButton');button.disabled=true;say('loginMessage','A verificar acesso...');
-try{
-const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
-if(!email||!password)throw new Error('Introduz o email e a palavra-passe.');
-const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
-await verifyAdmin(data.user);showAdmin();say('loginMessage','');await loadPredictions();
-}catch(error){await db.auth.signOut();say('loginMessage',error.message||'Não foi possível iniciar sessão.');}
-finally{button.disabled=false;}
-}
-async function logout(){await db.auth.signOut();showLogin();say('loginMessage','Sessão terminada.')}
-async function publish(){
-const button=document.getElementById('publishButton');
-const match=document.getElementById('team').value.trim(),league=document.getElementById('league').value.trim(),market=document.getElementById('market').value.trim(),selection=document.getElementById('selection').value.trim(),odds=document.getElementById('odds').value.trim().replace(',','.'),stake_eur=Number(document.getElementById('stake').value);
-say('message','');
-if(!match||!market||!selection||!odds){say('message','Preenche jogo, mercado, seleção e odd.');return;}
-if(!Number.isFinite(Number(odds))||Number(odds)<=1){say('message','Introduz uma odd válida superior a 1.00.');return;}
-const sendTelegram=document.getElementById('telegramOptIn').checked;button.disabled=true;say('message','A publicar...');
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('A sessão expirou. Entra novamente.');
-await verifyAdmin(user);
-const {data:published,error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),stake_eur,status:'PENDING'}).select('id,match,league,market,selection,odds,status,created_at,event_date').single();if(error)throw error;
-let feedback='✓ Prognóstico publicado no site.';
-if(sendTelegram){say('message',feedback+' A publicar no Telegram…');try{const sent=await telegramSendRecord(published);feedback+=sent.kind==='photo'?' ✓ Cartão publicado no Telegram.':sent.fallback?' ✓ Telegram publicado em texto (imagem indisponível).':' ✓ Telegram publicado.';}catch(error){feedback+=' Telegram: '+error.message+' O prognóstico permanece publicado no site.';}}
-say('message',feedback);['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');document.getElementById('telegramOptIn').checked=false;telegramPreview();await loadPredictions();
-}catch(error){say('message','Não foi possível publicar. '+error.message);}
-finally{button.disabled=false;}
-}
-function statusText(s){return s==='WON'?'GANHA':s==='LOST'?'PERDIDA':'PENDENTE'}
-async function loadPredictions(){
-const body=document.getElementById('predictionsBody');body.replaceChildren();say('listMessage','A carregar prognósticos...');
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
-const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-const {data:records,error:registryError}=await db.from('sb_telegram_posts').select('prediction_id,state,message_id,last_status,message_kind');telegramRows=new Map((records||[]).map(r=>[String(r.prediction_id),r]));
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
-data.forEach(p=>{
-const tr=document.createElement('tr');
-const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
-const market=document.createElement('td');market.textContent=p.market||'—';
-const selection=document.createElement('td');selection.textContent=p.selection||'—';
-const odds=document.createElement('td');odds.textContent=p.odds??'—';
-const stake=document.createElement('td');stake.textContent=p.stake_eur==null?'—':Number(p.stake_eur).toFixed(2)+' €';
-const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
-[['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
-const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
-tr.append(info,market,selection,odds,stake,state,action,telegramCell(p));body.append(tr);
-});
-say('listMessage',data.length+' prognóstico(s) carregado(s).'+(registryError?' Registo do Telegram indisponível.':'') );
-}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
-}
-async function updateStatus(id,status,button){
-button.disabled=true;
-try{
-const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
-const {data:updated,error}=await db.from('predictions').update({status}).eq('id',id).select('id').single();if(error||!updated)throw error||Error('Não foi possível guardar o resultado.');
-let feedback='✓ Resultado atualizado para '+statusText(status)+'.';
-if(telegramRows.has(String(id))){try{const result=await telegramRequest('prediction',{id,action:'sync'});if(!result.skipped)feedback+=' ✓ Telegram atualizado.';}catch(error){feedback+=' Telegram: '+error.message;}}
-await loadPredictions();say('listMessage',feedback);
-}catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
-}
-(async()=>{
-try{const {data:{session}}=await db.auth.getSession();if(session){await verifyAdmin(session.user);showAdmin();await loadPredictions();}}
-catch(error){await db.auth.signOut();showLogin();say('loginMessage',error.message);}
-})();
-</script><style id="sb-purple-admin-v1">
-:root{--bg:#070510;--blue:#a855f7;--cyan:#d8b4fe;--muted:#a99bb9;--line:#30213f;--white:#faf7ff;--green:#c084fc;--red:#ff668f;--gold:#f2c879;color-scheme:dark}
-body{background:radial-gradient(ellipse at 50% 0,rgba(124,35,210,.2),transparent 48%),#070510!important;color:#faf7ff!important}
-.brand .mark{background:linear-gradient(145deg,#e9d5ff,#9333ea)!important;color:#160923!important;box-shadow:0 0 22px #9333ea55!important}
-.brand span:last-child{color:#d8b4fe!important}.eyebrow{color:#b99acb!important}
-.card{border-color:#49305d!important;background:linear-gradient(145deg,#171020,#0e0a17)!important;box-shadow:0 15px 40px #0005!important}
-h1,h2,h3{color:#fff!important}.hint{color:#a99bb9!important}
-button.primary,.primary{border-color:#a855f7!important;background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;color:#fff!important}
-button.secondary,.secondary{border-color:#49305d!important;background:#171023!important;color:#e8d9f6!important}
-input,select,textarea{border-color:#49305d!important;background:#090611!important;color:#faf7ff!important}
-input:focus,select:focus,textarea:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px #a855f722!important}
-table th{color:#d8b4fe!important}table td,table th{border-color:#30213f!important}
-.badge,.tag{border-color:#69418a!important;background:#261239!important;color:#e9d5ff!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #c084fc!important;outline-offset:3px}
-::selection{background:rgba(168,85,247,.35);color:#fff}
-</style><style id="sb-purple-site-wide-v3">
-:root{color-scheme:dark;--bg:#070510;--panel:#100b1b;--panel2:#171025;--blue:#a855f7;--cyan:#d8b4fe;--muted:#a99bb9;--line:#30213f;--white:#faf7ff;--green:#c084fc;--gold:#f2c879}
-html,body{background-color:#070510!important;color:#faf7ff!important}
-body{background-image:radial-gradient(ellipse at 50% -15%,rgba(124,35,210,.18),transparent 46%)!important}
-.card,.panel,.login-card{background:linear-gradient(145deg,#171020,#0e0a17)!important;border-color:#39264d!important;color:#faf7ff!important}
-h1,h2,h3,h4{color:#fff!important}.hint,.muted,p{color:#b6a8c4}
-button,.btn{border-color:#a855f7!important}
-button.primary,.btn.primary,.primary{background:linear-gradient(110deg,#8b2bd0,#5b21a1)!important;color:#fff!important}
-button.secondary,.btn.secondary,.secondary{background:#171023!important;color:#e8d9f6!important;border-color:#49305d!important}
-input,select,textarea{background:#090611!important;color:#faf7ff!important;border-color:#49305d!important}
-::selection{background:#8b2bd055;color:#fff}
-</style>
-<style id="sb-telegram-admin">.tg-panel h2{margin-bottom:6px}.tg-panel .hint{margin-bottom:0}.tg-channel,.tg-row-status+ a{color:#d8b4fe!important;text-decoration:none;font-weight:700}.tg-connection{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px;border:1px solid #49305f;border-radius:12px;background:#120d1b}.tg-connection p{flex:1;min-width:170px;font-size:13px;margin:0;color:#e8d9f6}.tg-compose{margin-top:16px;border:1px solid #49305f;border-radius:12px;padding:12px;background:#120d1b}.tg-optin{display:flex;gap:12px;align-items:center;margin:0;font-size:14px;cursor:pointer}.tg-optin input{width:20px;height:20px;accent-color:#a855f7;flex:none}.tg-optin small{display:block;color:#b5a2c9;font-weight:400;margin-top:4px}.tg-compose details{margin-top:14px;color:#d9bdff;font-size:13px}.tg-compose summary{cursor:pointer}.tg-compose pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:inherit;background:#21152e;border:1px solid #49305f;border-radius:10px;padding:14px;color:#f6f1ff}.tg-row-status{display:block;white-space:nowrap;margin-bottom:6px;color:#cbb6e8}.tg-small{padding:8px 10px!important;font-size:11px}.tablewrap table{min-width:900px}</style>
-<style id="sb-telegram-graphic-admin">.brand img.mark{display:block;object-fit:cover;padding:0}.tg-format{display:grid;grid-template-columns:1fr minmax(160px,245px);align-items:center;gap:12px;margin:14px 0 0}.tg-format label{margin:0}.tg-format select{font-size:14px;min-width:0;padding:10px 12px}.tg-compose details{border-top:1px solid #39264e;padding-top:14px}.tg-compose summary{font-weight:750;color:#e3c9fb}.tg-compose #telegramGraphicPreview{margin-top:14px}.tg-compose canvas{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;border-radius:14px;border:1px solid #60427e;background:#160f22}.tg-compose #telegramGraphicPreview small{display:block;text-align:center;margin:8px 0 0;line-height:1.45;color:#c3b0d7}.tg-caption-note{font-size:12px;margin:8px 0 0}.tg-compose #telegramPreview{font-size:13px;margin:12px 0 0}.tg-compose [hidden]{display:none!important}@media(max-width:550px){.tg-format{grid-template-columns:1fr;gap:6px}.tg-format select{font-size:16px}.tg-compose{padding:10px}.tg-compose canvas{border-radius:9px}}</style>
+<body>
+<div class="login-layout" id="loginCard">
+  <div class="login-brand"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS</span></div>
+  <section class="login-card">
+    <div class="access-label"><span class="dot"></span> Acesso reservado</div>
+    <h1>Central de administração</h1><p class="muted">Entra na tua conta de administrador.</p>
+    <form id="loginForm">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required placeholder="Email da conta">
+      <label for="password">Palavra-passe</label><input id="password" type="password" autocomplete="current-password" required placeholder="Palavra-passe">
+      <button class="primary fill" id="loginButton" type="submit">Entrar na central <span aria-hidden="true">→</span></button>
+      <p id="loginMessage" class="feedback" role="status"></p>
+    </form>
+  </section>
+  <a class="quiet-link" href="/">← Voltar ao site público</a>
+</div>
+<div class="admin-layout" id="adminPanel" hidden>
+  <aside class="sidebar">
+    <a class="brand" href="/" title="Abrir site público"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS<small>Administração</small></span></a>
+    <nav id="adminNav" class="admin-nav" aria-label="Áreas de administração">
+      <button type="button" class="nav-button active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></button>
+      <button type="button" class="nav-button" data-view="publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg><span>Publicar</span></button>
+      <button type="button" class="nav-button" data-view="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Resultados</span></button>
+      <button type="button" class="nav-button" data-view="telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6ZM11 13l11-10"/></svg><span>Telegram</span></button>
+      <button type="button" class="nav-button" data-view="system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg><span>Sistema</span></button>
+    </nav>
+    <div class="side-bottom"><a class="quiet-link" href="/" target="_blank" rel="noopener noreferrer">Abrir site público ↗</a><button type="button" class="secondary" id="logoutButton">Terminar sessão</button></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar"><div class="mobile-brand"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS</span></div><div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="secure"><span class="dot"></span> Sessão privada</span><button class="secondary refresh" id="refreshButton" type="button" title="Atualizar dados"><span aria-hidden="true">↻</span><span class="refresh-label"> Atualizar</span></button></div></header>
+    <div class="content">
+      <div id="globalMessage" class="global-message" role="status" hidden></div>
+      <section id="view-overview" class="view">
+        <div class="page-head"><div><div class="date-label" id="currentDate"></div><h1>Visão geral</h1><p class="muted">Acompanha a atividade da SUPER BETS num só lugar.</p></div><button class="primary" data-go="publish" type="button"><span aria-hidden="true">＋</span> Novo prognóstico</button></div>
+        <div class="metric-grid">
+          <div class="metric"><span class="metric-label">Prognósticos públicos</span><b id="metricTotal">—</b><span class="metric-detail">Registos publicados no site</span></div>
+          <button type="button" class="metric metric-action" data-go="results" data-result-filter="PENDING"><span class="metric-label">Por resolver <span aria-hidden="true">↗</span></span><b id="metricPending" class="amber">—</b><span class="metric-detail">Resultados pendentes</span></button>
+          <div class="metric"><span class="metric-label">Taxa de acerto</span><b id="metricAccuracy">—</b><span class="metric-detail" id="metricSettled">Apenas resultados resolvidos</span></div>
+          <button type="button" class="metric metric-action" data-go="telegram"><span class="metric-label">Publicações Telegram <span aria-hidden="true">↗</span></span><b id="metricTelegram">—</b><span class="metric-detail" id="metricTelegramNote">Registos confirmados</span></button>
+        </div>
+        <div class="overview-grid">
+          <section class="panel overview-main"><div class="panel-head"><div><h2>Últimos prognósticos</h2><p class="muted">Os registos públicos mais recentes.</p></div><button type="button" class="text-button" data-go="results">Ver todos →</button></div><div id="recentPredictions" class="recent-list"><p class="empty">A carregar…</p></div></section>
+          <section class="panel telegram-summary"><div class="panel-head"><h2>Telegram oficial</h2><a class="text-link" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">↗ Canal</a></div><div class="connection-banner"><span id="overviewTelegramDot" class="service-dot"></span><div><strong id="overviewTelegramStatus">Por verificar</strong><small id="overviewTelegramDetail">Estado do bot</small></div></div><div class="mini-stat"><span>Resultados por sincronizar</span><b id="overviewSync">—</b></div><div class="mini-stat"><span>Envios a verificar</span><b id="overviewUncertain">—</b></div><button type="button" class="secondary fill" data-go="telegram">Gerir Telegram →</button></section>
+        </div>
+        <section class="panel quick-panel"><h2>Acesso rápido</h2><div class="quick-grid"><button class="quick-link" type="button" data-go="results"><strong>Gerir resultados</strong><small>Atualizar estados dos prognósticos</small><span aria-hidden="true">→</span></button><button class="quick-link" type="button" data-go="system"><strong>Estado da plataforma</strong><small>Verificar serviços do site e da app</small><span aria-hidden="true">→</span></button><a class="quick-link" href="/" target="_blank" rel="noopener noreferrer"><strong>Abrir SUPER BETS</strong><small>Ver o site tal como os utilizadores</small><span aria-hidden="true">↗</span></a></div></section>
+      </section>
+      <section id="view-publish" class="view" hidden>
+        <div class="page-head"><div><h1>Publicar prognóstico</h1><p class="muted">Publica no site e, se quiseres, no canal público.</p></div></div>
+        <form class="panel compose-panel" id="publishForm">
+          <h2>Dados do prognóstico</h2><div class="formgrid">
+            <div class="wide"><label for="team">Jogo</label><input id="team" required placeholder="Ex.: Benfica vs Porto" maxlength="160"></div>
+            <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga" maxlength="130"></div>
+            <div><label for="market">Mercado</label><input id="market" required placeholder="Ex.: Resultado final" maxlength="130"></div>
+            <div><label for="selection">Seleção</label><input id="selection" required placeholder="Ex.: Vitória do Benfica" maxlength="130"></div>
+            <div><label for="odds">Odd</label><input id="odds" required placeholder="Ex.: 1.80" inputmode="decimal"></div>
+            <div><label for="stake">Valor de referência</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
+          </div>
+          <div class="tg-compose"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><div class="tg-format"><label for="telegramFormat">Formato no Telegram</label><select id="telegramFormat"><option value="photo" selected>Cartão gráfico + mensagem</option><option value="text">Só mensagem de texto</option></select></div><details id="telegramPreviewDetails"><summary>Pré-visualizar publicação</summary><div id="telegramGraphicPreview"><canvas id="telegramCardCanvas" width="1080" height="800" aria-label="Pré-visualização do cartão de prognóstico"></canvas><small id="telegramCardHint" role="status">Os emblemas são encontrados automaticamente quando disponíveis.</small></div><pre id="telegramPreview"></pre><p class="muted">O estado aparece na mensagem e atualiza-se quando guardas o resultado.</p></details></div>
+          <button class="primary fill" id="publishButton" type="submit">Publicar prognóstico</button><p id="message" class="feedback" role="status"></p>
+        </form>
+      </section>
+      <section id="view-results" class="view" hidden>
+        <div class="page-head"><div><h1>Resultados</h1><p class="muted">Pesquisa os prognósticos e atualiza o resultado oficial.</p></div><button class="primary" type="button" data-go="publish">＋ Novo prognóstico</button></div>
+        <div class="panel list-panel"><div class="list-controls"><div class="search-wrap"><label for="resultSearch">Pesquisar</label><input id="resultSearch" type="search" placeholder="Jogo, competição ou seleção"></div><div><label for="resultFilter">Estado</label><select id="resultFilter"><option value="all">Todos</option><option value="PENDING">Pendentes</option><option value="WON">Ganhos</option><option value="LOST">Perdidos</option></select></div></div><p id="resultCount" class="muted count-line" role="status"></p><div id="resultsList" class="record-list"></div><div class="pagination" id="resultsPagination"></div></div>
+      </section>
+      <section id="view-telegram" class="view" hidden>
+        <div class="page-head"><div><h1>Telegram</h1><p class="muted">Gere as publicações e os resultados do canal oficial.</p></div><a class="primary" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">Abrir canal ↗</a></div>
+        <div class="panel telegram-status-panel"><div class="connection-banner"><span id="telegramDot" class="service-dot"></span><div><h2>@SuperBetsPT</h2><p id="telegramConnection" class="muted" role="status">A ligação ainda não foi verificada.</p></div></div><button class="secondary" id="telegramCheck" type="button">Verificar ligação</button></div>
+        <div class="metric-grid telegram-metrics"><button class="metric metric-action" type="button" data-tg-filter="posted"><span class="metric-label">Publicados</span><b id="tgPosted">—</b><span class="metric-detail">Mensagens confirmadas</span></button><button class="metric metric-action" type="button" data-tg-filter="sync"><span class="metric-label">Por sincronizar</span><b id="tgSync" class="amber">—</b><span class="metric-detail">Resultado alterado no site</span></button><button class="metric metric-action" type="button" data-tg-filter="missing"><span class="metric-label">Por publicar</span><b id="tgMissing">—</b><span class="metric-detail">Disponíveis para envio</span></button><button class="metric metric-action" type="button" data-tg-filter="attention"><span class="metric-label">A verificar</span><b id="tgAttention">—</b><span class="metric-detail">Falhas ou envios por confirmar</span></button></div>
+        <div class="panel list-panel"><div class="panel-head"><h2>Histórico de publicações</h2><div class="tg-history-format"><label for="telegramHistoryFormat">Formato de novos envios</label><select id="telegramHistoryFormat"><option value="photo">Cartão + mensagem</option><option value="text">Só texto</option></select></div></div><div class="list-controls"><div class="search-wrap"><label for="telegramSearch">Pesquisar</label><input id="telegramSearch" type="search" placeholder="Jogo ou competição"></div><div><label for="telegramFilter">Publicação</label><select id="telegramFilter"><option value="all">Todos</option><option value="posted">Publicados</option><option value="sync">Por sincronizar</option><option value="missing">Por publicar</option><option value="attention">A verificar</option></select></div></div><p id="telegramCount" class="muted count-line" role="status"></p><div id="telegramList" class="record-list"></div><div class="pagination" id="telegramPagination"></div></div>
+      </section>
+      <section id="view-system" class="view" hidden>
+        <div class="page-head"><div><h1>Estado da plataforma</h1><p class="muted">Verificações de leitura. Não enviam mensagens nem alteram dados.</p></div><button class="primary" id="systemCheck" type="button">↻ Verificar serviços</button></div>
+        <section class="panel"><div class="panel-head"><h2>Serviços</h2><span id="systemCheckedAt" class="muted">Por verificar</span></div><div class="service-list">
+          <div class="service-row"><span id="systemDbDot" class="service-dot"></span><div><strong>Base de dados</strong><small id="systemDbDetail">Por verificar</small></div><span class="service-result" id="systemDbState">—</span></div>
+          <div class="service-row"><span id="systemTgDot" class="service-dot"></span><div><strong>Bot do Telegram</strong><small id="systemTgDetail">Por verificar</small></div><span class="service-result" id="systemTgState">—</span></div>
+          <div class="service-row"><span id="systemLiveDot" class="service-dot"></span><div><strong>Jogos em direto</strong><small id="systemLiveDetail">Por verificar</small></div><span class="service-result" id="systemLiveState">—</span></div>
+          <div class="service-row"><span id="systemNewsDot" class="service-dot"></span><div><strong>Última hora</strong><small id="systemNewsDetail">Por verificar</small></div><span class="service-result" id="systemNewsState">—</span></div>
+        </div></section>
+        <section class="panel"><div class="panel-head"><h2>Site e aplicação</h2></div><p class="muted">O site e a aplicação instalada utilizam os mesmos serviços. Estas verificações não medem a velocidade do dispositivo nem a entrega de notificações push.</p><div class="quick-grid"><a class="quick-link" href="/#home" target="_blank" rel="noopener noreferrer"><strong>Início</strong><span>↗</span></a><a class="quick-link" href="/jogos" target="_blank" rel="noopener noreferrer"><strong>Jogos</strong><span>↗</span></a><a class="quick-link" href="/#news" target="_blank" rel="noopener noreferrer"><strong>Última hora</strong><span>↗</span></a></div></section>
+        <button type="button" class="secondary mobile-logout" id="mobileLogout">Terminar sessão</button>
+      </section>
+      <footer><span>SUPER BETS · Administração privada</span><span id="lastUpdated">Dados por carregar</span></footer>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=af5fa3bfe32d"></script>
 </body></html>
