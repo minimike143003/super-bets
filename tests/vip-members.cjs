@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const read=f=>fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8');
+const html=read('index.html'),css=read('pwa/vip-members-v1.css'),js=read('pwa/vip-members-v1.js'),runtime=read('pwa/home-runtime-v10.js');
+const ids=['vip-content','sbMbrPredictions','sbMbrPerformance','vipHistoryPanel','vipPerformancePanel','vipPredictionGrid','vipTotalStat','vipWonStat','vipLostStat','vipPendingStat','vipRateStat','vipPerformanceChart','vipCompetitionStats','sbVipSyncStatus'];
+for(const id of ids)assert.equal(html.split('id="'+id+'"').length,2,'Unique preserved ID: '+id);
+assert.match(html,/<section id="vip-content" style="display:none">/);
+assert.equal((html.match(/data-vip-day-count="today"/g)||[]).length,2);
+assert.match(runtime,/document\.querySelectorAll\('\[data-vip-day-count\]'\)\.forEach/,'Counts cleared on revocation');
+assert.match(runtime,/function sbPredPaintDayCounts.*querySelectorAll/,'All count copies receive real data');
+assert.match(css,/\[data-access="approved"\].*?\[style\*="display:none"\]/);
+assert.match(css,/\.sb-mbr-view\[hidden\]\{display:none!important\}/);
+assert.doesNotMatch(js,/vipDb|fetch\(|style\.display|dataset\.access|localStorage|innerHTML/,'Presentation only');
+const member={dataset:{},style:{display:'none'}},predictions={},performance={};
+const attrs=new Map(),events={};let historyWrites=0;
+function tab(view,href){
+  const handlers={};const attributes={href};
+  const item={dataset:{mbrTab:view},getAttribute:k=>attributes[k],setAttribute(k,v){attributes[k]=v},removeAttribute(k){delete attributes[k]},addEventListener(k,v){handlers[k]=v},click(overrides={}){const e={button:0,defaultPrevented:false,preventDefault(){this.defaultPrevented=true},...overrides};handlers.click(e);return e;}};attrs.set(item,attributes);return item;
+}
+const a=tab('predictions','#vipHistoryPanel'),b=tab('performance','#vipPerformancePanel');
+const location={hash:'#vip'};
+const context={document:{getElementById:id=>({'vip-content':member,sbMbrPredictions:predictions,sbMbrPerformance:performance})[id],querySelectorAll:()=>[a,b]},location,history:{state:null,replaceState(_,__,hash){location.hash=hash;historyWrites++}},window:{addEventListener(k,v){events[k]=v}}};
+vm.runInNewContext(js,context);
+assert.equal(predictions.hidden,false);assert.equal(performance.hidden,true);assert.equal(a.getAttribute('aria-current'),'page');
+assert(b.click().defaultPrevented);assert.equal(performance.hidden,false);assert.equal(predictions.hidden,true);assert.equal(b.getAttribute('aria-current'),'page');assert.equal(a.getAttribute('aria-current'),undefined);assert.equal(location.hash,'#vipPerformancePanel');
+assert(!a.click({ctrlKey:true}).defaultPrevented);assert.equal(historyWrites,1);
+a.click();assert.equal(predictions.hidden,false);assert.equal(location.hash,'#vipHistoryPanel');
+location.hash='#vipPerformancePanel';events.hashchange();assert.equal(performance.hidden,false);
+location.hash='#vip';events.pageshow();assert.equal(predictions.hidden,false);
+assert.equal(member.style.display,'none','Tabs never reveal hidden VIP content');
+console.log('PASS member experience: valid markup contracts, tab routing, deep links, real count wiring, no access modifications.');

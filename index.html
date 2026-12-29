@@ -304,7 +304,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/match-journey-v1.css?v=d00e8db4d717"><script src="/pwa/match-journey-v1.js?v=fb9a1626a263" defer></script><script src="/pwa/home-runtime-v10.js?v=415fe224cc9e" defer></script><script src="/pwa/vip-launch-v1.js?v=8cb49154f69e" defer></script>
 
 
-<link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=3bacb431ec90"></head>
+<link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=3bacb431ec90"><link rel="stylesheet" href="/pwa/vip-members-v1.css?v=1b98efcc650c"><script src="/pwa/vip-members-v1.js?v=b40f44acd172" defer></script></head>
 <body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/icon-192.png?v=sb3" width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -402,22 +402,39 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <div class="sb-vip-faq" id="sbVipAccessHelp"><h3>Como funciona o acesso VIP?</h3><details><summary>Como posso entrar?</summary><p>Inicia sessão, envia um pedido e aguarda a decisão manual da administração. O envio do pedido não ativa o acesso automaticamente.</p></details><details><summary>O que posso consultar?</summary><p>Os membros aprovados têm acesso às previsões reservadas, análises disponíveis e respetivo histórico de resultados. Os prognósticos gratuitos continuam acessíveis a todos.</p></details><details><summary>Os resultados são garantidos?</summary><p>Não. A análise desportiva é informativa; os resultados anteriores não garantem resultados futuros.</p></details></div>
 
 <section id="vip-content" style="display:none"><div class="wrap">
-<div class="section-head sb-members-head"><div><div class="sb-member-access"><span aria-hidden="true">✓</span> Acesso aprovado</div><h2>O teu espaço <span>VIP.</span></h2><p class="sub" id="sbVipSyncStatus">A carregar conteúdo reservado…</p></div><div class="sb-member-jumps"><a href="#vipHistoryPanel">Previsões</a><a href="#vipPerformancePanel">Desempenho</a></div></div>
-<div class="sb-vip-summary-label"><h3>Resumo do histórico VIP</h3><a href="#vipPerformancePanel">Ver desempenho <span aria-hidden="true">→</span></a></div><div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 22px">
-<div class="stat"><strong id="vipTotalStat">—</strong><span>Total de previsões</span></div>
-<div class="stat"><strong id="vipWonStat">—</strong><span>Ganhos</span></div>
-<div class="stat"><strong id="vipLostStat">—</strong><span>Perdidos</span></div>
-<div class="stat"><strong id="vipPendingStat">—</strong><span>Pendentes</span></div>
-<div class="stat"><strong id="vipRateStat">—</strong><span>Taxa de acerto</span></div>
+<div class="sb-mbr-hero">
+  <div class="sb-mbr-hero-copy">
+    <div class="sb-mbr-brand"><img src="/pwa/icon-192.png?v=sb3" width="36" height="36" alt="" decoding="async"><span>SUPER BETS <b>VIP</b></span></div>
+    <h2>O teu espaço <em>VIP.</em></h2>
+    <p>Previsões e análises reservadas aos membros.</p>
+    <div class="sb-mbr-meta"><span class="sb-mbr-access"><span aria-hidden="true">✓</span> Acesso aprovado</span><small id="sbVipSyncStatus">A carregar conteúdo reservado…</small></div>
+  </div>
+  <div class="sb-mbr-today"><span>Publicações de hoje</span><strong data-vip-day-count="today">—</strong></div>
 </div>
+<nav class="sb-mbr-nav" aria-label="Área de membro VIP">
+  <a href="#vipHistoryPanel" data-mbr-tab="predictions" aria-controls="sbMbrPredictions" aria-current="page"><span class="sb-mbr-nav-icon" aria-hidden="true">▤</span><span>Previsões e análises</span></a>
+  <a href="#vipPerformancePanel" data-mbr-tab="performance" aria-controls="sbMbrPerformance"><span class="sb-mbr-nav-icon" aria-hidden="true">↗</span><span>Desempenho</span></a>
+</nav>
+<div id="sbMbrPredictions" class="sb-mbr-view">
 <div class="section-head sb-member-section" id="vipHistoryPanel"><div><h2>Previsões e análises</h2><p class="sub">Consulta as previsões VIP do dia ou explora o histórico exclusivo.</p></div></div>
 <div class="sb-pred-day-toolbar" id="sbVipDayToolbar"><div class="sb-pred-day-tabs" role="group" aria-label="Período das previsões VIP"><button type="button" class="sb-pred-day-tab" data-vip-day="today" aria-pressed="true"><span>Hoje</span><b data-vip-day-count="today">—</b></button><button type="button" class="sb-pred-day-tab" data-vip-day="week" aria-pressed="false"><span>7 dias</span><b data-vip-day-count="week">—</b></button><button type="button" class="sb-pred-day-tab" data-vip-day="archive" aria-pressed="false"><span>Histórico</span><b data-vip-day-count="archive">—</b></button></div><span id="sbVipDayLabel" aria-live="polite"></span></div><div class="vip-filter-controls" id="vipFilterControls"></div><div class="sb-member-list-meta"><div><strong id="sbVipDayTitle">Previsões VIP de hoje</strong><small id="sbVipLastPublication" class="sb-pred-publication"></small></div><span id="vipFilteredCount" role="status">A carregar…</span></div><div class="grid" id="vipPredictionGrid"><div class="empty">A carregar conteúdo VIP...</div></div>
 <div class="sb-member-more"><button id="vipMoreButton" type="button" hidden>Mostrar mais previsões</button></div>
-<div class="section-head sb-member-section" id="vipPerformancePanel"><div><h2>Desempenho VIP</h2><p class="sub">Evolução e consistência das previsões concluídas.</p></div></div>
+</div>
+<div id="sbMbrPerformance" class="sb-mbr-view">
+<div class="section-head sb-member-section" id="vipPerformancePanel"><div><h2>Desempenho VIP</h2><p class="sub">Histórico completo de previsões e resultados.</p></div></div>
+<div class="sb-mbr-metrics" aria-label="Resumo do histórico VIP">
+  <div class="sb-mbr-kpi sb-mbr-rate"><span>Taxa de acerto</span><strong id="vipRateStat">—</strong><small>Ganhas / concluídas</small></div>
+  <div class="sb-mbr-kpi"><span>Total de previsões</span><strong id="vipTotalStat">—</strong></div>
+  <div class="sb-mbr-kpi sb-mbr-won"><span>Ganhas</span><strong id="vipWonStat">—</strong></div>
+  <div class="sb-mbr-kpi sb-mbr-lost"><span>Perdidas</span><strong id="vipLostStat">—</strong></div>
+  <div class="sb-mbr-kpi"><span>Pendentes</span><strong id="vipPendingStat">—</strong></div>
+</div>
 <div class="vip-advanced">
 <div class="vip-advanced-card"><h3>Evolução acumulada</h3><p class="sub">Vitórias menos derrotas, por ordem cronológica.</p><p id="sbVipChartSummary" class="sb-vip-chart-summary"></p><svg id="vipPerformanceChart" class="vip-chart" viewBox="0 0 600 210" role="img" aria-label="Gráfico de evolução acumulada"></svg></div>
 <div class="vip-advanced-card"><h3>Sequências</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><div class="big" id="vipBestWinStreak">—</div><span class="sub">Melhor sequência de vitórias</span></div><div><div class="big" id="vipWorstLoseStreak">—</div><span class="sub">Maior sequência de derrotas</span></div></div><div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)"><div class="big" id="vipAverageOdds">—</div><span class="sub">Odd média · previsões concluídas</span></div></div>
 <div class="vip-advanced-card" style="grid-column:1/-1"><h3>Desempenho por competição</h3><div id="vipCompetitionStats"><p class="sub">A calcular...</p></div></div>
+</div>
+<p class="sb-mbr-note">O histórico inclui todos os resultados publicados. A taxa de acerto não representa lucro nem garante resultados futuros.</p>
 </div>
 </div></section>
 </div></section>
