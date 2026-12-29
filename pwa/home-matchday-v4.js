@@ -3,7 +3,7 @@
 "use strict";
 const list=document.getElementById("sbHomeMatchList"),statusEl=document.getElementById("sbHomeMatchStatus"),countEl=document.getElementById("sbHomeMatchCount"),tabs=document.getElementById("sbHomeMatchTabs"),allLink=document.getElementById("sbHomeAllMatches");
 if(!list||!statusEl||!countEl||!tabs||!allLink)return;
-let mode="today",lastRender="",requestEpoch=0;
+let mode="today",requestEpoch=0;
 const editions=new Map(),pending=new Map();
  const es=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const field=(g,keys,fallback="")=>{for(const k of keys){const v=g?.[k];if(v!==undefined&&v!==null&&v!=="")return v;}return fallback;};
@@ -32,7 +32,36 @@ function matchKickoff(g){
  const day=(date=new Date())=>{if(!Number.isFinite(date.getTime()))return "";const p=Object.fromEntries(dateFormat.formatToParts(date).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;};
 
  const timeLabel=g=>{const st=state(g);if(st==="live"){const stText=normalize(field(g,["status_text","status_label"]));if(stText.includes("half time")||stText.includes("halftime")||stText.includes("intervalo")||normalize(g.status)==="ht")return "Intervalo";const m=field(g,["minute","elapsed","live_minute","match_minute"]);return m!==""&&/^\d{1,3}$/.test(String(m))?String(m)+"′ · Ao vivo":"Ao vivo";}if(st==="finished")return "Final";const d=new Date(kick(g));return Number.isNaN(d.getTime())?"Por começar":d.toLocaleTimeString("pt-PT",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit"});};
- const team=(g,side)=>{const home=side==="home",n=name(field(g,home?["home","home_name","home_team","team_home"]:["away","away_name","away_team","team_away"]),home?"Casa":"Fora"),raw=field(g,home?["home_logo","home_team_logo"]:["away_logo","away_team_logo"]),logo=typeof raw==="string"&&/^https?:\/\//i.test(raw)?raw:"";return '<span class="sb-home-preview-team '+side+'"><span class="sb-home-preview-crest"><span>'+es(n.slice(0,2).toUpperCase())+'</span>'+(logo?'<img loading="lazy" decoding="async" src="'+es(logo)+'" alt="" onerror="this.remove()">':'')+'</span><b>'+es(n)+'</b></span>';};
+ const logoURL=value=>{try{if(typeof value!=="string"||value.length>600)return "";const u=new URL(value);if(!["http:","https:"].includes(u.protocol)||u.username||u.password)return "";u.protocol="https:";return u.href;}catch{return "";}};
+ const teamLogo=(g,side)=>{const nested=[g?.[side],g?.[side+"_team"],g?.["team_"+side]];return [g?.[side+"_logo"],g?.[side+"_team_logo"],...nested.flatMap(v=>v&&typeof v==="object"?[v.logo,v.logo_url,v.image]:[])].map(logoURL).find(Boolean)||"";};
+ const initials=n=>{const words=String(n||"").trim().split(/\s+/).filter(Boolean);return (words.length>1?words.slice(0,2).map(p=>Array.from(p)[0]).join(""):Array.from(words[0]||"SB").slice(0,2).join("")).toUpperCase();};
+ const team=(g,side)=>{const n=nameOf(g,side),logo=teamLogo(g,side);return '<span class="sb-home-preview-team '+side+'"><span class="sb-home-preview-crest" aria-hidden="true"><span>'+es(initials(n))+'</span>'+(logo?'<img loading="eager" decoding="async" src="'+es(logo)+'" alt="" onload="if(this.naturalWidth)this.parentElement.classList.add(\'has-logo\')" onerror="this.parentElement.dataset.failedAt=Date.now();this.remove()">':'')+'</span><b>'+es(n)+'</b></span>';};
+ // A short live update may omit the logos that were present in the full fixture.
+ // Keep only an earlier logo for the same fixture, side and matching team.
+ function retainCrests(previous,next){
+  if(!previous)return next;let result=next;
+  for(const side of ["home","away"]){const current=nameOf(next,side),old=nameOf(previous,side),a=field(next,[side+"_slug",side+"_team_slug"]),b=field(previous,[side+"_slug",side+"_team_slug"]),url=teamLogo(previous,side);if(!teamLogo(next,side)&&url&&normalize(current)===normalize(old)&&!["casa","fora",""].includes(normalize(current))&&(!a||!b||String(a)===String(b))){if(result===next)result={...next};result[side+"_logo"]=url;}}
+  return result;
+ }
+ function rowModel(g,d){const status=state(g),home=nameOf(g,"home"),away=nameOf(g,"away"),h=field(g,["home_score","score_home","home_goals","home_points"]),a=field(g,["away_score","score_away","away_goals","away_points"]),href=matchLink(g,d),label=timeLabel(g);return {g,key:d+"|"+fixtureKey(g),shape:JSON.stringify([href,home,away,teamLogo(g,"home"),teamLogo(g,"away")]),href,home,away,label,competition:comp(g),live:status==="live",score:status==="upcoming"?"VS":h!==""&&a!==""?String(h)+" : "+String(a):"—"};}
+ const setText=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+ function updateRows(models){
+  const previous=new Map([...list.children].filter(el=>el.dataset.homeFixtureKey).map(el=>[el.dataset.homeFixtureKey,el]));const desired=new Set();const focused=document.activeElement,focusedKey=focused?.dataset?.homeFixtureKey;
+  for(const [index,m] of models.entries()){
+   let row=previous.get(m.key);const retry=row&&[...row.querySelectorAll(".sb-home-preview-crest[data-failed-at]")].some(el=>Date.now()-Number(el.dataset.failedAt)>=120000);
+   if(!row||row.dataset.homeFixtureShape!==m.shape||retry){
+    const old=row;row=document.createElement(m.href?"a":"div");row.className="sb-home-preview-row"+(m.href?" sb-home-match-link":"");row.dataset.homeFixtureKey=m.key;row.dataset.homeFixtureShape=m.shape;if(m.href)row.href=m.href;
+    row.innerHTML='<div class="sb-home-preview-meta"><span></span><span></span></div><div class="sb-home-preview-scoreline">'+team(m.g,"home")+'<strong class="sb-home-preview-score"></strong>'+team(m.g,"away")+'</div>'+(m.href?'<span class="sb-home-match-arrow" aria-hidden="true">›</span>':"");
+    if(old)old.replaceWith(row);
+   }
+   const meta=row.querySelector(".sb-home-preview-meta");setText(meta.children[0],m.competition);setText(meta.children[1],m.label);meta.children[1].classList.toggle("is-live",m.live);setText(row.querySelector(".sb-home-preview-score"),m.score);
+   if(m.href){const label=m.home+" – "+m.away+", "+m.label+", abrir centro do jogo";if(row.getAttribute("aria-label")!==label)row.setAttribute("aria-label",label);}
+   desired.add(row);if(list.children[index]!==row)list.insertBefore(row,list.children[index]||null);
+  }
+  for(const child of [...list.children])if(!desired.has(child))child.remove();
+  if(focusedKey&&document.activeElement!==focused){[...desired].find(row=>row.dataset.homeFixtureKey===focusedKey&&row.tagName==="A")?.focus({preventScroll:true});}
+ }
+
 
  const tomorrow=()=>{const d=new Date(day()+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)};
  const selectedDate=()=>mode==="tomorrow"?tomorrow():day();
@@ -52,7 +81,7 @@ function matchKickoff(g){
  const fixtureKey=g=>{const x=identity(g);return x.id||x.slug||[comp(g),kick(g),nameOf(g,"home"),nameOf(g,"away")].join("|");};
  function mergeObserved(oldRows,newRows,retainMissing=false){
   const old=new Map((oldRows||[]).map(g=>[fixtureKey(g),g])),out=new Map(retainMissing?old:[]);
-  for(const g of newRows){const k=fixtureKey(g),prev=old.get(k);const stale=prev&&((Number(prev._sbObservedAt)||0)>(Number(g._sbObservedAt)||0)||state(prev)==="finished"&&state(g)==="live"||state(prev)==="live"&&state(g)==="upcoming");out.set(k,stale?prev:g);}
+  for(const g of newRows){const k=fixtureKey(g),prev=old.get(k);const stale=prev&&((Number(prev._sbObservedAt)||0)>(Number(g._sbObservedAt)||0)||state(prev)==="finished"&&state(g)==="live"||state(prev)==="live"&&state(g)==="upcoming");out.set(k,stale?prev:retainCrests(prev,g));}
   return [...out.values()];
  }
  function write(d,matches,data){const prev=read(d);matches=mergeObserved(prev?.matches,matches,!!(data.partial||data.sourceLimited));
@@ -67,17 +96,14 @@ function matchKickoff(g){
  }
  function paint(d,item,{updating=false,failed=false}={}){
   if(selectedDate()!==d)return;refreshControls();const dayLabel=mode==="tomorrow"?"Amanhã":"Hoje";
-  if(!item){countEl.hidden=true;lastRender="";list.setAttribute("aria-busy",String(!failed));list.innerHTML='<p class="sb-home-preview-message">'+(failed?"Não foi possível consultar os jogos.":"A consultar os encontros…")+'</p>';statusEl.textContent=failed?"Dados temporariamente indisponíveis":dayLabel+" · a consultar calendário";return;}
+  if(!item){countEl.hidden=true;list.setAttribute("aria-busy",String(!failed));list.innerHTML='<p class="sb-home-preview-message">'+(failed?"Não foi possível consultar os jogos.":"A consultar os encontros…")+'</p>';statusEl.textContent=failed?"Dados temporariamente indisponíveis":dayLabel+" · a consultar calendário";return;}
   const valid=item.matches.filter(g=>state(g)),live=valid.filter(g=>state(g)==="live").length,order={live:0,upcoming:1,finished:2},seen=new Set();
   const candidates=valid.filter(g=>mode!=="live"||state(g)==="live").sort((a,b)=>order[state(a)]-order[state(b)]||rank(a)-rank(b)||String(kick(a)).localeCompare(String(kick(b))));
   const picks=candidates.filter(g=>{const {id,slug}=identity(g);const k=id||slug||[comp(g),kick(g),nameOf(g,"home"),nameOf(g,"away")].join("|");if(seen.has(k))return false;seen.add(k);return true;}).slice(0,4);
   countEl.hidden=live===0;countEl.textContent=live+" ao vivo";statusEl.textContent=(mode==="live"?live+" "+(live===1?"jogo em direto":"jogos em direto"):dayLabel+" · "+valid.length+" "+(valid.length===1?"jogo disponível":"jogos disponíveis"))+(item.partial||item.sourceLimited?" · cobertura parcial":"")+(failed?" · sem atualização":updating?" · a atualizar":"");list.setAttribute("aria-busy","false");
-  const sig=JSON.stringify([d,mode,picks.map(g=>[identity(g),comp(g),nameOf(g,"home"),nameOf(g,"away"),timeLabel(g),state(g),field(g,["home_score","score_home","home_goals","home_points"]),field(g,["away_score","score_away","away_goals","away_points"]),g.home_logo,g.away_logo])]);
-  if(sig===lastRender)return;lastRender=sig;
-  list.innerHTML=picks.length?picks.map(g=>{const st=state(g),h=field(g,["home_score","score_home","home_goals","home_points"]),a=field(g,["away_score","score_away","away_goals","away_points"]),score=st==="upcoming"?"VS":h!==""&&a!==""?String(h)+" : "+String(a):"—",href=matchLink(g,d);
-   const inner='<div class="sb-home-preview-meta"><span>'+es(comp(g))+'</span><span class="'+(st==="live"?"is-live":"")+'">'+es(timeLabel(g))+'</span></div><div class="sb-home-preview-scoreline">'+team(g,"home")+'<strong class="sb-home-preview-score">'+es(score)+'</strong>'+team(g,"away")+'</div>'+(href?'<span class="sb-home-match-arrow" aria-hidden="true">›</span>':"");
-   return href?'<a class="sb-home-preview-row sb-home-match-link" href="'+es(href)+'" aria-label="'+es(nameOf(g,"home")+" – "+nameOf(g,"away")+", "+timeLabel(g)+", abrir centro do jogo")+'">'+inner+'</a>':'<div class="sb-home-preview-row">'+inner+'</div>';
-  }).join(""):'<p class="sb-home-preview-message">'+(mode==="live"?"Não há jogos em direto neste momento.":mode==="tomorrow"?"Ainda não há encontros disponíveis para amanhã.":"Não há encontros disponíveis para hoje.")+'</p>';
+  if(picks.length)updateRows(picks.map(g=>rowModel(g,d)));
+  else{const message=mode==="live"?"Não há jogos em direto neste momento.":mode==="tomorrow"?"Ainda não há encontros disponíveis para amanhã.":"Não há encontros disponíveis para hoje.";if(list.querySelector(".sb-home-preview-message")?.textContent!==message)list.innerHTML='<p class="sb-home-preview-message">'+message+'</p>';}
+
  }
  function fetchEdition(d){
   if(pending.has(d))return pending.get(d);

@@ -98,8 +98,8 @@ function paintBoard(){const root=$("#sbSportsHub");if(!root)return;
 }
 function homeCrest(src,name){
  const initials=esc(str(name).trim().split(/\s+/).slice(0,2).map(p=>p.charAt(0)).join("").toUpperCase()||"SB");
- let logo="";try{const u=new URL(src);if(u.protocol==="https:")logo=u.href;}catch{}
- return '<span class="sbh-personal-crest" aria-hidden="true"><span>'+initials+'</span>'+(logo?'<img loading="lazy" decoding="async" alt="" src="'+esc(logo)+'" onerror="this.remove()">':"")+'</span>';
+ let logo="";try{const u=new URL(src);if(u.protocol==="https:"&&!u.username&&!u.password&&u.href.length<=600)logo=u.href;}catch{}
+ return '<span class="sbh-personal-crest" aria-hidden="true"><span>'+initials+'</span>'+(logo?'<img loading="lazy" decoding="async" alt="" src="'+esc(logo)+'" onload="if(this.naturalWidth)this.parentElement.classList.add(\'has-logo\')" onerror="this.remove()">':"")+'</span>';
 }
 function homeMatchUrl(m){const id=valid(m.id)?m.id:"",slug=valid(m.slug)?m.slug:"";if(!id&&!slug)return "/jogos?hub=mine";const q=new URLSearchParams({sport:sportOf(m.sport),match:id||slug});if(id)q.set("matchId",id);if(slug)q.set("matchSlug",slug);if(m.time&&Number.isFinite(Date.parse(m.time))){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(m.time)).map(x=>[x.type,x.value]));q.set("date",p.year+"-"+p.month+"-"+p.day);}return "/jogos?"+q;}
 function paintHome(){

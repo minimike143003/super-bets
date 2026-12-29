@@ -15,3 +15,10 @@ main.sb-home-page .sb-home-preview-matches[aria-busy="true"] .sb-home-preview-me
 @media(max-width:720px){main.sb-home-page .sb-home-match-tabs button{min-height:42px;font-size:12px}main.sb-home-page .sb-home-preview-row.sb-home-match-link{min-height:59px}main.sb-home-page .sb-home-preview-link{min-height:40px}}
 @media(max-width:360px){main.sb-home-page .sb-home-match-tabs button{font-size:10px;gap:3px}}
 @media(prefers-reduced-motion:reduce){main.sb-home-page .sb-home-preview-row.sb-home-match-link{transition:none}}
+/* Keep the accessible team name next to a real crest or visible initials.
+   Images are never opaque until the browser has actually loaded them. */
+main.sb-home-page .sb-home-preview-crest>span{font-size:10px!important;font-weight:850!important;line-height:1;color:#e3c9f8!important}
+main.sb-home-page .sb-home-preview-crest>img{opacity:0!important;background:transparent!important}
+main.sb-home-page .sb-home-preview-crest.has-logo>span{visibility:hidden!important}
+main.sb-home-page .sb-home-preview-crest.has-logo>img{opacity:1!important}
+@media(max-width:360px){main.sb-home-page .sb-home-preview-crest>span{font-size:8px!important}}
