@@ -3,12 +3,17 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0812"><meta name="robots" content="noindex,nofollow">
 <title>SUPER BETS | Administração</title>
-<link rel="icon" href="/pwa/icon-maskable-512.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=97dbb11c33a9">
+<link rel="manifest" href="/admin-app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SB Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=9190abf38f71">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
-  <div class="login-brand"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS</span></div>
+  <div class="login-brand"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS</span></div>
   <section class="login-card">
     <div class="access-label"><span class="dot"></span> Acesso reservado</div>
     <h1>Central de administração</h1><p class="muted">Entra na tua conta de administrador.</p>
@@ -19,11 +24,12 @@
       <p id="loginMessage" class="feedback" role="status"></p>
     </form>
   </section>
+  <div class="admin-install" data-admin-install><button type="button" class="secondary fill" aria-expanded="false">↓ Instalar SB Admin</button><div class="install-guide" data-install-guide hidden><strong>Instala a app no teu dispositivo</strong><p>No iPhone: abre no Safari, toca em Partilhar, escolhe Adicionar ao ecrã principal e ativa Abrir como aplicação web.</p><p>No computador: usa a opção de instalar a aplicação no menu do navegador, quando disponível.</p></div><p data-install-message class="feedback" role="status"></p></div>
   <a class="quiet-link" href="/">← Voltar ao site público</a>
 </div>
 <div class="admin-layout" id="adminPanel" hidden>
   <aside class="sidebar">
-    <a class="brand" href="/" title="Abrir site público"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS<small>Administração</small></span></a>
+    <a class="brand" href="/" title="Abrir site público"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS<small>Administração</small></span></a>
     <nav id="adminNav" class="admin-nav" aria-label="Áreas de administração">
       <button type="button" class="nav-button active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></button>
       <button type="button" class="nav-button" data-view="publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg><span>Publicar</span></button>
@@ -34,7 +40,7 @@
     <div class="side-bottom"><a class="quiet-link" href="/" target="_blank" rel="noopener noreferrer">Abrir site público ↗</a><button type="button" class="secondary" id="logoutButton">Terminar sessão</button></div>
   </aside>
   <main class="workspace">
-    <header class="topbar"><div class="mobile-brand"><img src="/pwa/icon-maskable-512.png" alt=""><span>SUPER BETS</span></div><div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="secure"><span class="dot"></span> Sessão privada</span><button class="secondary refresh" id="refreshButton" type="button" title="Atualizar dados"><span aria-hidden="true">↻</span><span class="refresh-label"> Atualizar</span></button></div></header>
+    <header class="topbar"><div class="mobile-brand"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS</span></div><div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="secure"><span class="dot"></span> Sessão privada</span><button class="secondary refresh" id="refreshButton" type="button" title="Atualizar dados"><span aria-hidden="true">↻</span><span class="refresh-label"> Atualizar</span></button></div></header>
     <div class="content">
       <div id="globalMessage" class="global-message" role="status" hidden></div>
       <section id="view-overview" class="view">
@@ -85,11 +91,13 @@
           <div class="service-row"><span id="systemNewsDot" class="service-dot"></span><div><strong>Última hora</strong><small id="systemNewsDetail">Por verificar</small></div><span class="service-result" id="systemNewsState">—</span></div>
         </div></section>
         <section class="panel"><div class="panel-head"><h2>Site e aplicação</h2></div><p class="muted">O site e a aplicação instalada utilizam os mesmos serviços. Estas verificações não medem a velocidade do dispositivo nem a entrega de notificações push.</p><div class="quick-grid"><a class="quick-link" href="/#home" target="_blank" rel="noopener noreferrer"><strong>Início</strong><span>↗</span></a><a class="quick-link" href="/jogos" target="_blank" rel="noopener noreferrer"><strong>Jogos</strong><span>↗</span></a><a class="quick-link" href="/#news" target="_blank" rel="noopener noreferrer"><strong>Última hora</strong><span>↗</span></a></div></section>
+        <div class="admin-install" data-admin-install><button type="button" class="secondary fill" aria-expanded="false">↓ Instalar SB Admin</button><div class="install-guide" data-install-guide hidden><strong>Instala a app no teu dispositivo</strong><p>No iPhone: abre no Safari, toca em Partilhar, escolhe Adicionar ao ecrã principal e ativa Abrir como aplicação web.</p><p>No computador: usa a opção de instalar a aplicação no menu do navegador, quando disponível.</p></div><p data-install-message class="feedback" role="status"></p></div>
         <button type="button" class="secondary mobile-logout" id="mobileLogout">Terminar sessão</button>
       </section>
       <footer><span>SUPER BETS · Administração privada</span><span id="lastUpdated">Dados por carregar</span></footer>
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=af5fa3bfe32d"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=202af3676ca3"></script>
+<script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>

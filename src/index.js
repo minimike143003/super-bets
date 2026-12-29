@@ -608,6 +608,19 @@ const liveStatePending=new Map();
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // One canonical admin application entry point, using the same private
+    // administration shell as /admin. No copied HTML or public-app redirect.
+    if (url.pathname === "/admin-app" || url.pathname === "/admin-app/") {
+      if (!["GET","HEAD"].includes(request.method)) return json({error:"Método não permitido."},405,{Allow:"GET, HEAD","Cache-Control":"no-store"});
+      if (url.pathname === "/admin-app") return Response.redirect(new URL("/admin-app/",url.origin),308);
+      const adminAsset = await env.ASSETS.fetch(new Request(new URL("/admin",url.origin),{method:request.method,headers:{Accept:"text/html"}}));
+      const headers = new Headers(adminAsset.headers);
+      headers.set("Cache-Control","private, no-store, no-cache, must-revalidate, max-age=0");
+      headers.set("Pragma","no-cache");
+      headers.set("Expires","0");
+      headers.set("X-Robots-Tag","noindex, nofollow");
+      return new Response(adminAsset.body,{status:adminAsset.status,statusText:adminAsset.statusText,headers});
+    }
     if (url.pathname.startsWith("/api/telegram/")) return tgRoute(request,env,url);
     if (url.pathname === "/api/league") {
       if (request.method !== "GET") return json({error:"Método não permitido."},405,{"Allow":"GET"});

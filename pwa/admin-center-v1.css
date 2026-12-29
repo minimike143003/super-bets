@@ -12,3 +12,6 @@ label{display:block;font-size:13px;font-weight:650;color:#d9cbe6;margin:0 0 7px}
 /* Feedback stays visible while managing long result lists. */
 .global-message:not([hidden]){position:sticky;top:8px;z-index:9;box-shadow:0 6px 20px #0005}
 @media(max-width:760px){.global-message:not([hidden]){top:70px}}
+/* Install affordance and iOS safe-area spacing for SB Admin. */
+.admin-install{display:grid;gap:8px}.install-guide{background:#191321;border:1px solid var(--line);border-radius:11px;padding:14px;color:var(--text);font-size:13px}.install-guide p{color:var(--muted);margin:7px 0 0}.admin-install>.feedback{margin:0}.login-layout>.admin-install{margin-top:-10px}.login-layout{padding-top:max(20px,env(safe-area-inset-top,0px))}
+@media(max-width:760px){.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}.global-message:not([hidden]){top:calc(70px + env(safe-area-inset-top,0px))}}
