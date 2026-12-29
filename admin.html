@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=8b48e09f3bd2">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=8444fab6b198">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -44,7 +44,7 @@
     <div class="content">
       <div id="globalMessage" class="global-message" role="status" hidden></div>
       <section id="view-overview" class="view">
-        <div class="page-head"><div><div class="date-label" id="currentDate"></div><h1>Visão geral</h1><p class="muted">Acompanha a atividade da SUPER BETS num só lugar.</p></div><button class="primary" data-go="publish" type="button"><span aria-hidden="true">＋</span> Novo prognóstico</button></div>
+        <div class="page-head"><div><div class="date-label" id="currentDate"></div><h1>Visão geral</h1><p class="muted">Acompanha a atividade da SUPER BETS num só lugar.</p></div><div class="publish-shortcuts"><button class="primary" data-go="publish" type="button"><span aria-hidden="true">＋</span> Novo prognóstico</button><button class="secondary live-quick-link" type="button" id="quickLivePublish"><i aria-hidden="true"></i> Publicar em direto</button></div></div>
         <div class="metric-grid">
           <div class="metric"><span class="metric-label">Prognósticos públicos</span><b id="metricTotal">—</b><span class="metric-detail">Registos publicados no site</span></div>
           <button type="button" class="metric metric-action" data-go="results" data-result-filter="PENDING"><span class="metric-label">Por resolver <span aria-hidden="true">↗</span></span><b id="metricPending" class="amber">—</b><span class="metric-detail">Resultados pendentes</span></button>
@@ -63,7 +63,17 @@
           <h2>Dados do prognóstico</h2><div class="formgrid">
             <div><label for="publishMode">Momento da publicação</label><select id="publishMode"><option value="PRE">Pré-jogo</option><option value="LIVE">🔴 Ao vivo</option></select></div>
             <div><label for="publishAudience">Acesso</label><select id="publishAudience"><option value="FREE">Público</option><option value="VIP">VIP · Reservado</option></select></div>
-            <div class="wide live-compose" id="liveCompose" hidden><strong>● Jogo ao vivo</strong><p class="muted">Regista o momento e o resultado atuais. Estes dados ficam guardados tal como estavam na publicação.</p><div class="live-picker"><div><label for="liveSport">Modalidade</label><select id="liveSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><button id="liveFixtureRefresh" type="button" class="secondary">Consultar jogos em direto</button><div class="wide"><label for="liveFixture">Escolher jogo (opcional)</label><select id="liveFixture" disabled><option value="">Consulta os jogos ou preenche manualmente</option></select><small id="livePickerMessage" class="muted" role="status">Confirma sempre o resultado e o minuto antes de publicar.</small></div></div><div class="live-compose-fields"><div><label for="liveMoment">Minuto / período</label><input id="liveMoment" placeholder="Ex.: 65′ ou Intervalo" maxlength="24"></div><div><label for="liveHome">Golos/pontos casa</label><input id="liveHome" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div><div><label for="liveAway">Golos/pontos fora</label><input id="liveAway" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div></div></div>
+            <div class="wide live-compose" id="liveCompose" hidden>
+              <div class="live-compose-head"><strong><i aria-hidden="true"></i> Jogo em direto</strong><small>Resultado e minuto na publicação</small></div>
+              <details id="livePickerDetails" class="live-picker-details" open><summary id="livePickerTitle">Escolher jogo</summary>
+                <div class="live-picker"><div><label for="liveSport">Modalidade</label><select id="liveSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><button id="liveFixtureRefresh" type="button" class="secondary">↻ Atualizar jogos</button>
+                <div class="wide live-search-wrap"><label for="liveFixtureSearch">Pesquisar jogo</label><input id="liveFixtureSearch" type="search" placeholder="Clube ou competição" autocomplete="off" disabled><small id="livePickerMessage" class="muted" role="status">A lista é consultada ao abrir o modo em direto.</small></div>
+                <select id="liveFixture" hidden aria-label="Escolher jogo" disabled><option value="">Escolher jogo</option></select><div id="liveFixtureCards" class="wide live-fixture-cards" role="group" aria-label="Jogos disponíveis"></div><button id="liveShowMore" type="button" class="secondary wide" hidden>Mostrar mais jogos</button></div>
+              </details>
+              <div id="liveChosen" class="live-chosen" hidden><div><strong id="liveChosenMatch"></strong><small id="liveChosenSource"></small></div><button id="liveUpdateScore" class="secondary" type="button">↻ Atualizar resultado</button></div>
+              <div class="live-compose-fields"><div><label for="liveMoment">Minuto / período</label><input id="liveMoment" placeholder="Ex.: 65′" maxlength="24"></div><div><label for="liveHome">Casa</label><input id="liveHome" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div><div><label for="liveAway">Fora</label><input id="liveAway" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div></div>
+              <p class="muted" id="liveSnapshotHint" role="status">Podes preencher manualmente. Confirma os dados atuais antes de publicar.</p>
+            </div>
             <div class="wide"><label for="team">Jogo</label><input id="team" required placeholder="Ex.: Benfica vs Porto" maxlength="160"></div>
             <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga" maxlength="130"></div>
             <div><label for="market">Mercado</label><input id="market" required placeholder="Ex.: Resultado final" maxlength="130"></div>
@@ -73,7 +83,7 @@
             <div class="wide" id="publishAnalysisWrap" hidden><label for="publishAnalysis">Análise VIP (opcional)</label><textarea id="publishAnalysis" maxlength="2000" rows="3" placeholder="Escreve a tua análise do jogo…"></textarea></div>
           </div>
           <div class="tg-compose" id="publishTelegram"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><div class="tg-format"><label for="telegramFormat">Formato no Telegram</label><select id="telegramFormat"><option value="photo" selected>Cartão gráfico + mensagem</option><option value="text">Só mensagem de texto</option></select></div><details id="telegramPreviewDetails"><summary>Pré-visualizar publicação</summary><div id="telegramGraphicPreview"><canvas id="telegramCardCanvas" width="1080" height="800" aria-label="Pré-visualização do cartão de prognóstico"></canvas><small id="telegramCardHint" role="status">Os emblemas são encontrados automaticamente quando disponíveis.</small></div><pre id="telegramPreview"></pre><p class="muted">O estado aparece na mensagem e atualiza-se quando guardas o resultado.</p></details></div>
-          <button class="primary fill" id="publishButton" type="submit">Publicar prognóstico</button><p id="message" class="feedback" role="status"></p>
+          <div id="liveReview" class="live-review" hidden><div><strong>Rever publicação</strong><span id="liveReviewAudience"></span></div><p id="liveReviewMatch"></p><p id="liveReviewPick"></p><small id="liveReviewDestination"></small></div><button class="primary fill" id="publishButton" type="submit">Publicar prognóstico</button><p id="message" class="feedback" role="status"></p>
         </form>
       </section>
       <section id="view-results" class="view" hidden>
@@ -159,6 +169,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=a498acc37d3f"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=07f1f0bcc5bb"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>
