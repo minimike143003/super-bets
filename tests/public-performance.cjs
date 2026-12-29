@@ -22,11 +22,11 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  const cacheNames=new Map(),networkCalls=[],handlers={};
  const self={location:{origin},addEventListener:(name,cb)=>{(handlers[name]??=[]).push(cb);}};
  const caches={async open(name){if(!cacheNames.has(name))cacheNames.set(name,new Map());const map=cacheNames.get(name);return {async match(req){return map.get(req.url)?.clone();},async put(req,res){map.set(req.url,res.clone());},async delete(req){return map.delete(req.url);}};},async keys(){return [...cacheNames.keys()];},async delete(name){return cacheNames.delete(name);}};
- let rejectNetwork=false;
- const fetch=async input=>{const url=typeof input==='string'?input:input.url;networkCalls.push(url);if(rejectNetwork)throw Error('offline');return new Response('network '+url,{headers:{'Content-Type':url.includes('.css')?'text/css':'text/html'}});};
+ let rejectNetwork=false,blockedNetwork=null;
+ const fetch=async input=>{const url=typeof input==='string'?input:input.url;networkCalls.push(url);if(rejectNetwork)throw Error('offline');if(blockedNetwork)await blockedNetwork;return new Response('network '+url,{headers:{'Content-Type':url.includes('.css')?'text/css':'text/html'}});};
  const ctx={self,caches,fetch,URL,Request,Response,Headers,Date,Promise,setTimeout,clearTimeout,console};
  vm.createContext(ctx);vm.runInContext(sw,ctx);
- const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell,cleanStyleCache})',ctx);
+ const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell,cleanStyleCache,warmStyles})',ctx);
  for(const p of ['/jogos?date=2026-12-28','/jogos?sport=basketball&match=abc123&matchId=abc123&matchSlug=home-away','/jogos?league=Liga+Portugal%7CPortugal','/?news=transfers'])assert(api.publicQueryShell(new URL(p,origin)),p);
  for(const p of ['/profile?date=2026-12-28','/jogos?token=secret','/jogos?code=secret','/jogos?match=x&match=y','/jogos?match=../../evil','/jogos?date=2026-12-28&redirect=other','/?news=transfers&code=secret','/?prediction=abc'])assert.equal(api.publicQueryShell(new URL(p,origin)),null,p);
  const canonical=new URL('/jogos',origin);
@@ -50,6 +50,15 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  rejectNetwork=false;
  navResult=nav('/jogos?match=abc','reload');assert.match(await (await navResult.result).text(),/^network /,'explicit reload still fetches actual link');
  await Promise.allSettled(navResult.waits);
+ // A still-valid, older shell must not wait for a slow network. Reload is
+ // deliberately different: the user asked for a fresh document.
+ const oldShell=new Response('older public shell',{headers:{'Content-Type':'text/html','X-SB-Shell-Time':String(Date.now()-120000)}});
+ await exactCache.put(api.shellKey(canonical),oldShell);
+ let release;blockedNetwork=new Promise(r=>release=r);
+ const staleNav=nav('/jogos');
+ const outcome=await Promise.race([staleNav.result.then(r=>r.text()),new Promise(r=>setTimeout(()=>r('timed out'),70))]);
+ assert.equal(outcome,'older public shell','cached public navigation returns without waiting for the network');
+ release();blockedNetwork=null;await Promise.allSettled(staleNav.waits);
  const css='/pwa/sports-layout-v1.css',asset=new URL(css+'?v='+api.ASSET_VERSIONS[css],origin);
  assert(api.versionedAsset(asset));assert(!api.versionedAsset(new URL(css+'?v=made-up',origin)));
  const ac=await caches.open(api.STYLE_CACHE);
@@ -68,6 +77,17 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  assert.equal(await ac.match(new Request(oldURL.href)),undefined,'obsolete fingerprint never migrates');
  assert.equal(await ac.match(new Request(origin+'/profile')),undefined,'private data never migrates');
  assert(!cacheNames.has(previousName),'obsolete cache cleared after migration');
+ // Warm exact assets listed in the next public document, never an unknown
+ // revision, external host, arbitrary script, or API.
+ const warmAssets=['/pwa/games-base-v1.css','/pwa/match-series-v2.css','/pwa/install-v5.js'];
+ const warmMarkup=warmAssets.map(p=>'<link href="'+p+'?v='+api.ASSET_VERSIONS[p]+'">').join('')+
+  '<script src="/pwa/unknown.js?v=111111111111"></script><script src="/api/account"></script><script src="https://elsewhere.test/thing.js"></script>'+
+  '<link href="/pwa/games-base-v1.css?v=000000000000">';
+ await api.storeShell(canonical,new Response(warmMarkup,{headers:{'Content-Type':'text/html'}}));
+ const from=networkCalls.length;
+ await api.warmStyles('/jogos');
+ const warmed=networkCalls.slice(from);
+ assert.deepEqual(warmed.sort(),warmAssets.map(p=>origin+p+'?v='+api.ASSET_VERSIONS[p]).sort());
  // Every public HTML file's local stylesheet/script points at its exact declared fingerprint.
  for(const path of ['index.html','jogos.html','profile.html']){
   const html=fs.readFileSync(path,'utf8');

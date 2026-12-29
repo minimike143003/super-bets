@@ -202,3 +202,31 @@ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools button[aria-p
  html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-toolbar :is(button,a){min-height:44px!important;font-size:12px!important;padding:7px 10px!important}
  html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools :is(button,a){min-height:44px!important;font-size:11px!important}
 }
+
+/* Keep the mobile header a single row while the session and avatar resolve.
+   The dropdown itself keeps the existing design. */
+@media(max-width:850px){
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav{
+  display:flex!important;flex-flow:row nowrap!important;gap:8px!important;align-items:center!important;
+  min-width:0!important;min-height:64px!important;height:64px!important;padding:5px 0!important;
+ }
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.brand{
+  flex:1 1 0!important;min-width:0!important;max-width:none!important;gap:7px!important;white-space:nowrap!important;
+  font-size:clamp(12px,3.8vw,16px)!important;
+ }
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.brand>.mark{flex:none!important;width:36px!important;height:36px!important}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.brand>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.notification-wrap{flex:0 0 42px!important;min-width:0!important;margin:0!important}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.notification-wrap>#notificationTrigger{width:42px!important;min-width:42px!important;min-height:44px!important}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header .nav>.user-menu-wrap{flex:0 0 clamp(112px,36vw,150px)!important;min-width:0!important;margin:0!important}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #userMenuTrigger{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;
+  min-height:44px!important;padding:5px 7px!important;gap:6px!important;
+  align-items:center!important;justify-content:center!important;white-space:nowrap!important;
+ }
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #navUserLabel{
+  flex:1 1 0!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important;
+ }
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #navUserAvatar{width:26px!important;height:26px!important;flex:none!important}
+ html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #userMenuTrigger>span:last-child{flex:none!important}
+}

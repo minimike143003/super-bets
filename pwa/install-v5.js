@@ -68,16 +68,20 @@
    document.addEventListener('pointerout',cancelIntent,{passive:true});
    document.addEventListener('focusin',intent);
    document.addEventListener('focusout',cancelIntent);
-   // Warm only the next likely public page after the first screen has settled.
-   if(!standalone()&&(!/^\/(?:index\.html|jogos(?:\.html)?)?\/?$/.test(location.pathname)||!matchMedia('(max-width:720px)').matches))return;
-   if(navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||''))return;
-   if(!standalone()&&!navigator.connection)return;
-   const warm=()=>{if(document.hidden||navigator.connection?.saveData)return;const worker=navigator.serviceWorker.controller||registration.active;if(!worker)return;
-    const isGames=/^\/(?:jogos|live)(?:\.html)?\/?$/.test(location.pathname);
-    worker.postMessage({type:'SB_WARM_PUBLIC_PAGE',path:isGames?'/':'/jogos'});
+   // Warm the opposite public page once the current screen is interactive.
+   // This is especially important on iOS, which has no hover and may never
+   // fire load promptly while remote badges or photos are still downloading.
+   if(!publicRoute(location.pathname)||(!standalone()&&!matchMedia('(max-width:850px)').matches)||constrained())return;
+   const warm=()=>{if(document.hidden||constrained())return;const worker=navigator.serviceWorker.controller||registration.active;if(!worker)return;
+    const path=publicRoute(location.pathname)==='/jogos'?'/':'/jogos';
+    worker.postMessage({type:'SB_WARM_PUBLIC_PAGE',path});
    };
-   const queue=()=>setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:5000});else warm();},6500);
-   if(document.readyState==='complete')queue();else window.addEventListener('load',queue,{once:true});
+   let idleQueued=false;
+   const queue=()=>{if(idleQueued||document.hidden)return;idleQueued=true;setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2500});else warm();},1200);};
+   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue,{once:true});else queue();
+   // If the app was backgrounded before the idle task ran, try on return.
+   document.addEventListener('visibilitychange',()=>{if(!document.hidden){idleQueued=false;queue();}});
+
   }).catch(error=>console.warn('SUPER BETS PWA:',error));
  }
 })();

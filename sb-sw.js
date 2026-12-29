@@ -4,7 +4,7 @@ const OFFLINE=`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><me
 // Only bundled, public documents. Never cache APIs, private profile/admin, auth
 // callbacks, or cross-origin responses. Strictly public deep links may READ
 // the canonical static shell, but their responses are never written to it.
-const SHELL_CACHE='sb-public-shell-v46-b557e6cdf71f', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
+const SHELL_CACHE='sb-public-shell-v46-b5221c1d1f06', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
 const PUBLIC_SHELLS=new Set(['/','/index.html','/jogos','/jogos.html']);
 const shellURL=u=>u.origin===self.location.origin&&PUBLIC_SHELLS.has(u.pathname)&&!u.search;
 const canonicalShell=path=>path==='/'||path==='/index.html'?'/':'/jogos';
@@ -32,10 +32,10 @@ function publicQueryShell(u){
 
 const shellKey=u=>new Request(u.origin+canonicalShell(u.pathname),{credentials:'omit'});
 // Versioned public static CSS and JavaScript only. Never intercept API calls, account data or arbitrary assets.
-const STYLE_CACHE='sb-style-bundles-v33-b76341db461f', STYLE_FRESH_AGE=300000;
+const STYLE_CACHE='sb-style-bundles-v33-17fc1dbe1169', STYLE_FRESH_AGE=300000;
 const STYLE_BUNDLES=new Set(['/pwa/sports-layout-v1.css','/pwa/app-v7.js','/pwa/notifications-v1.js','/pwa/notifications-v1.css','/pwa/app-v6.css','/pwa/install-v5.js','/pwa/public-fixture-cache-v1.js','/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/games-base-v1.css','/pwa/games-finish-v4.css','/pwa/home-runtime-v10.js','/pwa/home-matchday-v3.js','/pwa/home-matchday-v1.css','/pwa/home-personal-v1.css','/pwa/public-insights-v1.css','/pwa/predictions-vip-v1.css','/pwa/news-runtime-v3.js','/pwa/newsroom-v4.css','/pwa/games-runtime-v14.js','/pwa/match-series-v2.js','/pwa/match-series-v2.css','/pwa/match-journey-v1.js','/pwa/match-journey-v1.css','/pwa/match-context-v1.js','/pwa/match-centre-v3.css','/pwa/games-account-v2.js','/pwa/sports-hub-v3.css','/pwa/sports-hub-v7.js','/pwa/compact-polish-v1.css','/pwa/compact-polish-v2.css','/pwa/brand-icon-v3.css','/pwa/home-matchday-v4.js','/pwa/app-pull-refresh-v1.css','/pwa/app-pull-refresh-v1.js','/pwa/app-health-v1.css','/pwa/app-health-v1.js','/pwa/saved-sync-v1.js','/pwa/saved-sync-v1.css','/pwa/league-favorites-v1.js','/pwa/league-favorites-v1.css']);
 // Fingerprints are Git blob prefixes: only exact, known public asset URLs are immutable.
-const ASSET_VERSIONS=Object.freeze({"/pwa/app-health-v1.css":"95cb0d6b093f","/pwa/app-health-v1.js":"3591c100994b","/pwa/app-pull-refresh-v1.css":"b3bf535bee7c","/pwa/app-pull-refresh-v1.js":"8b2108f7a957","/pwa/app-v6.css":"b8e3a143d548","/pwa/app-v7.js":"3cb8ff1109ec","/pwa/brand-icon-v3.css":"e7758a31591c","/pwa/compact-polish-v1.css":"4577f804146d","/pwa/compact-polish-v2.css":"5750f66ec119","/pwa/entities.css":"e4d18d98401b","/pwa/entities.js":"bbbc3e54af24","/pwa/games-account-v2.js":"6606072170ce","/pwa/games-base-v1.css":"aa44429495ba","/pwa/games-finish-v4.css":"c48bfb576361","/pwa/games-runtime-v14.js":"9942032dbb8d","/pwa/home-base-v1.css":"4b3d8cf478ff","/pwa/home-finish-v1.css":"0148989e1ad5","/pwa/home-matchday-v1.css":"e2e8fb18ecde","/pwa/home-matchday-v4.js":"a2d803338295","/pwa/home-personal-v1.css":"10c33eaf687c","/pwa/home-runtime-v10.js":"ef48dd337145","/pwa/install-v5.js":"7e7958c3f74e","/pwa/league-favorites-v1.css":"3115b0a2b3a3","/pwa/league-favorites-v1.js":"5bcc3aa56015","/pwa/match-centre-v3.css":"e3fe67195a6e","/pwa/match-context-v1.js":"c886a264fb10","/pwa/match-journey-v1.css":"d00e8db4d717","/pwa/match-journey-v1.js":"fb9a1626a263","/pwa/match-series-v2.css":"3b9a1dda777d","/pwa/match-series-v2.js":"604b4daf7e10","/pwa/news-runtime-v3.js":"a5578cc61f1c","/pwa/newsroom-v4.css":"710ecbdc72aa","/pwa/notifications-v1.css":"668912c04e20","/pwa/notifications-v1.js":"7b399effa8ed","/pwa/predictions-vip-v1.css":"05328f9b8a3b","/pwa/public-fixture-cache-v1.js":"6827ef71a0a1","/pwa/public-insights-v1.css":"64f42bfdafa8","/pwa/saved-sync-v1.css":"4e1928f240ca","/pwa/saved-sync-v1.js":"c52a6998c951","/pwa/sports-hub-v3.css":"a041f16dbf04","/pwa/sports-hub-v7.js":"4e187a3d722b","/pwa/sports-layout-v1.css":"92e6970374f6"});
+const ASSET_VERSIONS=Object.freeze({"/pwa/app-health-v1.css":"95cb0d6b093f","/pwa/app-health-v1.js":"3591c100994b","/pwa/app-pull-refresh-v1.css":"b3bf535bee7c","/pwa/app-pull-refresh-v1.js":"8b2108f7a957","/pwa/app-v6.css":"b8e3a143d548","/pwa/app-v7.js":"3cb8ff1109ec","/pwa/brand-icon-v3.css":"e7758a31591c","/pwa/compact-polish-v1.css":"4577f804146d","/pwa/compact-polish-v2.css":"5750f66ec119","/pwa/entities.css":"e4d18d98401b","/pwa/entities.js":"bbbc3e54af24","/pwa/games-account-v2.js":"9b2e53c18f10","/pwa/games-base-v1.css":"aa44429495ba","/pwa/games-finish-v4.css":"c48bfb576361","/pwa/games-runtime-v14.js":"9942032dbb8d","/pwa/home-base-v1.css":"4b3d8cf478ff","/pwa/home-finish-v1.css":"0148989e1ad5","/pwa/home-matchday-v1.css":"e2e8fb18ecde","/pwa/home-matchday-v4.js":"a2d803338295","/pwa/home-personal-v1.css":"10c33eaf687c","/pwa/home-runtime-v10.js":"415fe224cc9e","/pwa/install-v5.js":"10a111120c3b","/pwa/league-favorites-v1.css":"3115b0a2b3a3","/pwa/league-favorites-v1.js":"5bcc3aa56015","/pwa/match-centre-v3.css":"e3fe67195a6e","/pwa/match-context-v1.js":"c886a264fb10","/pwa/match-journey-v1.css":"d00e8db4d717","/pwa/match-journey-v1.js":"fb9a1626a263","/pwa/match-series-v2.css":"3b9a1dda777d","/pwa/match-series-v2.js":"604b4daf7e10","/pwa/news-runtime-v3.js":"a5578cc61f1c","/pwa/newsroom-v4.css":"67c9bb2fc632","/pwa/notifications-v1.css":"668912c04e20","/pwa/notifications-v1.js":"7b399effa8ed","/pwa/predictions-vip-v1.css":"05328f9b8a3b","/pwa/public-fixture-cache-v1.js":"6827ef71a0a1","/pwa/public-insights-v1.css":"64f42bfdafa8","/pwa/saved-sync-v1.css":"4e1928f240ca","/pwa/saved-sync-v1.js":"c52a6998c951","/pwa/sports-hub-v3.css":"a041f16dbf04","/pwa/sports-hub-v7.js":"4e187a3d722b","/pwa/sports-layout-v1.css":"3bacb431ec90"});
 const versionedAsset=u=>Object.prototype.hasOwnProperty.call(ASSET_VERSIONS,u.pathname)&&u.search==='?v='+ASSET_VERSIONS[u.pathname];
 const versionedPath=p=>ASSET_VERSIONS[p]?p+'?v='+ASSET_VERSIONS[p]:p;
 const stylePending=new Map();
@@ -74,9 +74,20 @@ async function getStyle(url,priority='auto'){
  return {response:fresh||hit,background};
 }
 async function warmStyles(path){
- const type=canonicalShell(path)==='/'?'home':'games';
- const bundle=type==='home'?['/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/home-runtime-v10.js']:['/pwa/games-base-v1.css','/pwa/games-finish-v4.css','/pwa/games-runtime-v14.js'];
- await Promise.allSettled(bundle.map(async p=>{const result=await getStyle(new URL(versionedPath(p),self.location.origin),'low');await result.background;}));
+ // The shell lists the exact versioned resources for its own page. Only
+ // known local CSS/JS are eligible; no CDN, images, API or account data.
+ const u=new URL(path,self.location.origin),hit=await readShell(u);
+ if(!hit)return;
+ const html=await hit.text(),paths=[];
+ for(const m of html.matchAll(/(?:src|href)="(\/pwa\/[^"?]+\.(?:js|css)\?v=[a-f0-9]{12})"/g)){
+  const asset=new URL(m[1],self.location.origin);
+  if(versionedAsset(asset)&&!paths.includes(asset.href))paths.push(asset.href);
+ }
+ // Render-blocking CSS first; bounded batches avoid saturating the radio.
+ paths.sort((a,b)=>Number(new URL(b).pathname.endsWith('.css'))-Number(new URL(a).pathname.endsWith('.css')));
+ for(let i=0;i<paths.length;i+=3)await Promise.allSettled(paths.slice(i,i+3).map(async p=>{
+  const result=await getStyle(new URL(p),'low');await result.background;
+ }));
 }
 async function cleanStyleCache(){
  const oldNames=(await caches.keys()).filter(key=>key.startsWith('sb-style-bundles-')&&key!==STYLE_CACHE);
@@ -171,7 +182,7 @@ self.addEventListener('fetch',event=>{
  if(queryHit)event.waitUntil(queryHit.then(hit=>hit?warmPublicDocument(queryShell):network.then(response=>response.ok?warmPublicDocument(queryShell):null)).catch(()=>{}));
  event.respondWith((async()=>{
   if(queryHit&&request.cache!=='reload'&&request.cache!=='no-cache'){const hit=await queryHit;if(hit)return hit;}
-  if(publicPage){const hit=await readShell(url);if(hit){if(request.cache==="reload"||request.cache==="no-cache"){try{const fresh=await network;return fresh.ok?fresh:hit;}catch{return hit;}}if(Date.now()-Number(hit.headers.get('X-SB-Shell-Time'))<SHELL_FRESH_AGE)return hit;const fresh=await Promise.race([network.catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),300))]);return fresh?.ok?fresh:hit;}}
+  if(publicPage){const hit=await readShell(url);if(hit){if(request.cache==="reload"||request.cache==="no-cache"){try{const fresh=await network;return fresh.ok?fresh:hit;}catch{return hit;}}return hit;}}
   try{return await network;}catch(error){if(!PAGES.has(url.pathname))throw error;
    return new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
   }
