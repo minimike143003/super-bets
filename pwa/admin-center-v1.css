@@ -22,3 +22,16 @@ label{display:block;font-size:13px;font-weight:650;color:#d9cbe6;margin:0 0 7px}
 @media(max-width:1100px){.ops-split{grid-template-columns:1fr}.ops-grid{grid-template-columns:1fr}.ops-tile{min-height:100px}}
 @media(max-width:760px){.ops-tile{padding:14px;gap:4px 10px;grid-template-columns:44px minmax(0,1fr) 16px}.ops-icon{width:44px;min-width:44px;height:44px}.ops-tile strong{font-size:15px}.ops-tile small{font-size:12px}.ops-vip-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-vip-metrics .metric:last-child{grid-column:1/-1;min-height:91px}.ops-push-status{flex-wrap:wrap}.ops-push-status .secondary{width:100%}.ops-form textarea{font-size:16px}.ops-actions{width:100%}}
 .ops-telegram-state{padding:10px 12px;border-radius:9px;background:#231a30;border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.ops-telegram-state small{font-weight:650;font-size:12px;line-height:1.5}.ops-form .tg-compose .ops-hint{margin-top:12px;font-size:12px}
+
+/* Private, non-billing business dashboard. */
+.sb-business-target .panel-head{align-items:center}
+.sb-business-target .panel-head>strong{font-variant-numeric:tabular-nums;color:var(--purple)}
+.sb-business-score{display:flex;flex-direction:column;gap:4px;margin:12px 0 16px}
+.sb-business-score>b{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.sb-business-score>span{font-size:13px}
+.sb-business-target progress{display:block;width:100%;height:10px;overflow:hidden;border:0;border-radius:20px;appearance:none;background:#352644;color:var(--purple-hi)}
+.sb-business-target progress::-webkit-progress-bar{background:#352644;border-radius:20px}
+.sb-business-target progress::-webkit-progress-value{background:#b179ef;border-radius:20px}
+.sb-business-target progress::-moz-progress-bar{background:#b179ef;border-radius:20px}
+.sb-business-target #businessTarget{margin:12px 0 20px;font-size:13px}
+.ops-tile[data-go=business] .ops-icon{font-size:22px;font-weight:800}

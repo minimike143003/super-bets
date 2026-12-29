@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=866aef56e359">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=d39f32474c6d">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -88,6 +88,7 @@
           <button type="button" class="ops-tile" data-go="schedule"><span class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3M14 15h2"/></svg></span><strong>Agenda de publicações</strong><small>Programa prognósticos públicos e VIP, consulta o histórico e cancela agendamentos.</small><span class="ops-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ops-tile" data-go="vip"><span class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5zM6 16h12"/></svg></span><strong>Membros VIP</strong><small>Analisa pedidos de acesso e gere os membros ativos.</small><span class="ops-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ops-tile" data-go="notifications"><span class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/></svg></span><strong>Notificações</strong><small>Monitoriza os alertas, os dispositivos e o serviço de envio.</small><span class="ops-arrow" aria-hidden="true">→</span></button>
+          <button type="button" class="ops-tile" data-go="business"><span class="ops-icon" aria-hidden="true">€</span><strong>Monetização VIP</strong><small>Interesse no plano mensal, meta e potencial de faturação.</small><span class="ops-arrow" aria-hidden="true">→</span></button>
           <button type="button" class="ops-tile" data-go="system"><span class="ops-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><strong>Estado da plataforma</strong><small>Verifica a base de dados, o Telegram, os jogos e as notícias.</small><span class="ops-arrow" aria-hidden="true">→</span></button>
         </div>
       </section>
@@ -124,6 +125,19 @@
         <div class="metric-grid"><div class="metric"><span class="metric-label">Dispositivos registados</span><b id="pushDevices">—</b><span class="metric-detail">Subscrições push atuais</span></div><div class="metric"><span class="metric-label">Alertas de golos</span><b id="pushGoals">—</b><span class="metric-detail">Dispositivos com alertas ativos</span></div><div class="metric"><span class="metric-label">Alertas VIP</span><b id="pushVip">—</b><span class="metric-detail">Dispositivos inscritos</span></div><div class="metric"><span class="metric-label">Notificações na app · 24h</span><b id="pushInApp">—</b><span class="metric-detail">Registos criados, não entregas push</span></div></div>
         <section class="panel"><h2>Diagnóstico</h2><div class="mini-stat"><span>Último sinal do motor push</span><b id="pushLastTick">—</b></div><div class="mini-stat"><span>Dispositivos a seguir jogos</span><b id="pushWatching">—</b></div><div class="mini-stat"><span>Notificações na app não lidas · 24h</span><b id="pushUnread">—</b></div><p class="muted ops-hint">O sinal confirma a atividade do motor, não o tempo de entrega no telemóvel. Pausar o push não apaga as subscrições nem desativa as notificações dentro da app.</p></section>
       </section>
+      <section id="view-business" class="view" hidden>
+        <button class="text-button ops-back" data-go="manage" type="button">← Central de gestão</button>
+        <div class="page-head"><div><h1>Monetização VIP</h1><p class="muted">Acompanha a procura pelo novo plano mensal antes de ativar pagamentos.</p></div><button class="secondary" type="button" id="businessRefresh">↻ Atualizar</button></div>
+        <div class="panel ops-push-status"><div class="connection-banner"><span class="service-dot warn"></span><div><h2>Pré-lançamento · Sem cobranças</h2><p class="muted">O VIP por convite mantém-se. O novo plano recebe apenas manifestações de interesse.</p></div></div><a class="text-link" href="/#vip" target="_blank" rel="noopener noreferrer">Ver página VIP ↗</a></div>
+        <div class="metric-grid">
+          <div class="metric"><span class="metric-label">Preço mensal previsto</span><b id="businessPrice">—</b><span class="metric-detail">Sujeito a confirmação</span></div>
+          <div class="metric"><span class="metric-label">Interessados no plano</span><b id="businessInterests">—</b><span class="metric-detail">Registos ativos, sem pagamento</span></div>
+          <div class="metric"><span class="metric-label">Membros VIP atuais</span><b id="businessMembers">—</b><span class="metric-detail">Acesso por convite</span></div>
+          <div class="metric"><span class="metric-label">Receita recebida</span><b>—</b><span class="metric-detail">Pagamentos não configurados</span></div>
+        </div>
+        <section class="panel sb-business-target"><div class="panel-head"><h2>Meta mensal</h2><strong id="businessGoal">500 €</strong></div><div class="sb-business-score"><b id="businessPotential">—</b><span class="muted">Potencial bruto mensal, se todos os interessados elegíveis subscrevessem</span></div><progress id="businessProgress" max="1" value="0" aria-label="Progresso hipotético para a meta de faturação"></progress><p id="businessTarget" class="muted">A consultar dados reais…</p><div class="mini-stat"><span>Interessados elegíveis ao preço atual</span><b id="businessEligible">—</b></div><div class="mini-stat"><span>Pedidos de acesso por convite pendentes</span><b id="businessPending">—</b></div><p class="muted ops-hint">O potencial é um cenário, não uma previsão de receita. Não inclui custos, impostos, reembolsos nem comissões. As adesões futuras ainda não estão confirmadas.</p></section>
+        <section class="panel"><h2>Próximos passos</h2><p class="muted">Confirmar o preço, a situação fiscal e o fornecedor de pagamentos aprovado para este serviço. Depois, configurar e testar a cobrança e a gestão de subscrições. Nenhum acesso existente será convertido automaticamente.</p><p id="businessStatus" role="status" class="muted">A verificar…</p></section>
+      </section>
       <section id="view-system" class="view" hidden>
         <button class="text-button ops-back" data-go="manage" type="button">← Central de gestão</button><div class="page-head"><div><h1>Estado da plataforma</h1><p class="muted">Verificações de leitura. Não enviam mensagens nem alteram dados.</p></div><button class="primary" id="systemCheck" type="button">↻ Verificar serviços</button></div>
         <section class="panel"><div class="panel-head"><h2>Serviços</h2><span id="systemCheckedAt" class="muted">Por verificar</span></div><div class="service-list">
@@ -140,6 +154,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=7178779cc0bf"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=1544d52fb51e"></script><script src="/pwa/admin-center-v1.js?v=deddf43d83fa"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>
