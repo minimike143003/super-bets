@@ -110,3 +110,9 @@ main.sb-home-page .sb-home-access-grid .sb-home-area-icon{width:30px;height:30px
 main.sb-home-page .sb-home-access-grid .sb-home-area-copy strong{font-size:12px!important}
 main.sb-home-page .sb-home-access-grid .sb-home-area-copy small{font-size:10px!important}}
 @media(max-width:360px){main.sb-home-page #sbPersonalHome .sbh-personal-club-list{grid-template-columns:1fr}main.sb-home-page #sbPersonalHome .sbh-personal-team{font-size:10px}main.sb-home-page #sbPersonalHome .sbh-personal-crest{width:25px;height:25px;flex-basis:25px}main.sb-home-page #sbPersonalHome .sbh-personal-crest img{width:21px;height:21px}}
+
+
+/* Official public Telegram channel, native to the existing home shortcuts. */
+main.sb-home-page .sb-home-access-grid [data-home-area=telegram] .sb-home-area-icon:before{content:"";width:23px;height:21px;background:#d9b4fc;clip-path:polygon(0 42%,100% 0,77% 100%,52% 66%,37% 87%,37% 59%,81% 19%,27% 53%)}
+@media(min-width:1051px){main.sb-home-page .sb-home-access-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media(max-width:620px){main.sb-home-page .sb-home-access-grid>a[data-home-area=telegram]{grid-column:auto!important}}

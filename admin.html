@@ -173,6 +173,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 <section id="adminPanel" class="hidden">
 <div class="card"><div class="topline"><div><h1>Gestão de prognósticos</h1><p class="hint">Publica previsões e atualiza os resultados. Só a conta autorizada pode fazer alterações.</p></div><button class="secondary" onclick="logout()">TERMINAR SESSÃO</button></div></div>
+<div class="card tg-panel"><div class="topline"><div><h2>Telegram · Canal oficial</h2><p class="hint">Publica prognósticos públicos e sincroniza os resultados na mesma mensagem.</p></div><a class="tg-channel" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer">@SuperBetsPT ↗</a></div><div class="tg-connection"><p id="telegramConnection" role="status">A ligação ainda não foi verificada.</p><button class="secondary" id="telegramCheck" type="button" onclick="checkTelegram()">Verificar ligação</button></div></div>
 <div class="card"><h2>Publicar prognóstico</h2><div class="formgrid">
 <div class="wide"><label for="team">Jogo</label><input id="team" placeholder="Ex.: Benfica vs Porto"></div>
 <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga"></div>
@@ -180,9 +181,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div><label for="selection">Seleção</label><input id="selection" placeholder="Ex.: Vitória do Benfica"></div>
 <div><label for="odds">Odd</label><input id="odds" placeholder="Ex.: 1.80" inputmode="decimal"></div>
 <div><label for="stake">Valor da aposta</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
-</div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
+</div><div class="tg-compose"><label class="tg-optin"><input id="telegramOptIn" type="checkbox"><span>Publicar também no Telegram <small>Canal público · @SuperBetsPT</small></span></label><details><summary>Pré-visualizar mensagem do Telegram</summary><pre id="telegramPreview"></pre></details></div><button class="primary" id="publishButton" onclick="publish()">PUBLICAR PROGNÓSTICO</button><p id="message" role="status"></p></div>
 <div class="card"><div class="topline"><div><h2>Resultados e estados</h2><p class="hint">Escolhe GANHA, PERDIDA ou PENDENTE e guarda a alteração.</p></div><button class="secondary" onclick="loadPredictions()">ATUALIZAR LISTA</button></div>
-<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="7">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
+<div class="tablewrap"><table><thead><tr><th>Jogo / Competição</th><th>Mercado</th><th>Seleção</th><th>Odd</th><th>Aposta</th><th>Estado</th><th>Ação</th><th>Telegram</th></tr></thead><tbody id="predictionsBody"><tr><td colspan="8">A carregar...</td></tr></tbody></table></div><p id="listMessage" role="status"></p></div>
 </section>
 <a class="back" href="/">← Voltar ao site público</a>
 </main>
@@ -191,13 +192,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const loginCard=document.getElementById('loginCard'),adminPanel=document.getElementById('adminPanel');
 function say(id,message){document.getElementById(id).textContent=message}
-function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden')}
+function showAdmin(){loginCard.classList.add('hidden');adminPanel.classList.remove('hidden');checkTelegram()}
 function showLogin(){adminPanel.classList.add('hidden');loginCard.classList.remove('hidden')}
 async function verifyAdmin(user){
 const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();
 if(error)throw error;if(!data)throw new Error('Esta conta não tem permissões de administrador.');
 return true;
 }
+let telegramRows=new Map();
+const telegramChannel='https://t.me/SuperBetsPT';
+async function telegramRequest(path,body){
+ const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw Error('Sessão expirada. Entra novamente.');
+ const response=await fetch('/api/telegram/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(35000)});
+ const result=await response.json();if(!response.ok)throw Error(result.error||'Telegram indisponível.');return result;
+}
+async function checkTelegram(){
+ const button=document.getElementById('telegramCheck');button.disabled=true;say('telegramConnection','A verificar o bot e as permissões no canal…');
+ try{const r=await telegramRequest('status');say('telegramConnection',r.connected?'✓ Ligado — o bot pode publicar e editar mensagens.':(r.error||'Ainda não está ligado.'));}
+ catch(error){say('telegramConnection',error.message);}finally{button.disabled=false;}
+}
+function telegramPreview(){
+ const field=id=>document.getElementById(id).value.trim(),odd=Number(field('odds').replace(',','.'));
+ document.getElementById('telegramPreview').textContent=['💜 SUPER BETS','Prognóstico público','',field('team')||'Jogo',field('league')||'Competição','', 'Mercado: '+(field('market')||'—'),'Seleção: '+(field('selection')||'—'),'Odd publicada: '+(Number.isFinite(odd)&&odd>1?odd.toFixed(2):'—'),'','🟣 Pendente','','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].join('\n');
+}
+['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).addEventListener('input',telegramPreview));telegramPreview();
+async function telegramPublishExisting(p,button){
+ if(!confirm('Publicar este prognóstico público no canal SUPER BETS | Oficial?'))return;
+ button.disabled=true;say('listMessage','A enviar para o Telegram…');
+ try{const result=await telegramRequest('prediction',{id:p.id,action:'publish'});await loadPredictions();say('listMessage',result.unchanged?'Já estava publicado no Telegram.':'✓ Publicação sincronizada com o Telegram.');}
+ catch(error){await loadPredictions();say('listMessage','Telegram: '+error.message);}
+ finally{button.disabled=false;}
+}
+function telegramCell(p){
+ const td=document.createElement('td'),row=telegramRows.get(String(p.id)),label=document.createElement('small');label.className='tg-row-status';td.append(label);
+ if(row?.state==='posted'&&row.message_id){label.textContent=row.last_status===String(p.status).toUpperCase()?'✓ Publicado':'Resultado por sincronizar';const link=document.createElement('a');link.href=telegramChannel+'/'+row.message_id;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Ver mensagem ↗';td.append(link);if(row.last_status!==String(p.status).toUpperCase()){const sync=document.createElement('button');sync.type='button';sync.className='secondary tg-small';sync.textContent='Sincronizar';sync.onclick=()=>telegramPublishExisting(p,sync);td.append(sync);}}
+ else if(['sending','uncertain','editing'].includes(row?.state)){label.textContent='Por confirmar';label.title='Verifica o canal antes de repetir qualquer envio.';}
+ else {label.textContent=row?.state==='failed'?'Envio falhou':'Por publicar';const button=document.createElement('button');button.type='button';button.className='secondary tg-small';button.textContent='Publicar';button.onclick=()=>telegramPublishExisting(p,button);td.append(button);}
+ return td;
+}
+
 async function login(){
 const button=document.getElementById('loginButton');button.disabled=true;say('loginMessage','A verificar acesso...');
 try{
@@ -215,12 +248,14 @@ const match=document.getElementById('team').value.trim(),league=document.getElem
 say('message','');
 if(!match||!market||!selection||!odds){say('message','Preenche jogo, mercado, seleção e odd.');return;}
 if(!Number.isFinite(Number(odds))||Number(odds)<=1){say('message','Introduz uma odd válida superior a 1.00.');return;}
-button.disabled=true;say('message','A publicar...');
+const sendTelegram=document.getElementById('telegramOptIn').checked;button.disabled=true;say('message','A publicar...');
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('A sessão expirou. Entra novamente.');
 await verifyAdmin(user);
-const {error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),stake_eur,status:'PENDING'});if(error)throw error;
-say('message','✓ Prognóstico publicado com sucesso.');['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');await loadPredictions();
+const {data:published,error}=await db.from('predictions').insert({match,league,market,selection,odds:Number(odds),stake_eur,status:'PENDING'}).select('id').single();if(error)throw error;
+let feedback='✓ Prognóstico publicado no site.';
+if(sendTelegram){say('message',feedback+' A publicar no Telegram…');try{await telegramRequest('prediction',{id:published.id,action:'publish'});feedback+=' ✓ Telegram publicado.';}catch(error){feedback+=' Telegram: '+error.message+' O prognóstico permanece publicado no site.';}}
+say('message',feedback);['team','league','market','selection','odds'].forEach(id=>document.getElementById(id).value='');document.getElementById('telegramOptIn').checked=false;telegramPreview();await loadPredictions();
 }catch(error){say('message','Não foi possível publicar. '+error.message);}
 finally{button.disabled=false;}
 }
@@ -230,7 +265,8 @@ const body=document.getElementById('predictionsBody');body.replaceChildren();say
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão não encontrada.');await verifyAdmin(user);
 const {data,error}=await db.from('predictions').select('*').order('created_at',{ascending:false});if(error)throw error;
-if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
+const {data:records,error:registryError}=await db.from('sb_telegram_posts').select('prediction_id,state,message_id,last_status');telegramRows=new Map((records||[]).map(r=>[String(r.prediction_id),r]));
+if(!data.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Ainda não existem prognósticos.';tr.append(td);body.append(tr);}
 data.forEach(p=>{
 const tr=document.createElement('tr');
 const info=document.createElement('td');info.textContent=[p.match,p.league].filter(Boolean).join(' · ');
@@ -241,17 +277,19 @@ const stake=document.createElement('td');stake.textContent=p.stake_eur==null?'�
 const state=document.createElement('td');const select=document.createElement('select');select.setAttribute('aria-label','Estado do prognóstico');
 [['PENDING','PENDENTE'],['WON','GANHA'],['LOST','PERDIDA']].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)});select.value=['WON','LOST','PENDING'].includes(String(p.status).toUpperCase())?String(p.status).toUpperCase():'PENDING';state.append(select);
 const action=document.createElement('td'),save=document.createElement('button');save.textContent='GUARDAR';save.onclick=()=>updateStatus(p.id,select.value,save);action.append(save);
-tr.append(info,market,selection,odds,stake,state,action);body.append(tr);
+tr.append(info,market,selection,odds,stake,state,action,telegramCell(p));body.append(tr);
 });
-say('listMessage',data.length+' prognóstico(s) carregado(s).');
-}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
+say('listMessage',data.length+' prognóstico(s) carregado(s).'+(registryError?' Registo do Telegram indisponível.':'') );
+}catch(error){say('listMessage','Erro ao carregar: '+error.message);const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.textContent='Não foi possível carregar os prognósticos.';tr.append(td);body.append(tr);}
 }
 async function updateStatus(id,status,button){
 button.disabled=true;
 try{
 const {data:{user}}=await db.auth.getUser();if(!user)throw new Error('Sessão expirada.');await verifyAdmin(user);
-const {error}=await db.from('predictions').update({status}).eq('id',id);if(error)throw error;
-say('listMessage','✓ Resultado atualizado para '+statusText(status)+'.');await loadPredictions();
+const {data:updated,error}=await db.from('predictions').update({status}).eq('id',id).select('id').single();if(error||!updated)throw error||Error('Não foi possível guardar o resultado.');
+let feedback='✓ Resultado atualizado para '+statusText(status)+'.';
+if(telegramRows.has(String(id))){try{const result=await telegramRequest('prediction',{id,action:'sync'});if(!result.skipped)feedback+=' ✓ Telegram atualizado.';}catch(error){feedback+=' Telegram: '+error.message;}}
+await loadPredictions();say('listMessage',feedback);
 }catch(error){say('listMessage','Não foi possível atualizar: '+error.message);button.disabled=false;}
 }
 (async()=>{
@@ -285,4 +323,5 @@ button.secondary,.btn.secondary,.secondary{background:#171023!important;color:#e
 input,select,textarea{background:#090611!important;color:#faf7ff!important;border-color:#49305d!important}
 ::selection{background:#8b2bd055;color:#fff}
 </style>
+<style id="sb-telegram-admin">.tg-panel h2{margin-bottom:6px}.tg-panel .hint{margin-bottom:0}.tg-channel,.tg-row-status+ a{color:#d8b4fe!important;text-decoration:none;font-weight:700}.tg-connection{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px;border:1px solid #49305f;border-radius:12px;background:#120d1b}.tg-connection p{flex:1;min-width:170px;font-size:13px;margin:0;color:#e8d9f6}.tg-compose{margin-top:16px;border:1px solid #49305f;border-radius:12px;padding:12px;background:#120d1b}.tg-optin{display:flex;gap:12px;align-items:center;margin:0;font-size:14px;cursor:pointer}.tg-optin input{width:20px;height:20px;accent-color:#a855f7;flex:none}.tg-optin small{display:block;color:#b5a2c9;font-weight:400;margin-top:4px}.tg-compose details{margin-top:14px;color:#d9bdff;font-size:13px}.tg-compose summary{cursor:pointer}.tg-compose pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:inherit;background:#21152e;border:1px solid #49305f;border-radius:10px;padding:14px;color:#f6f1ff}.tg-row-status{display:block;white-space:nowrap;margin-bottom:6px;color:#cbb6e8}.tg-small{padding:8px 10px!important;font-size:11px}.tablewrap table{min-width:900px}</style>
 </body></html>

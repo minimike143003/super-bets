@@ -428,10 +428,127 @@ async function enrichCachedNewsImages(category, cache, cacheKey) {
   }
 }
 
+/* Telegram: fixed public channel, Supabase-authorized administrator only.
+ * The bot token exists exclusively in the Worker's runtime Secret binding.
+ * Persist a reservation before sending: ambiguous sends are never retried automatically. */
+const TG_CHANNEL='@SuperBetsPT',TG_BOT='superbetspt_bot';
+const TG_SUPABASE='https://zrjrkbpjmkqveeyosavn.supabase.co';
+const TG_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyanJrYnBqbWtxdmVleW9zYXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDcyNzIsImV4cCI6MjExMzUyMzI3Mn0.7ImyARJwo863CJQbjT2uF3EC7BARv1I3CvJ3ZTT2NRw';
+const tgReply=(data,status=200,extra={})=>json(data,status,{'Cache-Control':'private, no-store',...extra});
+async function tgDb(path,bearer,method='GET',body){
+ const r=await fetch(TG_SUPABASE+path,{method,headers:{apikey:TG_ANON,Authorization:bearer,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(7000)});
+ let data=null;try{data=await r.json();}catch{}return {ok:r.ok,status:r.status,data};
+}
+async function tgAdmin(request){
+ const bearer=request.headers.get('Authorization')||'';
+ if(!/^Bearer [A-Za-z0-9._-]{30,5000}$/.test(bearer))return {error:tgReply({error:'Inicia sessão como administrador.'},401)};
+ const user=await tgDb('/auth/v1/user',bearer);
+ if(!user.ok||!/^[-a-f0-9]{36}$/i.test(user.data?.id||'')||user.data?.is_anonymous)return {error:tgReply({error:'Sessão inválida ou expirada.'},401)};
+ const role=await tgDb('/rest/v1/admin_users?select=user_id&limit=1&user_id=eq.'+encodeURIComponent(user.data.id),bearer);
+ if(!role.ok||!Array.isArray(role.data)||role.data[0]?.user_id!==user.data.id)return {error:tgReply({error:'Acesso reservado à administração.'},403)};
+ return {bearer};
+}
+async function tgCall(env,method,args={}){
+ const token=String(env.TELEGRAM_BOT_TOKEN||'').trim();
+ if(!/^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(token))return {ok:false,known:true,reason:'config'};
+ try{
+  const response=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(8500),redirect:'error'});
+  const data=await response.json();if(response.ok&&data?.ok===true)return {ok:true,result:data.result};
+  const known=data?.ok===false&&response.status>=400&&response.status<500;
+  if(method==='editMessageText'&&known&&/message is not modified/i.test(data.description||''))return {ok:true,unchanged:true};
+  return {ok:false,known,reason:response.status===401?'token':response.status===403?'rights':response.status===429?'rate':'telegram'};
+ }catch{return {ok:false,known:false,reason:'unavailable'};}
+}
+const tgErrorText=reason=>({config:'O segredo TELEGRAM_BOT_TOKEN não está configurado.',token:'O token do bot é inválido.',rights:'O bot não tem permissões suficientes no canal.',rate:'O Telegram limitou temporariamente o envio.',unavailable:'Não foi possível confirmar a resposta do Telegram.',identity:'O token pertence a outro bot.',telegram:'O Telegram recusou o pedido.'}[reason]||'Telegram indisponível.');
+async function tgConnection(env){
+ const me=await tgCall(env,'getMe');if(!me.ok)return {connected:false,error:tgErrorText(me.reason)};
+ if(!me.result?.is_bot||String(me.result?.username||'').toLowerCase()!==TG_BOT||!Number.isSafeInteger(me.result.id))return {connected:false,error:tgErrorText('identity')};
+ const member=await tgCall(env,'getChatMember',{chat_id:TG_CHANNEL,user_id:me.result.id});
+ if(!member.ok)return {connected:false,error:tgErrorText(member.reason)};
+ const canPost=member.result?.status==='administrator'&&member.result.can_post_messages===true;
+ const canEdit=member.result?.status==='administrator'&&member.result.can_edit_messages===true;
+ return {connected:canPost&&canEdit,canPost,canEdit,channel:TG_CHANNEL,...(canPost&&canEdit?{}:{error:tgErrorText('rights')})};
+}
+const tgText=value=>String(value??'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,350);
+const tgEscape=value=>tgText(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function tgPayload(p){
+ const status=String(p.status||'').toUpperCase(),odd=Number(p.odds);
+ if(!['PENDING','WON','LOST'].includes(status)||!tgText(p.match)||!tgText(p.selection)||!Number.isFinite(odd)||odd<=1)return null;
+ const state={PENDING:'🟣 Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[status];
+ const date=new Date(p.created_at||'');const stamp=Number.isFinite(date.getTime())?date.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}):'';
+ const lines=['💜 <b>SUPER BETS</b>','<b>Prognóstico público</b>'+(stamp?' · '+stamp:''),'',`⚽ <b>${tgEscape(p.match)}</b>`,p.league?tgEscape(p.league):'', '', p.market?`Mercado: ${tgEscape(p.market)}`:'',`Seleção: <b>${tgEscape(p.selection)}</b>`,`Odd publicada: <b>${odd.toFixed(2)}</b>`, '',`Estado: <b>${state}</b>`,'','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
+ const link='https://super-bets.minimike143003.workers.dev/?prediction='+encodeURIComponent(String(p.id))+'#predictions';
+ return {status,message:{chat_id:TG_CHANNEL,text:lines.join('\n'),parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Ver prognóstico na SUPER BETS',url:link}]]}}};
+}
+const tgRegistryPath=id=>'/rest/v1/sb_telegram_posts?prediction_id=eq.'+id;
+async function tgRegistry(id,bearer){const result=await tgDb(tgRegistryPath(id)+'&select=prediction_id,state,message_id,last_status',bearer);if(!result.ok||!Array.isArray(result.data))throw Error('registry');return result.data[0]||null;}
+async function tgPatch(id,bearer,from,data){const r=await tgDb(tgRegistryPath(id)+'&state=eq.'+from,bearer,'PATCH',{...data,updated_at:new Date().toISOString()});return r.ok&&Array.isArray(r.data)&&r.data.length===1;}
+async function tgPrediction(request,env,bearer){
+ let input;try{const raw=await request.text();if(raw.length>1024)return tgReply({error:'Pedido demasiado grande.'},413);input=JSON.parse(raw);}catch{return tgReply({error:'Pedido inválido.'},400);}
+ const id=String(input?.id??'');const action=input?.action;
+ if(!/^[1-9]\d{0,14}$/.test(id)||!['publish','sync'].includes(action))return tgReply({error:'Identificador ou ação inválida.'},400);
+ // No client-provided text, odds, status, destination, VIP records or arbitrary URLs.
+ const prediction=await tgDb('/rest/v1/predictions?select=id,match,league,market,selection,odds,status,created_at&id=eq.'+id,bearer);
+ if(!prediction.ok||!Array.isArray(prediction.data))return tgReply({error:'Não foi possível consultar os prognósticos públicos.'},502);
+ const p=prediction.data[0];if(!p||String(p.id)!==id)return tgReply({error:'Prognóstico público não encontrado.'},404);
+ const payload=tgPayload(p);if(!payload)return tgReply({error:'O prognóstico não tem os dados necessários para publicação.'},422);
+ let row=await tgRegistry(id,bearer);
+ if(row?.state==='posted'&&Number.isSafeInteger(row.message_id)&&row.message_id>0){
+  if(row.last_status===payload.status)return tgReply({ok:true,state:'posted',unchanged:true,messageId:row.message_id,url:'https://t.me/SuperBetsPT/'+row.message_id});
+  if(!await tgPatch(id,bearer,'posted',{state:'editing'}))return tgReply({error:'Já existe uma atualização em curso.'},409);
+  const edited=await tgCall(env,'editMessageText',{...payload.message,message_id:row.message_id});
+  if(!edited.ok){await tgPatch(id,bearer,'editing',{state:'posted'});return tgReply({error:tgErrorText(edited.reason)},502);}
+  if(!await tgPatch(id,bearer,'editing',{state:'posted',last_status:payload.status}))return tgReply({error:'A mensagem foi atualizada, mas falta confirmar o registo.'},502);
+  return tgReply({ok:true,state:'posted',messageId:row.message_id,url:'https://t.me/SuperBetsPT/'+row.message_id});
+ }
+ if(action==='sync'&&(!row||row.state==='failed'))return tgReply({ok:true,skipped:true});
+ if(row&&row.state!=='failed')return tgReply({error:'Envio pendente ou não confirmado. Verifica o canal antes de qualquer novo envio.',state:row.state},409);
+ // Check the configured bot + channel rights before reserving any new post.
+ const connection=await tgConnection(env);if(!connection.connected)return tgReply({error:connection.error},503);
+ if(row?.state==='failed'){
+  if(!await tgPatch(id,bearer,'failed',{state:'sending',message_id:null,last_status:null}))return tgReply({error:'Já existe um envio em curso.'},409);
+ }else{
+  const reserved=await tgDb('/rest/v1/sb_telegram_posts',bearer,'POST',{prediction_id:Number(id),state:'sending'});
+  if(!reserved.ok||!Array.isArray(reserved.data)||reserved.data.length!==1)return tgReply({error:reserved.status===409?'Já existe um envio em curso.':'Não foi possível reservar a publicação.'},reserved.status===409?409:502);
+ }
+ const sent=await tgCall(env,'sendMessage',payload.message);
+ if(!sent.ok||!Number.isSafeInteger(sent.result?.message_id)||sent.result.message_id<=0){
+  const state=sent.ok||!sent.known?'uncertain':'failed';await tgPatch(id,bearer,'sending',{state});
+  return tgReply({error:state==='uncertain'?'Não foi possível confirmar o envio. Verifica o canal; não será repetido automaticamente.':tgErrorText(sent.reason),state},502);
+ }
+ const messageId=sent.result.message_id;
+ if(!await tgPatch(id,bearer,'sending',{state:'posted',message_id:messageId,last_status:payload.status}))return tgReply({error:'A mensagem foi enviada, mas o registo não foi confirmado. Não repitas o envio.'},502);
+ return tgReply({ok:true,state:'posted',messageId,url:'https://t.me/SuperBetsPT/'+messageId});
+}
+// Public, non-sensitive health signal: no token, Telegram IDs, error details or
+// writable operation. Canonical cache key + single in-flight check limit traffic.
+let tgHealthPending=null;
+async function tgHealth(request,env,url){
+ if(request.method!=='GET')return tgReply({error:'Método não permitido.'},405,{Allow:'GET'});
+ const cache=caches.default,key=new Request(url.origin+'/api/telegram/health');
+ try{const cached=await cache.match(key);if(cached)return cached;}catch{}
+ if(!tgHealthPending)tgHealthPending=(async()=>{
+  const connection=await tgConnection(env);const result=json({connected:connection.connected===true},200,{'Cache-Control':connection.connected?'public, max-age=60, s-maxage=300':'public, max-age=15, s-maxage=30'});
+  try{await cache.put(key,result.clone());}catch{}return result;
+ })().finally(()=>{tgHealthPending=null;});
+ return (await tgHealthPending).clone();
+}
+async function tgRoute(request,env,url){
+ if(url.pathname==='/api/telegram/health')return tgHealth(request,env,url);
+ const status=url.pathname==='/api/telegram/status',prediction=url.pathname==='/api/telegram/prediction';
+ if(!status&&!prediction)return tgReply({error:'Não encontrado.'},404);
+ if(request.method!==(status?'GET':'POST'))return tgReply({error:'Método não permitido.'},405,{Allow:status?'GET':'POST'});
+ if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return tgReply({error:'Origem não autorizada.'},403);
+ try{const admin=await tgAdmin(request);if(admin.error)return admin.error;
+  return status?tgReply(await tgConnection(env)):await tgPrediction(request,env,admin.bearer);
+ }catch{return tgReply({error:'Não foi possível concluir a operação em segurança. Verifica o estado antes de repetir.'},502);}
+}
+
 const liveStatePending=new Map();
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/telegram/")) return tgRoute(request,env,url);
     if (url.pathname === "/api/league") {
       if (request.method !== "GET") return json({error:"Método não permitido."},405,{"Allow":"GET"});
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
