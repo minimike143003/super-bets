@@ -21,7 +21,12 @@
   if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
   const link=event.target.closest?.('#sbAppDock a[href],#sbAppMore a[href]');if(!link)return;
   const target=new URL(link.href,location.href);
-  if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+  if(target.origin!==location.origin)return;
+  const isGames=path=>/^\/jogos(?:\.html)?\/?$/.test(path);
+  if(isGames(target.pathname)&&isGames(location.pathname)&&!target.search&&!location.search&&!target.hash&&!location.hash&&!document.querySelector('#detailOverlay.open')){
+   event.preventDefault();window.scrollTo({top:0,left:0,behavior:'instant'});return;
+  }
+  if(target.pathname===location.pathname&&target.search===location.search)return;
   clearFeedback();pendingLink=link;link.setAttribute('data-sb-navigating','');link.setAttribute('aria-busy','true');feedbackTimer=setTimeout(clearFeedback,4500);
  });
  window.addEventListener('pageshow',clearFeedback);

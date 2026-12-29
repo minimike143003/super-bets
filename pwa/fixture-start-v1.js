@@ -1,13 +1,40 @@
-/* SUPER BETS — begin only the selected public calendar request during HTML parsing.
-   Inlined in the two shells so it needs no additional network request. The runtime
-   consumes this exact request once; unrelated views, account links and detail links
-   never initiate a speculative calendar fetch. */
+/* SUPER BETS — start the selected public screen during HTML parsing.
+   Calendar and explicit match links are mutually exclusive. Inlined in the
+   public shells; never initiate requests for account/recovery or unrelated views. */
 (()=>{
 "use strict";
 try{
  const path=location.pathname,home=/^\/(?:index\.html)?$/.test(path),games=/^\/(?:jogos|jogos\.html)\/?$/.test(path);
  if(!home&&!games||document.hidden||navigator.onLine===false)return;
  const q=new URLSearchParams(location.search);
+ // An explicit match link should start its exact details request before the
+ // calendar scripts and styles finish. Do not warm any other match or API.
+ if(games&&q.has("match")){
+  const allowed=new Set(["sport","date","match","matchId","matchSlug"]),seen=new Set();
+  for(const [k,v] of q){if(!allowed.has(k)||seen.has(k)||!v)return;seen.add(k);}
+  const modality=q.get("sport")||"football",m=q.get("match"),explicitId=q.get("matchId"),explicitSlug=q.get("matchSlug");
+  const valid=(v,max=160)=>typeof v==="string"&&v.length>=1&&v.length<=max&&/^[a-zA-Z0-9_-]+$/.test(v);
+  if(location.hash||!["football","basketball"].includes(modality)||!valid(m)||explicitId!==null&&!valid(explicitId,100)||explicitSlug!==null&&!valid(explicitSlug))return;
+  if(q.has("date")&&!/^\d{4}-\d{2}-\d{2}$/.test(q.get("date")))return;
+  // The link's primary identity must agree with the explicit identifier(s).
+  if(explicitId&&explicitSlug&&m!==explicitId&&m!==explicitSlug||explicitId&&!explicitSlug&&m!==explicitId)return;
+  const id=explicitId||(explicitSlug&&m===explicitSlug?"":m),slug=explicitSlug||"";
+  if(id&&!valid(id,100))return;
+  const params=new URLSearchParams({sport:modality});if(id)params.set("id",id);if(slug)params.set("slug",slug);
+  const url="/api/live-detail?"+params,controller=new AbortController(),started=Date.now();
+  let failed=false,taken=false;
+  const limit=15000,timer=setTimeout(()=>controller.abort(),limit);
+  const request=(window.SBLiveTransport?.fetch||fetch)(url,{cache:"no-store",priority:"high",signal:controller.signal});
+  request.then(()=>clearTimeout(timer),()=>{failed=true;clearTimeout(timer);});
+  window.SBFirstMatch=Object.freeze({take(path,signal){
+   if(taken||failed||path!==url||Date.now()-started>=limit||signal?.aborted)return null;
+   taken=true;
+   const cancel=()=>controller.abort();
+   signal?.addEventListener("abort",cancel,{once:true});
+   return request.finally(()=>signal?.removeEventListener("abort",cancel));
+  }});
+  return;
+ }
  if(home&&(location.hash&&location.hash!=="#home"||location.search))return;
  if(games&&[...q.keys()].some(k=>!["sport","status","date"].includes(k)))return;
  if(games&&location.hash&&location.hash!=="#favoritos")return;

@@ -15,7 +15,17 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  assert.equal(b.calls.length,1);const url='/api/live?sport=football&status=all&date_from=2026-12-28&date_to=2026-12-28';
  assert.equal(b.calls[0].url,url);assert.equal(b.window.SBFirstFixtures.take('/wrong'),null);assert.equal(b.window.SBFirstFixtures.take(url),b.response);assert.equal(b.window.SBFirstFixtures.take(url),null,'first request can be consumed only once');
  b=early('/jogos?date=2026-07-04&sport=basketball&status=live','2026-07-03T15:00:00Z');assert.equal(b.calls[0].url,'/api/live?sport=basketball&status=live&date_from=2026-07-03&date_to=2026-07-04','Lisbon summer midnight range');
- for(const path of ['/#news','/#vip','/#predictions','/profile','/jogos?match=abc','/jogos?club=abc','/jogos?league=abc','/jogos?access_token=secret'])assert.equal(early(path).calls.length,0,path);
+ for(const path of ['/#news','/#vip','/#predictions','/profile','/jogos?club=abc','/jogos?league=abc','/jogos?access_token=secret','/jogos?match=abc&code=secret','/jogos?match=abc&match=xyz','/jogos?match=abc&matchId=xyz','/jogos?match=abc&sport=tennis','/jogos?match=abc#access_token=secret'])assert.equal(early(path).calls.length,0,path);
+ // Explicit public match entry starts the details, not the hidden calendar.
+ b=early('/jogos?sport=basketball&date=2026-12-28&match=abc&matchId=abc&matchSlug=home-away');
+ const detailURL='/api/live-detail?sport=basketball&id=abc&slug=home-away';
+ assert.equal(b.calls.length,1);assert.equal(b.calls[0].url,detailURL);assert.equal(b.window.SBFirstFixtures,undefined);
+ assert.equal(b.window.SBFirstMatch.take('/api/live-detail?sport=football&id=abc'),null);
+ const ctrl=new AbortController(),first=b.window.SBFirstMatch.take(detailURL,ctrl.signal);assert(first);
+ assert.equal(b.window.SBFirstMatch.take(detailURL),null,'first detail consumed exactly once');
+ ctrl.abort();assert(b.calls[0].opts.signal.aborted,'closing a detail cancels the early request');
+ await first;
+ b=early('/jogos?match=home-away&matchSlug=home-away');assert.equal(b.calls[0].url,'/api/live-detail?sport=football&slug=home-away');
  assert.equal(early('/jogos','2026-12-28T15:00:00Z',{}, {document:{hidden:true}}).calls.length,0);
  assert.equal(early('/#home','2026-12-28T15:00:00Z',{'sb_public_fixture_snapshot_v2:index':JSON.stringify([{key:'football|all|2026-12-28',at:Date.parse('2026-12-28T14:59:30Z')}])}).calls.length,0,'fresh home snapshot prevents unnecessary prefetch');
  // Exercise the real service worker handlers against a mock cache/network.
@@ -95,5 +105,5 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
   assert(!/(?:src|href)="\/pwa\/[^"?]+\.(?:js|css)"/.test(html),'unversioned public script or stylesheet: '+path);
   if(path!=='profile.html')assert(html.includes('<script id="sb-fixture-start-v1">\n'+bootstrap+'</script>'),'bootstrap synchronized: '+path);
  }
- console.log('PASS performance: one early request, exact date/sport/status, no speculative private/detail fetch, public deep links reuse static shell only, immutable asset cache, all HTML fingerprints synchronized.');
+ console.log('PASS performance: one early request, exact date/sport/status, explicit match details start early; no speculative private fetch, public deep links reuse static shell only, immutable asset cache, all HTML fingerprints synchronized.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
