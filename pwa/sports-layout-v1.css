@@ -230,3 +230,83 @@ html[data-sb-layout=sport] main.wrap #sbSportsHub .sbh-extra-tools button[aria-p
  html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #navUserAvatar{width:26px!important;height:26px!important;flex:none!important}
  html[data-sb-layout=sport]:is(.sb-app-mode,.sb-mobile-nav) body>header #userMenuTrigger>span:last-child{flex:none!important}
 }
+
+/* Official public Telegram channel. Inline icons avoid remote image/font
+   dependencies; links are ordinary anchors in both browser and installed PWA. */
+html[data-sb-layout=sport] .sb-tg-icon{display:block!important;flex:0 0 auto;width:22px!important;height:22px!important;fill:currentColor!important;stroke:none!important;color:inherit!important;opacity:1!important;transform:none!important}
+html[data-sb-layout=sport] :is(.sb-tg-top,.sb-tg-cta,.sb-tg-footer,.sb-tg-games,.sb-tg-app-menu){text-decoration:none!important;box-sizing:border-box;cursor:pointer}
+html[data-sb-layout=sport] :is(.sb-tg-top,.sb-tg-cta,.sb-tg-footer,.sb-tg-games,.sb-tg-app-menu):focus-visible{outline:2px solid #e1c4ff!important;outline-offset:3px!important}
+html[data-sb-layout=sport] body>header .nav:has(.sb-tg-top){gap:clamp(7px,1vw,15px)!important}
+html[data-sb-layout=sport] body>header .sb-tg-top{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ flex:0 0 auto!important;min-width:44px!important;height:44px!important;padding:0 10px!important;margin:0!important;
+ background:#241931!important;border:1px solid #634884!important;border-radius:11px!important;color:#e3c9ff!important;
+ font-size:12px!important;font-weight:800!important;white-space:nowrap;line-height:1!important;box-shadow:none!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease;
+}
+html[data-sb-layout=sport] body>header .sb-tg-top .sb-tg-icon{width:20px!important;height:20px!important;color:#c5a0ff!important}
+html[data-sb-layout=sport] body>header .sb-tg-top:hover{background:#39244d!important;border-color:#ac83df!important;color:#fff!important}
+html[data-sb-layout=sport] main.sb-home-page>section.sb-tg-home[data-sb-view]:not(.hero):not([hidden]){box-sizing:border-box;width:min(1280px,94%)!important;max-width:1280px!important;margin:0 auto 12px!important;padding:0!important}
+html[data-sb-layout=sport] .sb-tg-promo{
+ box-sizing:border-box;display:flex;align-items:center;gap:13px;min-width:0;
+ padding:14px 16px;border:1px solid #5b426f;border-radius:13px;
+ background:linear-gradient(112deg,#30213f 0%,#1b1425 74%);color:#f5eaff;text-align:left!important;
+}
+html[data-sb-layout=sport] .sb-tg-mark{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:11px;background:#41275b;border:1px solid #73539b;color:#e2c9ff}
+html[data-sb-layout=sport] .sb-tg-mark .sb-tg-icon{width:24px!important;height:24px!important}
+html[data-sb-layout=sport] .sb-tg-copy{display:grid;gap:3px;flex:1 1 0;min-width:0}
+html[data-sb-layout=sport] .sb-tg-copy>strong{font-size:15px!important;font-weight:800!important;line-height:1.3;color:#f6eeff!important;overflow-wrap:anywhere}
+html[data-sb-layout=sport] .sb-tg-copy>span{font-size:12px!important;line-height:1.45;color:#d0bedf!important;overflow-wrap:anywhere}
+html[data-sb-layout=sport] .sb-tg-cta{
+ flex:none;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 13px!important;
+ border:1px solid #9874bd!important;border-radius:9px!important;background:#493365!important;color:#fbf5ff!important;
+ font-size:12px!important;font-weight:800!important;line-height:1.3;text-align:center;white-space:nowrap;
+}
+html[data-sb-layout=sport] .sb-tg-cta:hover{background:#5b407a!important;border-color:#d0a3ff!important;color:#fff!important}
+html[data-sb-layout=sport] .sb-tg-predictions{margin:0 0 13px}
+html[data-sb-layout=sport] .sb-tg-community{border:1px solid #48355a;border-radius:14px;background:#1a1424;padding:16px;text-align:left}
+html[data-sb-layout=sport] .sb-tg-community>h2{font-size:19px!important;line-height:1.3;margin:0 0 12px!important;text-align:left!important;color:#f5eaff!important}
+html[data-sb-layout=sport] .sb-tg-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html[data-sb-layout=sport] .sb-tg-community-grid .sb-tg-promo{flex-wrap:wrap}
+html[data-sb-layout=sport] .sb-tg-group{background:#21182c;border-color:#48355a}
+html[data-sb-layout=sport] :is(.sb-tg-footer,.sb-tg-games){display:inline-flex!important;align-items:center;justify-content:center;gap:7px;font-size:12px!important;font-weight:700!important;color:#d9b8ff!important;min-height:32px}
+html[data-sb-layout=sport] :is(.sb-tg-footer,.sb-tg-games) .sb-tg-icon{height:16px!important;width:16px!important}
+html[data-sb-layout=sport] .sb-tg-games{width:100%;margin:5px 0;padding:7px 10px;border:1px solid #4f3a62;border-radius:9px;background:#20162b;line-height:1.4;text-align:left}
+html[data-sb-layout=sport] .sb-tg-games span:nth-child(2){min-width:0;flex:1}
+html[data-sb-layout=sport] :is(.sb-tg-footer,.sb-tg-games):hover{color:#fff!important}
+html[data-sb-layout=sport] #sbAppMore .sb-tg-app-menu{display:flex!important;align-items:center;gap:8px;color:#ecdeff!important;background:#352348!important;border-color:#7854a0!important}
+html[data-sb-layout=sport] #sbAppMore .sb-tg-app-menu .sb-tg-icon{height:18px!important;width:18px!important;color:#d4b0ff!important}
+html[data-sb-layout=sport] #sbAppMore .sb-tg-app-menu span:nth-child(2){flex:1;min-width:0}
+@media (min-width:851px) and (max-width:1250px){
+ html[data-sb-layout=sport] body>header .nav:has(.sb-tg-top)>nav[aria-label="Navegação principal"]{justify-content:flex-start!important;gap:5px!important;overflow-x:auto!important;scrollbar-width:none!important}
+ html[data-sb-layout=sport] body>header .nav:has(.sb-tg-top)>nav[aria-label="Navegação principal"] a{padding:9px 5px!important;white-space:nowrap!important}
+}
+@media (max-width:1250px){
+ html[data-sb-layout=sport] body>header .sb-tg-top{width:44px!important;padding:0!important}
+ html[data-sb-layout=sport] body>header .sb-tg-top>span{display:none!important}
+}
+@media(max-width:850px){
+ html[data-sb-layout=sport] body>header .nav>.sb-tg-top{order:2!important;margin:0!important}
+ html[data-sb-layout=sport] body>header .nav:has(.sb-tg-top){gap:6px!important}
+ html[data-sb-layout=sport] body>header .nav>.brand{margin-right:0!important}
+ html[data-sb-layout=sport] body>header .nav>.notification-wrap{margin-left:0!important}
+ html[data-sb-layout=sport] body>header .nav>.user-menu-wrap{flex-basis:clamp(105px,32vw,145px)!important}
+ html[data-sb-layout=sport] body>header .sb-nc-profile-actions{gap:6px!important}
+ html[data-sb-layout=sport] .sb-tg-community-grid{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+ html[data-sb-layout=sport] body>header .nav>.brand{gap:5px!important}
+ html[data-sb-layout=sport] body>header .nav>.brand>.mark{width:33px!important;height:33px!important}
+ html[data-sb-layout=sport] body>header .nav>.brand>span:last-child{font-size:12px!important;line-height:1.1!important;white-space:normal!important;text-overflow:clip!important}
+ html[data-sb-layout=sport] body>header .nav>.brand>span:last-child>:is(span,em){display:block!important}
+ html[data-sb-layout=sport] .sb-tg-promo{padding:12px;gap:10px;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center}
+ html[data-sb-layout=sport] .sb-tg-mark{width:40px;height:40px}
+ html[data-sb-layout=sport] .sb-tg-cta{grid-column:1/-1;width:100%;min-height:44px}
+ html[data-sb-layout=sport] .sb-tg-community{padding:11px}
+}
+@media(max-width:360px){
+ html[data-sb-layout=sport] body>header .nav:has(.sb-tg-top){gap:4px!important}
+ html[data-sb-layout=sport] body>header .nav>.brand>.mark{width:29px!important;height:29px!important}
+ html[data-sb-layout=sport] body>header .nav>.brand>span:last-child{font-size:11px!important}
+ html[data-sb-layout=sport] body>header .sb-nc-profile-actions{gap:4px!important}
+}
