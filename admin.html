@@ -203,7 +203,7 @@ let telegramRows=new Map();
 const telegramChannel='https://t.me/SuperBetsPT';
 async function telegramRequest(path,body){
  const {data:{session}}=await db.auth.getSession();if(!session?.access_token)throw Error('Sessão expirada. Entra novamente.');
- const response=await fetch('/api/telegram/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(35000)});
+ const response=await fetch('/api/telegram/'+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+session.access_token,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(55000)});
  const result=await response.json();if(!response.ok)throw Error(result.error||'Telegram indisponível.');return result;
 }
 async function checkTelegram(){

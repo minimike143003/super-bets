@@ -448,26 +448,41 @@ async function tgAdmin(request){
  if(!role.ok||!Array.isArray(role.data)||role.data[0]?.user_id!==user.data.id)return {error:tgReply({error:'Acesso reservado à administração.'},403)};
  return {bearer};
 }
+// Only read-only Telegram methods can be retried. Never retry sendMessage when
+// delivery is uncertain; a timeout could occur after Telegram accepted it.
 async function tgCall(env,method,args={}){
  const token=String(env.TELEGRAM_BOT_TOKEN||'').trim();
  if(!/^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(token))return {ok:false,known:true,reason:'config'};
- try{
-  const response=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(8500),redirect:'error'});
-  const data=await response.json();if(response.ok&&data?.ok===true)return {ok:true,result:data.result};
-  const known=data?.ok===false&&response.status>=400&&response.status<500;
+ const readonly=method==='getMe'||method==='getChatMember';
+ const tryCall=async useGet=>{
+  const target=new URL('https://api.telegram.org/bot'+token+'/'+method);
+  if(useGet)for(const [k,v] of Object.entries(args))target.searchParams.set(k,String(v));
+  let response;
+  try{response=await fetch(target.toString(),{method:useGet?'GET':'POST',headers:{Accept:'application/json',...(useGet?{}:{'Content-Type':'application/json'})},...(useGet?{cache:'no-store'}:{body:JSON.stringify(args)}),signal:AbortSignal.timeout(10500),redirect:'manual'});}
+  catch(error){return {ok:false,known:false,reason:error?.name==='TimeoutError'||error?.name==='AbortError'?'timeout':'network'};}
+  const status=response.status;
+  if(status>=300&&status<400)return {ok:false,known:false,reason:'redirect',httpStatus:status};
+  let data;try{data=await response.json();}catch{return {ok:false,known:false,reason:'format',httpStatus:status};}
+  if(response.ok&&data?.ok===true)return {ok:true,result:data.result};
+  const known=data?.ok===false&&status>=400&&status<500;
   if(method==='editMessageText'&&known&&/message is not modified/i.test(data.description||''))return {ok:true,unchanged:true};
-  return {ok:false,known,reason:response.status===401?'token':response.status===403?'rights':response.status===429?'rate':'telegram'};
- }catch{return {ok:false,known:false,reason:'unavailable'};}
+  return {ok:false,known,reason:status===401?'token':status===403?'rights':status===429?'rate':'telegram',httpStatus:status};
+ };
+ const first=await tryCall(readonly);
+ // Both GET and POST are officially supported for read-only Bot API methods.
+ // Do not retry a refusal, invalid credential, or any rate-limit response.
+ if(readonly&&!first.ok&&(first.reason==='network'||first.reason==='timeout'||first.httpStatus===405))return tryCall(false);
+ return first;
 }
-const tgErrorText=reason=>({config:'O segredo TELEGRAM_BOT_TOKEN não está configurado.',token:'O token do bot é inválido.',rights:'O bot não tem permissões suficientes no canal.',rate:'O Telegram limitou temporariamente o envio.',unavailable:'Não foi possível confirmar a resposta do Telegram.',identity:'O token pertence a outro bot.',telegram:'O Telegram recusou o pedido.'}[reason]||'Telegram indisponível.');
+const tgErrorText=(reason,httpStatus)=>({config:'O segredo TELEGRAM_BOT_TOKEN não está configurado.',token:'O Telegram rejeitou o token do bot.',rights:'O bot não tem permissões suficientes no canal.',rate:'O Telegram limitou temporariamente o envio.',unavailable:'Não foi possível confirmar a resposta do Telegram.',timeout:'O Telegram não respondeu dentro do tempo limite.',network:'Não foi possível estabelecer uma ligação entre a Cloudflare e o Telegram.',format:'O servidor devolveu uma resposta que não é JSON'+(httpStatus?' (HTTP '+httpStatus+').':'.'),redirect:'O servidor devolveu um redirecionamento inesperado.',identity:'O token pertence a outro bot.',telegram:'O Telegram recusou o pedido'+(httpStatus?' (HTTP '+httpStatus+').':'.')}[reason]||'Telegram indisponível.');
 async function tgConnection(env){
- const me=await tgCall(env,'getMe');if(!me.ok)return {connected:false,error:tgErrorText(me.reason)};
- if(!me.result?.is_bot||String(me.result?.username||'').toLowerCase()!==TG_BOT||!Number.isSafeInteger(me.result.id))return {connected:false,error:tgErrorText('identity')};
+ const me=await tgCall(env,'getMe');if(!me.ok)return {connected:false,stage:'bot',reason:me.reason,httpStatus:me.httpStatus,error:'Verificação do bot: '+tgErrorText(me.reason,me.httpStatus)};
+ if(!me.result?.is_bot||String(me.result?.username||'').toLowerCase()!==TG_BOT||!Number.isSafeInteger(me.result.id))return {connected:false,stage:'bot',reason:'identity',error:tgErrorText('identity')};
  const member=await tgCall(env,'getChatMember',{chat_id:TG_CHANNEL,user_id:me.result.id});
- if(!member.ok)return {connected:false,error:tgErrorText(member.reason)};
+ if(!member.ok)return {connected:false,stage:'channel',reason:member.reason,httpStatus:member.httpStatus,error:'Verificação das permissões: '+tgErrorText(member.reason,member.httpStatus)};
  const canPost=member.result?.status==='administrator'&&member.result.can_post_messages===true;
  const canEdit=member.result?.status==='administrator'&&member.result.can_edit_messages===true;
- return {connected:canPost&&canEdit,canPost,canEdit,channel:TG_CHANNEL,...(canPost&&canEdit?{}:{error:tgErrorText('rights')})};
+ return {connected:canPost&&canEdit,canPost,canEdit,channel:TG_CHANNEL,...(canPost&&canEdit?{}:{stage:'channel',reason:'rights',error:tgErrorText('rights')})};
 }
 const tgText=value=>String(value??'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,350);
 const tgEscape=value=>tgText(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -497,7 +512,7 @@ async function tgPrediction(request,env,bearer){
   if(row.last_status===payload.status)return tgReply({ok:true,state:'posted',unchanged:true,messageId:row.message_id,url:'https://t.me/SuperBetsPT/'+row.message_id});
   if(!await tgPatch(id,bearer,'posted',{state:'editing'}))return tgReply({error:'Já existe uma atualização em curso.'},409);
   const edited=await tgCall(env,'editMessageText',{...payload.message,message_id:row.message_id});
-  if(!edited.ok){await tgPatch(id,bearer,'editing',{state:'posted'});return tgReply({error:tgErrorText(edited.reason)},502);}
+  if(!edited.ok){await tgPatch(id,bearer,'editing',{state:'posted'});return tgReply({error:tgErrorText(edited.reason,edited.httpStatus)},502);}
   if(!await tgPatch(id,bearer,'editing',{state:'posted',last_status:payload.status}))return tgReply({error:'A mensagem foi atualizada, mas falta confirmar o registo.'},502);
   return tgReply({ok:true,state:'posted',messageId:row.message_id,url:'https://t.me/SuperBetsPT/'+row.message_id});
  }
@@ -514,7 +529,7 @@ async function tgPrediction(request,env,bearer){
  const sent=await tgCall(env,'sendMessage',payload.message);
  if(!sent.ok||!Number.isSafeInteger(sent.result?.message_id)||sent.result.message_id<=0){
   const state=sent.ok||!sent.known?'uncertain':'failed';await tgPatch(id,bearer,'sending',{state});
-  return tgReply({error:state==='uncertain'?'Não foi possível confirmar o envio. Verifica o canal; não será repetido automaticamente.':tgErrorText(sent.reason),state},502);
+  return tgReply({error:state==='uncertain'?'Não foi possível confirmar o envio. Verifica o canal; não será repetido automaticamente.':tgErrorText(sent.reason,sent.httpStatus),state},502);
  }
  const messageId=sent.result.message_id;
  if(!await tgPatch(id,bearer,'sending',{state:'posted',message_id:messageId,last_status:payload.status}))return tgReply({error:'A mensagem foi enviada, mas o registo não foi confirmado. Não repitas o envio.'},502);
@@ -525,10 +540,10 @@ async function tgPrediction(request,env,bearer){
 let tgHealthPending=null;
 async function tgHealth(request,env,url){
  if(request.method!=='GET')return tgReply({error:'Método não permitido.'},405,{Allow:'GET'});
- const cache=caches.default,key=new Request(url.origin+'/api/telegram/health');
+ const cache=caches.default,key=new Request(url.origin+'/api/telegram/health?v=2');
  try{const cached=await cache.match(key);if(cached)return cached;}catch{}
  if(!tgHealthPending)tgHealthPending=(async()=>{
-  const connection=await tgConnection(env);const result=json({connected:connection.connected===true},200,{'Cache-Control':connection.connected?'public, max-age=60, s-maxage=300':'public, max-age=15, s-maxage=30'});
+  const connection=await tgConnection(env);const transport=connection.connected?'ok':['network','timeout','format','redirect'].includes(connection.reason)?connection.reason:'not-ready';const result=json({connected:connection.connected===true,transport,...(transport==='format'||transport==='redirect'?{httpStatus:connection.httpStatus}:{})},200,{'Cache-Control':connection.connected?'public, max-age=60, s-maxage=300':'public, max-age=15, s-maxage=30'});
   try{await cache.put(key,result.clone());}catch{}return result;
  })().finally(()=>{tgHealthPending=null;});
  return (await tgHealthPending).clone();
