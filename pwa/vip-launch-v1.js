@@ -30,6 +30,7 @@ async function sync(force=false,note=''){
     offer=checked(plan);record=checked(interest);
     if(!offer||offer.phase!=='interest'||offer.currency!=='EUR'||offer.billing_interval!=='month'||!Number.isInteger(offer.price_cents)||offer.price_cents<100)throw Error('Plano indisponível');
     priceText.textContent=euro.format(offer.price_cents/100);
+    const homePrice=byId('sbHomeVipPromoPrice');if(homePrice)homePrice.textContent=priceText.textContent;
     if(excluded(state)&&!record){panel.hidden=true;return;}
     panel.hidden=false;panel.dataset.existing=String(excluded(state));
     if(record){const added=record.price_cents===offer.price_cents?'O teu registo foi guardado. Nenhum pagamento efetuado.':'Interesse registado pelo preço anterior de '+euro.format(record.price_cents/100)+'/mês. Nenhum pagamento efetuado.';set('Retirar interesse',note||added,false,'withdraw');}
