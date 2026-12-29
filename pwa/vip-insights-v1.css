@@ -1,0 +1,48 @@
+/* Compact weekly report and member-only shortcuts, using the existing violet palette. */
+main.sb-home-page #vip-content .sb-mbr-alert-link{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:8px;align-self:stretch;
+  margin-top:4px;padding:8px 11px!important;min-height:40px;border:1px solid #9771bf!important;border-radius:9px!important;
+  background:#43305c!important;color:#f5e6ff!important;font-size:12px!important;font-weight:750!important;box-shadow:none!important;text-transform:none!important;
+}
+main.sb-home-page #vip-content .sb-mbr-alert-link span{font-size:20px;line-height:1;color:#e3c9fa}
+main.sb-home-page #vip-content .sb-mbr-alert-link:focus-visible,main.sb-home-page #vip-content .sb-mbr-week-switch button:focus-visible,main.sb-home-page #vip-content .sb-mbr-analysis-toggle:focus-visible{outline:2px solid #dec0ff;outline-offset:2px}
+main.sb-home-page #vip-content #vipFilterControls .sb-mbr-analysis-toggle{
+  display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 13px!important;
+  border:1px solid #75519b!important;border-radius:9px!important;background:#241831!important;color:#e8d2fc!important;
+  font-size:13px!important;text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;font-weight:750!important;text-align:left!important;
+}
+main.sb-home-page #vip-content #vipFilterControls .sb-mbr-analysis-toggle[aria-pressed=true]{border-color:#b991e6!important;background:#4d2e6a!important;color:#fff!important}
+main.sb-home-page #vip-content #vipFilterControls .sb-mbr-analysis-toggle b{font-size:15px;line-height:1;color:#f5e3ff;padding:5px 8px;border-radius:7px;background:#573b73!important;font-variant-numeric:tabular-nums}
+main.sb-home-page #vip-content .sb-mbr-week{padding:clamp(15px,2.6vw,23px);border:1px solid #755493;border-radius:15px;background:linear-gradient(145deg,#2c1c3e,#1b1426)!important;margin:0 0 20px;min-width:0}
+main.sb-home-page #vip-content .sb-mbr-week-head{display:flex;align-items:center;justify-content:space-between;gap:10px 15px;flex-wrap:wrap;margin-bottom:16px;background:none!important}
+main.sb-home-page #vip-content .sb-mbr-week-head h3,main.sb-home-page #vip-content .sb-mbr-alltime{font-size:18px!important;letter-spacing:-.02em;color:#f9f2ff!important;text-align:left!important;margin:0 0 5px!important;background:none!important}
+main.sb-home-page #vip-content #sbVipWeekRange{color:#d1bee5;font-size:12px}
+main.sb-home-page #vip-content .sb-mbr-week-switch{display:flex;gap:4px;border:1px solid #513a67;border-radius:10px;background:#191021!important;padding:4px}
+main.sb-home-page #vip-content .sb-mbr-week-switch button{white-space:nowrap;min-height:40px;padding:7px 12px!important;border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;color:#d4bee7!important;text-transform:none!important;font-weight:750!important;font-size:12px!important;box-shadow:none!important}
+main.sb-home-page #vip-content .sb-mbr-week-switch button[aria-pressed=true]{background:#533673!important;color:#fff!important;border-color:#9673bd!important}
+main.sb-home-page #vip-content .sb-mbr-week-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:8px;background:none!important}
+main.sb-home-page #vip-content .sb-mbr-week-metrics>div{display:grid;gap:8px;align-content:center;min-height:79px;min-width:0;padding:12px;border:1px solid #4d365d;border-radius:10px;background:#1f162a!important;text-align:left}
+main.sb-home-page #vip-content .sb-mbr-week-metrics span{color:#ccb8df;font-size:12px;font-weight:650;line-height:1.3}
+main.sb-home-page #vip-content .sb-mbr-week-metrics strong{color:#f9f0ff!important;font-size:clamp(21px,3vw,30px)!important;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1.05;background:none!important}
+main.sb-home-page #vip-content #sbVipWeekWon{color:#b6e4cc!important}
+main.sb-home-page #vip-content #sbVipWeekLost{color:#f3a5bb!important}
+main.sb-home-page #vip-content .sb-mbr-week-metrics .sb-mbr-week-rate{border-color:#9c79c3;background:#422b5c!important}
+main.sb-home-page #vip-content .sb-mbr-week-activity{border-top:1px solid #503765;padding-top:14px;margin-top:16px;background:none!important}
+main.sb-home-page #vip-content .sb-mbr-week-activity h4{font-size:13px!important;color:#e6d5f4!important;margin:0 0 12px!important;text-align:left!important;background:none!important}
+main.sb-home-page #vip-content .sb-mbr-week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+main.sb-home-page #vip-content .sb-mbr-week-day{display:grid;justify-items:center;gap:5px;min-width:0}
+main.sb-home-page #vip-content .sb-mbr-week-day b{font-size:13px;color:#edddfb;font-variant-numeric:tabular-nums}
+main.sb-home-page #vip-content .sb-mbr-week-day small{font-size:10px;color:#cbb6df;text-transform:capitalize;white-space:nowrap}
+main.sb-home-page #vip-content .sb-mbr-week-track{display:flex;align-items:end;width:min(100%,36px);height:44px;background:#352441!important;border-radius:6px;overflow:hidden}
+main.sb-home-page #vip-content .sb-mbr-week-track>span{display:block;width:100%;border-radius:5px;background:linear-gradient(0deg,#8052ad,#d1a2fc)!important}
+main.sb-home-page #vip-content .sb-mbr-week-note{margin:12px 0 0!important;font-size:11px!important;line-height:1.5;color:#c5b1d7!important;text-align:left!important;background:none!important}
+main.sb-home-page #vip-content .sb-mbr-alltime{margin:0 0 11px!important}
+@media(max-width:680px){
+  main.sb-home-page #vip-content .sb-mbr-week-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.sb-home-page #vip-content .sb-mbr-week-metrics .sb-mbr-week-rate{grid-column:1/-1;min-height:64px;display:flex;align-items:center;justify-content:space-between}
+  main.sb-home-page #vip-content .sb-mbr-week-switch{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.sb-home-page #vip-content .sb-mbr-week-metrics>div{min-height:67px}
+}
+@media(max-width:540px){
+  main.sb-home-page #vip-content .sb-mbr-alert-link{grid-column:1/-1;min-height:42px}
+}
