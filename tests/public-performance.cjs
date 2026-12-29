@@ -26,7 +26,7 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  const fetch=async input=>{const url=typeof input==='string'?input:input.url;networkCalls.push(url);if(rejectNetwork)throw Error('offline');return new Response('network '+url,{headers:{'Content-Type':url.includes('.css')?'text/css':'text/html'}});};
  const ctx={self,caches,fetch,URL,Request,Response,Headers,Date,Promise,setTimeout,clearTimeout,console};
  vm.createContext(ctx);vm.runInContext(sw,ctx);
- const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell})',ctx);
+ const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell,cleanStyleCache})',ctx);
  for(const p of ['/jogos?date=2026-12-28','/jogos?sport=basketball&match=abc123&matchId=abc123&matchSlug=home-away','/jogos?league=Liga+Portugal%7CPortugal','/?news=transfers'])assert(api.publicQueryShell(new URL(p,origin)),p);
  for(const p of ['/profile?date=2026-12-28','/jogos?token=secret','/jogos?code=secret','/jogos?match=x&match=y','/jogos?match=../../evil','/jogos?date=2026-12-28&redirect=other','/?news=transfers&code=secret','/?prediction=abc'])assert.equal(api.publicQueryShell(new URL(p,origin)),null,p);
  const canonical=new URL('/jogos',origin);
@@ -58,6 +58,16 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  const got=await api.getStyle(asset);
  assert.equal(await got.response.text(),'cached CSS');await got.background;
  assert.equal(networkCalls.length,before,'fingerprinted static asset uses zero revalidation requests');
+ // Updates retain only unchanged content-addressed bundled files.
+ const previousName='sb-style-bundles-v33-000000000000',previous=await caches.open(previousName);
+ const stablePath='/pwa/home-base-v1.css',stableURL=new URL(stablePath+'?v='+api.ASSET_VERSIONS[stablePath],origin);
+ const oldURL=new URL(css+'?v=111111111111',origin);
+ for(const u of [stableURL,oldURL,new URL('/profile',origin)])await previous.put(new Request(u.href),new Response('previous '+u.pathname,{headers:{'Content-Type':'text/css','X-SB-Asset-Time':String(Date.now())}}));
+ await api.cleanStyleCache();
+ assert.equal(await (await ac.match(new Request(stableURL.href))).text(),'previous '+stablePath,'unchanged exact asset survives deployment');
+ assert.equal(await ac.match(new Request(oldURL.href)),undefined,'obsolete fingerprint never migrates');
+ assert.equal(await ac.match(new Request(origin+'/profile')),undefined,'private data never migrates');
+ assert(!cacheNames.has(previousName),'obsolete cache cleared after migration');
  // Every public HTML file's local stylesheet/script points at its exact declared fingerprint.
  for(const path of ['index.html','jogos.html','profile.html']){
   const html=fs.readFileSync(path,'utf8');

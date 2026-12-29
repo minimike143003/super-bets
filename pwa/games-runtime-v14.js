@@ -513,7 +513,8 @@ function matchKickoff(g){
  if(value&&Number.isFinite(new Date(value).getTime()))return value;
  return /^\d{4}-\d{2}-\d{2}$/.test(dayValue)?dayValue:"";
 }
-function kickoffLabel(g,includeDate=false){const value=matchKickoff(g);if(!value||/^\d{4}-\d{2}-\d{2}$/.test(value))return "Hora por confirmar";const d=new Date(value);if(!Number.isFinite(d.getTime()))return "Hora por confirmar";return d.toLocaleString("pt-PT",{timeZone:"Europe/Lisbon",...(includeDate?{day:"2-digit",month:"2-digit"}:{}),hour:"2-digit",minute:"2-digit"});}
+const sbKickTime=new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",hour:"2-digit",minute:"2-digit"}),sbKickDateTime=new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}),sbFinishedDate=new Intl.DateTimeFormat("pt-PT",{timeZone:"Europe/Lisbon",day:"2-digit",month:"2-digit"});
+function kickoffLabel(g,includeDate=false){const value=matchKickoff(g);if(!value||/^\d{4}-\d{2}-\d{2}$/.test(value))return "Hora por confirmar";const d=new Date(value);if(!Number.isFinite(d.getTime()))return "Hora por confirmar";return (includeDate?sbKickDateTime:sbKickTime).format(d);}
 function statusOf(g){
  const raw=String(field(g,["status","status_type","state","fixture_status","status_text","status_label"],"")).toLowerCase().trim().replace(/[ -]+/g,"_");
  if(["live","inplay","in_play","in_progress","1h","2h","ht","halftime","half_time","extra_time","penalties","live_now"].includes(raw))return "live";
@@ -770,7 +771,7 @@ const liveNow=statusOf(g)==="live",finished=statusOf(g)==="finished";
 const coverageValue=field(g,["coverage_mlive"],false);
 const hasLiveCoverage=coverageValue===true||coverageValue===1||String(coverageValue).toLowerCase()==="true";
 const metaClass=liveNow?"live-minute":finished?"finished-minute":"kickoff-time";
-const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");const finishedDate=competitionFilter&&kickoff&&!Number.isNaN(new Date(kickoff).getTime())?new Date(kickoff).toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit"})+" · FT":"FT";
+const stateLabel=liveNow?(timeLabel||"AO VIVO"):finished?(timeLabel||"FINAL"):(timeLabel||"POR COMEÇAR");const finishedDate=finished&&competitionFilter&&kickoff&&!Number.isNaN(new Date(kickoff).getTime())?sbFinishedDate.format(new Date(kickoff))+" · FT":"FT";
 const clockAttrs=liveNow&&clockInfo.minute!==null&&!clockInfo.paused?' data-live-clock="true" data-live-base="'+clockInfo.minute+'" data-live-start="'+Date.now()+'"':"";
 const liveMinute=clockInfo.minute!==null?String(clockInfo.minute)+"'":(timeLabel||"LIVE");
 const livePaused=liveNow&&clockInfo.paused,moment=sbMomentFor(g);
@@ -799,7 +800,7 @@ function fetchMatchRange(modality,st,a,b,priority="auto",coverage="base",competi
  const key=[modality,st,a,b,coverage,competition].join("|"),existing=fixtureRangePending.get(key);if(existing)return existing;
  const query="/api/live?sport="+modality+"&status="+st+"&date_from="+a+"&date_to="+b+(coverage==="base"?"":"&coverage="+coverage)+(competition?"&competition="+encodeURIComponent(competition):"");
  const promise=(async()=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),coverage==="priority"?35000:15000);
- try{const early=coverage==="base"&&!competition?window.SBFirstFixtures?.take(query):null;const response=await (early||fetch(query,{cache:"no-store",priority,signal:controller.signal}));
+ try{const early=coverage==="base"&&!competition?window.SBFirstFixtures?.take(query):null;const response=await (early||(window.SBLiveTransport?.fetch||fetch)(query,{cache:"no-store",priority,signal:controller.signal}));
  const data=await response.json();if(!response.ok)throw new Error(data.error||"Erro ao carregar jogos");if(Array.isArray(data.matches))window.SBNotifications?.observeFixtures(data.matches,modality,data.updatedAt,st==="all"&&a<=lisbonDay(new Date())&&b===lisbonDay(new Date())&&coverage==="base"&&!competition,st==="live"&&b===lisbonDay(new Date())&&coverage==="base"&&!competition);return {matches:Array.isArray(data.matches)?data.matches:[],partial:!!data.partial,sourceLimited:!!data.sourceLimited,coverage:data.coverage||"base",sourceAt:sbMomentSnapshotTime(data.updatedAt)};}
  finally{clearTimeout(timeout);}})();
  fixtureRangePending.set(key,promise);promise.then(()=>fixtureRangePending.delete(key),()=>fixtureRangePending.delete(key));return promise;
@@ -1478,7 +1479,7 @@ async function refreshDetail(){
  const {matchId:id,matchSlug:slug,matchSport:sport}=session.btn.dataset;
  if(!id&&!slug)throw new Error("A partida não tem identificador disponível na fonte.");
  const query=new URLSearchParams({sport:sport||"football"});if(id)query.set("id",id);if(slug)query.set("slug",slug);
- const r=await fetch("/api/live-detail?"+query,{cache:"no-store",priority:"high",signal:session.controller.signal});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");
+ const r=await (window.SBLiveTransport?.fetch||fetch)("/api/live-detail?"+query,{cache:"no-store",priority:"high",signal:session.controller.signal});const data=await r.json();if(!r.ok)throw new Error(data.error||"Erro ao carregar detalhes");
  if(detailSession!==session)return;
  const notificationRoot=data.match||data.fixture||data.data?.match||data.data||data;const notificationId=field(notificationRoot,["id","match_id","fixture_id"],id||"");if(notificationRoot&&(!id||String(notificationId)===String(id)))window.SBNotifications?.observeFixtures([{...notificationRoot,id:id||notificationId,slug:slug||notificationRoot.slug,home_slug:notificationRoot.home_slug||session.btn.dataset.homeSlug,away_slug:notificationRoot.away_slug||session.btn.dataset.awaySlug}],sport,data._sbObservedAt||data.updatedAt,false);
  const active=detailContent.querySelector(".detail-tab.active")?.dataset.detailTab||"overview";

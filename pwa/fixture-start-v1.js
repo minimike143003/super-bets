@@ -35,7 +35,7 @@ try{
  const from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):date;
  const url="/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+date;
  const started=Date.now(),controller=new AbortController(),timeout=home?12000:15000,timer=setTimeout(()=>controller.abort(),timeout);
- const request=fetch(url,{cache:"no-store",priority:"high",signal:controller.signal});
+ const request=(window.SBLiveTransport?.fetch||fetch)(url,{cache:"no-store",priority:"high",signal:controller.signal});
  // Avoid unhandled failures if the user leaves before the deferred runtime starts.
  request.catch(()=>clearTimeout(timer));
  let taken=false;

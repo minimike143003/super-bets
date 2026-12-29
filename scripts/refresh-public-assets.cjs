@@ -10,11 +10,14 @@ const repo=path.resolve(__dirname,'..'),shells=['index.html','jogos.html','profi
 const read=f=>fs.readFileSync(path.join(repo,f),'utf8'),sha=(algorithm,data)=>crypto.createHash(algorithm).update(data).digest('hex');
 const fingerprint=f=>{const data=fs.readFileSync(path.join(repo,f.slice(1)));return sha('sha1',Buffer.concat([Buffer.from('blob '+data.length+'\0'),data])).slice(0,12);};
 const assetPattern=/(?:src|href)="(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?"/g;
-const bootstrap=read('pwa/fixture-start-v1.js');
+const bootstrap=read('pwa/fixture-start-v1.js'),transport=read('pwa/public-live-transport-v1.js');
 const originals=Object.fromEntries(shells.map(f=>[f,read(f)])),outputs={...originals},paths=new Set();
 for(const html of Object.values(originals))for(const m of html.matchAll(assetPattern))paths.add(m[1]);
 const versions=Object.fromEntries([...paths].sort().map(f=>[f,fingerprint(f)]));
 for(const f of shells){
+ const liveRe=/<script id="sb-live-transport">\n[\s\S]*?<\/script>/;
+ if(!liveRe.test(outputs[f]))throw Error('Missing live transport: '+f);
+ outputs[f]=outputs[f].replace(liveRe,()=>'<script id="sb-live-transport">\n'+transport+'</script>');
  if(f!=='profile.html'){
   const re=/<script id="sb-fixture-start-v1">\n[\s\S]*?<\/script>/;
   if(!re.test(outputs[f]))throw Error('Missing fixture bootstrap: '+f);

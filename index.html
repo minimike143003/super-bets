@@ -58,6 +58,75 @@ main.sb-home-page .sb-home-access-grid a span:last-child{font-size:17px;color:#c
 @media(prefers-reduced-motion:reduce){html[data-sb-view]{scroll-behavior:auto!important}}
 </style>
 
+<script id="sb-live-transport">
+/* SUPER BETS — single-flight public live data, never a persistent API cache.
+   Each consumer has an independent abort signal; identical concurrent requests
+   share the network and body download. A completed request is never reused. */
+(()=>{
+"use strict";
+const inflight=new Map();
+function keyFor(path){
+ try{
+  const u=new URL(path,location.origin);
+  if(u.origin!==location.origin||u.username||u.password||u.hash)return null;
+  const list=u.pathname==="/api/live",detail=u.pathname==="/api/live-detail";
+  if(!list&&!detail)return null;
+  const allowed=list?["sport","status","date_from","date_to","coverage","competition"]:["sport","id","slug"];
+  const seen=new Set(),q=u.searchParams;
+  for(const [k,v] of q){if(!allowed.includes(k)||seen.has(k)||!v)return null;seen.add(k);}
+  if(!["football","basketball"].includes(q.get("sport")))return null;
+  if(list){
+   if(!["all","live","upcoming","finished"].includes(q.get("status"))||!/^\d{4}-\d{2}-\d{2}$/.test(q.get("date_from")||"")||!/^\d{4}-\d{2}-\d{2}$/.test(q.get("date_to")||""))return null;
+   // Long priority/competition requests keep their existing independent budgets.
+   if(q.has("coverage")||q.has("competition"))return null;
+  }else if(!q.has("id")&&!q.has("slug")||[q.get("id"),q.get("slug")].some(v=>v!==null&&!/^[a-z0-9_-]{1,160}$/i.test(v)))return null;
+  q.sort();return u.pathname+"?"+q;
+ }catch{return null;}
+}
+function request(path,options={}){
+ const key=keyFor(path),signal=options.signal;
+ // Not a general-purpose fetch wrapper: do not coalesce authenticated, custom
+ // header, non-GET or non-sports requests.
+ if(!key||options.headers||options.body||options.method&&options.method!=="GET")return fetch(path,options);
+ if(signal?.aborted)return Promise.reject(signal.reason||new DOMException("Aborted","AbortError"));
+ let entry=inflight.get(key);
+ if(!entry){
+  const controller=new AbortController();
+  entry={controller,users:0,done:false,promise:null};
+  const owned=entry;
+  const timer=setTimeout(()=>controller.abort(),15000);
+  entry.promise=(async()=>{
+   try{
+    const response=await fetch(key,{cache:"no-store",credentials:"omit",priority:options.priority||"auto",signal:controller.signal});
+    const body=await response.arrayBuffer();
+    const headers=new Headers(response.headers);headers.delete("Content-Encoding");headers.delete("Content-Length");
+    return {body:[204,205,304].includes(response.status)?null:body,status:response.status,statusText:response.statusText,headers};
+   }finally{
+    clearTimeout(timer);owned.done=true;if(inflight.get(key)===owned)inflight.delete(key);
+   }
+  })();
+  inflight.set(key,entry);
+ }
+ const job=entry;
+ job.users++;
+ return new Promise((resolve,reject)=>{
+  let completed=false;
+  const finish=()=>{
+   if(completed)return false;completed=true;signal?.removeEventListener("abort",onAbort);job.users--;
+   if(!job.done&&job.users===0){if(inflight.get(key)===job)inflight.delete(key);job.controller.abort();}
+   return true;
+  };
+  const onAbort=()=>{if(finish())reject(signal.reason||new DOMException("Aborted","AbortError"));};
+  signal?.addEventListener("abort",onAbort,{once:true});
+  job.promise.then(result=>{
+   if(finish())try{resolve(new Response(result.body,{status:result.status,statusText:result.statusText,headers:result.headers}));}catch(e){reject(e);}
+  },error=>{if(finish())reject(error);});
+  if(signal?.aborted)onAbort();
+ });
+}
+window.SBLiveTransport=Object.freeze({fetch:request});
+})();
+</script>
 <script id="sb-fixture-start-v1">
 /* SUPER BETS — begin only the selected public calendar request during HTML parsing.
    Inlined in the two shells so it needs no additional network request. The runtime
@@ -96,7 +165,7 @@ try{
  const from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):date;
  const url="/api/live?sport="+sport+"&status="+status+"&date_from="+from+"&date_to="+date;
  const started=Date.now(),controller=new AbortController(),timeout=home?12000:15000,timer=setTimeout(()=>controller.abort(),timeout);
- const request=fetch(url,{cache:"no-store",priority:"high",signal:controller.signal});
+ const request=(window.SBLiveTransport?.fetch||fetch)(url,{cache:"no-store",priority:"high",signal:controller.signal});
  // Avoid unhandled failures if the user leaves before the deferred runtime starts.
  request.catch(()=>clearTimeout(timer));
  let taken=false;
@@ -196,12 +265,12 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="/pwa/install-v5.js?v=7e7958c3f74e" defer></script>
 <link rel="stylesheet" href="/pwa/home-base-v1.css?v=4b3d8cf478ff">
-<link rel="stylesheet" href="/pwa/app-v6.css?v=3621ac160b02">
+<link rel="stylesheet" href="/pwa/app-v6.css?v=b8e3a143d548">
 <link rel="stylesheet" href="/pwa/home-finish-v1.css?v=0148989e1ad5">
-<link rel="stylesheet" href="/pwa/notifications-v1.css?v=668912c04e20"><link rel="stylesheet" href="/pwa/saved-sync-v1.css?v=4e1928f240ca"><script src="/pwa/saved-sync-v1.js?v=c52a6998c951" defer></script><script src="/pwa/notifications-v1.js?v=ccd605413278" defer></script><script src="/pwa/app-v7.js?v=3cb8ff1109ec" defer></script>
-<link rel="stylesheet" href="/pwa/sports-hub-v3.css?v=a041f16dbf04"><link rel="stylesheet" href="/pwa/newsroom-v4.css?v=107fcbed6cf1"><link rel="stylesheet" href="/pwa/league-favorites-v1.css?v=3115b0a2b3a3"><script src="/pwa/league-favorites-v1.js?v=5bcc3aa56015" defer></script><script src="/pwa/sports-hub-v7.js?v=04728ea67a33" defer></script>
+<link rel="stylesheet" href="/pwa/notifications-v1.css?v=668912c04e20"><link rel="stylesheet" href="/pwa/saved-sync-v1.css?v=4e1928f240ca"><script src="/pwa/saved-sync-v1.js?v=c52a6998c951" defer></script><script src="/pwa/notifications-v1.js?v=7b399effa8ed" defer></script><script src="/pwa/app-v7.js?v=3cb8ff1109ec" defer></script>
+<link rel="stylesheet" href="/pwa/sports-hub-v3.css?v=a041f16dbf04"><link rel="stylesheet" href="/pwa/newsroom-v4.css?v=710ecbdc72aa"><link rel="stylesheet" href="/pwa/league-favorites-v1.css?v=3115b0a2b3a3"><script src="/pwa/league-favorites-v1.js?v=5bcc3aa56015" defer></script><script src="/pwa/sports-hub-v7.js?v=4e187a3d722b" defer></script>
 <script src="/pwa/news-runtime-v3.js?v=a5578cc61f1c" defer></script>
-<link rel="stylesheet" href="/pwa/home-matchday-v1.css?v=e2e8fb18ecde"><link rel="stylesheet" href="/pwa/home-personal-v1.css?v=3d3c1a646c3e"><link rel="stylesheet" href="/pwa/public-insights-v1.css?v=64f42bfdafa8"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css?v=05328f9b8a3b"><script src="/pwa/public-fixture-cache-v1.js?v=a5843f0ed94f" defer></script><script src="/pwa/home-matchday-v4.js?v=6a387ceb3dbf" defer></script>
+<link rel="stylesheet" href="/pwa/home-matchday-v1.css?v=e2e8fb18ecde"><link rel="stylesheet" href="/pwa/home-personal-v1.css?v=10c33eaf687c"><link rel="stylesheet" href="/pwa/public-insights-v1.css?v=64f42bfdafa8"><link rel="stylesheet" href="/pwa/predictions-vip-v1.css?v=05328f9b8a3b"><script src="/pwa/public-fixture-cache-v1.js?v=6827ef71a0a1" defer></script><script src="/pwa/home-matchday-v4.js?v=a2d803338295" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="/supabase-config.js" defer></script>
 
