@@ -4,7 +4,7 @@ const token='123456789:THIS_IS_A_FAKE_TEST_TOKEN_123456789',admin='aaaaaaaa-bbbb
 const prediction={id:123,match:'A < B & C',league:'League',market:'Market',selection:'A & B',odds:1.75,status:'PENDING',created_at:'2026-12-29T01:00:00Z'};
 const reply=(data,status=200)=>Response.json(data,{status});
 globalThis.fetch=async (input,opts={})=>{
- const u=new URL(String(input)),method=opts.method||'GET',body=opts.body?JSON.parse(opts.body):Object.fromEntries(u.searchParams);
+ const u=new URL(String(input)),method=opts.method||'GET',body=opts.body instanceof FormData?Object.fromEntries(opts.body):opts.body?JSON.parse(opts.body):Object.fromEntries(u.searchParams);
  if(u.host==='api.telegram.org'){
   assert(u.pathname.startsWith('/bot'+token+'/'));const endpoint=u.pathname.split('/').at(-1);calls.push({endpoint,body,method});
   if(endpoint==='getMe'&&readIssue==='get-network'&&method==='GET')throw Error('test network error containing '+token);
@@ -14,8 +14,11 @@ globalThis.fetch=async (input,opts={})=>{
   if(endpoint==='getChatMember'){assert.equal(body.chat_id,'@SuperBetsPT');return reply({ok:true,result:{status:'administrator',can_post_messages:true,can_edit_messages:true}});}
   if(endpoint==='sendMessage'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:77}});}
   if(endpoint==='editMessageText')return reply({ok:true,result:{message_id:77}});
+  if(endpoint==='sendPhoto'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:88}});}
+  if(endpoint==='editMessageCaption')return reply({ok:true,result:{message_id:88}});
   throw Error('unexpected Telegram method '+endpoint);
  }
+ if(u.host==='img.thesports.com'){assert.match(u.pathname,/^\/football\/team\/[a-f0-9]{32}\.png$/);assert.equal(opts.redirect,'manual');return new Response(Uint8Array.from([137,80,78,71,13,10,26,10,...Array(20).fill(0)]),{headers:{'Content-Type':'image/png'}});}
  assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');assert.equal(opts.headers.Authorization,bearer);
  if(u.pathname==='/auth/v1/user')return reply({id:admin});
  if(u.pathname==='/rest/v1/admin_users')return reply(authorized?[{user_id:admin}]:[]);
@@ -45,4 +48,19 @@ readIssue='deny';offset=calls.length;r=await call('status');let failed=await r.j
 readIssue='format';offset=calls.length;r=await call('status');failed=await r.json();assert.equal(failed.reason,'format');assert.equal(failed.httpStatus,502);assert(!JSON.stringify(failed).includes(token));assert.equal(calls.length,offset+1);readIssue='';
 const cache=new Map();globalThis.caches={default:{async match(key){return cache.get(key.url)?.clone()},async put(key,val){cache.set(key.url,val.clone())}}};
 const before=calls.length;r=await call('health',null,{auth:false});assert.deepEqual(await r.json(),{connected:true,transport:'ok'});assert.equal(calls.length,before+2);r=await call('health?bypass=1',null,{auth:false});assert.deepEqual(await r.json(),{connected:true,transport:'ok'});assert.equal(calls.length,before+2);
-console.log('PASS Telegram: server-side administrator authorization, fixed public channel and database data, connection, escaped content, duplicate protection, same-message result, no automatic retry after uncertain send.');
+// Structural JPEG fixture: SOF dimensions are 1080 × 800.
+const jpg=Buffer.from([255,216,255,192,0,17,8,3,32,4,56,3,1,17,0,2,17,0,3,17,0,255,218,0,8,1,1,0,0,63,0,0,255,217]);
+const card='data:image/jpeg;base64,'+jpg.toString('base64');
+ambiguous=false;prediction.status='PENDING';
+const photoCount=()=>calls.filter(c=>c.endpoint==='sendPhoto').length;
+r=await call('prediction',{id:127,action:'publish',card:'data:image/jpeg;base64,ZWZnaA=='});assert.equal(r.status,422);assert.equal(photoCount(),0);assert(!rows.has('127'));
+r=await call('prediction',{id:127,action:'publish',card,chat_id:'@Wrong',caption:'not trusted'});assert.equal(r.status,200);assert.equal((await r.json()).kind,'photo');assert.equal(rows.get('127').message_kind,'photo');assert.equal(photoCount(),1);
+const photo=calls.find(c=>c.endpoint==='sendPhoto').body;assert(photo.photo instanceof Blob);assert.equal(photo.photo.type,'image/jpeg');assert.deepEqual(Buffer.from(await photo.photo.arrayBuffer()),jpg);assert.equal(photo.chat_id,'@SuperBetsPT');assert.match(photo.caption,/A &lt; B &amp; C/);assert.match(photo.caption,/1\.75/);assert(!photo.caption.includes('not trusted'));assert(JSON.parse(photo.reply_markup).inline_keyboard[0][0].url.endsWith('?prediction=127#predictions'));
+r=await call('prediction',{id:127,action:'publish',card});assert.equal((await r.json()).unchanged,true);assert.equal(photoCount(),1);
+prediction.status='WON';r=await call('prediction',{id:127,action:'sync'});assert.equal(r.status,200);assert.equal(rows.get('127').last_status,'WON');const caption=calls.find(c=>c.endpoint==='editMessageCaption').body;assert.equal(caption.message_id,88);assert.match(caption.caption,/Ganha/);assert.equal(calls.filter(c=>c.endpoint==='editMessageText').length,1);
+ambiguous=true;r=await call('prediction',{id:128,action:'publish',card});assert.equal(r.status,502);assert.equal(rows.get('128').state,'uncertain');r=await call('prediction',{id:128,action:'publish',card});assert.equal(r.status,409);assert.equal(photoCount(),2);
+const crest='crest?path='+encodeURIComponent('football/team/'+'a'.repeat(32)+'.png');
+r=await call(crest,null,{auth:false});assert.equal(r.status,401);
+r=await call('crest?path=https://evil.invalid/anything');assert.equal(r.status,400);
+r=await call(crest);assert.equal(r.status,200);assert.equal(r.headers.get('Content-Type'),'image/png');assert.equal((await r.arrayBuffer()).byteLength,28);
+console.log('PASS Telegram: server-side administrator authorization, fixed public channel and database data, connection, escaped content, duplicate protection, same-message result, no automatic retry after uncertain send, JPEG upload, edit captions, restricted crest fetch.');

@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const context={window:{},URL};vm.runInNewContext(fs.readFileSync('pwa/telegram-card-v1.js','utf8'),context);
+const {teams,teamKey,matchCrests,logoPath}=context.window.SBTelegramCard;
+const a='football/team/'+'a'.repeat(32)+'.png',b='football/team/'+'b'.repeat(32)+'.png',c='football/team/'+'c'.repeat(32)+'.png';
+const url=p=>'https://img.thesports.com/'+p;
+const match={home:'SL Benfica',away:'Sporting CP',home_logo:url(a),away_logo:url(b)};
+const plain=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(plain(teams('Benfica vs Sporting')),['Benfica','Sporting']);
+assert.deepEqual(plain(teams('FC Porto – Vitória SC')),['FC Porto','Vitória SC']);
+assert.equal(teams('Benfica'),null);assert.equal(teamKey('Vitória SC'),'vitoria');
+assert.deepEqual(plain(matchCrests([match],['Benfica','Sporting'])),[a,b]);
+assert.deepEqual(plain(matchCrests([match],['Sporting','Benfica'])),[b,a]);
+assert.equal(matchCrests([match,{...match,home_logo:url(c)}],['Benfica','Sporting']),null);
+assert.equal(matchCrests([match],['Benfica','Braga']),null);
+assert.equal(logoPath(url(a)),a);assert.equal(logoPath('https://evilmock.invalid/'+a),null);
+assert.equal(logoPath('https://img.thesports.com/football/team/foo.png'),null);
+console.log('PASS Telegram card: exact team pair, reverse order, normalized accents, ambiguous fixtures and unsafe logos rejected.');
