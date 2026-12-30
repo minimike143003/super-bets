@@ -17,6 +17,8 @@ let r=await route('/admin-app');assert.equal(r.status,308);assert.equal(new URL(
 r=await route('/admin-app/');assert.equal(r.status,200);assert.match(await r.text(),/Central de administração/);assert.match(r.headers.get('Cache-Control'),/private, no-store/);assert.equal(r.headers.get('X-Robots-Tag'),'noindex, nofollow');assert.deepEqual(requested,[{path:'/admin',method:'GET'}]);
 r=await route('/admin-app/','HEAD');assert.equal(r.status,200);assert.equal(await r.text(),'');assert.equal(requested.at(-1).method,'HEAD');
 r=await route('/admin-app/','POST');assert.equal(r.status,405);assert.equal(requested.length,2);
+for(const path of ['/admin','/admin.html','/admin/','/admin-app/']){const secured=await route(path);assert.match(secured.headers.get('Cache-Control'),/private, no-store/);assert.equal(secured.headers.get('X-Frame-Options'),'DENY');assert.equal(secured.headers.get('Content-Security-Policy'),"frame-ancestors 'none'");assert.equal(secured.headers.get('Referrer-Policy'),'no-referrer');assert.equal(secured.headers.get('X-Robots-Tag'),'noindex, nofollow');}
+const publicPage=await route('/');assert.equal(publicPage.headers.get('X-Frame-Options'),null,'admin-only hardening');
 const sw=fs.readFileSync('admin-app-sw.js','utf8'),listeners={},fetches=[];let offline=false,claimed=false;
 const context={URL,Response,fetch:async (req,opts)=>{fetches.push({req,opts});if(offline)throw Error('offline');return new Response('live');},self:{location:{origin:'https://test.invalid'},addEventListener:(event,fn)=>listeners[event]=fn,skipWaiting:async()=>{},clients:{claim:async()=>{claimed=true;}}}};
 vm.runInNewContext(sw,context);

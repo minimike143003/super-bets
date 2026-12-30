@@ -26,7 +26,7 @@ globalThis.fetch=async (input,opts={})=>{
   throw Error('unexpected Telegram method '+endpoint);
  }
  if(u.host==='img.thesports.com'){assert.match(u.pathname,/^\/football\/team\/[a-f0-9]{32}\.png$/);assert.equal(opts.redirect,'manual');return new Response(Uint8Array.from([137,80,78,71,13,10,26,10,...Array(20).fill(0)]),{headers:{'Content-Type':'image/png'}});}
- assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');
+ assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');assert.equal(opts.redirect,'error','never forward database credentials across redirects');
  if(u.pathname==='/rest/v1/rpc/sb_admin_register_telegram_dispatch'){assert.equal(opts.headers.Authorization,bearer);assert.deepEqual(body,{p_hash:proofHash});machineRegistered=true;return reply(true);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_claim_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!machineRegistered||!job||job.claimed||rows.has(String(job.p.id)))return reply(null);job.claimed=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:'sending'});return reply(job.p);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_finish_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!job?.claimed||job.finished)return reply(false);job.finished=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:body.p_state,message_id:body.p_message_id,message_kind:body.p_kind,last_status:body.p_state==='posted'?job.p.status:null});return reply(true);}
@@ -143,3 +143,8 @@ r=await brandCall({action:'other'});assert.equal(r.status,400);assert.equal(call
 canChangeInfo=false;r=await brandCall({action:'set_channel_photo'});assert.equal(r.status,403);assert.equal(calls.length,brandOffset+2);
 canChangeInfo=true;brandOffset=calls.length;r=await brandCall({action:'set_channel_photo',chat_id:'@Wrong',photo:'https://fake.invalid'});assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,channel:'@SuperBetsPT'});assert.deepEqual(calls.slice(brandOffset).map(x=>x.endpoint),['getMe','getChatMember','setChatPhoto']);assert.deepEqual(Buffer.from(await calls.at(-1).body.photo.arrayBuffer()),logoImage);
 console.log('PASS Telegram brand: fixed channel and PNG, admin authorization, cross-origin rejection, bot rights, no message changes.');
+
+// Unusually long snapshot data cannot overflow a Telegram photo caption.
+Object.assign(prediction,{prediction_mode:'LIVE',live_moment:'x'.repeat(350),live_home_score:1,live_away_score:2,match:'A'.repeat(350),league:'L'.repeat(350),market:'M'.repeat(350),selection:'S'.repeat(350),status:'PENDING'});ambiguous=false;
+r=await call('prediction',{id:501,action:'publish',card});assert.equal(r.status,200);const longCaption=calls.at(-1).body.caption;assert(longCaption.replace(/<[^>]+>/g,'').length<=1024);assert.match(longCaption,/18\+/);assert.match(longCaption,/1–2 na publicação/);
+console.log('PASS overlong Telegram snapshot stays inside photo caption limit; database requests reject redirects.');

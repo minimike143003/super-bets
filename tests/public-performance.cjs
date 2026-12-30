@@ -37,8 +37,8 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  const ctx={self,caches,fetch,URL,Request,Response,Headers,Date,Promise,setTimeout,clearTimeout,console};
  vm.createContext(ctx);vm.runInContext(sw,ctx);
  const api=vm.runInContext('({publicQueryShell,versionedAsset,ASSET_VERSIONS,SHELL_CACHE,STYLE_CACHE,getStyle,shellKey,readShell,storeShell,cleanStyleCache,warmStyles})',ctx);
- for(const p of ['/jogos?date=2026-12-28','/jogos?sport=basketball&match=abc123&matchId=abc123&matchSlug=home-away','/jogos?league=Liga+Portugal%7CPortugal','/?news=transfers'])assert(api.publicQueryShell(new URL(p,origin)),p);
- for(const p of ['/profile?date=2026-12-28','/jogos?token=secret','/jogos?code=secret','/jogos?match=x&match=y','/jogos?match=../../evil','/jogos?date=2026-12-28&redirect=other','/?news=transfers&code=secret','/?prediction=abc'])assert.equal(api.publicQueryShell(new URL(p,origin)),null,p);
+ for(const p of ['/jogos?date=2026-12-28','/jogos?sport=basketball&match=abc123&matchId=abc123&matchSlug=home-away','/jogos?league=Liga+Portugal%7CPortugal','/?news=transfers','/?prediction=123'])assert(api.publicQueryShell(new URL(p,origin)),p);
+ for(const p of ['/profile?date=2026-12-28','/jogos?token=secret','/jogos?code=secret','/jogos?match=x&match=y','/jogos?match=../../evil','/jogos?date=2026-12-28&redirect=other','/?news=transfers&code=secret','/?prediction=abc','/?prediction=123&news=transfers','/?prediction=123&token=secret','/?prediction=0'])assert.equal(api.publicQueryShell(new URL(p,origin)),null,p);
  const canonical=new URL('/jogos',origin);
  const stored=new Response('public shell',{headers:{'Content-Type':'text/html'}});
  await api.storeShell(canonical,stored);
@@ -56,7 +56,7 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  let navResult=nav('/jogos?match=abc&date=2026-12-28');
  assert.equal(await (await navResult.result).text(),'public shell','public match deep link uses cached canonical static shell even offline');
  await Promise.allSettled(navResult.waits);
- navResult=nav('/jogos?code=secret');assert.equal((await navResult.result).status,503,'auth parameter must not use public shell');
+ navResult=nav('/jogos?code=secret');const offlinePage=await navResult.result;assert.equal(offlinePage.status,503,'auth parameter must not use public shell');assert.match(await offlinePage.text(),/#FDFCF9/,'offline fallback uses Pearl & Champagne');
  rejectNetwork=false;
  navResult=nav('/jogos?match=abc','reload');assert.match(await (await navResult.result).text(),/^network /,'explicit reload still fetches actual link');
  await Promise.allSettled(navResult.waits);

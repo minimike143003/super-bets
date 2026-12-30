@@ -1036,14 +1036,42 @@ document.getElementById('sbResultsSort').addEventListener('change',()=>{sbResult
 document.getElementById('sbResultsClear').addEventListener('click',()=>{sbResultsState.filter='ALL';sbResultsState.league='';sbResultsState.page=0;document.getElementById('sbResultsSearch').value='';document.getElementById('sbResultsSort').value='recent';sbRenderResults();});
 document.getElementById('sbResultsPrev').addEventListener('click',()=>{if(sbResultsState.page>0){sbResultsState.page--;sbRenderResults();}});
 document.getElementById('sbResultsNext').addEventListener('click',()=>{sbResultsState.page++;sbRenderResults();});
-let sbSharedPredictionHandled=false;
-function sbOpenSharedPrediction(rows){
- if(sbSharedPredictionHandled||document.documentElement.dataset.sbView!=="predictions")return;
- const id=new URLSearchParams(location.search).get("prediction");if(!id)return;sbSharedPredictionHandled=true;
- const p=rows.find(p=>String(p.id)===id);if(!p)return;
- const published=sbPredLisbonDay(p.created_at||"");sbPredDayMode=published===sbPredCurrentDay?"today":"archive";sbPredResetFilters();
- document.getElementById("predictionSearch").value=p.match||"";renderPredictionCards();
- const card=[...grid.querySelectorAll("[data-prediction-id]")].find(node=>node.dataset.predictionId===id),button=card?.querySelector(".sb-pred-detail-action");openPredictionDetail(p,card||document.createElement("article"),button||null);
+let sbSharedPredictionHandled='',sbSharedPredictionPending='';
+function sbSharedLinkFeedback(message,retry){
+ let box=document.getElementById('sbSharedPredictionFeedback');
+ if(!message){box?.remove();return;}
+ if(!box){box=document.createElement('div');box.id='sbSharedPredictionFeedback';box.className='empty';box.setAttribute('role','status');grid.before(box);}
+ box.replaceChildren(document.createTextNode(message));
+ if(retry){const button=document.createElement('button');button.type='button';button.className='btn';button.textContent='Tentar novamente';button.addEventListener('click',()=>sbOpenSharedPrediction(allPredictions),{once:true});box.append(document.createElement('p'),button);}
+}
+async function sbOpenSharedPrediction(rows){
+ if(document.documentElement.dataset.sbView!=="predictions")return;
+ const id=new URLSearchParams(location.search).get("prediction");
+ if(!id||sbSharedPredictionHandled===id||sbSharedPredictionPending===id)return;
+ if(!/^[1-9]\d{0,14}$/.test(id)){sbSharedPredictionHandled=id;sbSharedLinkFeedback('Este link de prognóstico é inválido.');return;}
+ const stillHere=()=>document.documentElement.dataset.sbView==="predictions"&&new URLSearchParams(location.search).get('prediction')===id;
+ sbSharedPredictionPending=id;
+ try{
+  let p=rows.find(p=>String(p.id)===id);
+  if(!p){
+   // A historic Telegram link may be outside the default list limit. Fetch
+   // just that public record; never query VIP or alter the statistics dataset.
+   sbSharedLinkFeedback('A procurar o prognóstico partilhado…');
+   const u=new URL('/rest/v1/predictions',SUPABASE_URL);u.searchParams.set('select','*');u.searchParams.set('id','eq.'+id);u.searchParams.set('limit','1');
+   const response=await fetch(u.href,{cache:'no-store',signal:AbortSignal.timeout(12000),headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`}});
+   if(!response.ok)throw Error('Prognóstico indisponível');
+   const matches=await response.json();if(!Array.isArray(matches))throw Error('Resposta inválida');p=matches.find(row=>String(row.id)===id);
+  }
+  if(!stillHere())return;
+  if(!p){sbSharedPredictionHandled=id;sbSharedLinkFeedback('Este prognóstico já não está disponível. Consulta as restantes publicações abaixo.');return;}
+  sbSharedPredictionHandled=id;sbSharedLinkFeedback('');
+  if(rows.some(row=>String(row.id)===id)){
+   const published=sbPredLisbonDay(p.created_at||"");sbPredDayMode=published===sbPredCurrentDay?"today":"archive";sbPredResetFilters();
+   document.getElementById("predictionSearch").value=p.match||"";renderPredictionCards();
+  }
+  const card=[...grid.querySelectorAll("[data-prediction-id]")].find(node=>node.dataset.predictionId===id),button=card?.querySelector(".sb-pred-detail-action");openPredictionDetail(p,card||document.createElement("article"),button||null);
+ }catch{if(stillHere())sbSharedLinkFeedback('Não foi possível carregar o prognóstico partilhado. ',true);}
+ finally{if(sbSharedPredictionPending===id)sbSharedPredictionPending='';}
 }
 async function loadPredictions(){
 if(sbPredLoading)return;sbPredLoading=true;sbPredLastFetch=Date.now();

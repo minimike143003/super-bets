@@ -436,7 +436,7 @@ const TG_SUPABASE='https://zrjrkbpjmkqveeyosavn.supabase.co';
 const TG_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyanJrYnBqbWtxdmVleW9zYXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDcyNzIsImV4cCI6MjExMzUyMzI3Mn0.7ImyARJwo863CJQbjT2uF3EC7BARv1I3CvJ3ZTT2NRw';
 const tgReply=(data,status=200,extra={})=>json(data,status,{'Cache-Control':'private, no-store',...extra});
 async function tgDb(path,bearer,method='GET',body){
- const r=await fetch(TG_SUPABASE+path,{method,headers:{apikey:TG_ANON,Authorization:bearer,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(7000)});
+ const r=await fetch(TG_SUPABASE+path,{method,headers:{apikey:TG_ANON,Authorization:bearer,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(7000),redirect:'error'});
  let data=null;try{data=await r.json();}catch{}return {ok:r.ok,status:r.status,data};
 }
 async function tgAdmin(request){
@@ -488,7 +488,7 @@ async function tgConnection(env){
 }
 const tgText=value=>String(value??'').replace(/[\r\n\t]+/g,' ').replace(/\s{2,}/g,' ').trim().slice(0,350);
 const tgEscape=value=>tgText(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const tgLiveContext=p=>p.prediction_mode==='LIVE'?'🔴 Ao vivo · '+tgEscape(p.live_moment)+' · '+tgEscape(p.live_home_score)+'–'+tgEscape(p.live_away_score)+' na publicação':'';
+const tgLiveContext=p=>p.prediction_mode==='LIVE'?'🔴 Ao vivo · '+tgEscape(tgText(p.live_moment).slice(0,48))+' · '+tgEscape(tgText(p.live_home_score).slice(0,3))+'–'+tgEscape(tgText(p.live_away_score).slice(0,3))+' na publicação':'';
 // Display a final score only when the automatic result checker confirmed it.
 function tgFinalScore(p){
  const o=p.auto_result_observation;
@@ -757,6 +757,9 @@ export default {
       headers.set("Pragma","no-cache");
       headers.set("Expires","0");
       headers.set("X-Robots-Tag","noindex, nofollow");
+      headers.set("X-Frame-Options","DENY");
+      headers.set("Referrer-Policy","no-referrer");
+      headers.set("Content-Security-Policy","frame-ancestors 'none'");
       return new Response(adminAsset.body,{status:adminAsset.status,statusText:adminAsset.statusText,headers});
     }
     if (url.pathname.startsWith("/api/telegram/")) return tgRoute(request,env,url);
@@ -814,7 +817,7 @@ export default {
         const result=json({sport,slug,section,data:payload,updatedAt:new Date().toISOString()},200,{"Cache-Control":"public, max-age="+ttl+", s-maxage="+ttl});
         await cache.put(cacheKey,result.clone());return result;
       } catch(error) {
-        return json({error:"Dados da competição temporariamente indisponíveis.",detail:error.message},502,{"Cache-Control":"no-store"});
+        return json({error:"Dados da competição temporariamente indisponíveis."},502,{"Cache-Control":"no-store"});
       }
     }
     if (url.pathname === "/api/team-form") {
@@ -884,7 +887,7 @@ export default {
         }
         throw new Error(lastError);
       } catch (error) {
-        return json({ error: "Não foi possível carregar os detalhes deste jogo.", detail: error.message }, 502, { "Cache-Control": "no-store" });
+        return json({ error: "Não foi possível carregar os detalhes deste jogo." }, 502, { "Cache-Control": "no-store" });
       }
     }
     if (url.pathname === "/api/live") {
@@ -971,7 +974,7 @@ export default {
         const ttl=status==="live"?8:coverage!=="base"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):status==="all"?12:status==="finished"?20:45;
         const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, coverage, count: matches.length, partial, sourceLimited, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
         await cache.put(cacheKey, result.clone()); return result;
-      } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento.", detail: error.message }, 502, { "Cache-Control": "no-store" }); }
+      } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento." }, 502, { "Cache-Control": "no-store" }); }
     }
     if (url.pathname !== "/api/news") {
       const assetResponse = await env.ASSETS.fetch(request);
@@ -981,6 +984,13 @@ export default {
         headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
         headers.set("Pragma", "no-cache");
         headers.set("Expires", "0");
+        if (/^\/admin(?:\.html)?\/?$/.test(url.pathname)) {
+          headers.set("Cache-Control","private, no-store, no-cache, must-revalidate, max-age=0");
+          headers.set("X-Robots-Tag","noindex, nofollow");
+          headers.set("X-Frame-Options","DENY");
+          headers.set("Referrer-Policy","no-referrer");
+          headers.set("Content-Security-Policy","frame-ancestors 'none'");
+        }
         return new Response(assetResponse.body, {
           status: assetResponse.status,
           statusText: assetResponse.statusText,
@@ -1012,7 +1022,7 @@ export default {
       ctx.waitUntil(enrichCachedNewsImages(category,cache,cacheKey).catch(()=>{}));
       return publicNewsResponse(fresh,"MISS");
     } catch (error) {
-      return json({ error: "Notícias temporariamente indisponíveis.", detail: error.message }, 502, {
+      return json({ error: "Notícias temporariamente indisponíveis." }, 502, {
         "Cache-Control": "no-store"
       });
     }
