@@ -454,12 +454,12 @@ async function tgCall(env,method,args={}){
  const token=String(env.TELEGRAM_BOT_TOKEN||'').trim();
  if(!/^\d{5,20}:[A-Za-z0-9_-]{20,100}$/.test(token))return {ok:false,known:true,reason:'config'};
  const readonly=method==='getMe'||method==='getChatMember'||method==='getChat';
- const photo=method==='sendPhoto'&&args.photo instanceof Blob;
+ const photo=['sendPhoto','setChatPhoto','editMessageMedia'].includes(method)&&args.photo instanceof Blob;
  const tryCall=async useGet=>{
   const target=new URL('https://api.telegram.org/bot'+token+'/'+method);
   if(useGet)for(const [k,v] of Object.entries(args))target.searchParams.set(k,String(v));
   let response;
-  let body;if(photo){body=new FormData();for(const [k,v] of Object.entries(args)){if(k==='photo')body.set(k,v,'super-bets.jpg');else body.set(k,typeof v==='object'?JSON.stringify(v):String(v));}}else if(!useGet)body=JSON.stringify(args);
+  let body;if(photo){body=new FormData();for(const [k,v] of Object.entries(args)){if(k==='photo')body.set(k,v,v.type==='image/png'?'super-bets.png':'super-bets.jpg');else body.set(k,typeof v==='object'?JSON.stringify(v):String(v));}}else if(!useGet)body=JSON.stringify(args);
   try{response=await fetch(target.toString(),{method:useGet?'GET':'POST',headers:{Accept:'application/json',...(useGet||photo?{}:{'Content-Type':'application/json'})},...(useGet?{cache:'no-store'}:{body}),signal:AbortSignal.timeout(photo?16000:10500),redirect:'manual'});}
   catch(error){return {ok:false,known:false,reason:error?.name==='TimeoutError'||error?.name==='AbortError'?'timeout':'network'};}
   const status=response.status;
@@ -498,9 +498,9 @@ function tgFinalScore(p){
 function tgPayload(p){
  const status=String(p.status||'').toUpperCase(),odd=Number(p.odds);
  if(!['PENDING','WON','LOST'].includes(status)||!tgText(p.match)||!tgText(p.selection)||!Number.isFinite(odd)||odd<=1)return null;
- const state={PENDING:'🟣 Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[status];
+ const state={PENDING:'⏳ Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[status];
  const date=new Date(p.created_at||'');const stamp=Number.isFinite(date.getTime())?date.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}):'';
- const lines=['💜 <b>SUPER BETS</b>','<b>Prognóstico público</b>'+(stamp?' · '+stamp:''),'',`⚽ <b>${tgEscape(p.match)}</b>`,p.league?tgEscape(p.league):'',tgLiveContext(p),tgFinalScore(p), '', p.market?`Mercado: ${tgEscape(p.market)}`:'',`Seleção: <b>${tgEscape(p.selection)}</b>`,`Odd publicada: <b>${odd.toFixed(2)}</b>`, '',`Estado: <b>${state}</b>`,'','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
+ const lines=['🤍 <b>SUPER BETS</b>','<b>Prognóstico público</b>'+(stamp?' · '+stamp:''),'',`⚽ <b>${tgEscape(p.match)}</b>`,p.league?tgEscape(p.league):'',tgLiveContext(p),tgFinalScore(p), '', p.market?`Mercado: ${tgEscape(p.market)}`:'',`Seleção: <b>${tgEscape(p.selection)}</b>`,`Odd publicada: <b>${odd.toFixed(2)}</b>`, '',`Estado: <b>${state}</b>`,'','18+ | Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
  const link='https://super-bets.minimike143003.workers.dev/?prediction='+encodeURIComponent(String(p.id))+'#predictions';
  return {status,message:{chat_id:TG_CHANNEL,text:lines.join('\n'),parse_mode:'HTML',link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[[{text:'Ver prognóstico na SUPER BETS',url:link}]]}}};
 }
@@ -525,9 +525,9 @@ function tgCardPhoto(raw){
 }
 function tgPhotoFields(p,payload){
  const short=v=>tgEscape(tgText(v).slice(0,130));
- const state={PENDING:'🟣 Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[payload.status];
+ const state={PENDING:'⏳ Pendente',WON:'✅ Ganha',LOST:'❌ Perdida'}[payload.status];
  const stamp=new Date(p.created_at||'');const date=Number.isFinite(stamp.getTime())?stamp.toLocaleDateString('pt-PT',{timeZone:'Europe/Lisbon',day:'2-digit',month:'2-digit',year:'numeric'}):'';
- const lines=['💜 <b>SUPER BETS · Prognóstico público</b>'+(date?' · '+date:''),'',`<b>${short(p.match)}</b>`,p.league?short(p.league):'',tgLiveContext(p),tgFinalScore(p),p.market?`Mercado: ${short(p.market)}`:'',`Seleção: <b>${short(p.selection)}</b> · Odd: <b>${Number(p.odds).toFixed(2)}</b>`,'',`Estado: <b>${state}</b>`,'18+ · Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
+ const lines=['🤍 <b>SUPER BETS · Prognóstico público</b>'+(date?' · '+date:''),'',`<b>${short(p.match)}</b>`,p.league?short(p.league):'',tgLiveContext(p),tgFinalScore(p),p.market?`Mercado: ${short(p.market)}`:'',`Seleção: <b>${short(p.selection)}</b> · Odd: <b>${Number(p.odds).toFixed(2)}</b>`,'',`Estado: <b>${state}</b>`,'18+ · Sem garantia de ganhos. Joga com responsabilidade.'].filter((x,i,a)=>x!==''||a[i-1]!=='');
  return {chat_id:TG_CHANNEL,caption:lines.join('\n'),parse_mode:'HTML',reply_markup:payload.message.reply_markup};
 }
 async function tgCrest(url){
@@ -679,39 +679,66 @@ async function tgHealth(request,env,url){
 }
 // A single fixed welcome announcement; never accept arbitrary channel, text,
 // image URLs or button destinations from the browser.
-const TG_WELCOME_CAPTION='💜 SUPER BETS — Canal oficial\n\n⚽ Jogos em direto, resultados e notícias.\n📋 Prognósticos pré-jogo e ao vivo.\n👑 Área VIP com conteúdo reservado.\n\n18+ | Sem garantia de ganhos. Joga com responsabilidade.';
+const TG_WELCOME_CAPTION='🤍 SUPER BETS — Canal oficial\n\n⚽ Jogos em direto, resultados e notícias.\n📋 Prognósticos pré-jogo e ao vivo.\n👑 Área VIP com conteúdo reservado.\n\n18+ | Sem garantia de ganhos. Joga com responsabilidade.';
 const TG_WELCOME_URL='https://super-bets.minimike143003.workers.dev/#home';
 const TG_WELCOME_BUTTON={inline_keyboard:[[{text:'🚀 ABRIR SUPER BETS',url:TG_WELCOME_URL}]]};
 let tgWelcomePending=false;
 async function tgWelcome(request,env,url){
- const input=await tgReadInput(request);if(input.error||input.data?.action!=='publish_and_pin')return tgReply({error:'Pedido inválido.'},400);
+ const input=await tgReadInput(request);if(input.error||!['publish_and_pin','refresh_pinned'].includes(input.data?.action))return tgReply({error:'Pedido inválido.'},400);
+ const refresh=input.data.action==='refresh_pinned';
  if(tgWelcomePending)return tgReply({error:'Já existe uma publicação em curso. Confirma o canal antes de repetir.'},409);
  tgWelcomePending=true;
  try{
   const connection=await tgConnection(env);if(!connection.connected)return tgReply({error:connection.error||'Bot indisponível.'},503);
   const chat=await tgCall(env,'getChat',{chat_id:TG_CHANNEL});if(!chat.ok)return tgReply({error:'Não foi possível verificar a mensagem afixada. Nenhuma mensagem foi enviada.'},502);
   const existing=chat.result?.pinned_message;
-  if(existing?.caption===TG_WELCOME_CAPTION&&Number.isSafeInteger(existing.message_id)&&existing.message_id>0)return tgReply({ok:true,pinned:true,unchanged:true,messageId:existing.message_id,url:'https://t.me/SuperBetsPT/'+existing.message_id});
-  const asset=await env.ASSETS.fetch(new Request(new URL('/pwa/telegram-welcome-v1.jpg',url.origin)));
+  const recognized=[TG_WELCOME_CAPTION,TG_WELCOME_CAPTION.replace('🤍','💜')].includes(existing?.caption)&&Number.isSafeInteger(existing.message_id)&&existing.message_id>0;
+  if(!refresh&&recognized)return tgReply({ok:true,pinned:true,unchanged:true,messageId:existing.message_id,url:'https://t.me/SuperBetsPT/'+existing.message_id});
+  const keyboard=existing?.reply_markup?.inline_keyboard,button=keyboard?.[0]?.[0];
+  const sameButton=keyboard?.length===1&&keyboard[0]?.length===1&&button?.text===TG_WELCOME_BUTTON.inline_keyboard[0][0].text&&button?.url===TG_WELCOME_URL&&Object.keys(button).length===2;
+  if(refresh&&(!recognized||!Array.isArray(existing.photo)||!existing.photo.length||!sameButton))return tgReply({error:'A mensagem afixada atual não é a apresentação oficial reconhecida. Nenhuma mensagem foi alterada.'},409);
+  const asset=await env.ASSETS.fetch(new Request(new URL('/pwa/telegram-welcome-champagne-v1.jpg',url.origin)));
   if(!asset.ok)return tgReply({error:'Imagem oficial indisponível. Nenhuma mensagem foi enviada.'},503);
   const bytes=new Uint8Array(await asset.arrayBuffer());if(bytes.length<32||bytes.length>1000000||bytes[0]!==255||bytes[1]!==216||bytes[bytes.length-2]!==255||bytes[bytes.length-1]!==217)return tgReply({error:'Imagem inválida. Nenhuma mensagem foi enviada.'},503);
   const photo=new Blob([bytes],{type:'image/jpeg'});
+  if(refresh){
+   const id=existing.message_id;
+   const edited=await tgCall(env,'editMessageMedia',{chat_id:TG_CHANNEL,message_id:id,media:{type:'photo',media:'attach://photo',caption:TG_WELCOME_CAPTION},photo,reply_markup:TG_WELCOME_BUTTON});
+   if(!edited.ok||edited.result?.message_id!==id)return tgReply({error:edited.ok||!edited.known?'Não foi possível confirmar a alteração. Verifica a mensagem no Telegram.':tgErrorText(edited.reason,edited.httpStatus)},502);
+   return tgReply({ok:true,pinned:true,messageId:id,url:'https://t.me/SuperBetsPT/'+id});
+  }
   const sent=await tgCall(env,'sendPhoto',{chat_id:TG_CHANNEL,photo,caption:TG_WELCOME_CAPTION,reply_markup:TG_WELCOME_BUTTON,disable_notification:true});
   const id=sent.result?.message_id;if(!sent.ok||!Number.isSafeInteger(id)||id<=0)return tgReply({error:sent.ok||!sent.known?'Não foi possível confirmar o envio. Verifica o canal antes de repetir.':tgErrorText(sent.reason,sent.httpStatus),uncertain:sent.ok||!sent.known},502);
   const pinned=await tgCall(env,'pinChatMessage',{chat_id:TG_CHANNEL,message_id:id,disable_notification:true});
   return tgReply({ok:true,pinned:pinned.ok===true&&pinned.result===true,messageId:id,url:'https://t.me/SuperBetsPT/'+id});
  }finally{tgWelcomePending=false;}
 }
+async function tgBrand(request,env,url){
+ const input=await tgReadInput(request);if(input.error||input.data?.action!=='set_channel_photo')return tgReply({error:'Pedido inválido.'},400);
+ const me=await tgCall(env,'getMe');
+ if(!me.ok)return tgReply({error:tgErrorText(me.reason,me.httpStatus)},503);
+ if(!me.result?.is_bot||String(me.result?.username||'').toLowerCase()!==TG_BOT||!Number.isSafeInteger(me.result.id))return tgReply({error:tgErrorText('identity')},403);
+ const member=await tgCall(env,'getChatMember',{chat_id:TG_CHANNEL,user_id:me.result.id});
+ if(!member.ok)return tgReply({error:tgErrorText(member.reason,member.httpStatus)},503);
+ if(member.result?.status!=='creator'&&!(member.result?.status==='administrator'&&member.result.can_change_info===true))return tgReply({error:'No Telegram, permite ao bot Alterar informações do canal e volta a tentar.'},403);
+ const asset=await env.ASSETS.fetch(new Request(new URL('/pwa/champagne-icon-512.png',url.origin)));
+ if(!asset.ok)return tgReply({error:'Logótipo indisponível.'},503);
+ const bytes=new Uint8Array(await asset.arrayBuffer());
+ if(bytes.length<32||bytes.length>1000000||![137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v))return tgReply({error:'Logótipo inválido.'},503);
+ const sent=await tgCall(env,'setChatPhoto',{chat_id:TG_CHANNEL,photo:new Blob([bytes],{type:'image/png'})});
+ if(!sent.ok||sent.result!==true)return tgReply({error:sent.ok||!sent.known?'Não foi possível confirmar a alteração. Verifica a foto do canal.':tgErrorText(sent.reason,sent.httpStatus)},502);
+ return tgReply({ok:true,channel:TG_CHANNEL});
+}
 async function tgRoute(request,env,url){
  if(url.pathname==='/api/telegram/health')return tgHealth(request,env,url);
  if(url.pathname==='/api/telegram/scheduled-dispatch')return tgScheduledDispatch(request,env);
  if(url.pathname==='/api/telegram/result-dispatch')return tgResultDispatch(request,env);
- const status=url.pathname==='/api/telegram/status',prediction=url.pathname==='/api/telegram/prediction',crest=url.pathname==='/api/telegram/crest',setup=url.pathname==='/api/telegram/scheduled-setup',welcome=url.pathname==='/api/telegram/welcome';
- if(!status&&!prediction&&!crest&&!setup&&!welcome)return tgReply({error:'Não encontrado.'},404);
+ const status=url.pathname==='/api/telegram/status',prediction=url.pathname==='/api/telegram/prediction',crest=url.pathname==='/api/telegram/crest',setup=url.pathname==='/api/telegram/scheduled-setup',welcome=url.pathname==='/api/telegram/welcome',brand=url.pathname==='/api/telegram/brand';
+ if(!status&&!prediction&&!crest&&!setup&&!welcome&&!brand)return tgReply({error:'Não encontrado.'},404);
  if(request.method!==((status||crest)?'GET':'POST'))return tgReply({error:'Método não permitido.'},405,{Allow:(status||crest)?'GET':'POST'});
  if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return tgReply({error:'Origem não autorizada.'},403);
  try{const admin=await tgAdmin(request);if(admin.error)return admin.error;
-  return status?tgReply(await tgConnection(env)):crest?await tgCrest(url):setup?await tgScheduledSetup(env,admin.bearer):welcome?await tgWelcome(request,env,url):await tgPrediction(request,env,admin.bearer);
+  return status?tgReply(await tgConnection(env)):crest?await tgCrest(url):setup?await tgScheduledSetup(env,admin.bearer):welcome?await tgWelcome(request,env,url):brand?await tgBrand(request,env,url):await tgPrediction(request,env,admin.bearer);
  }catch{return tgReply({error:'Não foi possível concluir a operação em segurança. Verifica o estado antes de repetir.'},502);}
 }
 

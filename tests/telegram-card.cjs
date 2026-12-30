@@ -15,3 +15,13 @@ assert.equal(matchCrests([match],['Benfica','Braga']),null);
 assert.equal(logoPath(url(a)),a);assert.equal(logoPath('https://evilmock.invalid/'+a),null);
 assert.equal(logoPath('https://img.thesports.com/football/team/foo.png'),null);
 console.log('PASS Telegram card: exact team pair, reverse order, normalized accents, ambiguous fixtures and unsafe logos rejected.');
+
+const fills=[],words=[],gradient=()=>({addColorStop(_n,c){fills.push(c);}});
+const drawContext={createLinearGradient:gradient,createRadialGradient:gradient,measureText:s=>({width:s.length*18}),fillText:(s)=>{words.push(s);},beginPath(){},moveTo(){},arcTo(){},closePath(){},fill(){},stroke(){},fillRect(){},save(){},restore(){},clip(){},lineTo(){},drawImage(){},set fillStyle(v){if(typeof v==='string')fills.push(v);},set strokeStyle(v){fills.push(v);}};
+const canvas={getContext:()=>drawContext};
+context.window.SBTelegramCard.draw(canvas,{match:'Benfica vs Sporting',league:'Liga',selection:'Teste',market:'Resultado',odds:1.75,created_at:'2026-12-29T01:00Z'},{});
+assert.equal(canvas.width,1080);assert.equal(canvas.height,800);
+for(const c of ['#FDFCF9','#C6AD80','#684C24','#302D28','#FFFFFF'])assert(fills.includes(c),c);
+for(const c of ['#2d194b','#8440b956','#a06ad6'])assert(!fills.includes(c),c);
+assert(words.includes('SB'));assert(words.includes('Benfica'));assert(words.includes('Sporting'));assert(words.includes('1.75'));assert(words.some(s=>s.includes('18+')));
+console.log('PASS Pearl & Champagne palette, team fallback, odds, and disclaimer.');
