@@ -42,7 +42,21 @@ function setShare(){const row=document.getElementById('sbMatchShare');if(!row)re
 function open(raw){current=normalize(raw);if(current){const old=history.find(x=>same(x,current));if(old){current={...current,id:current.id||old.id,slug:current.slug||old.slug,home:hasNames(current)?current.home:old.home,away:hasNames(current)?current.away:old.away,homeLogo:current.homeLogo||old.homeLogo,awayLogo:current.awayLogo||old.awayLogo,competition:current.competition==='Jogo'?old.competition:current.competition,date:current.date||old.date};}remember(current);}setShare();}
 function refine(raw){if(!current)return;const m=normalize({...current,...raw,date:raw.date||current.date,at:current.at},current.at);if(!m||!same(current,m))return;const changed=JSON.stringify(current)!==JSON.stringify(m);current=m;if(changed)remember(current);}
 function close(){current=null;setShare();}
-function init(){const row=document.getElementById('sbMatchShare');if(row){const btn=document.getElementById('sbMatchShareNative'),copy=document.getElementById('sbMatchShareCopy');btn.prepend(svg('share'));copy.prepend(svg('copy'));btn.addEventListener('click',()=>share(false));copy.addEventListener('click',()=>share(true));setShare();}render();}
+// Extra controls mount only when the confirmed match shell is rendered. The
+// direct-child observer never watches live stats, player rows or its own changes.
+function mountMatchTools(){
+ const content=document.getElementById('detailContent'),shell=content?.querySelector('.sb-match-centre-shell');
+ if(!shell||shell.querySelector('.my-match-tools'))return;
+ const hero=shell.querySelector('.match-hero'),row=el('div','my-match-tools');row.setAttribute('aria-label','Acompanhamento personalizado');
+ for(const b of shell.querySelectorAll('.match-hero-team[data-sb-team]')){
+  const c={slug:b.dataset.sbTeam,name:b.dataset.sbName,logo:b.dataset.sbLogo,sport:b.dataset.sbSport};
+  if(!idOf(c.slug,160)||!c.name)continue;
+  const item=el('div','my-team-tool');item.append(el('span','',c.name));const wrap=el('span');wrap.innerHTML=window.SBHub?.followButton?.(c)||'';if(!wrap.firstElementChild)continue;item.append(wrap);row.append(item);
+ }
+ const alerts=el('button','','Gerir alertas');alerts.type='button';alerts.addEventListener('click',()=>window.SBNotifications?.openPreferences?.(alerts));
+ const mine=el('a','my-match-area','Minha SB ›');mine.href='/#my';row.append(alerts,mine);hero?.after(row);
+}
+function init(){const row=document.getElementById('sbMatchShare');if(row){const btn=document.getElementById('sbMatchShareNative'),copy=document.getElementById('sbMatchShareCopy');btn.prepend(svg('share'));copy.prepend(svg('copy'));btn.addEventListener('click',()=>share(false));copy.addEventListener('click',()=>share(true));setShare();}const content=document.getElementById("detailContent");if(content&&typeof MutationObserver==="function"){new MutationObserver(mountMatchTools).observe(content,{childList:true});mountMatchTools();}render();}
 function restoreFocus(trigger){if(!trigger?.dataset?.sbjKey)return;const replacement=[...document.querySelectorAll('#sbRecentMatches [data-sbj-key]')].find(x=>x.dataset.sbjKey===trigger.dataset.sbjKey);(replacement||document.querySelector('#sbRecentMatches .sbj-toggle'))?.focus();}
 window.SBMatchJourney={open,refine,close,restoreFocus};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

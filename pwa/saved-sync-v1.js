@@ -77,7 +77,7 @@ function paint(){
  const home=document.querySelector("#sbPersonalHome .sbh-personal-heading"),games=document.getElementById("sbSportsHub");
  const r=account&&record(account),enabled=!!r&&read(OWNER)===account;
  const copy=home?.querySelector("p");if(copy)copy.textContent=enabled?"Os teus clubes e jogos, associados à tua conta.":"Os teus clubes e jogos, guardados neste dispositivo.";
- for(const el of [host(home),host(games)].filter(Boolean)){
+ for(const el of [host(home),host(games),host(document.querySelector("#my .my-sync-heading"))].filter(Boolean)){
   el.hidden=!account;el.dataset.state=enabled?status:"local";
   const label=el.querySelector(".sb-saved-sync-label"),b=el.querySelector("button");
   if(!account)continue;

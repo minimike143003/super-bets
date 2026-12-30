@@ -16,8 +16,29 @@ const req=fetch((kind==="team"?"/api/team-form":"/api/player-profile")+"?"+new U
 const empty=(title,desc="")=>'<div class="se-empty"><strong>'+esc(title)+'</strong>'+(desc?'<p>'+esc(desc)+'</p>':'')+'</div>';
 function teamAttr(team,sport){return valid(team.slug)?' data-sb-team="'+esc(team.slug)+'" data-sb-name="'+esc(team.name)+'" data-sb-logo="'+esc(team.logo)+'" data-sb-sport="'+esc(sport)+'"':"";}
 function playerAttr(p,t,sport){return ' data-sb-player="'+esc(p.slug||p.player_slug||"")+'" data-sb-name="'+esc(p.name)+'" data-sb-logo="'+esc(p.logo)+'" data-sb-team-slug="'+esc(t.slug)+'" data-sb-team-name="'+esc(t.name)+'" data-sb-team-logo="'+esc(t.logo)+'" data-sb-sport="'+esc(sport)+'"';}
-function status(m){const k=str(m.status).toLowerCase(),t=str(m.status_text).toLowerCase();if(/finished|ended|complete|full.?time|after_extra_time|after_penalties/.test(k+" "+t)||["ft","aet"].includes(k))return "finished";if(/live|in.?play|in.?progress|half.?time/.test(k+" "+t)||["1h","2h","ht","extra_time","penalties"].includes(k))return "live";return "upcoming";}
-function matches(s,mode,limit=100){const ms=list(s.data?.matches),filtered=ms.filter(m=>mode==="finished"?status(m)==="finished":status(m)!=="finished").sort((a,b)=>(mode==="finished"?-1:1)*(Date.parse(a.time)-Date.parse(b.time)));const shown=filtered.slice(0,limit);s.matchRows||(s.matchRows=[]);return shown.length?'<div class="se-matches">'+shown.map(m=>{const i=s.matchRows.push(m)-1,st=status(m),score=st!=="upcoming"&&m.home_score!=null&&m.away_score!=null?esc(m.home_score)+" : "+esc(m.away_score):"–";return '<button class="se-match" type="button" data-se-match="'+i+'"><span class="se-match-meta"><span>'+esc(m.competition||"")+'</span><span class="'+(st==="live"?"se-live":"")+'">'+(st==="live"?"● "+esc(m.live_minute?m.live_minute+"'":m.status_text||"Ao vivo"):date(m.time)+(st==="finished"?" · FT":""))+'</span></span><span class="se-match-teams"><span>'+pic(m.home_logo,m.home)+'<b>'+esc(m.home)+'</b></span><strong>'+score+'</strong><span>'+pic(m.away_logo,m.away)+'<b>'+esc(m.away)+'</b></span></span></button>';}).join("")+'</div>':empty(mode==="finished"?"Sem resultados disponíveis":"Sem próximos jogos disponíveis","A fonte pode não cobrir todos os encontros.");}
+function status(m){const k=str(m.status).toLowerCase(),t=str(m.status_text).toLowerCase();if(/cancel|postpon|abandon|suspend|adiad/.test(k+" "+t))return "other";if(/finished|ended|complete|full.?time|after_extra_time|after_penalties/.test(k+" "+t)||["ft","aet"].includes(k))return "finished";if(/live|in.?play|in.?progress|half.?time/.test(k+" "+t)||["1h","2h","ht","extra_time","penalties"].includes(k))return "live";return /upcoming|scheduled|not.?started|timed|fixture|pending|to.?be.?played/.test(k+" "+t)?"upcoming":"other";}
+function matches(s,mode,limit=100){const ms=list(s.data?.matches),filtered=ms.filter(m=>mode==="finished"?status(m)==="finished":status(m)!=="finished").sort((a,b)=>(mode==="finished"?-1:1)*(Date.parse(a.time)-Date.parse(b.time)));const shown=filtered.slice(0,limit);s.matchRows||(s.matchRows=[]);return shown.length?'<div class="se-matches">'+shown.map(m=>{const i=s.matchRows.push(m)-1,st=status(m),score=["live","finished"].includes(st)&&m.home_score!=null&&m.away_score!=null?esc(m.home_score)+" : "+esc(m.away_score):"–";return '<button class="se-match" type="button" data-se-match="'+i+'"><span class="se-match-meta"><span>'+esc(m.competition||"")+'</span><span class="'+(st==="live"?"se-live":"")+'">'+(st==="live"?"● "+esc(m.live_minute?m.live_minute+"'":m.status_text||"Ao vivo"):date(m.time)+(st==="finished"?" · FT":st==="other"?" · Por confirmar":""))+'</span></span><span class="se-match-teams"><span>'+pic(m.home_logo,m.home)+'<b>'+esc(m.home)+'</b></span><strong>'+score+'</strong><span>'+pic(m.away_logo,m.away)+'<b>'+esc(m.away)+'</b></span></span></button>';}).join("")+'</div>':empty(mode==="finished"?"Sem resultados disponíveis":"Sem próximos jogos disponíveis","A fonte pode não cobrir todos os encontros.");}
+function recentTeamForm(rows,team,now=Date.now()){
+ const result=[],seen=new Set(),score=v=>/^\d{1,3}$/.test(String(v??"").trim())?Number(v):null;
+ if(!team?.name)return result;
+ for(const m of list(rows).filter(x=>status(x)==="finished"&&Number.isFinite(Date.parse(x.time))&&Date.parse(x.time)<=now).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))){
+  const hslug=str(m.home_slug||m.home_team_slug||m.home?.slug),aslug=str(m.away_slug||m.away_team_slug||m.away?.slug);
+  const isSide=(slug,name)=>valid(team.slug)&&valid(slug)?team.slug.toLowerCase()===slug.toLowerCase():norm(name)===norm(team.name);
+  const h=isSide(hslug,m.home),a=isSide(aslug,m.away);if(h===a)continue;
+  const hs=score(m.home_score),as=score(m.away_score);if(hs===null||as===null)continue;
+  const k=str(m.id||m.match_id)||[m.time,str(m.home),str(m.away)].join("|");if(seen.has(k))continue;seen.add(k);
+  const own=h?hs:as,other=h?as:hs;result.push(own>other?"V":own<other?"D":"E");if(result.length===5)break;
+ }return result;
+}
+function teamSummary(s,team){
+ const recent=recentTeamForm(s.data?.matches,team),n=recent.length;if(!n)return "";
+ const metric=(letter,label)=>'<div><strong>'+recent.filter(x=>x===letter).length+'</strong><small>'+label+'</small></div>';
+ return '<section class="se-personal-summary"><h3>Forma recente · '+n+' '+(n===1?'jogo':'jogos')+'</h3><div class="se-summary-stats">'+metric("V","Vitórias")+metric("E","Empates")+metric("D","Derrotas")+'</div><p>Últimos '+n+' resultados identificados na fonte, pelo marcador final apresentado.</p><button type="button" data-se-tab="results">Consultar resultados ›</button></section>';
+}
+function playerQuickLinks(s,team){
+ const name=str(team?.name);if(!name||!valid(team.slug))return "";
+ return '<section class="se-personal-summary"><h3>Equipa associada</h3><p>Consulta o clube e o seu calendário. Os jogos da equipa não confirmam a participação do jogador.</p><button type="button"'+teamAttr(team,s.sport)+'>'+esc(name)+' ›</button><button type="button" data-se-tab="games">Jogos da equipa ›</button></section>';
+}
 function heading(t,tab){return '<div class="se-section-head"><h3>'+esc(t)+'</h3>'+(tab?'<button type="button" data-se-tab="'+tab+'">Ver todos ›</button>':'')+'</div>'}
 /* Individual performance: show only reported numbers and ratios from the same scope. */
 const footballMetrics=[["Jogos",["matches","appearances","games_played"]],["Golos",["goals","goals_total"]],["Assistências",["assists","assists_total"]],["Minutos",["minutes","minutes_played"]],["Avaliação",["rating","average_rating"]],["Remates",["shots","total_shots"]],["Remates à baliza",["shots_on_target"]],["Cartões amarelos",["yellow_cards"]],["Cartões vermelhos",["red_cards"]],["Defesas",["saves","goalkeeper_saves"]],["Desarmes",["tackles"]],["Interceções",["interceptions"]]];
@@ -294,7 +315,7 @@ if(s.loading){body.innerHTML='<div class="se-loading" role="status"><i></i> A ca
 if(s.error){body.innerHTML=empty("Não foi possível carregar",s.error)+'<button class="se-retry" type="button" data-se-retry>Tentar novamente</button>';return;}
 if(s.kind==="team"){
 const team={name,logo,slug:entity?.slug||s.slug};
-if(s.tab==="overview")body.innerHTML=heading("Últimos resultados","results")+matches(s,"finished",4)+heading("Próximos jogos","calendar")+matches(s,"upcoming",4);
+if(s.tab==="overview")body.innerHTML=teamSummary(s,team)+heading("Últimos resultados","results")+matches(s,"finished",4)+heading("Próximos jogos","calendar")+matches(s,"upcoming",4);
 if(s.tab==="results")body.innerHTML=heading("Resultados recentes")+matches(s,"finished");
 if(s.tab==="calendar")body.innerHTML=heading("Calendário e jogos em direto")+matches(s,"upcoming");
 if(s.tab==="squad"){if(s.sport==="football"){
@@ -304,7 +325,7 @@ if(s.tab==="squad"){if(s.sport==="football"){
  }else{const players=list(d.squad);body.innerHTML=heading("Plantel fornecido · "+players.length)+(players.length?rosterList(players,team,s.sport,"unverified"):empty("Plantel não disponível"));}}
 if(s.tab==="transfers")body.innerHTML=heading("Transferências")+transfers(s);
 }else{
-if(s.tab==="stats")body.innerHTML=performanceStats(s);
+if(s.tab==="stats")body.innerHTML=playerQuickLinks(s,t)+performanceStats(s);
 if(s.tab==="career")body.innerHTML=(list(s.careerData?.rows).length?"":heading("Carreira"))+history(s);
 if(s.tab==="transfers")body.innerHTML=heading("Transferências")+transfers(s);
 if(s.tab==="games"){if(s.teamLoading)body.innerHTML='<div class="se-loading"><i></i> A carregar jogos da equipa…</div>';else if(s.teamError)body.innerHTML=empty("Calendário não disponível",s.teamError);else if(s.teamData){const temp={data:s.teamData,matchRows:s.matchRows};body.innerHTML='<p class="se-note">Jogos da equipa atual; não confirmam que o jogador tenha participado.</p>'+heading("Últimos resultados")+matches(temp,"finished")+heading("Próximos jogos")+matches(temp,"upcoming");}else body.innerHTML=empty("Equipa não identificada","Não foi possível associar este jogador a um clube com segurança.");}
