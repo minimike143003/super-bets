@@ -1,2 +1,23 @@
+# The asset root is the repository root. Serve browser assets only.
 /supabase/
 /supabase/**
+/src/
+/src/**
+/tests/
+/tests/**
+/scripts/
+/scripts/**
+/.git/
+/.github/
+/.codex/
+/node_modules/
+/wrangler.jsonc
+/wrangler.toml
+/wrangler.json
+/package.json
+/package-lock.json
+/pnpm-lock.yaml
+/yarn.lock
+/README.md
+/.env*
+/.dev.vars*
