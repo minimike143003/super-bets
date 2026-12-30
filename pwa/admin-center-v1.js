@@ -57,13 +57,13 @@ function empty(target,text){target.replaceChildren(node('p','empty',text));}
 function statusBlock(p,{telegramOnly=false}={}){
  const area=node('div','tg-row-status'),row=state.registry?.get(String(p.id));
  if(!state.registry){area.append(node('span','','Registo Telegram indisponível'));return area;}
- const c=classify(p,row);const title={posted:row?.message_kind==='photo'?'✓ Cartão publicado':'✓ Texto publicado',sync:'Resultado por sincronizar',missing:'Por publicar',failed:'Envio falhou',attention:'Envio por confirmar'}[c];
+ const c=classify(p,row);const title={posted:row?.message_kind==='photo'?'✓ Cartão publicado':'✓ Texto publicado',sync:'Resultado por sincronizar',missing:'Por publicar',failed:'Envio falhou',attention:row?.state==='editing'?'A atualizar resultado':'Envio por confirmar'}[c];
  area.append(node('span','',title));
  if(row?.state==='posted'&&Number.isSafeInteger(Number(row.message_id))&&Number(row.message_id)>0){const link=node('a','','Ver mensagem ↗');link.href=channel+'/'+Number(row.message_id);link.target='_blank';link.rel='noopener noreferrer';area.append(link);}
  if(telegramOnly&&(c==='sync'||c==='missing'||c==='failed')){
   const button=node('button','secondary',c==='sync'?'Sincronizar':c==='failed'?'Tentar novamente':'Publicar no Telegram');button.type='button';button.disabled=busy||!state.loaded;button.onclick=()=>telegramAction(p,c);area.append(button);
  }
- if(c==='attention'&&telegramOnly)area.append(node('span','','Confirma o canal antes de qualquer novo envio.'));
+ if(c==='attention'&&telegramOnly)area.append(node('span','',row?.state==='editing'?'A edição da mensagem está em curso.':'Confirma o canal antes de qualquer novo envio.'));
  return area;
 }
 function record(p,mode){const card=node('article','record'),head=node('div','record-head'),title=node('div');title.append(node('h3','',p.match||'Jogo'),node('small','',[p.league,fmtDate(p.created_at),liveLabel(p)].filter(Boolean).join(' · ')));head.append(title,pill(p));card.append(head);const info=node('div','record-data');

@@ -3,7 +3,7 @@ const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(f
 const token='123456789:THIS_IS_A_FAKE_TEST_TOKEN_123456789',admin='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',bearer='Bearer '+ 'a'.repeat(40),rows=new Map(),calls=[];let authorized=true,sendFails=false,ambiguous=false,readIssue='';
 globalThis.crypto??=webcrypto;
 const proof=createHmac('sha256',token).update('super-bets:scheduled-telegram:machine-v1').digest('hex'),proofHash=createHash('sha256').update(proof).digest('hex');
-let machineRegistered=false;const jobs=new Map();let pinnedWelcome=null,pinFails=false;
+let machineRegistered=false;const jobs=new Map(),resultJobs=new Map();const resultProof='f'.repeat(64);let editFails='',resultFinishFails=false;let pinnedWelcome=null,pinFails=false;
 const prediction={id:123,match:'A < B & C',league:'League',market:'Market',selection:'A & B',odds:1.75,status:'PENDING',created_at:'2026-12-29T01:00:00Z'};
 const reply=(data,status=200)=>Response.json(data,{status});
 globalThis.fetch=async (input,opts={})=>{
@@ -18,9 +18,9 @@ globalThis.fetch=async (input,opts={})=>{
   if(endpoint==='getChat'){assert.equal(body.chat_id,'@SuperBetsPT');return reply({ok:true,result:{pinned_message:pinnedWelcome}});}
   if(endpoint==='pinChatMessage'){assert.equal(body.chat_id,'@SuperBetsPT');if(pinFails)return reply({ok:false,description:'Forbidden'},403);const last=calls.filter(x=>x.endpoint==='sendPhoto').at(-1);pinnedWelcome={message_id:body.message_id,caption:last.body.caption};return reply({ok:true,result:true});}
   if(endpoint==='sendMessage'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:77}});}
-  if(endpoint==='editMessageText')return reply({ok:true,result:{message_id:77}});
+  if(endpoint==='editMessageText'||endpoint==='editMessageCaption'){if(editFails==='network')throw Error('network dropped');if(editFails==='denied')return reply({ok:false,description:'Forbidden'},403);if(editFails==='not-modified')return reply({ok:false,description:'Bad Request: message is not modified'},400);return reply({ok:true,result:{message_id:body.message_id}});}
   if(endpoint==='sendPhoto'){if(ambiguous)throw Error('network dropped');if(sendFails)return reply({ok:false,description:'Bad Request'},400);return reply({ok:true,result:{message_id:88}});}
-  if(endpoint==='editMessageCaption')return reply({ok:true,result:{message_id:88}});
+ 
   throw Error('unexpected Telegram method '+endpoint);
  }
  if(u.host==='img.thesports.com'){assert.match(u.pathname,/^\/football\/team\/[a-f0-9]{32}\.png$/);assert.equal(opts.redirect,'manual');return new Response(Uint8Array.from([137,80,78,71,13,10,26,10,...Array(20).fill(0)]),{headers:{'Content-Type':'image/png'}});}
@@ -28,6 +28,8 @@ globalThis.fetch=async (input,opts={})=>{
  if(u.pathname==='/rest/v1/rpc/sb_admin_register_telegram_dispatch'){assert.equal(opts.headers.Authorization,bearer);assert.deepEqual(body,{p_hash:proofHash});machineRegistered=true;return reply(true);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_claim_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!machineRegistered||!job||job.claimed||rows.has(String(job.p.id)))return reply(null);job.claimed=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:'sending'});return reply(job.p);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_finish_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!job?.claimed||job.finished)return reply(false);job.finished=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:body.p_state,message_id:body.p_message_id,message_kind:body.p_kind,last_status:body.p_state==='posted'?job.p.status:null});return reply(true);}
+ if(u.pathname==='/rest/v1/rpc/sb_telegram_claim_result'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);const job=resultJobs.get(body.p_ticket);if(body.p_proof!==resultProof||!job||job.claimed||job.finished)return reply(null);const row=rows.get(String(job.p.id));if(!row||row.state!=='posted'||row.last_status===job.p.status)return reply(null);job.claimed=true;row.state='editing';return reply({...job.p,message_id:row.message_id,message_kind:row.message_kind});}
+ if(u.pathname==='/rest/v1/rpc/sb_telegram_finish_result'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);const job=resultJobs.get(body.p_ticket);if(body.p_proof!==resultProof||!job?.claimed||job.finished||resultFinishFails)return reply(false);job.finished=true;job.outcome=body.p_outcome;const row=rows.get(String(job.p.id));row.state='posted';if(body.p_outcome==='edited')row.last_status=job.p.status;else if(body.p_outcome==='unknown')row.last_status=null;return reply(true);}
  assert.equal(opts.headers.Authorization,bearer);
  if(u.pathname==='/auth/v1/user')return reply({id:admin});
  if(u.pathname==='/rest/v1/admin_users')return reply(authorized?[{user_id:admin}]:[]);
@@ -105,3 +107,21 @@ r=await welcomeCall({action:'publish_and_pin',chat_id:'@Wrong',caption:'not trus
 welcomeCount=calls.filter(x=>x.endpoint==='sendPhoto').length;r=await welcomeCall({action:'publish_and_pin'});assert.equal((await r.json()).unchanged,true);assert.equal(calls.filter(x=>x.endpoint==='sendPhoto').length,welcomeCount);
 pinnedWelcome=null;pinFails=true;r=await welcomeCall({action:'publish_and_pin'});const partial=await r.json();assert.equal(partial.pinned,false);assert.equal(partial.messageId,88);assert.equal(partial.url,'https://t.me/SuperBetsPT/88');pinFails=false;ambiguous=true;const pinCount=calls.filter(x=>x.endpoint==='pinChatMessage').length;r=await welcomeCall({action:'publish_and_pin'});assert.equal(r.status,502);assert.equal((await r.json()).uncertain,true);assert.equal(calls.filter(x=>x.endpoint==='pinChatMessage').length,pinCount);ambiguous=false;
 console.log('PASS pinned welcome: admin-only, immutable destination and button, original photo, pin, duplicate check, partial delivery and no retries.');
+
+// Result-only dispatch: edit the original private registry ID, never send a new
+// message or use client content. The actual calls below are mocked.
+const resultCall=(ticket,proof=resultProof,extra={})=>worker.fetch(new Request('https://test.invalid/api/telegram/result-dispatch',{method:'POST',headers:{'x-sb-result-ticket':ticket,'x-sb-result-proof':proof,...extra},body:JSON.stringify({chat_id:'@Wrong',message_id:9999,text:'not trusted',status:'WON'})}),{TELEGRAM_BOT_TOKEN:token},{});
+const t=(n)=>n.toString(16).padStart(64,'0');
+const resultP={...prediction,id:401,status:'WON',auto_result_at:'2026-12-30T00:00:00Z',auto_result_observation:{h:2,a:1,result:'WON'}};
+rows.set('401',{prediction_id:401,state:'posted',message_id:801,message_kind:'photo',last_status:'PENDING'});
+resultJobs.set(t(1),{p:resultP});let editCount=calls.length;
+r=await resultCall('bad');assert.equal(r.status,401);r=await resultCall(t(1),'b'.repeat(64));assert.equal(r.status,401);r=await resultCall(t(1),resultProof,{Origin:'https://test.invalid'});assert.equal(r.status,403);assert.equal(calls.length,editCount);
+r=await resultCall(t(1));assert.equal(r.status,200);assert.deepEqual(await r.json(),{ok:true,state:'edited',kind:'photo'});assert.equal(calls.length,editCount+1);let actual=calls.at(-1);assert.equal(actual.endpoint,'editMessageCaption');assert.equal(actual.body.chat_id,'@SuperBetsPT');assert.equal(actual.body.message_id,801);assert.match(actual.body.caption,/Ganha/);assert.match(actual.body.caption,/Resultado final .*2–1/);assert.match(actual.body.caption,/0–1 na publicação/);assert(!actual.body.caption.includes('not trusted'));assert.equal(rows.get('401').last_status,'WON');editCount=calls.length;
+r=await resultCall(t(1));assert.equal(r.status,401);assert.equal(calls.length,editCount);
+rows.set('402',{prediction_id:402,state:'posted',message_id:802,message_kind:'text',last_status:'PENDING'});resultJobs.set(t(2),{p:{...resultP,id:402,status:'LOST',auto_result_observation:null}});r=await resultCall(t(2));assert.equal(r.status,200);actual=calls.at(-1);assert.equal(actual.endpoint,'editMessageText');assert.equal(actual.body.message_id,802);assert.match(actual.body.text,/Perdida/);assert(!actual.body.text.includes('Resultado final (90 min):'));
+resultJobs.set(t(3),{p:{...resultP,id:999}});editCount=calls.length;r=await resultCall(t(3));assert.equal(r.status,401);assert.equal(calls.length,editCount);
+rows.set('403',{prediction_id:403,state:'posted',message_id:803,message_kind:'text',last_status:'PENDING'});resultJobs.set(t(4),{p:{...resultP,id:403}});editFails='network';r=await resultCall(t(4));assert.equal(r.status,502);assert.equal(resultJobs.get(t(4)).outcome,'unknown');assert.equal(rows.get('403').last_status,null);assert.equal(rows.get('403').state,'posted');assert(!JSON.stringify(await r.json()).includes(resultProof));
+resultJobs.set(t(5),{p:{...resultP,id:403}});editFails='not-modified';r=await resultCall(t(5));assert.equal(r.status,200);assert.equal(calls.at(-1).body.message_id,803);assert.equal(rows.get('403').last_status,'WON');editFails='';
+resultJobs.set(t(6),{p:{...resultP,id:403,status:'LOST'}});editFails='denied';r=await resultCall(t(6));assert.equal(r.status,502);assert.equal(resultJobs.get(t(6)).outcome,'failed');assert.equal(rows.get('403').last_status,'WON');editFails='';
+assert(calls.slice(editCount).every(c=>['editMessageText','editMessageCaption'].includes(c.endpoint)));
+console.log('PASS automatic result reconciliation: private proof, one-use ticket, exact existing text/photo message, confirmed final score, manual corrections, no post creation, uncertain edit retries are idempotent.');
