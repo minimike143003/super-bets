@@ -1,12 +1,34 @@
-/* SUPER BETS — optional Ivory & Sand palette.
+/* SUPER BETS — six optional light palettes and the original purple.
  * Original stylesheets are unmodified on disk. Paint declarations receive
  * scoped CSS custom-property fallbacks; changing theme never reloads a view,
  * modifies a stored account, or rewrites component layout, images or data.
  */
 (function(global){
 'use strict';
-const KEY='sb_public_theme_v1', PALETTES={ivory:'#FCFBF8',purple:'#070510'};
+const KEY='sb_public_theme_v1', DEFAULT='champagne';
+const THEMES=Object.freeze({
+ champagne:{label:'Pearl & Champagne',swatches:['#FDFCF9','#F3EBDD','#C6AD80','#302D28'],muted:'#574F42',accent:'#684C24',focus:'#82643A'},
+ ivory:{label:'Ivory & Sand',swatches:['#FCFBF8','#F0EBE3','#CDBCA6','#403A34']},
+ graphite:{label:'Pearl & Graphite',swatches:['#F8F9FB','#E5E7EB','#9CA3AF','#252830'],muted:'#4B5360',accent:'#405067',focus:'#58677C'},
+ sage:{label:'Cloud & Sage',swatches:['#F8FAF7','#E4EBE3','#94AC98','#34483D'],muted:'#405748',accent:'#375A42',focus:'#4D7658'},
+ mocha:{label:'Vanilla & Mocha',swatches:['#FFF9EF','#F0E3D3','#B49B83','#614737'],muted:'#624C40',accent:'#684630',focus:'#8B5C40'},
+ slate:{label:'Ice & Slate',swatches:['#F5F8FC','#E1E9F2','#8DA3BA','#293B50'],muted:'#43566D',accent:'#36516F',focus:'#4A6584'},
+ purple:{label:'Roxo original',swatches:['#070510','#21142E','#A855F7','#F7ECFF']}
+});
+const PALETTES=Object.freeze(Object.fromEntries(Object.entries(THEMES).map(([id,t])=>[id,t.swatches[0]])));
 const COLORS={canvas:[252,251,248],paper:[255,255,255],raised:[246,242,235],sand:[234,224,210],selected:[221,206,185],ink:[64,58,52],muted:[98,86,74],accent:[111,83,60],line:[229,222,211],edge:[183,163,140],focus:[123,96,73],shadow:[64,58,52],overlay:[64,58,52],green:[24,102,64],greenBg:[227,241,231],greenLine:[134,184,147],red:[157,47,51],redBg:[250,232,231],redLine:[221,160,158],amber:[119,79,20],amberBg:[249,238,216],amberLine:[214,184,133]};
+// All light themes share semantic status colors and use the same paint roles.
+// Accent text is intentionally darker than the swatch for legibility.
+const fromHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function roleColors(id){
+ if(id==='ivory')return COLORS;
+ const t=THEMES[id], [canvas,raised,highlight,ink]=t.swatches.map(fromHex);
+ return {...COLORS,canvas,paper:[255,255,255],raised,sand:mix(raised,highlight,.28),selected:mix(raised,highlight,.40),ink,
+  muted:fromHex(t.muted),accent:fromHex(t.accent),focus:fromHex(t.focus),line:mix(canvas,highlight,.34),edge:mix(highlight,ink,.12),shadow:ink,overlay:ink};
+}
+const LIGHT_SELECTOR='html[data-sb-theme]:not([data-sb-theme="purple"])';
+const themeRoleCSS=()=>Object.keys(THEMES).filter(id=>id!=='purple').map(id=>'html[data-sb-theme="'+id+'"]{'+Object.entries(roleColors(id)).map(([role,c])=>'--sb-theme-rgb-'+role+':'+c.join(',')).join(';')+'}').join('\n');
 const NAME_COLORS={white:[255,255,255],black:[0,0,0],red:[255,0,0],green:[0,128,0],lime:[0,255,0],orange:[255,165,0],gold:[255,215,0],purple:[128,0,128],gray:[128,128,128],grey:[128,128,128],whitesmoke:[245,245,245],ivory:[255,255,240]};
 const tokenRe=/url\((?:[^()"']|"[^"]*"|'[^']*'|\([^)]*\))*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[0-9a-f]{3,8}\b|rgba?\([^()]*\)|hsla?\([^()]*\)|\b(?:white|black|red|green|lime|orange|gold|purple|gray|grey|whitesmoke|ivory)\b/gi;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
@@ -104,7 +126,7 @@ function createMapper(){
   if(palette!=='none'&&!COLORS[palette])return original;if(alpha===0)return original;
   const pct=Math.round(alpha*1000),name='--sb-ivory-p-'+palette.toLowerCase()+'-'+pct;
   if(!definitions.has(name)){
-   const rgb=COLORS[palette];definitions.set(name,palette==='none'?'none':pct===1000?'rgb('+rgb.join(',')+')':'rgba('+rgb.join(',')+','+(pct/1000)+')');
+   const rgb='var(--sb-theme-rgb-'+palette+')';definitions.set(name,palette==='none'?'none':pct===1000?'rgb('+rgb+')':'rgba('+rgb+','+(pct/1000)+')');
   }
   return 'var('+name+','+original+')';
  }
@@ -129,13 +151,13 @@ function createMapper(){
   }
   if(memo.size<12000)memo.set(key,out);return out;
  }
- return {value,definitions,css:()=> 'html[data-sb-theme="ivory"]{'+Array.from(definitions,([k,v])=>k+':'+v).join(';')+'}'};
+ return {value,definitions,css:()=> themeRoleCSS()+'\n'+LIGHT_SELECTOR+'{'+Array.from(definitions,([k,v])=>k+':'+v).join(';')+'}'};
 }
-const valid=v=>v==='ivory'||v==='purple';
-function read(storage){try{const v=storage.getItem(KEY);return valid(v)?v:'ivory';}catch{return 'ivory';}}
-if(typeof module!=='undefined'&&module.exports)module.exports={parseColor,propertyRole,contextFor,paletteFor,createMapper,variableKind,valid,read,KEY,PALETTES};
+const valid=v=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(THEMES,v);
+function read(storage){try{const v=storage.getItem(KEY);return valid(v)?v:DEFAULT;}catch{return DEFAULT;}}
+if(typeof module!=='undefined'&&module.exports)module.exports={parseColor,propertyRole,contextFor,paletteFor,createMapper,variableKind,valid,read,KEY,PALETTES,THEMES,DEFAULT,roleColors};
 if(!global.document)return;
-const d=global.document,root=d.documentElement,mapper=createMapper(),processed=new WeakSet(),inlineDone=new WeakSet();let paletteNode,prepared=false;function storedTheme(){try{return read(global.localStorage);}catch{return 'ivory';}}let theme=storedTheme();
+const d=global.document,root=d.documentElement,mapper=createMapper(),processed=new WeakSet(),inlineDone=new WeakSet();let paletteNode,prepared=false;function storedTheme(){try{return read(global.localStorage);}catch{return DEFAULT;}}let theme=storedTheme();
 function applyDeclaration(style,selector){
  if(!style||processed.has(style))return;processed.add(style);
  const ctx=contextFor(selector,style),props=Array.from(style);
@@ -168,7 +190,6 @@ function prepare(){
  for(const sheet of Array.from(d.styleSheets))patchSheet(sheet);
  if(d.body)patchInlines();ensurePalette();
 }
-const label={ivory:'Ivory & Sand',purple:'Roxo original'};
 function paintControls(){
  for(const button of d.querySelectorAll('[data-sb-theme-choice]')){
   button.setAttribute('aria-pressed',String(button.dataset.sbThemeChoice===theme));
@@ -179,23 +200,30 @@ function mount(host=d){
   if(slot.dataset.sbThemeMounted)continue;slot.dataset.sbThemeMounted='true';
   const heading=d.createElement('span');heading.className='sb-theme-label';heading.textContent='Aparência';
   const group=d.createElement('div');group.className='sb-theme-options';group.setAttribute('role','group');group.setAttribute('aria-label','Tema da SUPER BETS');
-  for(const name of ['ivory','purple']){const b=d.createElement('button');b.type='button';b.dataset.sbThemeChoice=name;b.setAttribute('aria-pressed',String(theme===name));const dot=d.createElement('span');dot.className='sb-theme-swatch';dot.setAttribute('aria-hidden','true');b.append(dot,d.createTextNode(label[name]));b.onclick=()=>setTheme(name);group.append(b);}
+  for(const [name,option] of Object.entries(THEMES)){
+   const b=d.createElement('button');b.type='button';b.dataset.sbThemeChoice=name;b.setAttribute('aria-pressed',String(theme===name));
+   const dot=d.createElement('span');dot.className='sb-theme-swatch';dot.setAttribute('aria-hidden','true');
+   dot.style.setProperty('--sb-swatch-base',option.swatches[0]);dot.style.setProperty('--sb-swatch-middle',option.swatches[1]);dot.style.setProperty('--sb-swatch-highlight',option.swatches[2]);dot.style.setProperty('--sb-swatch-darkest',option.swatches[3]);
+   const text=d.createElement('span');text.className='sb-theme-option-name';text.textContent=option.label;
+   const check=d.createElement('span');check.className='sb-theme-check';check.setAttribute('aria-hidden','true');check.textContent='✓';
+   b.append(dot,text,check);b.onclick=()=>setTheme(name);group.append(b);
+  }
   slot.append(heading,group);
  }
  paintControls();
 }
 function setTheme(next,persist=true){
  if(!valid(next))return;
- if(next==='ivory'){prepare();if(d.body)patchInlines();}
+ if(next!=='purple'){prepare();if(d.body)patchInlines();}
  theme=next;root.dataset.sbTheme=next;
- if(next==='ivory')root.style.colorScheme='light';else root.style.removeProperty('color-scheme');
+ if(next!=='purple')root.style.colorScheme='light';else root.style.removeProperty('color-scheme');
  const meta=d.querySelector('meta[name="theme-color"]');if(meta)meta.content=PALETTES[next];
  if(persist)try{global.localStorage.setItem(KEY,next);}catch{}
  paintControls();
 }
 global.SBTheme={set:setTheme,get:()=>theme,mount};
 setTheme(theme,false);
-function ready(){if(theme==='ivory')patchInlines();mount();}
+function ready(){if(theme!=='purple')patchInlines();mount();}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 global.addEventListener('storage',e=>{if(e.key===KEY&&valid(e.newValue))setTheme(e.newValue,false);});
 global.addEventListener('pageshow',()=>{const preferred=storedTheme();if(theme!==preferred)setTheme(preferred,false);});
