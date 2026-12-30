@@ -60,3 +60,10 @@ html body .sb-theme-control .sb-theme-options button[aria-pressed="true"],#userM
 @media(max-width:420px){.sb-theme-control .sb-theme-options button{font-size:11px!important;gap:5px!important}.sb-theme-control .sb-theme-swatch{flex-basis:20px;width:20px;height:20px}}
 @media(max-width:350px){.sb-theme-control .sb-theme-options{grid-template-columns:1fr}}
 .sb-theme-control:empty{display:none}
+
+/* Complete Champagne identity: preserve the first-party SB letterforms. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] header a.brand>.mark{border:0!important;background:transparent!important;box-shadow:none!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] header a.brand>.mark>img{visibility:visible!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] header a.brand>.mark::after{content:none!important;display:none!important}
+html[data-sb-theme="champagne"] #sbAppLaunch .sb-launch-mark{background:transparent!important;box-shadow:none!important;border:0!important}
+html[data-sb-theme="champagne"] #sbAppLaunch .sb-launch-mark img{visibility:visible!important}

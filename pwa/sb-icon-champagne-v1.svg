@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FDFCF9"/>
+      <stop offset=".48" stop-color="#F3EBDD"/>
+      <stop offset="1" stop-color="#D9C5A3"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".2" cy=".03" r=".84">
+      <stop stop-color="#FFFFFF" stop-opacity=".29"/>
+      <stop offset=".75" stop-color="#FDFCF9" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#F3EBDD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#E9DDC7"/>
+      <stop offset=".43" stop-color="#C6AD80"/>
+      <stop offset="1" stop-color="#A98D5D"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#302D28"/>
+      <stop offset="1" stop-color="#51463A"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#85683B"/>
+      <stop offset=".47" stop-color="#684C24"/>
+      <stop offset="1" stop-color="#5C4524"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#base)"/>
+  <rect width="512" height="512" fill="url(#light)"/>
+  <rect x="17" y="17" width="478" height="478" rx="100" fill="none" stroke="#BBA37A" stroke-opacity=".6" stroke-width="2"/>
+  <rect x="23" y="23" width="466" height="466" rx="94" fill="none" stroke="url(#rim)" stroke-width="3.5"/>
+  <!-- Custom letterforms; both shapes use the same forward-leaning axis. -->
+  <g transform="translate(114 173) scale(1.13) skewX(-11)" stroke-linejoin="round">
+    <g transform="translate(2 5)" fill="#9D825A" opacity=".16">
+      <path d="M37 0H142L121 34H45L37 42V53L45 61H94Q130 61 130 96V120Q130 154 94 154H-2L18 120H90L98 112V103L90 95H37Q2 95 2 62V34Q2 0 37 0Z"/>
+      <path fill-rule="evenodd" d="M151 0H228Q273 0 273 42Q273 65 254 76Q281 87 281 114Q281 154 233 154H151Z M185 32V62H226Q239 62 239 47Q239 32 226 32Z M185 92V122H230Q245 122 245 107Q245 92 230 92Z"/>
+    </g>
+    <path fill="url(#s)" d="M37 0H142L121 34H45L37 42V53L45 61H94Q130 61 130 96V120Q130 154 94 154H-2L18 120H90L98 112V103L90 95H37Q2 95 2 62V34Q2 0 37 0Z"/>
+    <path fill="url(#b)" fill-rule="evenodd" d="M151 0H228Q273 0 273 42Q273 65 254 76Q281 87 281 114Q281 154 233 154H151Z M185 32V62H226Q239 62 239 47Q239 32 226 32Z M185 92V122H230Q245 122 245 107Q245 92 230 92Z"/>
+  </g>
+</svg>

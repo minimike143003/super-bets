@@ -5,7 +5,7 @@
  */
 (function(global){
 'use strict';
-const KEY='sb_public_theme_v1', DEFAULT='champagne';
+const KEY='sb_public_theme_v2', DEFAULT='champagne';
 const THEMES=Object.freeze({
  champagne:{label:'Pearl & Champagne',swatches:['#FDFCF9','#F3EBDD','#C6AD80','#302D28'],muted:'#574F42',accent:'#684C24',focus:'#82643A'},
  ivory:{label:'Ivory & Sand',swatches:['#FCFBF8','#F0EBE3','#CDBCA6','#403A34']},
@@ -157,9 +157,9 @@ const valid=v=>typeof v==='string'&&Object.prototype.hasOwnProperty.call(THEMES,
 function read(storage){try{const v=storage.getItem(KEY);return valid(v)?v:DEFAULT;}catch{return DEFAULT;}}
 if(typeof module!=='undefined'&&module.exports)module.exports={parseColor,propertyRole,contextFor,paletteFor,createMapper,variableKind,valid,read,KEY,PALETTES,THEMES,DEFAULT,roleColors};
 if(!global.document)return;
-const d=global.document,root=d.documentElement,mapper=createMapper(),processed=new WeakSet(),inlineDone=new WeakSet();let paletteNode,prepared=false;function storedTheme(){try{return read(global.localStorage);}catch{return DEFAULT;}}let theme=storedTheme();
-function applyDeclaration(style,selector){
- if(!style||processed.has(style))return;processed.add(style);
+const d=global.document,root=d.documentElement,mapper=createMapper(),processed=new WeakSet(),inlineDone=new WeakMap();let paletteNode,paletteSize=-1,prepared=false,observer;function storedTheme(){try{return read(global.localStorage);}catch{return DEFAULT;}}let theme=storedTheme();
+function applyDeclaration(style,selector,inline=false){
+ if(!style||(!inline&&processed.has(style)))return;if(!inline)processed.add(style);
  const ctx=contextFor(selector,style),props=Array.from(style);
  for(const prop of props){const raw=style.getPropertyValue(prop),mapped=mapper.value(prop,raw,ctx);if(mapped!==raw){try{style.setProperty(prop,mapped,style.getPropertyPriority(prop));}catch{}}}
 }
@@ -176,19 +176,52 @@ function patchSheet(sheet){
 }
 function ensurePalette(){
  if(!paletteNode){paletteNode=d.createElement('style');paletteNode.id='sbIvoryPalette';paletteNode.setAttribute('data-sb-no-recolor','');d.head.append(paletteNode);}
- const css=mapper.css();if(paletteNode.textContent!==css)paletteNode.textContent=css;
+ if(paletteSize===mapper.definitions.size)return;paletteSize=mapper.definitions.size;paletteNode.textContent=mapper.css();
 }
 function patchInline(node){
- if(!node||inlineDone.has(node)||!node.style||!node.hasAttribute('style'))return;
- inlineDone.add(node);applyDeclaration(node.style,(node.id?'#'+node.id:'')+' '+(typeof node.className==='string'?node.className:''));
+ if(!node||!node.style||!node.hasAttribute('style'))return;
+ const before=node.style.cssText??node.getAttribute('style');
+ if(inlineDone.get(node)===before)return;
+ applyDeclaration(node.style,(node.id?'#'+node.id:'')+' '+(typeof node.className==='string'?node.className:''),true);
+ inlineDone.set(node,node.style.cssText??node.getAttribute('style'));
 }
 function patchInlines(){
  d.querySelectorAll('[style]').forEach(patchInline);ensurePalette();
 }
+// Only explicitly marked first-party brand elements are recolored. Club and
+// league emblems, avatars and third-party media are never inspected or changed.
+const BRAND_NEW='/pwa/champagne-icon-192.png?v=sb4',BRAND_ORIGINAL='/pwa/icon-192.png?v=sb3';
+function paintBrand(){
+ for(const img of d.querySelectorAll('img[data-sb-brand-icon]')){
+  const src=theme==='purple'?BRAND_ORIGINAL:BRAND_NEW;
+  if(img.getAttribute('src')!==src)img.setAttribute('src',src);
+ }
+ for(const icon of d.querySelectorAll('link[data-sb-brand-original]')){
+  const href=icon.getAttribute(theme==='purple'?'data-sb-brand-original':'data-sb-brand-champagne');
+  if(href&&icon.getAttribute('href')!==href)icon.setAttribute('href',href);
+ }
+ const status=d.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+ if(status)status.content=theme==='purple'?'black':'default';
+}
+function observeDynamicPaint(){
+ if(observer||!global.MutationObserver||!d.body)return;
+ observer=new global.MutationObserver(records=>{
+  if(theme==='purple')return;
+  for(const record of records){
+   if(record.type==='attributes'){patchInline(record.target);continue;}
+   for(const node of record.addedNodes||[]){
+    if(node.nodeType!==1)continue;
+    patchInline(node);node.querySelectorAll?.('[style]').forEach(patchInline);
+   }
+  }
+  ensurePalette();
+ });
+ observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
+}
 function prepare(){
  if(prepared)return;prepared=true;
  for(const sheet of Array.from(d.styleSheets))patchSheet(sheet);
- if(d.body)patchInlines();ensurePalette();
+ if(d.body){patchInlines();observeDynamicPaint();}ensurePalette();
 }
 function paintControls(){
  for(const button of d.querySelectorAll('[data-sb-theme-choice]')){
@@ -214,16 +247,16 @@ function mount(host=d){
 }
 function setTheme(next,persist=true){
  if(!valid(next))return;
- if(next!=='purple'){prepare();if(d.body)patchInlines();}
+ if(next!=='purple'){prepare();if(d.body){patchInlines();observeDynamicPaint();}}
  theme=next;root.dataset.sbTheme=next;
  if(next!=='purple')root.style.colorScheme='light';else root.style.removeProperty('color-scheme');
  const meta=d.querySelector('meta[name="theme-color"]');if(meta)meta.content=PALETTES[next];
  if(persist)try{global.localStorage.setItem(KEY,next);}catch{}
- paintControls();
+ paintControls();paintBrand();
 }
 global.SBTheme={set:setTheme,get:()=>theme,mount};
 setTheme(theme,false);
-function ready(){if(theme!=='purple')patchInlines();mount();}
+function ready(){if(theme!=='purple'){patchInlines();observeDynamicPaint();}paintBrand();mount();}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 global.addEventListener('storage',e=>{if(e.key===KEY&&valid(e.newValue))setTheme(e.newValue,false);});
 global.addEventListener('pageshow',()=>{const preferred=storedTheme();if(theme!==preferred)setTheme(preferred,false);});
