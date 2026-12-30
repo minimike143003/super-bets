@@ -1,0 +1,76 @@
+/*
+ * Pearl & Champagne — private administration paint layer.
+ * The existing admin stylesheet retains all geometry, responsive layouts and
+ * the original purple palette. No controller or permission changes.
+ */
+:root {
+ color-scheme:light;
+ --bg:#FDFCF9; --surface:#FFFFFF; --panel:#F8F4EC; --raised:#F3EBDD;
+ --line:#E4D9C6; --line-hi:#C6AD80; --text:#302D28; --muted:#574F42;
+ --purple:#684C24; --purple-hi:#82643A;
+ --green:#186640; --red:#9D2F33; --amber:#774F14;
+ --sb-admin-selected:#E1D2B8; --sb-admin-accent-soft:#F3EBDD;
+ --sb-admin-live:#94323C; --sb-admin-live-bg:#FDF1ED; --sb-admin-live-line:#DAB4AD;
+}
+body {background:radial-gradient(ellipse at 70% -30%,#F3EBDD80,transparent 58%),var(--bg)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {outline-color:var(--purple-hi)}
+.primary {color:var(--text);background:var(--sb-admin-selected);border-color:var(--line-hi)}
+.primary:hover {background:#D8C6A7}
+.secondary {color:var(--text);background:var(--surface)}
+.secondary:hover {background:var(--raised)}
+.dot {box-shadow:0 0 0 4px #18664018}
+.login-card {box-shadow:0 24px 70px #302D2810}
+.sidebar,.topbar {background:var(--bg)}
+.nav-button:hover {background:var(--raised)}
+.nav-button.active {background:var(--sb-admin-selected);border-color:var(--line-hi);color:var(--purple)}
+.breadcrumb span {color:var(--muted)}
+.state-pill {background:var(--raised);color:var(--purple)}
+.state-pill.pending {background:#F9EED8;color:var(--amber)}
+.state-pill.won {background:#E3F1E7;color:var(--green)}
+.state-pill.lost {background:#FAE8E7;color:var(--red)}
+.connection-banner,.record {background:var(--panel)}
+.service-dot {background:#8C8171;box-shadow:0 0 0 5px #8C817119}
+.service-dot.ok {box-shadow:0 0 0 5px #18664019}
+.service-dot.warn {box-shadow:0 0 0 5px #774F1419}
+.service-dot.error {box-shadow:0 0 0 5px #9D2F3319}
+.quick-link {background:var(--panel)}
+.quick-link:hover {background:var(--raised)}
+label {color:var(--text)}
+input,select,.ops-form textarea,.compose-panel textarea {background:var(--surface)}
+input::placeholder,.ops-form textarea::placeholder,.compose-panel textarea::placeholder {color:var(--muted)}
+.tg-compose,.global-message,.install-guide {background:var(--panel)}
+.global-message:not([hidden]) {box-shadow:0 6px 20px #302D2812}
+footer {color:var(--muted)}
+.ops-icon {background:var(--raised);color:var(--purple)}
+.ops-danger {color:var(--red);border-color:#D7A5A3}
+.ops-telegram-state {background:var(--panel)}
+.sb-business-target progress,.sb-business-target progress::-webkit-progress-bar {background:var(--raised)}
+.sb-business-target progress::-webkit-progress-value {background:var(--purple-hi)}
+.sb-business-target progress::-moz-progress-bar {background:var(--purple-hi)}
+
+/* Keep LIVE, successful, failed and pending states unmistakably different. */
+.live-compose {background:var(--sb-admin-live-bg);border-color:var(--sb-admin-live-line)}
+.live-compose>strong,.live-compose-head strong {color:var(--sb-admin-live)}
+.live-compose-head small {color:var(--muted)}
+.live-quick-link i,.live-compose-head i {background:var(--sb-admin-live)}
+.live-quick-link {border-color:var(--sb-admin-live-line)!important;background:var(--sb-admin-live-bg)!important}
+.publish-shortcuts .live-quick-link {color:var(--sb-admin-live)}
+.live-picker-details {background:var(--surface);border-color:var(--sb-admin-live-line)}
+.live-picker-details>summary {color:var(--sb-admin-live)}
+.live-picker-details[open]>summary {border-bottom-color:var(--sb-admin-live-line)}
+.live-fixture-card {background:var(--surface);border-color:var(--line);color:var(--text)}
+.live-fixture-card:hover,.live-fixture-card[aria-pressed=true] {background:var(--raised);border-color:var(--purple-hi)}
+.live-fixture-info small,.live-chosen small,.live-review small {color:var(--muted)}
+.live-fixture-state b {background:#FAE8E7;color:var(--sb-admin-live)}
+.live-fixture-state small {color:var(--sb-admin-live)}
+.live-chosen {background:var(--surface);border-color:var(--line-hi)}
+.live-review {background:var(--panel);border-color:var(--line-hi)}
+.live-review>div span {background:var(--raised);border-color:var(--line-hi);color:var(--purple)}
+.auto-result-panel {background:var(--panel);border-color:var(--line-hi)}
+.auto-result-panel label {color:var(--purple)}
+.auto-result-state {background:var(--raised);border-color:var(--line-hi);color:var(--muted)}
+.auto-result-state.confirmed {border-color:#86B893;color:var(--green);background:#E3F1E7}
+
+@media(max-width:760px) {
+ .sidebar {background:var(--bg);box-shadow:0 -8px 24px #302D2810}
+}

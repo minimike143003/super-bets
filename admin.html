@@ -1,19 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0812"><meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FDFCF9"><meta name="robots" content="noindex,nofollow">
 <title>SUPER BETS | Administração</title>
-<link rel="manifest" href="/admin-app.webmanifest">
+<link rel="manifest" href="/admin-app.webmanifest?v=champagne1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SB Admin">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-champagne-icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-champagne-icon-192.png">
 <link rel="stylesheet" href="/pwa/admin-center-v1.css?v=c6248342c7f2">
+<link rel="stylesheet" href="/pwa/admin-champagne-v1.css?v=29f3fdc546b8">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
-  <div class="login-brand"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS</span></div>
+  <div class="login-brand"><img src="/pwa/admin-champagne-icon-192.png" alt=""><span>SUPER BETS</span></div>
   <section class="login-card">
     <div class="access-label"><span class="dot"></span> Acesso reservado</div>
     <h1>Central de administração</h1><p class="muted">Entra na tua conta de administrador.</p>
@@ -29,18 +30,18 @@
 </div>
 <div class="admin-layout" id="adminPanel" hidden>
   <aside class="sidebar">
-    <a class="brand" href="/" title="Abrir site público"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS<small>Administração</small></span></a>
+    <a class="brand" href="/" title="Abrir site público"><img src="/pwa/admin-champagne-icon-192.png" alt=""><span>SUPER BETS<small>Administração</small></span></a>
     <nav id="adminNav" class="admin-nav" aria-label="Áreas de administração">
       <button type="button" class="nav-button active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Visão geral</span></button>
       <button type="button" class="nav-button" data-view="publish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg><span>Publicar</span></button>
       <button type="button" class="nav-button" data-view="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>Resultados</span></button>
       <button type="button" class="nav-button" data-view="telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 3-7 18-4-8-8-4 19-6ZM11 13l11-10"/></svg><span>Telegram</span></button>
-      <button type="button" class="nav-button" data-view="manage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#191321"/><circle cx="16" cy="12" r="2" fill="#191321"/><circle cx="9" cy="18" r="2" fill="#191321"/></svg><span>Gestão</span></button>
+      <button type="button" class="nav-button" data-view="manage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--surface)"/><circle cx="16" cy="12" r="2" fill="var(--surface)"/><circle cx="9" cy="18" r="2" fill="var(--surface)"/></svg><span>Gestão</span></button>
     </nav>
     <div class="side-bottom"><a class="quiet-link" href="/" target="_blank" rel="noopener noreferrer">Abrir site público ↗</a><button type="button" class="secondary" id="logoutButton">Terminar sessão</button></div>
   </aside>
   <main class="workspace">
-    <header class="topbar"><div class="mobile-brand"><img src="/pwa/admin-icon-192.png" alt=""><span>SUPER BETS</span></div><div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="secure"><span class="dot"></span> Sessão privada</span><button class="secondary refresh" id="refreshButton" type="button" title="Atualizar dados"><span aria-hidden="true">↻</span><span class="refresh-label"> Atualizar</span></button></div></header>
+    <header class="topbar"><div class="mobile-brand"><img src="/pwa/admin-champagne-icon-192.png" alt=""><span>SUPER BETS</span></div><div class="breadcrumb">Administração <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="secure"><span class="dot"></span> Sessão privada</span><button class="secondary refresh" id="refreshButton" type="button" title="Atualizar dados"><span aria-hidden="true">↻</span><span class="refresh-label"> Atualizar</span></button></div></header>
     <div class="content">
       <div id="globalMessage" class="global-message" role="status" hidden></div>
       <section id="view-overview" class="view">
