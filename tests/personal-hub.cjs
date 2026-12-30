@@ -26,6 +26,8 @@ for(const f of ["jogos.html","profile.html"])assert(fs.readFileSync(f,"utf8").in
 assert(fs.readFileSync("pwa/app-v7.js","utf8").includes("#my"));
 // Four accessible, independently focused panes; the metric row is the only filter set.
 assert.equal(h.nextPane("calendar","ArrowLeft"),"news");assert.equal(h.nextPane("news","ArrowRight"),"calendar");assert.equal(h.nextPane("saved","Home"),"calendar");assert.equal(h.nextPane("calendar","End"),"news");assert.equal(h.nextPane("calendar","Tab"),null);
+assert(html.includes('html[data-sb-view="my"] main.sb-home-page>section[data-sb-view]:not(#my):is(#home,'),"My view must override the forced home dashboard display");
+assert.deepEqual(h.weekDays(today).map(h.weekdayShort),["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"]);
 const dashboard=html.slice(html.indexOf('<section id="my"'),html.indexOf('<section id="sbAppInstall"'));
 const tabs=[...dashboard.matchAll(/<button[^>]+role="tab"[^>]+data-my-tab="([^"]+)"[^>]+aria-selected="(true|false)"[^>]+aria-controls="([^"]+)"[^>]+tabindex="([^"]+)"/g)];
 assert.deepEqual(tabs.map(t=>t[1]),["calendar","clubs","saved","news"]);assert.deepEqual(tabs.map(t=>t[2]),["true","false","false","false"]);assert.deepEqual(tabs.map(t=>t[4]),["0","-1","-1","-1"]);
