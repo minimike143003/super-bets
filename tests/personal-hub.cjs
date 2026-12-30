@@ -24,6 +24,18 @@ for(const [,id] of js.matchAll(/\$\("(my[^"]+)"\)/g))assert(ids.includes(id)||id
 assert(html.includes('my:"A Minha SUPER BETS"')&&html.includes('data-sb-view="my"'));
 for(const f of ["jogos.html","profile.html"])assert(fs.readFileSync(f,"utf8").includes('href="/#my"'));
 assert(fs.readFileSync("pwa/app-v7.js","utf8").includes("#my"));
+// Four accessible, independently focused panes; the metric row is the only filter set.
+assert.equal(h.nextPane("calendar","ArrowLeft"),"news");assert.equal(h.nextPane("news","ArrowRight"),"calendar");assert.equal(h.nextPane("saved","Home"),"calendar");assert.equal(h.nextPane("calendar","End"),"news");assert.equal(h.nextPane("calendar","Tab"),null);
+const dashboard=html.slice(html.indexOf('<section id="my"'),html.indexOf('<section id="sbAppInstall"'));
+const tabs=[...dashboard.matchAll(/<button[^>]+role="tab"[^>]+data-my-tab="([^"]+)"[^>]+aria-selected="(true|false)"[^>]+aria-controls="([^"]+)"[^>]+tabindex="([^"]+)"/g)];
+assert.deepEqual(tabs.map(t=>t[1]),["calendar","clubs","saved","news"]);assert.deepEqual(tabs.map(t=>t[2]),["true","false","false","false"]);assert.deepEqual(tabs.map(t=>t[4]),["0","-1","-1","-1"]);
+for(const t of tabs){const panel=dashboard.match(new RegExp('<section[^>]*id="'+t[3]+'"[^>]*>'))?.[0];assert(panel&&panel.includes('role="tabpanel"')&&panel.includes('data-my-pane="'+t[1]+'"'));assert.equal(panel.includes(' hidden'),t[1]!=="calendar");}
+assert.deepEqual([...dashboard.matchAll(/data-my-filter="([^"]+)"/g)].map(m=>m[1]),["all","live","upcoming","finished"]);
+const mockTabs=tabs.map(t=>({dataset:{myTab:t[1]},attrs:{},setAttribute(k,v){this.attrs[k]=v;},focus(){this.focused=true;}}));
+const mockPanes=tabs.map(t=>({dataset:{myPane:t[1]}}));let loads=0;const controls={panes:tabs.map(t=>t[1]),pane:"calendar",document:{querySelectorAll:s=>s.includes("data-my-tab")?mockTabs:mockPanes},route:()=>true,loadNews:()=>loads++,loadDay:()=>{},Date,lastDayAttempt:Date.now()};
+vm.createContext(controls);vm.runInContext(js.slice(js.indexOf("function showPane("),js.indexOf("function dateLabel("))+";this.switchTo=showPane;",controls);
+controls.switchTo("news",true);assert.equal(loads,1);assert.deepEqual(mockTabs.map(t=>t.attrs["aria-selected"]),["false","false","false","true"]);assert.deepEqual(mockTabs.map(t=>t.tabIndex),[-1,-1,-1,0]);assert.deepEqual(mockPanes.map(t=>t.hidden),[true,true,true,false]);assert(mockTabs[3].focused);
+controls.switchTo("clubs");assert.deepEqual(mockPanes.map(t=>t.hidden),[true,false,true,true]);controls.switchTo("invalid");assert.deepEqual(mockPanes.map(t=>t.hidden),[true,false,true,true]);
 const source=fs.readFileSync("pwa/entities.js","utf8");
 const status=source.slice(source.indexOf("function status("),source.indexOf("function matches("));
 const form=source.slice(source.indexOf("function recentTeamForm("),source.indexOf("function teamSummary("));

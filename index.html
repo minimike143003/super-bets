@@ -305,7 +305,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <link rel="stylesheet" href="/pwa/match-journey-v1.css?v=d00e8db4d717"><script src="/pwa/match-journey-v1.js?v=b2ad462cf09a" defer></script><script src="/pwa/vip-library-v1.js?v=a52ba349fd3a" defer></script><script src="/pwa/home-runtime-v10.js?v=0b25aef6ce7a" defer></script><script src="/pwa/vip-launch-v1.js?v=8cb49154f69e" defer></script>
 
 
-<link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=f664808da87c"><link rel="stylesheet" href="/pwa/vip-members-v1.css?v=1b98efcc650c"><script src="/pwa/vip-members-v1.js?v=b40f44acd172" defer></script><script src="/pwa/vip-insights-v1.js?v=e33792c493b9" defer></script><link rel="stylesheet" href="/pwa/vip-insights-v1.css?v=d401b3aee8c8"><link rel="stylesheet" id="sbThemeControls" data-sb-no-recolor href="/pwa/theme-ivory-v1.css?v=5616be4cc06e"><script src="/pwa/theme-ivory-v1.js?v=3486233f879b"></script><link rel="stylesheet" href="/pwa/personal-hub-v1.css?v=86f782ac046c"><script src="/pwa/personal-hub-v1.js?v=c1410a6dff8a" defer></script>
+<link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=f664808da87c"><link rel="stylesheet" href="/pwa/vip-members-v1.css?v=1b98efcc650c"><script src="/pwa/vip-members-v1.js?v=b40f44acd172" defer></script><script src="/pwa/vip-insights-v1.js?v=e33792c493b9" defer></script><link rel="stylesheet" href="/pwa/vip-insights-v1.css?v=d401b3aee8c8"><link rel="stylesheet" id="sbThemeControls" data-sb-no-recolor href="/pwa/theme-ivory-v1.css?v=5616be4cc06e"><script src="/pwa/theme-ivory-v1.js?v=3486233f879b"></script><link rel="stylesheet" data-sb-no-recolor href="/pwa/personal-hub-v1.css?v=da6262974f46"><script src="/pwa/personal-hub-v1.js?v=aef218770850" defer></script>
 </head>
 <body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/champagne-icon-192.png?v=sb4" data-sb-brand-icon width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 
@@ -355,19 +355,50 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <section id="sbRecentMatches" data-sb-view="home" aria-label="Jogos consultados recentemente" hidden></section>
 <section id="sbPersonalHome" data-sb-view="home" aria-label="Os teus clubes e jogos"></section>
 <section id="my" data-sb-view="my" aria-labelledby="myTitle">
-  <header class="my-hero"><div><h1 id="myTitle">A Minha SUPER BETS</h1><p>Os teus clubes, os teus jogos e as notícias que te interessam.</p></div><div class="my-actions"><a class="my-action" href="/jogos?hub=search">Encontrar clubes</a><a class="my-link" href="/jogos?hub=mine">Os meus jogos</a></div></header>
-  <div class="my-grid">
-    <div class="my-stack">
-      <section class="my-panel" aria-label="Calendário desportivo pessoal"><div class="my-panel-head"><div class="my-calendar-heading"><h2>O meu calendário</h2><small>Semana · hora de Portugal continental</small></div><button type="button" class="my-button" id="myToday">Hoje</button></div><div class="my-week-head"><button type="button" class="my-button" id="myPrev" aria-label="Semana anterior">‹</button><span id="myWeekTitle"></span><button type="button" class="my-button" id="myNext" aria-label="Semana seguinte">›</button></div><div class="my-week" id="myWeek" aria-label="Selecionar dia"></div>
-      <div class="my-day-summary" aria-label="Resumo diário"><div class="my-metric"><small>Jogos</small><strong id="myCounttotal">—</strong></div><div class="my-metric" data-kind="live"><small>Em direto</small><strong id="myCountlive">—</strong></div><div class="my-metric"><small>Agendados</small><strong id="myCountupcoming">—</strong></div><div class="my-metric"><small>Terminados</small><strong id="myCountfinished">—</strong></div></div>
-      <div class="my-day-info"><div><h3 id="myDayTitle">Hoje</h3><span id="myDayStatus" role="status"></span></div><button type="button" class="my-button" id="myRefresh">Atualizar</button></div><div class="my-filters" aria-label="Filtrar jogos"><button class="my-filter" type="button" data-my-filter="all" aria-pressed="true">Todos</button><button class="my-filter" type="button" data-my-filter="live" aria-pressed="false">Em direto</button><button class="my-filter" type="button" data-my-filter="upcoming" aria-pressed="false">Agendados</button><button class="my-filter" type="button" data-my-filter="finished" aria-pressed="false">Resultados</button></div><div class="my-list" id="myMatches"></div><p class="my-source">Apenas jogos identificados dos teus favoritos. A cobertura depende das fontes desportivas.</p></section>
-      <section class="my-panel"><div class="my-panel-head"><h2>Notícias dos meus clubes</h2><button class="my-button" type="button" id="myNewsRefresh">Atualizar</button></div><div class="my-list" id="myNews"></div><a class="my-link" href="#news">Todas as notícias</a></section>
-    </div>
-    <aside class="my-stack">
-      <section class="my-panel"><div class="my-panel-head"><div class="my-sync-heading"><h2>Os meus clubes</h2></div><span class="my-count" id="myClubCount">0</span></div><div class="my-list" id="myClubs"></div></section>
-      <section class="my-panel my-alerts"><div class="my-panel-head"><h2>Os meus alertas</h2></div><p id="myAlertSummary">Gerir preferências</p><button class="my-action" type="button" id="myAlerts">Preferências de notificações</button></section>
-      <section class="my-panel"><div class="my-panel-head"><h2>Jogos guardados</h2><span class="my-count" id="mySavedCount">0</span></div><div class="my-list" id="mySaved"></div></section>
-    </aside>
+  <header class="my-hero">
+    <h1 id="myTitle">A Minha SUPER BETS</h1>
+    <button class="my-button my-alert-button" type="button" id="myAlerts" aria-label="Preferências de notificações" aria-describedby="myAlertSummary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Alertas</span></button>
+    <span id="myAlertSummary" class="my-sr-only">Gerir preferências</span>
+  </header>
+  <div class="my-tabs" role="tablist" aria-label="A minha área">
+    <button type="button" id="myTabCalendar" role="tab" data-my-tab="calendar" aria-selected="true" aria-controls="myCalendarPane" tabindex="0"><span>Calendário</span></button>
+    <button type="button" id="myTabClubs" role="tab" data-my-tab="clubs" aria-selected="false" aria-controls="myClubsPane" tabindex="-1"><span>Clubes</span></button>
+    <button type="button" id="myTabSaved" role="tab" data-my-tab="saved" aria-selected="false" aria-controls="mySavedPane" tabindex="-1"><span>Guardados</span></button>
+    <button type="button" id="myTabNews" role="tab" data-my-tab="news" aria-selected="false" aria-controls="myNewsPane" tabindex="-1"><span>Notícias</span></button>
+  </div>
+  <div class="my-workspace">
+    <section class="my-panel my-calendar" id="myCalendarPane" role="tabpanel" aria-labelledby="myTabCalendar" data-my-pane="calendar" tabindex="0">
+      <div class="my-calendar-top">
+        <div class="my-week-head">
+          <button type="button" class="my-button my-icon-button" id="myPrev" aria-label="Semana anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <span id="myWeekTitle"></span>
+          <button type="button" class="my-button my-icon-button" id="myNext" aria-label="Semana seguinte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <button type="button" class="my-button my-today" id="myToday">Hoje</button>
+      </div>
+      <div class="my-week" id="myWeek" aria-label="Selecionar dia"></div>
+      <div class="my-day-summary" role="group" aria-label="Filtrar jogos por estado">
+        <button type="button" class="my-metric" data-my-filter="all" aria-pressed="true"><strong id="myCounttotal">—</strong><small>Todos</small></button>
+        <button type="button" class="my-metric" data-my-filter="live" data-kind="live" aria-pressed="false"><strong id="myCountlive">—</strong><small>Em direto</small></button>
+        <button type="button" class="my-metric" data-my-filter="upcoming" aria-pressed="false"><strong id="myCountupcoming">—</strong><small>Agendados</small></button>
+        <button type="button" class="my-metric" data-my-filter="finished" aria-pressed="false"><strong id="myCountfinished">—</strong><small>Resultados</small></button>
+      </div>
+      <div class="my-day-info"><div><h2 id="myDayTitle">Hoje</h2><span id="myDayStatus" role="status"></span></div><button type="button" class="my-button my-icon-button" id="myRefresh" aria-label="Atualizar jogos" title="Atualizar jogos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.2 9a7 7 0 0 1 11.6-3L20 9M4 15l3.2 3A7 7 0 0 0 18.8 15"/></svg></button></div>
+      <div class="my-list" id="myMatches"></div>
+      <p class="my-source" id="myCalendarSource">Horário de Portugal continental. Apenas jogos dos teus favoritos identificados pelas fontes disponíveis.</p>
+    </section>
+    <section class="my-panel" id="myClubsPane" role="tabpanel" aria-labelledby="myTabClubs" data-my-pane="clubs" tabindex="0" hidden>
+      <div class="my-panel-head"><div class="my-sync-heading"><h2>Os meus clubes <span class="my-count" id="myClubCount">0</span></h2></div><a class="my-action" href="/jogos?hub=search">Encontrar clubes <span aria-hidden="true">+</span></a></div>
+      <div class="my-list my-directory" id="myClubs"></div>
+    </section>
+    <section class="my-panel" id="mySavedPane" role="tabpanel" aria-labelledby="myTabSaved" data-my-pane="saved" tabindex="0" hidden>
+      <div class="my-panel-head"><h2>Jogos guardados <span class="my-count" id="mySavedCount">0</span></h2><a class="my-link" href="/jogos?hub=mine">Ver todos os jogos</a></div>
+      <div class="my-list my-directory" id="mySaved"></div>
+    </section>
+    <section class="my-panel" id="myNewsPane" role="tabpanel" aria-labelledby="myTabNews" data-my-pane="news" tabindex="0" hidden>
+      <div class="my-panel-head"><h2>Notícias dos meus clubes</h2><button class="my-button my-icon-button" type="button" id="myNewsRefresh" aria-label="Atualizar notícias" title="Atualizar notícias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.2 9a7 7 0 0 1 11.6-3L20 9M4 15l3.2 3A7 7 0 0 0 18.8 15"/></svg></button></div>
+      <div class="my-list my-directory" id="myNews"></div><a class="my-link my-bottom-link" href="#news">Todas as notícias <span aria-hidden="true">›</span></a>
+    </section>
   </div>
 </section>
 <section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
