@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" sizes="180x180" href="/pwa/admin-icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/pwa/admin-icon-192.png">
-<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=8444fab6b198">
+<link rel="stylesheet" href="/pwa/admin-center-v1.css?v=c6248342c7f2">
 </head>
 <body>
 <div class="login-layout" id="loginCard">
@@ -63,22 +63,22 @@
           <h2>Dados do prognóstico</h2><div class="formgrid">
             <div><label for="publishMode">Momento da publicação</label><select id="publishMode"><option value="PRE">Pré-jogo</option><option value="LIVE">🔴 Ao vivo</option></select></div>
             <div><label for="publishAudience">Acesso</label><select id="publishAudience"><option value="FREE">Público</option><option value="VIP">VIP · Reservado</option></select></div>
-            <div class="wide live-compose" id="liveCompose" hidden>
-              <div class="live-compose-head"><strong><i aria-hidden="true"></i> Jogo em direto</strong><small>Resultado e minuto na publicação</small></div>
+            <div class="wide" id="preFixtureAction"><button id="openPreFixture" class="secondary fill" type="button">Ligar a um jogo do calendário</button></div><div class="wide live-compose" id="liveCompose" hidden>
+              <div class="live-compose-head"><strong><i aria-hidden="true"></i> <span id="fixtureModeTitle">Jogo em direto</span></strong><small id="fixtureModeNote">Resultado e minuto na publicação</small></div>
               <details id="livePickerDetails" class="live-picker-details" open><summary id="livePickerTitle">Escolher jogo</summary>
                 <div class="live-picker"><div><label for="liveSport">Modalidade</label><select id="liveSport"><option value="football">Futebol</option><option value="basketball">Basquetebol</option></select></div><button id="liveFixtureRefresh" type="button" class="secondary">↻ Atualizar jogos</button>
-                <div class="wide live-search-wrap"><label for="liveFixtureSearch">Pesquisar jogo</label><input id="liveFixtureSearch" type="search" placeholder="Clube ou competição" autocomplete="off" disabled><small id="livePickerMessage" class="muted" role="status">A lista é consultada ao abrir o modo em direto.</small></div>
+                <div class="wide" id="fixtureDateWrap" hidden><label for="fixtureDate">Dia do jogo</label><input id="fixtureDate" type="date"></div><div class="wide live-search-wrap"><label for="liveFixtureSearch">Pesquisar jogo</label><input id="liveFixtureSearch" type="search" placeholder="Clube ou competição" autocomplete="off" disabled><small id="livePickerMessage" class="muted" role="status">A lista é consultada ao abrir o modo em direto.</small></div>
                 <select id="liveFixture" hidden aria-label="Escolher jogo" disabled><option value="">Escolher jogo</option></select><div id="liveFixtureCards" class="wide live-fixture-cards" role="group" aria-label="Jogos disponíveis"></div><button id="liveShowMore" type="button" class="secondary wide" hidden>Mostrar mais jogos</button></div>
               </details>
               <div id="liveChosen" class="live-chosen" hidden><div><strong id="liveChosenMatch"></strong><small id="liveChosenSource"></small></div><button id="liveUpdateScore" class="secondary" type="button">↻ Atualizar resultado</button></div>
-              <div class="live-compose-fields"><div><label for="liveMoment">Minuto / período</label><input id="liveMoment" placeholder="Ex.: 65′" maxlength="24"></div><div><label for="liveHome">Casa</label><input id="liveHome" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div><div><label for="liveAway">Fora</label><input id="liveAway" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div></div>
+              <div class="live-compose-fields" id="liveSnapshotFields"><div><label for="liveMoment">Minuto / período</label><input id="liveMoment" placeholder="Ex.: 65′" maxlength="24"></div><div><label for="liveHome">Casa</label><input id="liveHome" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div><div><label for="liveAway">Fora</label><input id="liveAway" type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0"></div></div>
               <p class="muted" id="liveSnapshotHint" role="status">Podes preencher manualmente. Confirma os dados atuais antes de publicar.</p>
             </div>
             <div class="wide"><label for="team">Jogo</label><input id="team" required placeholder="Ex.: Benfica vs Porto" maxlength="160"></div>
             <div><label for="league">Competição</label><input id="league" placeholder="Ex.: Primeira Liga" maxlength="130"></div>
             <div><label for="market">Mercado</label><input id="market" required placeholder="Ex.: Resultado final" maxlength="130"></div>
             <div><label for="selection">Seleção</label><input id="selection" required placeholder="Ex.: Vitória do Benfica" maxlength="130"></div>
-            <div><label for="odds">Odd</label><input id="odds" required placeholder="Ex.: 1.80" inputmode="decimal"></div>
+            <div class="wide auto-result-panel"><label for="autoResultRule">Validação do resultado</label><select id="autoResultRule" disabled><option value="">Manual (qualquer mercado)</option><optgroup label="Resultado final · 90 minutos"><option value="HOME">V1 · Casa</option><option value="DRAW">X · Empate</option><option value="AWAY">V2 · Fora</option></optgroup><optgroup label="Total de golos · 90 minutos"><option value="OVER_15">Mais de 1.5</option><option value="UNDER_15">Menos de 1.5</option><option value="OVER_25">Mais de 2.5</option><option value="UNDER_25">Menos de 2.5</option><option value="OVER_35">Mais de 3.5</option><option value="UNDER_35">Menos de 3.5</option></optgroup><optgroup label="Ambas marcam · 90 minutos"><option value="BTTS_YES">Sim</option><option value="BTTS_NO">Não</option></optgroup></select><small id="autoResultHint" class="muted" role="status">Seleciona um jogo de futebol do calendário para ativar a validação automática.</small></div><div><label for="odds">Odd</label><input id="odds" required placeholder="Ex.: 1.80" inputmode="decimal"></div>
             <div id="publishStake"><label for="stake">Valor de referência</label><select id="stake"><option value="5">5 €</option><option value="10">10 €</option><option value="50">50 €</option><option value="100">100 €</option></select></div>
             <div class="wide" id="publishAnalysisWrap" hidden><label for="publishAnalysis">Análise VIP (opcional)</label><textarea id="publishAnalysis" maxlength="2000" rows="3" placeholder="Escreve a tua análise do jogo…"></textarea></div>
           </div>
@@ -169,6 +169,6 @@
     </div>
   </main>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=07f1f0bcc5bb"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/supabase-config.js"></script><script src="/pwa/telegram-card-v1.js?v=77ab1acec6e9"></script><script src="/pwa/admin-center-v1.js?v=aa15d221f763"></script>
 <script src="/pwa/admin-install-v1.js?v=fac287004ec6"></script>
 </body></html>
