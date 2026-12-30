@@ -74,7 +74,7 @@
  };
  window.vipSignUp=async function(){
   const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
-  if(!email||password.length<6){say('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return;}
+  if(!email||!window.SBAccountPassword.valid(password)){say('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return;}
   say('A criar conta...');
   const {data,error}=await db.auth.signUp({email,password});
   if(error){say(error.message);return;}
@@ -111,6 +111,7 @@
  async function init(){
   if(!window.supabase||typeof SUPABASE_URL==='undefined'||typeof SUPABASE_ANON_KEY==='undefined'){say('A ligação à conta não está configurada.');return;}
   db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  window.SBAccountPassword.bind(db.auth,(message,signedOut)=>{if(signedOut)guest();say(message);$('userMenuPanel').style.display='block';$('userMenuTrigger').setAttribute('aria-expanded','true');});
   const {data,error}=await db.auth.getSession();
   if(error){say('Não foi possível verificar a sessão: '+error.message);guest();return;}
   if(data.session)await showUser(data.session.user);else guest();

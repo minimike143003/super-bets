@@ -1,5 +1,6 @@
 
 const vipDb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+window.SBAccountPassword.bind(vipDb.auth,(message,signedOut)=>{if(signedOut)vipShowGuest();vipSay(message);openUserMenu();});
 let currentVipUser=null;
 let sbVipGateState="checking",sbVipGateRevision=0,sbVipRequestInFlight=false;
 let sbVipDayMode='today',sbVipDayDate='',sbVipDayData=null,sbVipDaySignature='',sbVipDayLastFetch=0,sbVipDayRefreshInFlight=false;
@@ -154,7 +155,7 @@ function vipShowUser(user){currentVipUser=user;subscribeToNotifications(user);do
 function vipShowGuest(){clearTimeout(sbInitialVipTimer);sbInitialVipTimer=0;currentVipUser=null;sbVipGateRevision++;sbHideVipContent(true);sbSetVipGate('guest');if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
 async function vipSignUp(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
-if(!email||password.length<6){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 6 caracteres.');return}
+if(!email||!window.SBAccountPassword.valid(password)){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return}
 vipSay('A criar conta...');
 const {data,error}=await vipDb.auth.signUp({email,password});
 if(error){vipSay(error.message);return}
@@ -1093,19 +1094,5 @@ window.addEventListener('hashchange',sbPredAutoRefresh);
 setInterval(sbPredAutoRefresh,10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sbPredAutoRefresh();});
 window.addEventListener('pageshow',sbPredAutoRefresh);
-(async()=>{
-const params=new URLSearchParams(window.location.hash.slice(1));
-if(params.get('type')==='recovery'){
-const {data:{session}}=await vipDb.auth.getSession();
-if(session){
-const password=prompt('Define a tua nova palavra-passe (mínimo 6 caracteres):');
-if(password&&password.length>=6){
-const {error}=await vipDb.auth.updateUser({password});
-if(error)vipSay('Não foi possível alterar a palavra-passe: '+error.message);
-else{vipSay('Palavra-passe alterada com sucesso! Já podes iniciar sessão.');await vipDb.auth.signOut();vipShowGuest();}
-}else{vipSay('Recuperação não concluída. A palavra-passe deve ter pelo menos 6 caracteres.');}
-}
-history.replaceState(null,'',window.location.pathname+window.location.search);
-}
-})();
+
 
