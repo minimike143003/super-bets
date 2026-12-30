@@ -980,6 +980,12 @@ export default {
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento." }, 502, { "Cache-Control": "no-store" }); }
     }
     if (url.pathname !== "/api/news") {
+      // Explicit Worker-first routes protect private shells even when static
+      // assets exist. Public pages and images retain the fast asset path.
+      const privateShell = /^\/(?:admin|profile)(?:\.html)?\/?$/.test(url.pathname);
+      if (privateShell && !["GET","HEAD"].includes(request.method)) {
+        return json({error:"Método não permitido."},405,{Allow:"GET, HEAD","Cache-Control":"no-store"});
+      }
       const assetResponse = await env.ASSETS.fetch(request);
       const contentType = assetResponse.headers.get("Content-Type") || "";
       if (contentType.includes("text/html")) {
@@ -987,7 +993,7 @@ export default {
         headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
         headers.set("Pragma", "no-cache");
         headers.set("Expires", "0");
-        if (/^\/admin(?:\.html)?\/?$/.test(url.pathname)) {
+        if (privateShell) {
           headers.set("Cache-Control","private, no-store, no-cache, must-revalidate, max-age=0");
           headers.set("X-Robots-Tag","noindex, nofollow");
           headers.set("X-Frame-Options","DENY");

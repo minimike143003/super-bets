@@ -3,6 +3,7 @@
  *   node scripts/refresh-public-assets.cjs
  * This regenerates inline fixture bootstrap, content fingerprints, and cache
  * generations. Commit the edited shells and sb-sw.js together with changed assets.
+ * The private admin HTML is fingerprinted separately and excluded from public caching.
  * --check validates without writing. No third-party dependencies.
  */
 const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
@@ -25,6 +26,9 @@ for(const f of shells){
  }
  outputs[f]=outputs[f].replace(/((?:src|href)=")(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(_m,a,b,c)=>a+b+'?v='+versions[b]+c);
 }
+// The admin shell always loads the network, but its own static bundles need
+// exact revisions too. Never include these in the public service-worker map.
+outputs['admin.html']=read('admin.html').replace(/((?:src|href)=")(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(_m,a,b,c)=>a+b+'?v='+fingerprint(b)+c);
 const worker=read('sb-sw.js');
 if(!/const ASSET_VERSIONS=Object\.freeze\(\{[^\n]*\}\);/.test(worker))throw Error('Asset manifest not found');
 const manifest=JSON.stringify(versions),styleHash=sha('sha256',manifest).slice(0,12),shellHash=sha('sha256',Buffer.concat(shells.map(f=>Buffer.from(outputs[f])))).slice(0,12);
