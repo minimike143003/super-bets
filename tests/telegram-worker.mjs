@@ -1,5 +1,6 @@
 import fs from 'node:fs';import {createHmac,createHash,webcrypto} from 'node:crypto';import assert from 'node:assert/strict';
 const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync('src/index.js','utf8')).toString('base64'));
+let dbRedirect=false;
 const token='123456789:THIS_IS_A_FAKE_TEST_TOKEN_123456789',admin='aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',bearer='Bearer '+ 'a'.repeat(40),rows=new Map(),calls=[];let authorized=true,sendFails=false,ambiguous=false,readIssue='';
 globalThis.crypto??=webcrypto;
 const proof=createHmac('sha256',token).update('super-bets:scheduled-telegram:machine-v1').digest('hex'),proofHash=createHash('sha256').update(proof).digest('hex');
@@ -26,7 +27,8 @@ globalThis.fetch=async (input,opts={})=>{
   throw Error('unexpected Telegram method '+endpoint);
  }
  if(u.host==='img.thesports.com'){assert.match(u.pathname,/^\/football\/team\/[a-f0-9]{32}\.png$/);assert.equal(opts.redirect,'manual');return new Response(Uint8Array.from([137,80,78,71,13,10,26,10,...Array(20).fill(0)]),{headers:{'Content-Type':'image/png'}});}
- assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');assert.equal(opts.redirect,'error','never forward database credentials across redirects');
+ assert.equal(u.host,'zrjrkbpjmkqveeyosavn.supabase.co');assert.equal(opts.redirect,'manual','never forward database credentials across redirects');
+ if(dbRedirect)return new Response(null,{status:302,headers:{Location:'https://untrusted.invalid/redirect'}});
  if(u.pathname==='/rest/v1/rpc/sb_admin_register_telegram_dispatch'){assert.equal(opts.headers.Authorization,bearer);assert.deepEqual(body,{p_hash:proofHash});machineRegistered=true;return reply(true);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_claim_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!machineRegistered||!job||job.claimed||rows.has(String(job.p.id)))return reply(null);job.claimed=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:'sending'});return reply(job.p);}
  if(u.pathname==='/rest/v1/rpc/sb_telegram_finish_scheduled'){assert.match(opts.headers.Authorization,/^Bearer eyJ/);assert.equal(body.p_proof,proof);const job=jobs.get(body.p_ticket);if(!job?.claimed||job.finished)return reply(false);job.finished=true;rows.set(String(job.p.id),{prediction_id:job.p.id,state:body.p_state,message_id:body.p_message_id,message_kind:body.p_kind,last_status:body.p_state==='posted'?job.p.status:null});return reply(true);}
@@ -47,6 +49,7 @@ globalThis.fetch=async (input,opts={})=>{
 const call=(path,body,options={})=>worker.fetch(new Request('https://test.invalid/api/telegram/'+path,{method:body?'POST':'GET',headers:{...(options.auth===false?{}:{Authorization:bearer}),...(body?{'Content-Type':'application/json'}:{}),...(options.origin?{Origin:options.origin}:{})},...(body?{body:JSON.stringify(body)}:{})}),options.env??{TELEGRAM_BOT_TOKEN:token},{});
 let r=await call('status',null,{auth:false});assert.equal(r.status,401);assert.equal(calls.length,0);assert.match(r.headers.get('Cache-Control'),/no-store/);
 authorized=false;r=await call('prediction',{id:123,action:'publish'});assert.equal(r.status,403);assert.equal(calls.length,0);authorized=true;
+dbRedirect=true;r=await call('status');assert.equal(r.status,502);assert.equal(calls.length,0,'a redirect must stop before contacting Telegram');dbRedirect=false;
 r=await call('status',null,{env:{}});assert.equal((await r.json()).connected,false);assert.equal(calls.length,0);
 r=await call('status');assert.equal((await r.json()).connected,true);assert.equal(calls.length,2);assert.equal(calls[0].method,'GET');assert.equal(calls[1].method,'GET');
 r=await call('prediction',{id:123,action:'publish'},{origin:'https://other.invalid'});assert.equal(r.status,403);assert.equal(calls.length,2);

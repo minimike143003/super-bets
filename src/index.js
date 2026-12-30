@@ -436,7 +436,10 @@ const TG_SUPABASE='https://zrjrkbpjmkqveeyosavn.supabase.co';
 const TG_ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyanJrYnBqbWtxdmVleW9zYXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NDcyNzIsImV4cCI6MjExMzUyMzI3Mn0.7ImyARJwo863CJQbjT2uF3EC7BARv1I3CvJ3ZTT2NRw';
 const tgReply=(data,status=200,extra={})=>json(data,status,{'Cache-Control':'private, no-store',...extra});
 async function tgDb(path,bearer,method='GET',body){
- const r=await fetch(TG_SUPABASE+path,{method,headers:{apikey:TG_ANON,Authorization:bearer,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(7000),redirect:'error'});
+ const r=await fetch(TG_SUPABASE+path,{method,headers:{apikey:TG_ANON,Authorization:bearer,Accept:'application/json','Content-Type':'application/json',Prefer:'return=representation'},...(body===undefined?{}:{body:JSON.stringify(body)}),signal:AbortSignal.timeout(7000),redirect:'manual'});
+ // Older Workers compatibility dates reject redirect:'error' before sending.
+ // Never follow a redirect carrying Supabase credentials; fail closed instead.
+ if(r.status>=300&&r.status<400)throw Error('Unexpected database redirect');
  let data=null;try{data=await r.json();}catch{}return {ok:r.ok,status:r.status,data};
 }
 async function tgAdmin(request){
