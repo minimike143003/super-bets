@@ -2,11 +2,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const source=fs.readFileSync('pwa/entities.js','utf8');
 const env={document:{addEventListener(){},querySelectorAll(){return[]}},location:{origin:'https://example.test'},URL,Date,window:{},console};
 vm.createContext(env);
-vm.runInContext(source.replace(/\}\)\(\);\s*$/,'this.h={basketPosition,basketMeta,basketRecent,basketTeamOverview,basketSeason,basketPlayerOverview,basketStandings,basketWinPct,basketVerifiedDetail,basketLogPlayer,basketPlayed,basketRosterView,basketCandidateSlug,history,wdHistory,playerAttr};})();'),env);
+vm.runInContext(source.replace(/\}\)\(\);\s*$/,'this.h={basketLiveLabel,basketPosition,basketMeta,basketRecent,basketTeamOverview,basketSeason,basketPlayerOverview,basketStandings,basketWinPct,basketVerifiedDetail,basketLogPlayer,basketPlayed,basketRosterView,basketCandidateSlug,history,wdHistory,playerAttr};})();'),env);
 assert(env.h);const h=env.h,t={name:'Home Team',slug:'home-team',logo:'https://example.test/team.png'};
 const fixture={time:'2026-01-02T02:00:00Z',status:'finished',home:'Home Team',home_slug:'home-team',away:'Away Team',away_slug:'away-team',home_score:'112',away_score:'108',url:'/basketball/match/away-team-vs-home-team/'};
 const player={name:'Ada Player',slug:'ada-player',logo:'https://example.test/player.png',position:'SG',height_cm:198,number:0};
-assert.equal(h.basketPosition(player),'Base lançador');assert(h.basketMeta(player).includes('N.º 0'));assert(h.basketMeta(player).includes('198 cm'));
+assert.equal(h.basketPosition(player),'Base lançador');assert.equal(h.basketPosition({...player,position_code:'S'}),'Base lançador');assert.equal(h.basketPosition({position:'SF',position_code:'S'}),'Extremo');assert.equal(h.basketPosition({position:'PF',position_code:'P'}),'Extremo-poste');assert.equal(h.basketPosition({position:'Base lançador'}),'Base lançador');assert.equal(h.basketPosition({position:'unknown',position_code:'PG'}),'Base');assert(h.playerAttr({...player,position_code:'S'},t,'basketball').includes('data-sb-position="Base lançador"'));assert.equal(h.basketLiveLabel('4th quarter'),'4.º quarto');assert(h.basketMeta(player).includes('N.º 0'));assert(h.basketMeta(player).includes('198 cm'));
 const recent=h.basketRecent([fixture,{...fixture,home_score:null},{...fixture,time:'2026-01-01T02:00:00Z',home_score:105,away_score:115},{...fixture,time:'2026-01-03T02:00:00Z',home_score:100,away_score:100}],t);
 assert.equal(recent.length,2);assert.equal(recent[0].result,'V');assert.equal(recent[1].result,'D');
 const team={sport:'basketball',kind:'team',name:t.name,data:{team:t,matches:[fixture],squad:[player]},matchRows:[]};
