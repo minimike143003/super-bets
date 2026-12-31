@@ -24,7 +24,8 @@ function kickoff(g){const day=str(first(g,"date","match_date","fixture_date")),r
 function scoreValue(v){const t=String(v??"").trim();return /^\d{1,3}$/.test(t)?Number(t):null;}
 function fixture(g,modality){
  const h=teamFrom(g,"home"),a=teamFrom(g,"away"),id=str(first(g,"id","match_id","fixture_id","event_id","matchId")),slug=str(first(g,"slug","match_slug","matchSlug"));const path=str(g.url).split("/").filter(Boolean);
- const resolvedId=valid(id)?id:valid(path.at(-1))?path.at(-1):"",resolvedSlug=valid(slug)?slug:valid(path.at(-2))?path.at(-2):"";
+ const slugOnly=modality==="basketball"&&path.length===3&&path[0]==="basketball"&&path[1]==="match";
+ const resolvedId=valid(id)?id:!slugOnly&&valid(path.at(-1))?path.at(-1):"",resolvedSlug=valid(slug)&&!(slugOnly&&slug==="match")?slug:slugOnly?path.at(-1):valid(path.at(-2))?path.at(-2):"";
  if(!h.name||!a.name||(!resolvedId&&!resolvedSlug))return null;
  const s=sportOf(modality),hs=scoreValue(first(g,"home_score","score_home","home_goals","home_points")),as=scoreValue(first(g,"away_score","score_away","away_goals","away_points"));
  return {id:resolvedId,slug:resolvedSlug,key:s+":"+(resolvedId||resolvedSlug),sport:s,home:h.name,away:a.name,homeSlug:h.slug,awaySlug:a.slug,homeLogo:h.logo,awayLogo:a.logo,competition:str(first(g,"competition","competition_name","league_name","league")),time:kickoff(g),status:fixtureState(g),clock:str(first(g,"live_minute","minute","status_text")),hs,as,raw:g};

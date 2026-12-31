@@ -854,8 +854,11 @@ export default {
     if (url.pathname === "/api/live-detail") {
       if (request.method !== "GET") return json({ error: "Método não permitido." }, 405, { "Allow": "GET" });
       const sport = (url.searchParams.get("sport") || "football").toLowerCase();
-      const id = (url.searchParams.get("id") || "").trim();
-      const slug = (url.searchParams.get("slug") || "").trim();
+      let id = (url.searchParams.get("id") || "").trim();
+      let slug = (url.searchParams.get("slug") || "").trim();
+      // Legacy basketball URLs treated the team-pair slug as an internal ID.
+      // Route those old PWA links to the provider's slug lookup instead.
+      if(sport==="basketball"&&/^[a-z0-9_-]+-vs-[a-z0-9_-]+$/i.test(id)&&(!slug||slug==="match"||slug===id)){slug=id;id="";}
       if (!["football", "basketball"].includes(sport)) return json({ error: "Modalidade inválida." }, 400);
       if ((!id && !slug) || (id && !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) || (slug && !/^[a-zA-Z0-9_-]{1,160}$/.test(slug))) return json({ error: "Identificador do jogo inválido." }, 400);
       const cache = caches.default;
@@ -878,6 +881,14 @@ export default {
           const data = await response.json();
           if (data && !data.error && data.success !== false) {
             const match=data.match||data.fixture||data.data?.match||data.data||data;
+            if(sport==="basketball"){
+              const explicit=String(match.id||match.match_id||match.fixture_id||"");
+              const path=String(match.url||"").split(/[?#]/)[0].split("/").filter(Boolean);
+              const actualSlug=String(match.slug||match.match_slug||(path.length===3&&path[1]==="match"?path[2]:path.length>3&&path[1]==="match"?path[2]:""));
+              if((candidate.key==="id"&&explicit&&explicit!==candidate.value)||(candidate.key==="slug"&&actualSlug&&actualSlug!==candidate.value)){
+                lastError="A fonte devolveu outro encontro.";continue;
+              }
+            }
             const state=String(match?.status||match?.status_type||match?.state||match?.fixture_status||match?.status_text||match?.status_label||"").toLowerCase().replace(/[ -]+/g,"_");
             const ended=["finished","ft","ended","complete","completed","after_extra_time","after_penalties","aet","full_time","cancelled","canceled","postponed"].includes(state);
             const scheduled=/^(upcoming|scheduled|not_started|ns|timed)$/.test(state);
@@ -918,7 +929,7 @@ export default {
         const states = status === "all" ? ["live", "upcoming", "finished"] : [status];
         const jobs = coverage==="competition"?dates.map(dayValue=>({dayValue,state:status,competition:competitionSlug})):coverage==="priority"?dates.flatMap(dayValue=>priorityLeagues.map(competition=>({dayValue,state:status,competition}))):dates.flatMap(dayValue=>states.map(state=>({dayValue,state,competition:""})));
         const batches = new Array(jobs.length),failures=[];
-        const identity=m=>String(m.id||m.match_id||m.fixture_id||m.url||m.slug||[m.home,m.away,m.date,m.time].join("|"));
+        const identity=m=>String(m.id||m.match_id||m.fixture_id||(sport==="basketball"&&m.time?[(m.url||m.slug||[m.home,m.away].join("|")),m.time].join("|"):m.url||m.slug||[m.home,m.away,m.date,m.time].join("|")));
         let cursor = 0,sourceLimited=false;
         const fetchFixtures = async ({dayValue, state, competition}) => {
           const stateKey=new Request(new URL("/api/live-state-cache?"+new URLSearchParams({sport,date:dayValue,state,competition,v:"1"}),url.origin));

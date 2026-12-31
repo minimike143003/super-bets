@@ -37,8 +37,9 @@ function write(key,item){
 // Preview only an exact fixture from the same sport. Slugs are reused
 // across seasons, so a slug-only match needs an explicit date and uniqueness.
 function identity(row){
- const nested=row?.match||row?.fixture||{},path=String(row?.url||"").split("/").filter(Boolean);
- return {id:String(row?.id||row?.match_id||row?.fixture_id||row?.event_id||row?.matchId||nested.id||nested.match_id||path.at(-1)||""),slug:String(row?.slug||row?.match_slug||row?.matchSlug||nested.slug||path.at(-2)||"")};
+ const nested=row?.match||row?.fixture||{},path=String(row?.url||"").split(/[?#]/)[0].split("/").filter(Boolean),slugOnly=path.length===3&&path[0]==="basketball"&&path[1]==="match";
+ const id=String(row?.id||row?.match_id||row?.fixture_id||row?.event_id||row?.matchId||nested.id||nested.match_id||(!slugOnly?path.at(-1):"")||""),slug=String(row?.slug||row?.match_slug||row?.matchSlug||nested.slug||(slugOnly?path.at(-1):path.at(-2))||"");
+ return {id,slug:slugOnly&&slug==="match"?path.at(-1):slug};
 }
 const validId=(x,max=160)=>typeof x==="string"&&x.length>0&&x.length<=max&&/^[a-zA-Z0-9_-]+$/.test(x);
 function findMatch(sport,day,id,slug){

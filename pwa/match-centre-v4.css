@@ -98,3 +98,16 @@ html[data-sb-theme]:not([data-sb-theme="purple"]) #detailOverlay{--mc4-paper:rgb
 @media(max-width:350px){#detailOverlay #detailContent .match-hero-score{font-size:27px!important}#detailOverlay #detailContent .mc-tab-primary .detail-tab{font-size:10px!important}#detailOverlay #detailContent .match-hero-team .mc-score-team-name{font-size:12px!important}#detailOverlay #detailContent .mc-kickoff{white-space:normal!important}}
 
 @media(max-width:720px){#detailOverlay #detailContent .mc-scoreboard[data-mc-sport="basketball"] .match-hero-score{font-size:clamp(18px,5.2vw,24px)!important;letter-spacing:-.04em!important}}
+
+/* Basketball: compact period and player tables, scroll horizontally on phones. */
+#detailOverlay #detailContent .sb-basket-periods{margin-bottom:12px}
+#detailOverlay #detailContent .sb-basket-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+#detailOverlay #detailContent .sb-basket-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+#detailOverlay #detailContent .sb-basket-table th,#detailOverlay #detailContent .sb-basket-table td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--mc4-edge)}
+#detailOverlay #detailContent .sb-basket-table th:first-child{text-align:left;white-space:normal;min-width:125px}
+#detailOverlay #detailContent .sb-basket-table thead th{font-size:11px;color:var(--mc4-muted);font-weight:600}
+#detailOverlay #detailContent .sb-basket-table .mc-stats-team{justify-content:flex-start;gap:7px;min-width:110px}
+#detailOverlay #detailContent .sb-basket-table .mc-stats-team img{width:22px;height:22px;object-fit:contain}
+#detailOverlay #detailContent .sb-basket-table tbody tr:last-child>*{border-bottom:0}
+#detailOverlay #detailContent .sb-basket-note{display:block;color:var(--mc4-muted);line-height:1.55;padding:8px 4px;font-size:11px}
+@media(max-width:720px){#detailOverlay #detailContent .sb-basket-table th,#detailOverlay #detailContent .sb-basket-table td{padding:9px 8px}#detailOverlay #detailContent .sb-basket-table{font-size:12px}}

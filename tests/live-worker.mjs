@@ -10,3 +10,12 @@ let r=await request(p+'live');assert.equal(r.status,200);assert.match(r.headers.
 r=await request(p+'all');data=await r.json();assert.equal(data.matches.length,3);assert.equal(calls.length,3,'full request reuses live-state bucket');assert.equal(data.matches.find(g=>g.id==='42')._sbObservedAt,timestamp);
 r=await request('/api/live-detail?sport=football&id=42');assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/max-age=6/);data=await r.json();assert(Number.isFinite(data._sbObservedAt));assert.equal(data.match.id,'42');
 console.log('PASS worker: independent state caching, observed time preserved, live details fast cache');
+
+const basketballCalls=[];
+globalThis.fetch=async input=>{
+ const u=new URL(String(input));basketballCalls.push(u);
+ if(u.pathname.includes('/widget/match/')&&u.searchParams.get('slug')==='phoenix-suns-vs-philadelphia-76ers')return Response.json({match:{id:'4wyrn1to3lv3q86',home:'Phoenix Suns',away:'Philadelphia 76ers',url:'/basketball/match/phoenix-suns-vs-philadelphia-76ers/',status:'live',status_text:'3rd quarter',periods:[{label:'Q1',home:26,away:33}],home_score:105,away_score:107,box_score:{home:[{name:'Player',pts:26}],away:[]}}});
+ return new Response('Not found',{status:404});
+};
+r=await request('/api/live-detail?sport=basketball&id=phoenix-suns-vs-philadelphia-76ers&slug=match');assert.equal(r.status,200);data=await r.json();assert.equal(data.match.home_score,105);assert.equal(data.match.periods[0].home,26);assert.equal(basketballCalls.length,1);assert.equal(basketballCalls[0].searchParams.get('slug'),'phoenix-suns-vs-philadelphia-76ers');assert.equal(basketballCalls[0].searchParams.get('id'),null);
+console.log('PASS basketball old fixture URLs resolve through the provider slug lookup');

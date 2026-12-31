@@ -1,0 +1,25 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('pwa/games-runtime-v14.js','utf8');
+const read=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
+const env={sport:'basketball',field:(o,ks,d='')=>ks.map(k=>o?.[k]).find(v=>v!==undefined&&v!==null&&v!=='')??d,
+ esc:v=>String(v??'').replace(/[<>&"']/g,'_'), matchKickoff:g=>g.time, kickoffLabel:()=> '20:00',mcStatsTeam:n=>n};
+vm.createContext(env);
+vm.runInContext(read('function sbFixtureRef(','function tickLiveClocks(')+read('function statusOf(','function sbPaintMatchdaySpotlight(')+read('function sbBasketballPeriods(','function mcHalftime(')+'\nthis.h={sbFixtureRef,liveClockInfo,statusOf,mcStatus,sbBasketballPeriods,sbBasketballPlayers};',env);
+const h=env.h,fixture={home:'Phoenix Suns',away:'Philadelphia 76ers',status:'live',status_text:'3rd quarter',live_minute:null,home_score:'105',away_score:'107',url:'/basketball/match/phoenix-suns-vs-philadelphia-76ers/',time:'2026-12-31T02:00:00Z'};
+assert.equal(h.sbFixtureRef(fixture,'basketball').id,'');
+assert.equal(h.sbFixtureRef(fixture,'basketball').slug,'phoenix-suns-vs-philadelphia-76ers');
+assert.equal(h.sbFixtureRef({...fixture,id:'4wyrn1to3lv3q86'},'basketball').id,'4wyrn1to3lv3q86');
+assert.equal(h.sbFixtureRef({url:'/football/match/teams/abc123/'},'football').id,'abc123');
+assert.equal(h.liveClockInfo(fixture).label,'Q3');assert.equal(h.liveClockInfo(fixture).minute,null);
+assert.equal(h.liveClockInfo({...fixture,status_text:'Overtime'}).label,'Prolongamento');
+assert.equal(h.liveClockInfo({...fixture,status_text:'Halftime'}).label,'Intervalo');
+assert.equal(h.liveClockInfo({...fixture,status:'finished'}).label,'Terminado');
+assert.equal(h.liveClockInfo({...fixture,status:'upcoming'}).label,'20:00');
+assert.equal(h.statusOf({...fixture,status:'4th quarter'}),'live');
+const rendered=h.sbBasketballPeriods({...fixture,periods:[{label:'Q1',home:0,away:33},{label:'Q2',home:29,away:25},{label:'Q3',home:18,away:null}]},fixture);
+assert(rendered.includes('Q1')&&rendered.includes('Q3')&&rendered.includes('105')&&rendered.includes('107')&&rendered.includes('<td>0</td>')&&rendered.includes('<td>—</td>'));
+assert(h.sbBasketballPeriods({},fixture).includes('ainda não'));
+const players=h.sbBasketballPlayers({box_score:{home:[{name:'Player A',min:25,pts:26,reb:0,ast:4}],away:[]}},fixture);
+assert(players.includes('Player A')&&players.includes('<td>26</td>')&&players.includes('<td>0</td>')&&players.includes('<td>—</td>'));
+assert(src.includes('fetchMatchRange(sport,"live"')&&src.includes('if(sport==="basketball"){const prev=known.get(fixtureIdentity(g))'));
+console.log('PASS basketball: slug-only refs, real periods, no fake clock, three-digit score and box score with explicit unknowns');
