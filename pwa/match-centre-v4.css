@@ -111,3 +111,89 @@ html[data-sb-theme]:not([data-sb-theme="purple"]) #detailOverlay{--mc4-paper:rgb
 #detailOverlay #detailContent .sb-basket-table tbody tr:last-child>*{border-bottom:0}
 #detailOverlay #detailContent .sb-basket-note{display:block;color:var(--mc4-muted);line-height:1.55;padding:8px 4px;font-size:11px}
 @media(max-width:720px){#detailOverlay #detailContent .sb-basket-table th,#detailOverlay #detailContent .sb-basket-table td{padding:9px 8px}#detailOverlay #detailContent .sb-basket-table{font-size:12px}}
+
+/* Dedicated basketball centre: match data, not football-derived indicators. */
+#detailOverlay #detailContent :is(.sb-basket-overview,.sb-basket-panel,.sb-basket-players){min-width:0}
+#detailOverlay #detailContent .sb-basket-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#detailOverlay #detailContent .sb-basket-overview .sb-basket-periods{margin-bottom:0}
+#detailOverlay #detailContent .sb-basket-panel{margin-bottom:12px}
+#detailOverlay #detailContent .sb-basket-overview .sb-basket-panel{margin-bottom:0}
+#detailOverlay #detailContent .sb-basket-game-pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--mc4-edge);border-radius:11px;background:var(--mc4-paper);overflow:hidden}
+#detailOverlay #detailContent .sb-basket-game-pulse>div{display:grid;align-content:center;justify-items:center;gap:6px;min-height:90px;padding:12px 8px;text-align:center}
+#detailOverlay #detailContent .sb-basket-game-pulse>div+div{border-left:1px solid var(--mc4-edge)}
+#detailOverlay #detailContent .sb-basket-game-pulse small{font-size:11px;font-weight:650;color:var(--mc4-muted)}
+#detailOverlay #detailContent .sb-basket-game-pulse strong{font-size:28px;line-height:1;font-weight:820;color:var(--mc4-ink);font-variant-numeric:tabular-nums}
+#detailOverlay #detailContent .sb-basket-game-pulse b{font-size:14px;color:var(--mc4-accent);overflow-wrap:anywhere;line-height:1.2}
+#detailOverlay #detailContent .sb-basket-legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 14px}
+#detailOverlay #detailContent .sb-basket-legend>span{display:flex;align-items:center;gap:7px;min-width:0}
+#detailOverlay #detailContent .sb-basket-legend>span:last-child{justify-content:flex-end;text-align:right}
+#detailOverlay #detailContent .sb-basket-legend .mc-stats-team{min-width:0;gap:6px;flex-wrap:nowrap;justify-content:flex-start}
+#detailOverlay #detailContent .sb-basket-legend .mc-stats-team b{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+#detailOverlay #detailContent .sb-basket-legend .mc-stats-team img{width:26px;height:26px;object-fit:contain}
+#detailOverlay #detailContent .sb-basket-legend i{width:9px;height:9px;min-width:9px;border-radius:50%;display:block}
+#detailOverlay #detailContent :is(.sb-basket-legend,.sb-basket-quarter-bars) .home{background:var(--mc4-home)}
+#detailOverlay #detailContent :is(.sb-basket-legend,.sb-basket-quarter-bars) .away{background:var(--mc4-away)}
+#detailOverlay #detailContent .sb-basket-period-chart{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+#detailOverlay #detailContent .sb-basket-quarter{min-width:0;border:1px solid var(--mc4-edge);background:var(--mc4-soft);border-radius:9px;padding:12px;display:grid;gap:9px}
+#detailOverlay #detailContent .sb-basket-quarter.current{border-color:var(--mc4-focus);background:var(--mc4-selected)}
+#detailOverlay #detailContent .sb-basket-quarter-head{display:flex;justify-content:space-between;align-items:center;gap:3px;flex-wrap:wrap;font-size:12px;color:var(--mc4-muted)}
+#detailOverlay #detailContent .sb-basket-quarter-head span{font-size:10px;font-weight:800;color:var(--mc4-live)}
+#detailOverlay #detailContent .sb-basket-quarter-score{display:flex;align-items:baseline;justify-content:center;gap:10px;font-variant-numeric:tabular-nums}
+#detailOverlay #detailContent .sb-basket-quarter-score strong{font-size:24px;color:var(--mc4-ink);font-weight:820}
+#detailOverlay #detailContent .sb-basket-quarter-score span{color:var(--mc4-muted)}
+#detailOverlay #detailContent .sb-basket-quarter-bars{display:grid;gap:5px}
+#detailOverlay #detailContent .sb-basket-quarter-bars>div,#detailOverlay #detailContent .sb-basket-shoot-track{background:var(--mc4-paper);height:7px;border-radius:7px;overflow:hidden}
+#detailOverlay #detailContent .sb-basket-quarter-bars i,#detailOverlay #detailContent .sb-basket-shoot-track i{height:100%;display:block;border-radius:7px}
+#detailOverlay #detailContent .sb-basket-quarter>small{font-size:11px;color:var(--mc4-muted);min-height:2em;line-height:1.3;overflow-wrap:anywhere}
+#detailOverlay #detailContent .sb-basket-progress{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}
+#detailOverlay #detailContent .sb-basket-progress>div{display:grid;gap:4px;padding:10px;background:var(--mc4-soft);border:1px solid var(--mc4-edge);border-radius:8px;text-align:center}
+#detailOverlay #detailContent .sb-basket-progress b,#detailOverlay #detailContent .sb-basket-progress small{font-size:11px;color:var(--mc4-muted)}
+#detailOverlay #detailContent .sb-basket-progress strong{font-size:16px;color:var(--mc4-ink);font-variant-numeric:tabular-nums}
+#detailOverlay #detailContent .sb-basket-leaders,#detailOverlay #detailContent .sb-basket-shooting{display:grid}
+#detailOverlay #detailContent :is(.sb-basket-leaders,.sb-basket-shooting)>article{padding:10px 0;border-top:1px solid var(--mc4-edge)}
+#detailOverlay #detailContent :is(.sb-basket-leaders,.sb-basket-shooting) h4{margin:0 0 10px;text-align:center;color:var(--mc4-muted);font-size:12px;font-weight:730}
+#detailOverlay #detailContent :is(.sb-basket-leaders,.sb-basket-shooting)>article>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#detailOverlay #detailContent .sb-basket-leader-person{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;min-width:0}
+#detailOverlay #detailContent .sb-basket-leader-person.away{grid-template-columns:auto minmax(0,1fr) auto;direction:rtl;text-align:right}
+#detailOverlay #detailContent .sb-basket-leader-person.away>*{direction:ltr}
+#detailOverlay #detailContent .sb-basket-avatar{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;background:var(--mc4-soft);border:1px solid var(--mc4-edge);border-radius:50%;overflow:hidden}
+#detailOverlay #detailContent .sb-basket-avatar i{font-style:normal;color:var(--mc4-muted);font-size:11px;font-weight:700}
+#detailOverlay #detailContent .sb-basket-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--mc4-soft)}
+#detailOverlay #detailContent .sb-basket-leader-person b{display:block;color:var(--mc4-ink);font-size:13px;overflow-wrap:anywhere;line-height:1.2}
+#detailOverlay #detailContent .sb-basket-leader-person small{display:block;color:var(--mc4-muted);font-size:10px;line-height:1.3}
+#detailOverlay #detailContent .sb-basket-leader-person strong{font-size:22px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--mc4-accent)}
+#detailOverlay #detailContent .sb-basket-shoot-side{display:grid;gap:6px;min-width:0}
+#detailOverlay #detailContent .sb-basket-shoot-side>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+#detailOverlay #detailContent .sb-basket-shoot-side.away>div:first-child{flex-direction:row-reverse}
+#detailOverlay #detailContent .sb-basket-shoot-side strong{color:var(--mc4-ink);font-size:20px;font-variant-numeric:tabular-nums}
+#detailOverlay #detailContent .sb-basket-shoot-side small{color:var(--mc4-muted);font-size:12px;font-variant-numeric:tabular-nums}
+#detailOverlay #detailContent .sb-basket-shoot-track{height:8px;background:var(--mc4-soft)}
+#detailOverlay #detailContent .sb-basket-shoot-side.home .sb-basket-shoot-track i{background:var(--mc4-home);margin-left:auto}
+#detailOverlay #detailContent .sb-basket-shoot-side.away .sb-basket-shoot-track i{background:var(--mc4-away)}
+#detailOverlay #detailContent .sb-basket-selector{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px;padding:4px;border:1px solid var(--mc4-edge);background:var(--mc4-soft);border-radius:9px}
+#detailOverlay #detailContent .sb-basket-selector button{flex:1 1 0;min-width:64px;min-height:42px;border:1px solid transparent;border-radius:7px;white-space:normal;background:transparent;color:var(--mc4-muted);font-weight:700;font-size:12px;line-height:1.2;padding:6px}
+#detailOverlay #detailContent .sb-basket-selector button[aria-pressed=true]{background:var(--mc4-paper);border-color:var(--mc4-focus);color:var(--mc4-accent)}
+#detailOverlay #detailContent .sb-basket-player-table th:first-child{position:sticky;left:0;z-index:2;background:var(--mc4-paper);min-width:160px;max-width:210px}
+#detailOverlay #detailContent .sb-basket-player-table tbody th{font-weight:650}
+#detailOverlay #detailContent .sb-basket-player-table thead th button{border:0;background:transparent;color:inherit;font:inherit;min-height:40px;padding:0 4px;white-space:nowrap;cursor:pointer}
+#detailOverlay #detailContent .sb-basket-player-table thead th[aria-sort]{color:var(--mc4-accent)}
+#detailOverlay #detailContent .sb-basket-player-name{display:flex;align-items:center;gap:7px;white-space:normal}
+#detailOverlay #detailContent .sb-basket-player-name b{font-size:12px;display:block;line-height:1.25}
+#detailOverlay #detailContent .sb-basket-player-name small{display:block;color:var(--mc4-muted);font-size:10px}
+#detailOverlay #detailContent .sb-basket-player-name .sb-basket-avatar{width:32px;height:32px}
+#detailOverlay #detailContent .sb-basket-players .mc-overview-head>small{color:var(--mc4-muted);font-size:11px}
+@media(min-width:950px){#detailOverlay #detailContent .sb-basket-overview{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#detailOverlay #detailContent .sb-basket-overview>.sb-basket-game-pulse,#detailOverlay #detailContent .sb-basket-overview>.sb-basket-periods,#detailOverlay #detailContent .sb-basket-overview>.mc-related-quick{grid-column:1/-1}}
+@media(max-width:720px){
+ #detailOverlay #detailContent .sb-basket-game-pulse>div{padding:9px 4px;min-height:78px}
+ #detailOverlay #detailContent .sb-basket-game-pulse strong{font-size:24px}
+ #detailOverlay #detailContent .sb-basket-game-pulse b{font-size:12px}
+ #detailOverlay #detailContent .sb-basket-period-chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #detailOverlay #detailContent .sb-basket-quarter{padding:10px}
+ #detailOverlay #detailContent .sb-basket-leader-person{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ #detailOverlay #detailContent .sb-basket-leader-person.away{grid-template-columns:minmax(0,1fr) auto}
+ #detailOverlay #detailContent .sb-basket-leader-person .sb-basket-avatar{grid-column:1/-1;width:36px;height:36px}
+ #detailOverlay #detailContent .sb-basket-leader-person b{font-size:12px}
+ #detailOverlay #detailContent .sb-basket-leader-person strong{font-size:20px}
+ #detailOverlay #detailContent .sb-basket-player-table th:first-child{min-width:136px;max-width:150px}
+ #detailOverlay #detailContent .sb-basket-player-name .sb-basket-avatar{width:27px;height:27px}
+}
