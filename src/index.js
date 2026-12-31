@@ -78,11 +78,12 @@ async function wdEntities(ids,props){
  const d=await wdApi({action:"wbgetentities",ids:ids.join("|"),props,languages:"pt|en",languagefallback:"1"});
  return d.entities||{};
 }
-async function wdCareer(name,club,birth){
+async function wdCareer(name,club,birth,sport="football"){
+ const basketball=sport==="basketball",sportId=basketball?"Q5372":"Q2736",occupationId=basketball?"Q3665646":"Q937857";
  const search=await wdApi({action:"wbsearchentities",search:name,language:"en",uselang:"en",type:"item",limit:"8"});
  const ids=[...new Set((search.search||[]).map(x=>x.id).filter(wdQ))];
  if(!ids.length)return {status:"unmatched",rows:[]};
- const candidates=Object.values(await wdEntities(ids,"labels|aliases|claims")).filter(e=>wdNames(e).some(n=>wdClean(n)===wdClean(name))&&wdClaims(e,"P31").some(c=>wdV(c.mainsnak)?.id==="Q5")&&(wdClaims(e,"P641").some(c=>wdV(c.mainsnak)?.id==="Q2736")||wdClaims(e,"P106").some(c=>wdV(c.mainsnak)?.id==="Q937857")));
+ const candidates=Object.values(await wdEntities(ids,"labels|aliases|claims")).filter(e=>wdNames(e).some(n=>wdClean(n)===wdClean(name))&&wdClaims(e,"P31").some(c=>wdV(c.mainsnak)?.id==="Q5")&&(wdClaims(e,"P641").some(c=>wdV(c.mainsnak)?.id===sportId)||wdClaims(e,"P106").some(c=>wdV(c.mainsnak)?.id===occupationId)));
  const teams=[...new Set(candidates.flatMap(e=>wdClaims(e,"P54").map(c=>wdV(c.mainsnak)?.id)).filter(wdQ))];
  if(teams.length>50)return {status:"unmatched",rows:[]};
  const labels=await wdEntities(teams,"labels|aliases|descriptions|claims");
@@ -100,8 +101,8 @@ async function wdCareer(name,club,birth){
   if(!start&&!end)continue;
   const key=id+"|"+(start?.label||"")+"|"+(end?.label||"");if(seen.has(key))continue;seen.add(key);
   const classification=[...Object.values(team?.descriptions||{}).map(v=>v.value),...wdNames(team)].join(" ");
-  const national=/national (?:association )?(?:football|soccer|under|men|women)|national team|sele[cç][aã]o|equipa nacional/i.test(classification);
-  const matches=wdCount(wdQual(c,"P1350")),goals=wdCount(wdQual(c,"P1351"));
+  const national=/national (?:association )?(?:football|soccer|basketball|under|men|women)|national team|sele[cç][aã]o|equipa nacional/i.test(classification);
+  const matches=wdCount(wdQual(c,"P1350")),goals=basketball?null:wdCount(wdQual(c,"P1351"));
   const image=wdClaims(team,national?"P41":"P154").map(x=>wdV(x.mainsnak)).find(x=>typeof x==="string"&&x.length<250)||"";
   const short=wdClaims(team,"P1813").map(x=>wdV(x.mainsnak)).find(x=>x?.language==="pt")?.text||wdClaims(team,"P1813").map(x=>wdV(x.mainsnak)).find(x=>x?.language==="en")?.text||"";
   const uefaId=wdClaims(team,"P7361").map(x=>wdV(x.mainsnak)).find(x=>/^[1-9]\d{0,6}$/.test(String(x)))||"";
@@ -840,13 +841,14 @@ export default {
 
     if (url.pathname === "/api/player-career") {
       if(request.method!=="GET")return json({error:"Método não permitido."},405,{"Allow":"GET"});
-      const name=(url.searchParams.get("name")||"").trim(),club=(url.searchParams.get("club")||"").trim();
+      const name=(url.searchParams.get("name")||"").trim(),club=(url.searchParams.get("club")||"").trim(),sport=url.searchParams.get("sport")||"football";
+      if(!["football","basketball"].includes(sport))return json({error:"Modalidade inválida."},400,{"Cache-Control":"no-store"});
       const rawBirth=url.searchParams.get("birth")||"",birth=/^\d{4}-\d{2}-\d{2}$/.test(rawBirth)?rawBirth:"";
       if(name.length<3||name.length>100||club.length>100||(!club&&!birth)||!/[\p{L}]/u.test(name))return json({error:"Identidade insuficiente."},400,{"Cache-Control":"no-store"});
-      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth,version:"4"}),url.origin));
+      const cache=caches.default,key=new Request(new URL("/api/player-career?"+new URLSearchParams({name:wdClean(name),club:wdClub(club),birth,sport,version:"5"}),url.origin));
       const cached=await cache.match(key);if(cached)return cached;
       try{
-        const data=await wdCareer(name,club,birth),ttl=data.status==="ok"?86400:3600;
+        const data=await wdCareer(name,club,birth,sport),ttl=data.status==="ok"?86400:3600;
         const result=json({data},200,{"Cache-Control":"public, max-age="+ttl+", s-maxage="+ttl});
         try{await cache.put(key,result.clone());}catch{}return result;
       }catch(e){return json({error:"Historial complementar temporariamente indisponível."},502,{"Cache-Control":"no-store"});}

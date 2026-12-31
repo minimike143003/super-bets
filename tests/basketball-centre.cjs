@@ -6,7 +6,7 @@ const names={'Field Goals':'Lançamentos de campo','3-Pointers':'Lançamentos de
 const esc=v=>String(v??'').replace(/[<>&"']/g,'_');
 const env={sport:'basketball',field,esc,matchKickoff:g=>g.time,kickoffLabel:()=>'20:00',mcStatsTeam:n=>esc(n),statusOf:g=>g.status,
  normKey:s=>String(s??'').toLowerCase().replace(/[\s_-]/g,''),statRecords:v=>(v||[]).map(r=>({name:names[r.label]||r.name||r.label,home:r.home,away:r.away})),mcComparisonRows:r=>r.map(x=>esc(x.name)).join('|'),
- hubStat:(r,k)=>String(field(r,k,'—')),mcRankedGroups:r=>[{group:'Eastern Conference',items:r.map((x,i)=>({...x,shownRank:i+1}))}],mcLeaderAvatar:()=>'',sbEntityTeamAttrs:()=>'',normaliseLiveCompetition:v=>v.toLowerCase()};
+ hubStat:(r,k)=>String(field(r,k,'—')),mcRankedGroups:r=>[{group:'Eastern Conference',items:r.map((x,i)=>({...x,shownRank:i+1}))}],mcLeaderAvatar:()=>'',sbEntityTeamAttrs:()=>'',sbEntityPlayerAttrs:()=>' data-sb-player=""',normaliseLiveCompetition:v=>v.toLowerCase()};
 vm.createContext(env);
 vm.runInContext(read('function sbBasketballPeriods(','function mcHalftime(')+read('function sbBasketWinPct(','function mcTableHtml(')+'\nthis.h={sbBasketballPeriods,sbBasketballPeriodDetail,sbBasketballPlayers,sbBasketPlayerLeaders,sbBasketballOverview,sbBasketballStats,sbBasketRatio,sbBasketShots,sbBasketRate,sbBasketWinPct,sbBasketStandings,mcStatus};',env);
 const h=env.h,ctx={home:'Home Team',away:'Away Team',competition:'NBA',slug:'national-basketball-association',sport:'basketball'};
@@ -20,7 +20,7 @@ const shot=h.sbBasketShots(env.statRecords(root.stats));assert.equal(shot[1].val
 const stats=h.sbBasketballStats(root,ctx,root.stats);assert(stats.includes('Eficácia de lançamento')&&stats.includes('15/30')&&stats.includes('0/0')&&stats.includes('75%'));assert(!stats.includes('Golos'));
 const overview=h.sbBasketballOverview(root,ctx,root.stats,{date:'31/12, 02:00',venue:'Arena'});assert(overview.includes('Pontos totais')&&overview.includes('145')&&overview.includes('Destaques individuais')&&overview.includes('com o mesmo valor')&&overview.includes('Arena'));
 const table=h.sbBasketballPlayers(root,ctx,{basketPlayerTeam:'home',basketPlayerView:'shots',basketPlayerSort:'fgpct',basketPlayerDesc:true});
-assert(table.includes('Ada Player')&&table.includes('#0')&&table.includes('https://example.test/a.png')&&table.includes('7/12')&&table.includes('58,3%')&&!table.includes('Cora Player'));
+assert(table.includes('data-sb-number')&&table.includes('Ada Player')&&table.includes('#0')&&table.includes('https://example.test/a.png')&&table.includes('7/12')&&table.includes('58,3%')&&!table.includes('Cora Player'));
 assert(table.indexOf('Ada Player')<table.indexOf('Unknown Player'));assert(table.includes('aria-sort="descending"'));
 assert(h.sbBasketballPlayers(root,ctx,{basketPlayerView:'defense'}).includes('Ressaltos ofensivos'));
 assert(!h.sbBasketballPlayers({box_score:{home:[],away:[]}},ctx).includes('<table'));assert.equal(h.sbBasketWinPct({win_pct:'.667'}),'66,7%');assert.equal(h.sbBasketWinPct({w:3,l:1,p:4}),'75%');assert.equal(h.sbBasketWinPct({w:'',l:null}),'—');

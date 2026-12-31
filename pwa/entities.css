@@ -245,3 +245,42 @@
 @media(min-width:650px){#sbEntityOverlay .se-perf-grid{grid-template-columns:repeat(auto-fit,minmax(102px,1fr))}}
 @media(max-width:600px){#sbEntityOverlay .se-performance{gap:10px}#sbEntityOverlay .se-perf-grid{gap:6px}#sbEntityOverlay .se-perf-metric{min-height:74px;padding:10px 9px}#sbEntityOverlay .se-perf-metric small{font-size:10px}#sbEntityOverlay .se-perf-panel{padding:12px;gap:12px}}
 @media(max-width:340px){#sbEntityOverlay .se-perf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Basketball profiles: semantic colours and consistently compact panels. */
+#sbEntityOverlay[data-sport="basketball"]{--se-b-paper:#21172f;--se-b-soft:#30253c;--se-b-edge:#57446c;--se-b-ink:#f7efff;--se-b-muted:#c6b7d4;--se-b-accent:#e4c2fc;--se-b-focus:#d2a8ff;--se-b-win:#a4e0b2;--se-b-loss:#ffb5c5}
+html[data-sb-theme]:not([data-sb-theme="purple"]) #sbEntityOverlay[data-sport="basketball"]{--se-b-paper:rgb(var(--sb-theme-rgb-paper));--se-b-soft:rgb(var(--sb-theme-rgb-raised));--se-b-edge:rgb(var(--sb-theme-rgb-line));--se-b-ink:rgb(var(--sb-theme-rgb-ink));--se-b-muted:rgb(var(--sb-theme-rgb-muted));--se-b-accent:rgb(var(--sb-theme-rgb-accent));--se-b-focus:rgb(var(--sb-theme-rgb-focus));--se-b-win:rgb(var(--sb-theme-rgb-green));--se-b-loss:rgb(var(--sb-theme-rgb-red))}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-card{display:grid;gap:12px;padding:15px;margin:0 0 12px;border:1px solid var(--se-b-edge)!important;background:var(--se-b-paper)!important;border-radius:12px;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-card h3,#sbEntityOverlay[data-sport="basketball"] .se-basket-standings h3{font-size:15px;font-weight:780;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:7px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-grid .se-perf-metric{min-height:84px;padding:11px 9px;border-color:var(--se-b-edge)!important;background:var(--se-b-soft)!important;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-grid .se-perf-metric small{color:var(--se-b-muted)!important;font-size:12px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-grid .se-perf-metric strong{font-size:25px;color:var(--se-b-ink)!important;font-variant-numeric:tabular-nums}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-toggle{display:flex;gap:4px}
+#sbEntityOverlay[data-sport="basketball"] :is(.se-basket-toggle button,.se-basket-head button){padding:8px 11px;min-height:38px;border:1px solid var(--se-b-edge)!important;border-radius:8px;color:var(--se-b-accent)!important;background:var(--se-b-paper)!important;font-size:12px;font-weight:720}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-toggle button[aria-pressed=true]{background:var(--se-b-soft)!important;border-color:var(--se-b-focus)!important;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-form{display:flex;flex-wrap:wrap;gap:5px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-result{display:grid;place-items:center;min-width:32px;height:32px;border:1px solid currentColor!important;border-radius:6px;font-weight:800;background:var(--se-b-paper)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-result.win{color:var(--se-b-win)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-result.loss{color:var(--se-b-loss)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-league{display:flex;align-items:center;width:100%;margin:0 0 12px;padding:12px;gap:12px;min-height:58px;text-align:left;border-radius:10px;border:1px solid var(--se-b-edge)!important;background:var(--se-b-paper)!important;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-league>span:nth-child(2){flex:1;min-width:0}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-league b,#sbEntityOverlay[data-sport="basketball"] .se-basket-league small{display:block}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-league small{color:var(--se-b-muted)!important;font-size:11px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-bio{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-bio span{border:1px solid var(--se-b-edge)!important;background:var(--se-b-paper)!important;color:var(--se-b-muted)!important;border-radius:6px;padding:5px 9px;font-size:12px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-shot-list{display:grid;gap:12px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-shot-list>div>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:center;color:var(--se-b-ink)!important;font-size:13px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-track{height:8px;margin-top:5px;background:var(--se-b-soft)!important;border-radius:4px;overflow:hidden}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-track i{height:100%;display:block;background:var(--se-b-accent)!important;border-radius:4px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-standings{margin:12px 0}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-standings h3{margin-bottom:8px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-table-team{display:flex;align-items:center;gap:7px;min-width:118px;padding:3px 0;text-align:left;background:none!important;border:0!important;color:var(--se-b-ink)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-table-team .se-image{width:26px;height:26px}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-current td{background:var(--se-b-soft)!important;font-weight:800}
+#sbEntityOverlay[data-sport="basketball"] :is(.se-basket-standings,.se-basket-log) td{font-variant-numeric:tabular-nums;white-space:nowrap}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-career-line{display:grid;grid-template-columns:35px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;border-bottom:1px solid var(--se-b-edge)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-career-line.is-current{background:var(--se-b-soft)!important}
+#sbEntityOverlay[data-sport="basketball"] .se-basket-career-line .se-career-logo{width:35px;height:35px}
+#sbEntityOverlay[data-sport="basketball"] .se-tabs button{flex:1 0 auto;min-width:0}
+@media(max-width:600px){#sbEntityOverlay[data-sport="basketball"] .se-basket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sbEntityOverlay[data-sport="basketball"] .se-basket-card{padding:10px;gap:10px}#sbEntityOverlay[data-sport="basketball"] .se-basket-grid .se-perf-metric{min-height:74px}#sbEntityOverlay[data-sport="basketball"] .se-tabs{padding:6px;gap:3px}#sbEntityOverlay[data-sport="basketball"] .se-tabs button{padding:7px 10px;min-height:44px;font-size:12px}}

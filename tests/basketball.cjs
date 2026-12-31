@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const src=fs.readFileSync('pwa/games-runtime-v14.js','utf8');
 const read=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b));
 const env={sport:'basketball',field:(o,ks,d='')=>ks.map(k=>o?.[k]).find(v=>v!==undefined&&v!==null&&v!=='')??d,
- esc:v=>String(v??'').replace(/[<>&"']/g,'_'), matchKickoff:g=>g.time, kickoffLabel:()=> '20:00',mcStatsTeam:n=>n};
+ esc:v=>String(v??'').replace(/[<>&"']/g,'_'), matchKickoff:g=>g.time, kickoffLabel:()=> '20:00',mcStatsTeam:n=>n,sbEntityPlayerAttrs:()=>""};
 vm.createContext(env);
 vm.runInContext(read('function sbFixtureRef(','function tickLiveClocks(')+read('function statusOf(','function sbPaintMatchdaySpotlight(')+read('function sbBasketballPeriods(','function mcHalftime(')+'\nthis.h={sbFixtureRef,liveClockInfo,statusOf,mcStatus,sbBasketballPeriods,sbBasketballPlayers};',env);
 const h=env.h,fixture={home:'Phoenix Suns',away:'Philadelphia 76ers',status:'live',status_text:'3rd quarter',live_minute:null,home_score:'105',away_score:'107',url:'/basketball/match/phoenix-suns-vs-philadelphia-76ers/',time:'2026-12-31T02:00:00Z'};
