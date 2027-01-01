@@ -3,7 +3,7 @@
 "use strict";
 const list=document.getElementById("sbHomeMatchList"),statusEl=document.getElementById("sbHomeMatchStatus"),countEl=document.getElementById("sbHomeMatchCount"),tabs=document.getElementById("sbHomeMatchTabs"),allLink=document.getElementById("sbHomeAllMatches");
 if(!list||!statusEl||!countEl||!tabs||!allLink)return;
-let mode="today",requestEpoch=0;
+let mode="today",requestEpoch=0,paintedDate="";
 const editions=new Map(),pending=new Map();
  const es=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const field=(g,keys,fallback="")=>{for(const k of keys){const v=g?.[k];if(v!==undefined&&v!==null&&v!=="")return v;}return fallback;};
@@ -95,7 +95,7 @@ function matchKickoff(g){
   const q=new URLSearchParams({date:selectedDate()});if(mode==="live")q.set("status","live");allLink.href="/jogos?"+q;allLink.querySelector("span:first-child").textContent=mode==="live"?"Ver todos os jogos em direto":mode==="tomorrow"?"Ver calendário de amanhã":"Ver calendário completo";
  }
  function paint(d,item,{updating=false,failed=false}={}){
-  if(selectedDate()!==d)return;refreshControls();const dayLabel=mode==="tomorrow"?"Amanhã":"Hoje";
+  if(selectedDate()!==d)return;paintedDate=d;refreshControls();const dayLabel=mode==="tomorrow"?"Amanhã":"Hoje";
   if(!item){countEl.hidden=true;list.setAttribute("aria-busy",String(!failed));list.innerHTML='<p class="sb-home-preview-message">'+(failed?"Não foi possível consultar os jogos.":"A consultar os encontros…")+'</p>';statusEl.textContent=failed?"Dados temporariamente indisponíveis":dayLabel+" · a consultar calendário";return;}
   const valid=item.matches.filter(g=>state(g)),live=valid.filter(g=>state(g)==="live").length,order={live:0,upcoming:1,finished:2},seen=new Set();
   const candidates=valid.filter(g=>mode!=="live"||state(g)==="live").sort((a,b)=>order[state(a)]-order[state(b)]||rank(a)-rank(b)||String(kick(a)).localeCompare(String(kick(b))));
@@ -124,7 +124,7 @@ function matchKickoff(g){
  async function livePulse(){if(pulsePending||document.hidden||navigator.connection?.saveData||navigator.onLine===false||document.documentElement.dataset.sbView!=="home"||mode==="tomorrow")return;
   const d=day(),item=read(d);if(!item||pending.has(d)||!item.matches.some(g=>state(g)==="live"||state(g)==="upcoming"&&Math.abs(Date.parse(kick(g))-Date.now())<10*60000)&&mode!=="live")return;
   pulsePending=true;try{const midnight=new Date(d+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight),from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):d;
-    const r=await (window.SBLiveTransport?.fetch||fetch)("/api/live?"+new URLSearchParams({sport:"football",status:"live",date_from:from,date_to:d}),{cache:"no-store",priority:"low",signal:AbortSignal.timeout(9000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.matches))return;
+    const r=await (window.SBLiveTransport?.fetch||fetch)("/api/live?"+new URLSearchParams({sport:"football",status:"live",date_from:from,date_to:d}),{cache:"no-store",priority:"low",signal:AbortSignal.timeout(9000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.matches)||d!==day())return;
     window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,false,true);
     const latest=read(d);if(!latest||d!==day()||!data.matches.length)return;const matches=mergeObserved(latest.matches,data.matches.filter(g=>day(new Date(kick(g)))===d),true);
     const next={...latest,matches};editions.set(d,next);window.SBHub?.homeUpdate(matches);if(mode!=="tomorrow")paint(d,next);
@@ -133,7 +133,20 @@ function matchKickoff(g){
  window.SBHomePullRefresh=()=>refresh(true);
  tabs.addEventListener("click",event=>{const b=event.target.closest("[data-home-day]");if(!b||!["today","live","tomorrow"].includes(b.dataset.homeDay)||b.dataset.homeDay===mode)return;mode=b.dataset.homeDay;refreshControls();refresh();});
  refreshControls();refresh();
- setInterval(()=>{if(mode!=="tomorrow")refresh();},60000);setInterval(livePulse,10000);
+ // Date tabs use the current Lisbon day, not the day at app launch.
+ // Check rollover even while viewing tomorrow; retain the normal 5-min cache
+ // for future fixtures and do not send extra requests while a tab is hidden.
+ function maintainHomeDay(){
+  if(document.hidden||document.documentElement.dataset.sbView!=="home")return;
+  const d=selectedDate();if(paintedDate===d)return;
+  if(navigator.onLine===false){paint(d,read(d),{failed:true});return;}
+  refresh();
+ }
+ function maintainHomeEdition(){
+  if(document.hidden||navigator.onLine===false||document.documentElement.dataset.sbView!=="home")return;
+  const d=selectedDate();if(mode!=="tomorrow"||!freshness(read(d),d))refresh();
+ }
+ setInterval(maintainHomeEdition,60000);setInterval(()=>{maintainHomeDay();livePulse();},10000);
  window.addEventListener("hashchange",()=>{if(document.documentElement.dataset.sbView==="home")refresh();});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
 })();

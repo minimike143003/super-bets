@@ -567,7 +567,7 @@ async function sbPulseLiveFixtures(){
   const midnightHour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(selectedDay+"T00:00:00Z"));
   const from=midnightHour==="01"?addDaysISO(selectedDay,-1):selectedDay;
   const response=await fetchMatchRange(sport,"live",from,selectedDay,"low");
-  if(document.hidden||generation!==loadGeneration||activePrimaryKey!==key||primaryFixtureCache.get(key)!==record)return;
+  if(document.hidden||generation!==loadGeneration||activePrimaryKey!==key||key!==sbPrimarySelectionKey()||primaryFixtureCache.get(key)!==record)return;
   const matches=response.matches.filter(g=>fixtureDay(g)===selectedDay&&statusOf(g)==="live");
   if(!matches.length)return;
   const at=response.sourceAt,known=new Map(record.matches.map(g=>[fixtureIdentity(g),g])),eligible=matches.filter(g=>{
@@ -966,6 +966,7 @@ function sbKeepPartialFixtures(current,cached,selectedDay,requestedStatus,now=Da
  return {matches:mergeFixtures(kept,current),retainedCount:kept.length};
 }
 function sbPaintPrimary(record){
+ if(activePrimaryKey!==sbPrimarySelectionKey())return;
  const current=record.matches;leagueUiReady=true;
  const selectedDay=date(),today=lisbonDay(new Date());
  const catalogue=lastPaintedCatalogue?.modality===sport&&lastPaintedCatalogue.today===today?lastPaintedCatalogue:null;
@@ -987,7 +988,7 @@ function sbRecoverLeagueDay(record=primaryFixtureCache.get(activePrimaryKey),gen
  if(record.leagueExtras?.has(slug)||record.priorityDone&&record.priorityMatches?.some(g=>String(field(g,["competition_slug","league_slug"],""))===slug))return;
  const hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(selectedDay+"T00:00:00Z")),from=hour==="01"?addDaysISO(selectedDay,-1):selectedDay;
  fetchMatchRange(requestedSport,requestedStatus,from,selectedDay,"low","competition",slug).then(extra=>{
-  if(generation!==loadGeneration||extra.coverage!=="competition")return;
+  if(generation!==loadGeneration||activePrimaryKey!==sbPrimarySelectionKey()||extra.coverage!=="competition")return;
   const matches=extra.matches.filter(g=>String(field(g,["competition_slug","league_slug"],""))===slug&&fixtureDay(g)===selectedDay&&(requestedStatus==="all"||statusOf(g)===requestedStatus));
   if(!record.leagueExtras)record.leagueExtras=new Map();if(extra.partial&&!matches.length)return;
   record.leagueExtras.set(slug,matches);sbMergeRecovered(record);sbPaintPrimary(record);sbPrimaryLabel(record);
@@ -997,26 +998,26 @@ function sbRefreshPriority(requestedSport,requestedStatus,from,selectedDay,gener
  if(requestedSport!=="football"||!record.sourceLimited||record.priorityDone||record.priorityPending||record.priorityAt&&Date.now()-record.priorityAt<120000||detailSession||document.hidden)return;
  record.priorityPending=true;sbPrimaryLabel(record);
  setTimeout(async()=>{
-  if(generation!==loadGeneration||document.hidden||detailSession){record.priorityPending=false;return;}
+  if(generation!==loadGeneration||activePrimaryKey!==sbPrimarySelectionKey()||document.hidden||detailSession){record.priorityPending=false;return;}
   try{
    const extra=await fetchMatchRange(requestedSport,requestedStatus,from,selectedDay,"low","priority");
-   if(generation!==loadGeneration||extra.coverage!=="priority")return;
+   if(generation!==loadGeneration||activePrimaryKey!==sbPrimarySelectionKey()||extra.coverage!=="priority")return;
    const extraMatches=extra.matches.filter(g=>fixtureDay(g)===selectedDay&&(requestedStatus==="all"||statusOf(g)===requestedStatus));
    // Keep current base scores authoritative when the same fixture is returned twice.
    record.priorityMatches=extraMatches;sbMergeRecovered(record);
    record.priorityDone=!extra.partial;record.priorityAt=Date.now();sbPaintPrimary(record);
-  }catch(e){}finally{record.priorityPending=false;if(generation===loadGeneration)sbPrimaryLabel(record);}
+  }catch(e){}finally{record.priorityPending=false;if(generation===loadGeneration&&activePrimaryKey===sbPrimarySelectionKey())sbPrimaryLabel(record);}
  },0);
 }
 function sbRefreshCatalogue(requestedSport,today,generation,record,force=false){
  // Defer the wider calendar until the match list has painted. A later selection
  // invalidates this result, while the shared in-flight request remains reusable.
  setTimeout(async()=>{
-  if(generation!==loadGeneration||document.hidden||detailSession)return;
-  try{const catalogue=await loadDailyCatalogue(requestedSport,today,force);if(generation!==loadGeneration)return;
+  if(generation!==loadGeneration||activePrimaryKey!==sbPrimarySelectionKey()||document.hidden||detailSession)return;
+  try{const catalogue=await loadDailyCatalogue(requestedSport,today,force);if(generation!==loadGeneration||activePrimaryKey!==sbPrimarySelectionKey())return;
    if(lastPaintedCatalogue!==catalogue){lastPaintedCatalogue=catalogue;sbPaintPrimary(record);}
    sbCatalogueLabel(catalogue.partial);sbPrimaryLabel(record);
-  }catch(e){if(generation===loadGeneration){sbCatalogueLabel(true);sbPrimaryLabel(record);}}
+  }catch(e){if(generation===loadGeneration&&activePrimaryKey===sbPrimarySelectionKey()){sbCatalogueLabel(true);sbPrimaryLabel(record);}}
  },1800);
 }
 async function load(force=false){
@@ -1041,7 +1042,7 @@ async function load(force=false){
  primaryLoadingKey=key;
  try{
   const primary=await fetchMatchRange(requestedSport,requestedStatus,from,selectedDay,detailSession?"low":"high");
-  if(generation!==loadGeneration)return;
+  if(generation!==loadGeneration||key!==sbPrimarySelectionKey())return;
   const rawCurrent=primary.matches.filter(g=>fixtureDay(g)===selectedDay);
   sbObserveFixtureMoments(rawCurrent,primary.sourceAt);
   const current=sbPreferNewerLive(rawCurrent,primary.sourceAt);
@@ -1050,7 +1051,7 @@ async function load(force=false){
   if(record.sourceLimited&&cached?.priorityMatches&&(selectedDay<today||requestedStatus!=="live"&&Date.now()-(cached.priorityAt||0)<120000)){record.priorityMatches=cached.priorityMatches;record.priorityAt=cached.priorityAt;record.priorityDone=!!cached.priorityDone;record.leagueExtras=cached.leagueExtras;sbMergeRecovered(record);}
   primaryFixtureCache.delete(key);primaryFixtureCache.set(key,record);while(primaryFixtureCache.size>12)primaryFixtureCache.delete(primaryFixtureCache.keys().next().value);
   sbPaintPrimary(record);sbPrimaryLabel(record);sbRecoverLeagueDay(record,generation);sbRefreshPriority(requestedSport,requestedStatus,from,selectedDay,generation,record);sbRefreshCatalogue(requestedSport,today,generation,record,force);
- }catch(e){if(generation!==loadGeneration)return;const previous=primaryFixtureCache.get(key);if(previous)previous.refreshFailed=true;if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";
+ }catch(e){if(generation!==loadGeneration||key!==sbPrimarySelectionKey())return;const previous=primaryFixtureCache.get(key);if(previous)previous.refreshFailed=true;if(syncState)syncState.textContent="—";if(syncSub)syncSub.textContent="Ligação indisponível";
   if(!lastMatches.length&&!cached){box.innerHTML='<div class="empty"><div class="empty-icon">⚠️</div><strong>Não foi possível carregar os jogos desta data</strong><p>'+esc(e.name==="AbortError"?"O servidor demorou a responder":e.message)+' — tenta novamente dentro de momentos.</p></div>';lastFixtureMarkup="";}
   label.textContent=lastMatches.length||cached?"Sem ligação · últimos dados disponíveis":"Sem ligação";
  }finally{if(generation===loadGeneration)primaryLoadingKey="";}
@@ -1908,8 +1909,9 @@ if(clearFilters)clearFilters.addEventListener("click",()=>{searchTerm="";competi
 // Only live/today views need a frequent full fixture refresh. Historical and
 // future dates are still refreshed on demand and after returning to the list.
 function sbPrimaryRefreshDelay(selectedDay,today,st,record){if(selectedDay!==today)return record?.partial&&!record?.sourceLimited?60000:record?.sourceLimited?180000:300000;if(record?.partial&&!record?.sourceLimited)return st==="live"?10000:20000;return st==="live"?10000:st==="all"?59000:89000;}
-function sbDuePrimary(){return Date.now()-lastPrimaryStarted>=sbPrimaryRefreshDelay(date(),lisbonDay(new Date()),status,primaryFixtureCache.get(activePrimaryKey));}
-function sbResumeMatchday(){if(detailSession||document.hidden||primaryLoadingKey)return;if(sbDuePrimary()||!primaryFixtureCache.has(activePrimaryKey)){load();return;}const r=primaryFixtureCache.get(activePrimaryKey),d=date(),today=lisbonDay(new Date()),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(d+"T00:00:00Z")),from=hour==="01"?addDaysISO(d,-1):d;sbRecoverLeagueDay(r,loadGeneration);sbRefreshPriority(sport,status,from,d,loadGeneration,r);sbRefreshCatalogue(sport,today,loadGeneration,r);}
+function sbPrimarySelectionKey(){return [sport,status,date()].join("|");}
+function sbDuePrimary(){return activePrimaryKey!==sbPrimarySelectionKey()||Date.now()-lastPrimaryStarted>=sbPrimaryRefreshDelay(date(),lisbonDay(new Date()),status,primaryFixtureCache.get(activePrimaryKey));}
+function sbResumeMatchday(){if(detailSession||document.hidden||navigator.onLine===false||primaryLoadingKey===sbPrimarySelectionKey())return;if(sbDuePrimary()||!primaryFixtureCache.has(activePrimaryKey)){load();return;}const r=primaryFixtureCache.get(activePrimaryKey),d=date(),today=lisbonDay(new Date()),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(new Date(d+"T00:00:00Z")),from=hour==="01"?addDaysISO(d,-1):d;sbRecoverLeagueDay(r,loadGeneration);sbRefreshPriority(sport,status,from,d,loadGeneration,r);sbRefreshCatalogue(sport,today,loadGeneration,r);}
 function refresh(force=false){if(!timer)timer=setInterval(()=>{if(document.hidden||detailSession||navigator.onLine===false)return;if(sbDuePrimary())load();else if(!navigator.connection?.saveData)sbPulseLiveFixtures();},10000);return detailSession?Promise.resolve():load(force);}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(detailTimer);detailTimer=null;return;}tickLiveClocks();if(detailSession)sbResumeDetail();else sbResumeMatchday();});
 window.addEventListener("offline",()=>{clearTimeout(detailTimer);detailTimer=null;});
