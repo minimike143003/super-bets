@@ -151,3 +151,12 @@ html:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock a[data-sb-navigating] svg{opacit
  #detailContent .detail-tab{min-height:44px!important}
 }
 @media(prefers-reduced-motion:reduce){#sbAppDock *,#sbAppMore *{animation:none!important;transition:none!important}}
+
+
+/* Free web app installation: only shown in the mobile browser menu. */
+#sbMenuInstall[hidden],#sbMenuInstallHelp[hidden]{display:none!important}
+#sbMenuInstall:not([hidden]){display:block;margin:0 0 14px;padding:0;min-width:0}
+#sbAppMore #sbMenuInstallButton{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left}
+#sbMenuInstallHelp{margin:8px 0 0;padding:4px 8px;font-size:13px;line-height:1.55;color:inherit}
+#sbMenuInstallSteps{margin:0;padding-inline-start:20px;list-style-type:decimal}
+#sbMenuInstallSteps li+li{margin-top:5px}
