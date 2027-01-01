@@ -924,8 +924,12 @@ export default {
       const cache = caches.default;
       const cacheKey = new Request(new URL("/api/live?sport=" + sport + "&status=" + status + "&date_from=" + dateFrom + "&date_to=" + dateTo + "&coverage="+coverage+(coverage==="competition"?"&competition="+competitionSlug:"")+"&v=4", url.origin), { method: "GET" });
       try {
-        const cached = await cache.match(cacheKey);
-        if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
+        // The edge cache is an optimization, not a dependency of the live feed.
+        // A cache read/write error must never hide a successful provider response.
+        try {
+          const cached = await cache.match(cacheKey);
+          if (cached) return new Response(cached.body, { status: cached.status, headers: new Headers(cached.headers) });
+        } catch {}
         const dates = Array.from({ length: dayCount }, (_, index) => new Date(fromMs + index * 86400000).toISOString().slice(0, 10));
         const priorityLeagues=["portuguese-primeria-liga","portuguese-league-cup","portuguese-cup","liga-portugal-2","uefa-champions-league","uefa-europa-league","uefa-europa-conference-league","uefa-nations-league","english-premier-league","spanish-la-liga","italian-serie-a","bundesliga","french-ligue-1","netherlands-eredivisie"];
         const states = status === "all" ? ["live", "upcoming", "finished"] : [status];
@@ -944,9 +948,21 @@ export default {
           if(competition)upstream.searchParams.set("competition",competition);
           upstream.searchParams.set("limit", "200");
           const fetchPage = async target => {
-            const response = await fetch(target.toString(), { headers: { "Accept": "application/json" }, signal: AbortSignal.timeout(coverage!=="base"?7000:12000) });
-            if (!response.ok) {const error = new Error("SportScore HTTP " + response.status); error.status = response.status; throw error;}
-            return response.json();
+            // Retry one quick, transient gateway failure only. Keep both
+            // attempts inside the original request budget.
+            const budget=coverage!=="base"?7000:10500, started=Date.now();
+            const get=async timeout=>{
+              const response=await fetch(target.toString(),{headers:{"Accept":"application/json"},signal:AbortSignal.timeout(timeout)});
+              if(!response.ok){const error=new Error("SportScore HTTP "+response.status);error.status=response.status;throw error;}
+              return response.json();
+            };
+            try{return await get(budget);}
+            catch(error){
+              const remaining=budget-(Date.now()-started);
+              if(coverage!=="base"||![502,503,504].includes(error.status)||remaining<5000)throw error;
+              await new Promise(resolve=>setTimeout(resolve,250));
+              return get(Math.max(1000,budget-(Date.now()-started)));
+            }
           };
           let first,limit=200;
           try { first = await fetchPage(upstream); }
@@ -989,7 +1005,8 @@ export default {
         const partial=sourceLimited||failures.length>0;
         const ttl=status==="live"?8:coverage!=="base"?(partial?30:dateTo<new Date().toISOString().slice(0,10)?600:60):status==="all"?12:status==="finished"?20:45;
         const result = json({ sport, date, date_from: dateFrom, date_to: dateTo, status, coverage, count: matches.length, partial, sourceLimited, matches, updatedAt: new Date().toISOString() }, 200, { "Cache-Control": "public, max-age="+ttl+", s-maxage="+ttl });
-        await cache.put(cacheKey, result.clone()); return result;
+        try { await cache.put(cacheKey, result.clone()); } catch {}
+        return result;
       } catch (error) { return json({ error: "Não foi possível carregar os jogos neste momento." }, 502, { "Cache-Control": "no-store" }); }
     }
     if (url.pathname !== "/api/news") {

@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const home=fs.readFileSync('pwa/home-matchday-v4.js','utf8');
+const games=fs.readFileSync('pwa/games-runtime-v14.js','utf8');
+assert.match(home,/data-sb-home-fixture-retry>Tentar novamente<\/button>/);
+assert.match(home,/event.target.closest\("\[data-sb-home-fixture-retry\]"\)\)refresh\(true\)/);
+assert.match(home,/addEventListener\("online",\(\)=>\{if\(document.documentElement.dataset.sbView==="home"\)refresh\(true\)/);
+assert.match(home,/data.updatedAt,!data.partial&&!data.sourceLimited\)/);
+assert.match(home,/data.updatedAt,false,!data.partial&&!data.sourceLimited\)/);
+assert.match(home,/failed\|\|item.partial\|\|item.sourceLimited\?"O calendário ainda não está completo/);
+assert.match(games,/data-sb-fixture-retry>Tentar novamente<\/button>/);
+assert.match(games,/closest\("\[data-sb-fixture-retry\]"\);if\(retry\)\{/);
+assert.match(games,/retry.disabled=true;retry.textContent="A atualizar…";refresh\(true\)/);
+console.log('PASS fixture recovery: retry actions, online recovery and partial-feed reporting in both public views.');

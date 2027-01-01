@@ -96,13 +96,13 @@ function matchKickoff(g){
  }
  function paint(d,item,{updating=false,failed=false}={}){
   if(selectedDate()!==d)return;paintedDate=d;refreshControls();const dayLabel=mode==="tomorrow"?"Amanhã":"Hoje";
-  if(!item){countEl.hidden=true;list.setAttribute("aria-busy",String(!failed));list.innerHTML='<p class="sb-home-preview-message">'+(failed?"Não foi possível consultar os jogos.":"A consultar os encontros…")+'</p>';statusEl.textContent=failed?"Dados temporariamente indisponíveis":dayLabel+" · a consultar calendário";return;}
+  if(!item){countEl.hidden=true;list.setAttribute("aria-busy",String(!failed));list.innerHTML=failed?'<div class="sb-home-preview-message"><span>Não foi possível consultar os jogos.</span><button type="button" class="sb-home-fixture-retry" data-sb-home-fixture-retry>Tentar novamente</button></div>':'<p class="sb-home-preview-message">A consultar os encontros…</p>';statusEl.textContent=failed?"Dados temporariamente indisponíveis":dayLabel+" · a consultar calendário";return;}
   const valid=item.matches.filter(g=>state(g)),live=valid.filter(g=>state(g)==="live").length,order={live:0,upcoming:1,finished:2},seen=new Set();
   const candidates=valid.filter(g=>mode!=="live"||state(g)==="live").sort((a,b)=>order[state(a)]-order[state(b)]||rank(a)-rank(b)||String(kick(a)).localeCompare(String(kick(b))));
   const picks=candidates.filter(g=>{const {id,slug}=identity(g);const k=id||slug||[comp(g),kick(g),nameOf(g,"home"),nameOf(g,"away")].join("|");if(seen.has(k))return false;seen.add(k);return true;}).slice(0,4);
   countEl.hidden=live===0;countEl.textContent=live+" ao vivo";statusEl.textContent=(mode==="live"?live+" "+(live===1?"jogo em direto":"jogos em direto"):dayLabel+" · "+valid.length+" "+(valid.length===1?"jogo disponível":"jogos disponíveis"))+(item.partial||item.sourceLimited?" · cobertura parcial":"")+(failed?" · sem atualização":updating?" · a atualizar":"");list.setAttribute("aria-busy","false");
   if(picks.length)updateRows(picks.map(g=>rowModel(g,d)));
-  else{const message=mode==="live"?"Não há jogos em direto neste momento.":mode==="tomorrow"?"Ainda não há encontros disponíveis para amanhã.":"Não há encontros disponíveis para hoje.";if(list.querySelector(".sb-home-preview-message")?.textContent!==message)list.innerHTML='<p class="sb-home-preview-message">'+message+'</p>';}
+  else{const message=failed||item.partial||item.sourceLimited?"O calendário ainda não está completo. Volta a verificar dentro de momentos.":mode==="live"?"Não há jogos em direto neste momento.":mode==="tomorrow"?"Ainda não há encontros disponíveis para amanhã.":"Não há encontros disponíveis para hoje.";if(list.querySelector(".sb-home-preview-message")?.textContent!==message)list.innerHTML='<p class="sb-home-preview-message">'+message+'</p>';}
 
  }
  function fetchEdition(d){
@@ -110,7 +110,7 @@ function matchKickoff(g){
   const work=(async()=>{
    const midnight=new Date(d+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight),from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):d;
    const url="/api/live?sport=football&status=all&date_from="+encodeURIComponent(from)+"&date_to="+encodeURIComponent(d);const early=window.SBFirstFixtures?.take(url);const response=await (early||(window.SBLiveTransport?.fetch||fetch)(url,{cache:"no-store",signal:AbortSignal.timeout(12000)}));if(!response.ok)throw Error("Dados indisponíveis");const data=await response.json();if(!Array.isArray(data.matches))throw Error("Dados indisponíveis");
-   if(d===day())window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,true);
+   if(d===day())window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,!data.partial&&!data.sourceLimited);
    const matches=data.matches.filter(g=>day(new Date(kick(g)))===d),item=write(d,matches,data);
    if(d===day())window.SBHub?.homeUpdate(item.matches);
    return item;
@@ -125,12 +125,14 @@ function matchKickoff(g){
   const d=day(),item=read(d);if(!item||pending.has(d)||!item.matches.some(g=>state(g)==="live"||state(g)==="upcoming"&&Math.abs(Date.parse(kick(g))-Date.now())<10*60000)&&mode!=="live")return;
   pulsePending=true;try{const midnight=new Date(d+"T00:00:00Z"),hour=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Lisbon",hour:"2-digit",hourCycle:"h23"}).format(midnight),from=hour==="01"?new Date(midnight.getTime()-86400000).toISOString().slice(0,10):d;
     const r=await (window.SBLiveTransport?.fetch||fetch)("/api/live?"+new URLSearchParams({sport:"football",status:"live",date_from:from,date_to:d}),{cache:"no-store",priority:"low",signal:AbortSignal.timeout(9000)});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data.matches)||d!==day())return;
-    window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,false,true);
+    window.SBNotifications?.observeFixtures(data.matches,"football",data.updatedAt,false,!data.partial&&!data.sourceLimited);
     const latest=read(d);if(!latest||d!==day()||!data.matches.length)return;const matches=mergeObserved(latest.matches,data.matches.filter(g=>day(new Date(kick(g)))===d),true);
     const next={...latest,matches};editions.set(d,next);window.SBHub?.homeUpdate(matches);if(mode!=="tomorrow")paint(d,next);
   }catch{}finally{pulsePending=false;}
  }
  window.SBHomePullRefresh=()=>refresh(true);
+ list.addEventListener("click",event=>{if(event.target.closest("[data-sb-home-fixture-retry]"))refresh(true);});
+ window.addEventListener("online",()=>{if(document.documentElement.dataset.sbView==="home")refresh(true);});
  tabs.addEventListener("click",event=>{const b=event.target.closest("[data-home-day]");if(!b||!["today","live","tomorrow"].includes(b.dataset.homeDay)||b.dataset.homeDay===mode)return;mode=b.dataset.homeDay;refreshControls();refresh();});
  refreshControls();refresh();
  // Date tabs use the current Lisbon day, not the day at app launch.

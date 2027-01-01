@@ -22,3 +22,7 @@ main.sb-home-page .sb-home-preview-crest>img{opacity:0!important;background:tran
 main.sb-home-page .sb-home-preview-crest.has-logo>span{visibility:hidden!important}
 main.sb-home-page .sb-home-preview-crest.has-logo>img{opacity:1!important}
 @media(max-width:360px){main.sb-home-page .sb-home-preview-crest>span{font-size:8px!important}}
+/* One accessible recovery action in the existing matchday panel. */
+main.sb-home-page .sb-home-preview-message:has(.sb-home-fixture-retry){gap:10px}
+main.sb-home-page .sb-home-fixture-retry{min-height:44px;padding:8px 18px;border:1px solid var(--sb-welcome-edge,#785297);border-radius:8px;color:var(--sb-welcome-ink,#f7e9ff);background:var(--sb-welcome-selected,#332143);font:700 13px/1.3 system-ui,sans-serif;cursor:pointer}
+main.sb-home-page .sb-home-fixture-retry:focus-visible{outline:2px solid var(--sb-welcome-focus,#d5aff6);outline-offset:3px}

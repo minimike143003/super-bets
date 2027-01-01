@@ -482,3 +482,8 @@ main.wrap #sbLeaguePanel .sbx-league-row .league-badge.has-logo{padding:3px!impo
 main.wrap #matches .group-title .league-badge img,
 main.wrap #sbLeaguePanel .sbx-league-row .league-badge img{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 main.wrap #matches button.fixture-card .team-placeholder{font-size:9px!important;letter-spacing:-.3px!important}
+
+/* Explicit retry, scoped to the calendar error; same tokens as the active public theme. */
+#matches .sb-fixture-retry{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;margin:12px auto 0;border-radius:9px;border:1px solid rgb(var(--sb-theme-rgb-edge,105 77 132));background:rgb(var(--sb-theme-rgb-selected,71 48 96));color:rgb(var(--sb-theme-rgb-ink,247 236 255));font:700 13px/1.3 system-ui,sans-serif;cursor:pointer}
+#matches .sb-fixture-retry:focus-visible{outline:2px solid rgb(var(--sb-theme-rgb-focus,213 175 246));outline-offset:3px}
+#matches .sb-fixture-retry:disabled{opacity:.7;cursor:wait}
