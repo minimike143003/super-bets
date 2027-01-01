@@ -1,0 +1,126 @@
+/* A sports-first welcome, shared by the website and installed PWA.
+   No extra remote assets, modal, or script: use existing routes and install flow. */
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard {
+  --sb-welcome-ink:#f7ecff;
+  --sb-welcome-accent:#d1a4f6;
+  --sb-welcome-muted:#c2b1d1;
+  --sb-welcome-edge:#694d84;
+  --sb-welcome-surface:#21182c;
+  --sb-welcome-selected:#473060;
+  --sb-welcome-focus:#d5aff6;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+  padding:clamp(14px,2vw,26px)!important;
+}
+html[data-sb-layout="sport"][data-sb-theme]:not([data-sb-theme="purple"]) main.sb-home-page #home.sb-home-dashboard {
+  --sb-welcome-ink:rgb(var(--sb-theme-rgb-ink));
+  --sb-welcome-accent:rgb(var(--sb-theme-rgb-accent));
+  --sb-welcome-muted:rgb(var(--sb-theme-rgb-muted));
+  --sb-welcome-edge:rgb(var(--sb-theme-rgb-edge));
+  --sb-welcome-surface:rgb(var(--sb-theme-rgb-raised));
+  --sb-welcome-selected:rgb(var(--sb-theme-rgb-selected));
+  --sb-welcome-focus:rgb(var(--sb-theme-rgb-focus));
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard>.hero-content {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(260px, .68fr)!important;
+  grid-template-areas:"heading actions" "description actions";
+  align-items:center!important;
+  gap:8px 26px!important;
+  padding:8px 0 14px!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard h1 {
+  grid-area:heading;
+  font-size:clamp(32px,3.8vw,52px)!important;
+  white-space:normal!important;
+  line-height:1.04!important;
+  letter-spacing:-.05em!important;
+  overflow-wrap:normal;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard h1 span {color:var(--sb-welcome-accent)!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .intro {
+  grid-area:description;
+  font-size:clamp(14px,1.3vw,16px)!important;
+  line-height:1.55!important;
+  font-weight:500!important;
+  color:var(--sb-welcome-muted)!important;
+  max-width:42ch!important;
+  margin:0!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom {
+  grid-area:actions;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  max-width:none!important;
+  gap:7px!important;
+  margin:0!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom>a {
+  min-width:0!important;
+  min-height:46px!important;
+  padding:9px 13px!important;
+  font-size:14px!important;
+  letter-spacing:0!important;
+  box-sizing:border-box;
+  text-transform:none!important;
+  line-height:1.25!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom .live-pill {
+  background:var(--sb-welcome-selected)!important;
+  color:var(--sb-welcome-ink)!important;
+  border:1px solid var(--sb-welcome-edge)!important;
+  border-radius:10px!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom .home-secondary-pill {background:var(--sb-welcome-surface)!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .sb-first-textlink {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:var(--sb-welcome-muted)!important;
+  font-weight:700;
+  text-decoration:none;
+  background:transparent!important;
+  border:1px solid transparent;
+  border-radius:9px;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom>a:hover {background:var(--sb-welcome-surface)!important;color:var(--sb-welcome-ink)!important;border-color:var(--sb-welcome-edge)!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom>a:focus-visible {outline:2px solid var(--sb-welcome-focus)!important;outline-offset:3px;}
+html[data-sb-layout="sport"] main.sb-home-page #home .sb-home-match-preview {grid-column:1/-1;width:100%!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home .sb-home-preview-matches {grid-template-columns:minmax(0,1fr)!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home .sb-home-preview-message {grid-column:1/-1;min-width:0;}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstall:not([hidden]) {
+  grid-column:1/-1;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:12px!important;
+  min-height:0!important;
+  border:1px solid var(--sb-welcome-edge)!important;
+  background:var(--sb-welcome-surface)!important;
+  border-radius:11px!important;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstall[hidden] {display:none!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstall .sb-app-install-copy strong {color:var(--sb-welcome-ink)!important;font-size:15px!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstall .sb-app-install-copy span {color:var(--sb-welcome-muted)!important;font-size:13px!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstallButton {
+  background:var(--sb-welcome-selected)!important;color:var(--sb-welcome-ink)!important;border-color:var(--sb-welcome-edge)!important;min-height:44px;
+}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbAppInstallHelp {color:var(--sb-welcome-muted)!important;border-color:var(--sb-welcome-edge)!important;}
+html[data-sb-layout="sport"] main.sb-home-page #home #sbHomeVipPromo {margin:0!important;}
+@media(max-width:720px) {
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard {gap:11px!important;padding:14px!important;}
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard>.hero-content {
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"heading" "description" "actions";
+    gap:10px!important;
+    padding:3px 0 0!important;
+  }
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard h1 {font-size:clamp(30px,8.3vw,42px)!important;}
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .intro {font-size:14px!important;}
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom {gap:3px 7px!important;}
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom>a {min-height:44px!important;padding:8px 10px!important;font-size:13px!important;}
+}
+@media(max-width:350px) {
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom>a {font-size:12px!important;padding:7px 8px!important;gap:4px!important;}
+  html[data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard {padding:10px!important;}
+}

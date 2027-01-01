@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FDFCF9"><script id="sb-theme-bootstrap">(()=>{const p={champagne:"#FDFCF9",ivory:"#FCFBF8",graphite:"#F8F9FB",sage:"#F8FAF7",mocha:"#FFF9EF",slate:"#F5F8FC",purple:"#070510"};let t="champagne";try{const v=localStorage.getItem("sb_public_theme_v2");if(Object.prototype.hasOwnProperty.call(p,v))t=v}catch{}document.documentElement.dataset.sbTheme=t;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=p[t]})();</script>
-<meta name="description" content="SUPER BETS — prognósticos desportivos, análise e resultados transparentes.">
+<meta name="description" content="SUPER BETS — acompanha futebol e basquetebol, jogos em direto, resultados, estatísticas e as últimas notícias do desporto.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://zrjrkbpjmkqveeyosavn.supabase.co" crossorigin>
-<title>SUPER BETS | Prognósticos</title>
+<title>SUPER BETS | Centro desportivo</title>
 <script id="sb-news-early">(()=>{if(location.hash!=="#news")return;const requested=new URLSearchParams(location.search).get("news"),category=requested==="transfers"?"transfers":"all";try{const cached=JSON.parse(localStorage.getItem("superBetsSportsNews:v4:"+category)||"null");if(cached?.items?.length&&Date.now()-Number(cached.fetchedAt||0)<75000&&cached.cacheState!=="STALE")return;}catch{}const request=fetch("/api/news?category="+encodeURIComponent(category),{headers:{accept:"application/json"},signal:AbortSignal.timeout(8500)});request.catch(()=>{});window.SBNewsEarly={category,request};})();</script>
 <script id="sb-view-navigation">
 (()=>{
@@ -306,7 +306,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 
 
 <link rel="stylesheet" href="/pwa/compact-polish-v2.css?v=5750f66ec119"><link rel="stylesheet" href="/pwa/brand-icon-v3.css?v=e7758a31591c"><link rel="stylesheet" href="/pwa/app-pull-refresh-v1.css?v=b3bf535bee7c"><script src="/pwa/app-pull-refresh-v1.js?v=8b2108f7a957" defer></script><link rel="stylesheet" href="/pwa/app-health-v1.css?v=95cb0d6b093f"><script src="/pwa/app-health-v1.js?v=3591c100994b" defer></script><link rel="stylesheet" href="/pwa/sports-layout-v1.css?v=f664808da87c"><link rel="stylesheet" href="/pwa/vip-members-v1.css?v=1b98efcc650c"><script src="/pwa/vip-members-v1.js?v=b40f44acd172" defer></script><script src="/pwa/vip-insights-v1.js?v=e33792c493b9" defer></script><link rel="stylesheet" href="/pwa/vip-insights-v1.css?v=d401b3aee8c8"><link rel="stylesheet" id="sbThemeControls" data-sb-no-recolor href="/pwa/theme-ivory-v1.css?v=5616be4cc06e"><script src="/pwa/theme-ivory-v1.js?v=3486233f879b"></script><link rel="stylesheet" data-sb-no-recolor href="/pwa/personal-hub-v1.css?v=da6262974f46"><script src="/pwa/personal-hub-v1.js?v=6366f858129f" defer></script>
-<link rel="stylesheet" href="/pwa/account-password-v1.css?v=5015622940a4"></head>
+<link rel="stylesheet" href="/pwa/account-password-v1.css?v=5015622940a4"><link rel="stylesheet" data-sb-no-recolor href="/pwa/home-first-impression-v1.css?v=cf348fd1b87f"></head>
 <body><div id="sbAppLaunch" aria-hidden="true"><div><span class="sb-launch-mark">SB<img src="/pwa/champagne-icon-192.png?v=sb4" data-sb-brand-icon width="88" height="88" alt="" onerror="this.remove()"></span><strong>SUPER <span>BETS</span></strong></div></div>
 
 <div class="notification-toast" id="notificationToast" role="status" aria-live="polite"><button type="button" aria-label="Fechar" onclick="hideNotificationToast()">×</button><strong id="notificationToastTitle">Nova notificação</strong><p id="notificationToastMessage"></p></div>
@@ -328,9 +328,25 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
 <section class="hero sb-home-live-hero sb-home-dashboard" id="home" data-sb-view="home">
   <div class="hero-content">
     
-    <h1>Centro <span>desportivo</span></h1>
-    <p class="intro">Acompanha os jogos e resultados do dia.</p>
-    <div class="hero-bottom"><a class="live-pill" href="/jogos">Ver jogos <b aria-hidden="true">→</b></a><a class="live-pill home-secondary-pill" href="#predictions">Prognósticos <b aria-hidden="true">→</b></a></div>
+    <h1>O desporto, <span>num só lugar.</span></h1>
+    <p class="intro">Futebol e basquetebol: acompanha jogos em direto, resultados, estatísticas e notícias.</p>
+    <div class="hero-bottom">
+      <a class="live-pill" href="/jogos?sport=football">Futebol <b aria-hidden="true">→</b></a>
+      <a class="live-pill home-secondary-pill" href="/jogos?sport=basketball">Basquetebol <b aria-hidden="true">→</b></a>
+      <a class="sb-first-textlink" href="#news">Notícias <span aria-hidden="true">›</span></a>
+      <a class="sb-first-textlink" href="#my">Minha SB <span aria-hidden="true">›</span></a>
+    </div>
+
+  </div>
+  <div class="sb-home-match-preview" aria-label="Jogos em destaque">
+    <div class="sb-home-preview-head"><div><h2>Futebol em destaque</h2><p id="sbHomeMatchStatus" role="status">A consultar os encontros de hoje…</p></div><span class="sb-home-preview-count" id="sbHomeMatchCount" hidden></span></div>
+    <div class="sb-home-match-tabs" id="sbHomeMatchTabs" role="group" aria-label="Calendário de jogos"><button type="button" data-home-day="today" aria-pressed="true">Hoje</button><button type="button" data-home-day="live" aria-pressed="false"><i aria-hidden="true"></i>Em direto <span data-home-live-count hidden></span></button><button type="button" data-home-day="tomorrow" aria-pressed="false">Amanhã</button></div><div class="sb-home-preview-matches" id="sbHomeMatchList" aria-busy="true"><p class="sb-home-preview-message">A carregar jogos…</p></div>
+    <a class="sb-home-preview-link" id="sbHomeAllMatches" href="/jogos"><span>Ver calendário completo</span> <span aria-hidden="true">→</span></a>
+  </div>
+  <section id="sbAppInstall" aria-label="Instalar SUPER BETS" hidden>
+ <div class="sb-app-install-row"><img src="/pwa/champagne-icon-192.png?v=sb4" data-sb-brand-icon width="52" height="52" alt=""><div class="sb-app-install-copy"><strong>Leva a SUPER BETS contigo</strong><span>Abre a aplicação diretamente a partir do ecrã principal do teu dispositivo.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
+ <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
+</section>
     <div id="sbHomeVipPromo" role="region" aria-labelledby="sbHomeVipPromoTitle">
       <div class="sb-prm-top">
         <img src="/pwa/champagne-icon-192.png?v=sb4" data-sb-brand-icon width="36" height="36" alt="" decoding="async">
@@ -343,12 +359,6 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
       </div>
       <p class="sb-prm-note">Registo de interesse sem pagamento. 18+</p>
     </div>
-  </div>
-  <div class="sb-home-match-preview" aria-label="Jogos em destaque">
-    <div class="sb-home-preview-head"><div><h2>Calendário de jogos</h2><p id="sbHomeMatchStatus" role="status">A consultar os encontros de hoje…</p></div><span class="sb-home-preview-count" id="sbHomeMatchCount" hidden></span></div>
-    <div class="sb-home-match-tabs" id="sbHomeMatchTabs" role="group" aria-label="Calendário de jogos"><button type="button" data-home-day="today" aria-pressed="true">Hoje</button><button type="button" data-home-day="live" aria-pressed="false"><i aria-hidden="true"></i>Em direto <span data-home-live-count hidden></span></button><button type="button" data-home-day="tomorrow" aria-pressed="false">Amanhã</button></div><div class="sb-home-preview-matches" id="sbHomeMatchList" aria-busy="true"><p class="sb-home-preview-message">A carregar jogos…</p></div>
-    <a class="sb-home-preview-link" id="sbHomeAllMatches" href="/jogos"><span>Ver calendário completo</span> <span aria-hidden="true">→</span></a>
-  </div>
 </section>
 
 <section class="sb-tg-home" data-sb-view="home" aria-label="Canal oficial no Telegram"><div class="sb-tg-promo sb-tg-home-card"><span class="sb-tg-mark"><svg class="sb-tg-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M21.8 3.2 2.9 10.5c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 2 6.1c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.9l3.1-15.5c.3-1.4-.5-2.1-1.7-1.9ZM8.1 13.3l10.7-6.7c.5-.3 1-.1.6.2l-8.8 8-.4 3.8-2.1-5.3Z"/></svg></span><div class="sb-tg-copy"><strong>SUPER BETS no Telegram</strong><span>Publicações e novidades no canal oficial · @SuperBetsPT</span></div><a class="sb-tg-cta" href="https://t.me/SuperBetsPT" target="_blank" rel="noopener noreferrer" aria-label="Abrir canal oficial da SUPER BETS no Telegram">Abrir canal <span aria-hidden="true">↗</span></a></div></section>
@@ -401,10 +411,7 @@ html.sb-app-mode.sb-app-launching #sbAppLaunch{display:grid!important;position:f
     </section>
   </div>
 </section>
-<section id="sbAppInstall" data-sb-view="home" aria-label="Instalar SUPER BETS" hidden>
- <div class="sb-app-install-row"><img src="/pwa/champagne-icon-192.png?v=sb4" data-sb-brand-icon width="52" height="52" alt=""><div class="sb-app-install-copy"><strong>Leva a SUPER BETS contigo</strong><span>Instala a aplicação para aceder diretamente a partir do ecrã principal.</span></div><button id="sbAppInstallButton" type="button" aria-expanded="false" aria-controls="sbAppInstallHelp">Instalar aplicação <span aria-hidden="true">↓</span></button></div>
- <div id="sbAppInstallHelp" hidden><ol id="sbAppInstallSteps"></ol></div>
-</section>
+
 
 <section class="sb-home-modes" data-sb-view="home" aria-label="Explorar a SUPER BETS">
   <div class="wrap">

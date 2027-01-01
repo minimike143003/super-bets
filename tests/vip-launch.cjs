@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const script=fs.readFileSync('pwa/vip-launch-v1.js','utf8');
 const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('pwa/vip-launch-v1.css','utf8');
-const promo=html.slice(html.indexOf('<div id="sbHomeVipPromo"'),html.indexOf('<div class="sb-home-match-preview"'));
+const promo=html.slice(html.indexOf('<div id="sbHomeVipPromo"'),html.indexOf('</section>',html.indexOf('<div id="sbHomeVipPromo"')));
 assert(promo.includes('Pré-lançamento')&&promo.includes('2,99 €')&&promo.includes('href="#vip"')&&promo.includes('sem pagamento'));
 assert(html.indexOf('<div id="sbHomeVipPromo"')>html.indexOf('id="home" data-sb-view="home"'));
 assert(!/class="[^"]*(?:vip|stat|card|panel|feature|news|result|prediction)[^"]*"/.test(promo),'Avoid old substring palette selectors on the home teaser');
