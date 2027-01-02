@@ -1,8 +1,8 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
 const source=fs.readFileSync("pwa/games-runtime-v14.js","utf8"),html=fs.readFileSync("jogos.html","utf8"),css=fs.readFileSync("pwa/competition-centre-v2.css","utf8"),shell=fs.readFileSync("sb-sw.js","utf8");
-const env={Date,window:{},field:(o,keys,d="")=>keys.map(k=>o?.[k]).find(v=>v!==undefined&&v!==null&&v!=="")??d,esc:v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),statusOf:g=>g.status,matchKickoff:g=>g.time,fixtureDay:g=>g.time?.slice(0,10)||"",fixtureIdentity:g=>g.id,kickoffLabel:g=>g.time?.slice(11,16)||"Hora por confirmar",normaliseLiveCompetition:v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),mergeFixtures:games=>[...new Map(games.map(g=>[g.id,g])).values()],sbEntityTeamAttrs:(name,slug)=>slug?' data-sb-team="'+slug+'"':"",sbTeamBadgeHtml:name=>'<i>'+String(name).slice(0,1)+'</i>',leagueHubPending:new Set(),leagueHubErrors:new Map(),leagueCalendarCache:new Map(),leagueDataKey:(c,t)=>c.slug+"|"+t,calendarKey:c=>c.slug,hubSearchToolbar:()=>"",sbEntityPlayerAttrs:()=>""};
+const env={Date,window:{},leagueTableView:"compact",fixtureDayName:day=>day,field:(o,keys,d="")=>keys.map(k=>o?.[k]).find(v=>v!==undefined&&v!==null&&v!=="")??d,esc:v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])),statusOf:g=>g.status,matchKickoff:g=>g.time,fixtureDay:g=>g.time?.slice(0,10)||"",fixtureIdentity:g=>g.id,kickoffLabel:g=>g.time?.slice(11,16)||"Hora por confirmar",normaliseLiveCompetition:v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim(),mergeFixtures:games=>[...new Map(games.map(g=>[g.id,g])).values()],sbEntityTeamAttrs:(name,slug)=>slug?' data-sb-team="'+slug+'"':"",sbTeamBadgeHtml:name=>'<i>'+String(name).slice(0,1)+'</i>',leagueHubPending:new Set(),leagueHubErrors:new Map(),leagueCalendarCache:new Map(),leagueDataKey:(c,t)=>c.slug+"|"+t,calendarKey:c=>c.slug,hubSearchToolbar:()=>"",sbEntityPlayerAttrs:()=>""};
 vm.createContext(env);
-vm.runInContext(source.slice(source.indexOf("function hubRead("),source.indexOf("async function requestLeagueData("))+"\nthis.test={lhInt,lhFinishedGames,lhFormRows,lhOverview,lhFixtureScore,lhRankPreview,lhForm,hubTable,hubLeaders,lhGameSignature,lhClub};",env);
+vm.runInContext(source.slice(source.indexOf("function hubRead("),source.indexOf("async function requestLeagueData("))+"\nthis.test={lhInt,lhFinishedGames,lhFormRows,lhOverview,lhFixtureScore,lhRankPreview,lhForm,hubTable,hubLeaders,lhGameSignature,lhClub,lhBasketPercentage,lhCalendarNavigation,lhCalendarControls};",env);
 const h=env.test,game=(id,status,day,home,away,hs,as,more={})=>({id,status,time:day+"T15:00:00Z",home,away,home_score:hs,away_score:as,...more});
 const confirmed=[
  game("1","finished","2026-12-29","Benfica","Porto",2,1,{home_slug:"benfica",away_slug:"porto"}),
@@ -30,4 +30,18 @@ assert(h.hubLeaders(leaders,"goals").includes('lh-points">9'));assert(h.hubLeade
 assert(h.lhForm(ctx).includes("lh-form-chip")&&h.lhForm(ctx).includes("Mais recente à esquerda"));
 assert(h.lhGameSignature(ctx)!==h.lhGameSignature({...ctx,games:[{...confirmed[0],home_score:8}]}));
 assert(source.includes('leagueHubTab=datePinned?"fixtures":"overview"'));assert(source.includes('data-league-back'));assert(source.includes('leagueRemoteTabs.includes(leagueHubTab)'));assert(source.includes('games:availableLeagueGames'));assert(html.includes('data-sb-no-recolor href="/pwa/competition-centre-v2.css'));assert(shell.includes('/pwa/competition-centre-v2.css'));assert(css.includes('@media(max-width:700px)')&&css.includes('--sb-theme-rgb-paper')&&css.includes('grid-template-columns:repeat(3,minmax(0,1fr))'));
+assert(table.includes('data-lh-view="compact"')&&table.includes('data-lh-table-view="full"')&&table.includes('lh-detail-col'));
+assert(table.includes('lh-league-leader')&&table.includes('lh-key-col'));
+env.leagueTableView="full";assert(h.hubTable(standings,ctx).includes('data-lh-view="full"'));env.leagueTableView="compact";
+assert.equal(h.lhBasketPercentage({wins:3,losses:1,played:4}),"75%");
+assert.equal(h.lhBasketPercentage({wins:0,losses:0,played:0}),"—");
+assert.equal(h.lhBasketPercentage({win_percentage:"0.625"}),"62,5%");
+const dates=[{day:"2027-01-01",all:2,finished:2},{day:"2027-01-03",all:4,finished:0},{day:"2027-01-06",all:1,finished:0}];
+const page=h.lhCalendarNavigation(dates,"2027-01-03","2027-01-02");assert.equal(page.previous,"2027-01-01");assert.equal(page.next,"2027-01-06");assert.equal(page.today,"");
+const initial=h.lhCalendarNavigation(dates,"","2027-01-02");assert.equal(initial.previous,"2027-01-01");assert.equal(initial.next,"2027-01-03");
+assert(h.lhCalendarControls(dates,"2027-01-03","2027-01-02",false).includes("7 jogos · 3 datas disponíveis"));
+assert(h.lhCalendarControls(dates,"2027-01-06","2027-01-02",false).includes('aria-label="Próxima data com jogos" disabled'));
+const update=fs.readFileSync("pwa/competition-tables-champagne-v1.css","utf8");
+assert(update.includes('[data-lh-view=compact] .lh-detail-col{display:none!important}'));
+assert(html.includes("competition-tables-champagne-v1.css")&&shell.includes("competition-tables-champagne-v1.css"));
 console.log("PASS competition centre: verified scores and form, grouped standings, scorers/assists, basketball, league links, responsive theme/cache");

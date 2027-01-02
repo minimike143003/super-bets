@@ -247,6 +247,7 @@ function sbRankedFixtureSections(games,keyOf){
 const leagueSlugs={"Liga Portugal Betclic":"portuguese-primeria-liga","Taça da Liga":"portuguese-league-cup","Taça de Portugal":"portuguese-cup","Liga Portugal 2":"liga-portugal-2","Liga dos Campeões":"uefa-champions-league","Liga Europa":"uefa-europa-league","Liga Conferência":"uefa-europa-conference-league","Liga das Nações":"uefa-nations-league","Premier League":"english-premier-league","La Liga":"spanish-la-liga","Serie A":"italian-serie-a","Bundesliga":"bundesliga","Ligue 1":"french-ligue-1","Eredivisie":"netherlands-eredivisie"};
 let leagueHubTab="fixtures",hubSelection=null,leagueDateFilter="",lastHubContentKey="",lastHubHeaderKey="",lastHubTabsKey="",lastHubToolsKey="";
 const hubSearchValues=new Map();
+let leagueTableView="compact";
 const fixtureDayFormat=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Lisbon",year:"numeric",month:"2-digit",day:"2-digit"});
 function lisbonDay(d){if(!Number.isFinite(d.getTime()))return "";const p=Object.fromEntries(fixtureDayFormat.formatToParts(d).map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
 const fixtureDayMemo=new WeakMap();
@@ -352,15 +353,34 @@ function hubRows(data,type){
  };walk(data);return found;
 }
 function hubEmpty(text,sub){return '<div class="lh-empty"><span>◇</span><strong>'+esc(text)+'</strong><p>'+esc(sub)+'</p></div>';}
+function lhBasketPercentage(row){
+ const raw=hubStat(row,["win_pct","win_percentage","winning_percentage","win_rate"]);
+ if(raw!=="—"){const n=Number(String(raw).replace("%","").replace(",","."));if(Number.isFinite(n)&&n>=0&&n<=100){const pct=String(raw).includes("%")||n>1?n:n*100;return pct.toLocaleString("pt-PT",{maximumFractionDigits:1})+"%";}}
+ const wins=lhInt(hubStat(row,["wins","win","won","w"])),loss=lhInt(hubStat(row,["losses","loss","lost","l"])),played=lhInt(hubStat(row,["played","matches","games","games_played","matches_played","p","mp"]));
+ const total=played>0?played:wins!==null&&loss!==null?wins+loss:null;
+ return wins!==null&&total>0&&wins<=total?(wins/total*100).toLocaleString("pt-PT",{maximumFractionDigits:1})+"%":"—";
+}
+function lhGroupLabel(group){return group.replace(/Eastern Conference/i,"Conferência Este").replace(/Western Conference/i,"Conferência Oeste");}
+function lhOrderedRanks(items){return items.every(r=>lhInt(r.rank)>0)?[...items].sort((a,b)=>lhInt(a.rank)-lhInt(b.rank)):items;}
 function hubTable(payload,ctx){
  const data=payload?.data,rows=hubRows(data,"table");if(!rows.length)return hubEmpty("Classificação não disponibilizada","A fonte não publicou uma tabela para esta competição ou fase.");
  const season=hubText(hubRead(data,["season_name","season","year"],""));
  const groups=new Map();for(const r of rows){const g=r.group||"";if(!groups.has(g))groups.set(g,[]);groups.get(g).push(r);}
- const basketball=ctx.sport==="basketball";const tables=[...groups].map(([group,items])=>'<section class="lh-table-section">'+(group?'<h4>'+esc(group)+'</h4>':'')+'<div class="lh-table-scroll"><table class="lh-table"><thead><tr><th>#</th><th>Equipa</th><th title="Jogos">J</th><th title="Vitórias">V</th>'+(basketball?'':'<th title="Empates">E</th>')+'<th title="Derrotas">D</th><th title="'+(basketball?'Pontos marcados':'Golos marcados')+'">'+(basketball?'PF':'GM')+'</th><th title="'+(basketball?'Pontos sofridos':'Golos sofridos')+'">'+(basketball?'PC':'GS')+'</th><th title="Diferença">'+(basketball?'DP':'DG')+'</th><th>Pts</th></tr></thead><tbody>'+items.map((r,i)=>{
-const v=r.row;const num=String(r.rank);let gd=hubStat(v,["goal_difference","goals_diff","gd","diff","difference"]);const gf=hubStat(v,basketball?["points_for","points_scored","pf","for"]:["goals_for","goals_scored","gf","for"]),ga=hubStat(v,basketball?["points_against","points_conceded","pa","against"]:["goals_against","goals_conceded","ga","against"]);if(gd==="—"&&gf!=="—"&&ga!=="—"&&Number.isFinite(Number(gf))&&Number.isFinite(Number(ga))){const n=Number(gf)-Number(ga);gd=(n>0?"+":"")+n;}
-return '<tr><td><span class="lh-rank">'+esc(num)+'</span></td><td>'+lhClub(r.team,ctx.sport)+'</td>'+[r.played,hubStat(v,["wins","win","won","w"]),...(basketball?[]:[hubStat(v,["draws","draw","drawn","d"])]),hubStat(v,["losses","loss","lost","l"]),gf,ga,gd].map(x=>'<td>'+esc(x)+'</td>').join("")+'<td><strong class="lh-points">'+esc(r.stat)+'</strong></td></tr>';
-}).join("")+'</tbody></table></div></section>').join("");
-return '<div class="lh-data-head"><h3>Classificação'+(season?' · '+esc(season):'')+'</h3><span>'+rows.length+' equipas</span></div>'+hubSearchToolbar("Pesquisar equipa…")+tables;
+ const basketball=ctx.sport==="basketball",showPts=!basketball||(!/national.basketball.association|^nba$/i.test(ctx.slug||ctx.name||"")&&rows.some(r=>lhInt(r.stat)>0)),showGB=basketball&&rows.some(r=>hubStat(r.row,["games_back","gb"])!=="—");
+ const columns=[["J","Jogos",false],["V","Vitórias",!basketball],...(!basketball?[["E","Empates",true]]:[]),["D","Derrotas",!basketball],[basketball?"PF":"GM",basketball?"Pontos marcados":"Golos marcados",true],[basketball?"PC":"GS",basketball?"Pontos sofridos":"Golos sofridos",true],[basketball?"DP":"DG",basketball?"Diferença de pontos":"Diferença de golos",basketball],...(showGB?[["GB","Jogos atrás do líder",true]]:[]),...(basketball?[["V%","Percentagem de vitórias",false]]:[]),...(showPts?[["Pts","Pontos na classificação",basketball]]:[])];
+ const values=r=>{
+  const v=r.row,gf=hubStat(v,basketball?["points_for","points_scored","pf","for"]:["goals_for","goals_scored","gf","for"]),ga=hubStat(v,basketball?["points_against","points_conceded","pa","against"]:["goals_against","goals_conceded","ga","against"]);
+  let gd=hubStat(v,["goal_difference","goals_diff","point_difference","points_diff","gd","dp","diff","difference"]);
+  if(gd==="—"&&lhInt(gf)!==null&&lhInt(ga)!==null)gd=Number(gf)-Number(ga);
+  if(gd!=="—"&&Number(gd)>0)gd="+"+Number(gd);
+  return [r.played,hubStat(v,["wins","win","won","w"]),...(!basketball?[hubStat(v,["draws","draw","drawn","d"])]:[]),hubStat(v,["losses","loss","lost","l"]),gf,ga,gd,...(showGB?[hubStat(v,["games_back","gb"])]:[]),...(basketball?[lhBasketPercentage(v)]:[]),...(showPts?[r.stat]:[])];
+ };
+ const tables=[...groups].map(([group,items])=>'<section class="lh-table-section lh-standings-section">'+(group?'<h4>'+esc(lhGroupLabel(group))+'</h4>':'')+'<div class="lh-table-scroll"><table class="lh-table lh-standings-table'+(basketball?' lh-basket-standings':'')+'"><thead><tr><th scope="col" class="lh-position-col">#</th><th scope="col" class="lh-club-col">Equipa</th>'+columns.map(([label,desc,detail])=>'<th scope="col" class="'+(detail?'lh-detail-col ':'')+(['Pts','V%'].includes(label)?'lh-key-col':'')+'" title="'+esc(desc)+'">'+label+'</th>').join("")+'</tr></thead><tbody>'+lhOrderedRanks(items).map(r=>{
+  const num=String(r.rank);
+  return '<tr class="'+(lhInt(num)===1?'lh-league-leader':'')+'"><td class="lh-position-col"><span class="lh-rank">'+esc(num)+'</span></td><td class="lh-club-col">'+lhClub(r.team,ctx.sport)+'</td>'+values(r).map((value,i)=>{const [key,,detail]=columns[i],emphasis=key==="Pts"||key==="V%",diff=key==="DG"||key==="DP";return '<td class="'+(detail?'lh-detail-col ':'')+(emphasis?'lh-key-col ':diff&&Number(value)!==0?(Number(value)>0?'lh-positive ':Number(value)<0?'lh-negative ':''):'')+'">'+(emphasis?'<strong class="lh-points">'+esc(value)+'</strong>':esc(value))+'</td>';}).join("")+'</tr>';
+ }).join("")+'</tbody></table></div></section>').join("");
+ const view=leagueTableView==="full"?"full":"compact";
+ return '<div class="lh-data-head"><h3>Classificação'+(season?' · '+esc(season):'')+'</h3><span>'+rows.length+' equipas</span></div><div class="lh-standings" data-lh-view="'+view+'"><div class="lh-view-switch" role="group" aria-label="Vista da classificação">'+[["compact","Essencial"],["full","Completa"]].map(([id,label])=>'<button type="button" data-lh-table-view="'+id+'" aria-pressed="'+(view===id)+'">'+label+'</button>').join("")+'</div>'+hubSearchToolbar("Pesquisar equipa…")+tables+'<p class="lh-table-note">'+(basketball?'V% = percentagem de vitórias.':'J = jogos · DG = diferença de golos · Pts = pontos.')+' — Dados da classificação atual.</p></div>';
 }
 function hubLeaders(payload,type){
  const data=payload?.data,rows=hubRows(data,type);
@@ -411,7 +431,7 @@ function lhRankPreview(payload,ctx){
  for(const r of rows){const key=r.group||"";if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}
  // Do not mix independent groups or invent positions. The full table remains accessible.
  const show=[...groups].slice(0,2);
- return show.map(([group,items])=>'<div class="lh-rank-preview">'+(group?'<h4>'+esc(group)+'</h4>':'')+'<div class="lh-preview-label"><span>Equipa</span><span>J</span><span>Pts</span></div>'+[...items].sort((a,b)=>(lhInt(a.rank)??9999)-(lhInt(b.rank)??9999)).slice(0,4).map(r=>'<div class="lh-preview-row"><span class="lh-rank">'+esc(r.rank)+'</span>'+lhClub(r.team,ctx.sport)+'<span>'+esc(r.played)+'</span><strong class="lh-points">'+esc(r.stat)+'</strong></div>').join("")+'</div>').join("");
+ return show.map(([group,items])=>'<div class="lh-rank-preview">'+(group?'<h4>'+esc(group)+'</h4>':'')+'<div class="lh-preview-label"><span>Equipa</span><span>J</span><span>'+(ctx.sport==="basketball"?"V%":"Pts")+'</span></div>'+lhOrderedRanks(items).slice(0,4).map(r=>'<div class="lh-preview-row"><span class="lh-rank">'+esc(r.rank)+'</span>'+lhClub(r.team,ctx.sport)+'<span>'+esc(r.played)+'</span><strong class="lh-points">'+esc(ctx.sport==="basketball"?lhBasketPercentage(r.row):r.stat)+'</strong></div>').join("")+'</div>').join("");
 }
 function lhOverview(ctx,table){
  const games=ctx.games||[],finished=lhFinishedGames(games),live=games.filter(g=>statusOf(g)==="live"),next=games.filter(g=>statusOf(g)==="upcoming"&&Number.isFinite(Date.parse(matchKickoff(g)))).sort((a,b)=>Date.parse(matchKickoff(a))-Date.parse(matchKickoff(b))),tableKey=leagueDataKey(ctx,"table"),preview=lhRankPreview(table,ctx);
@@ -432,6 +452,18 @@ function lhForm(ctx){
 }
 function lhGameSignature(ctx){return (ctx.games||[]).map(g=>{const h=lhFixtureSide(g,"home"),a=lhFixtureSide(g,"away"),s=lhFixtureScore(g);return [fixtureIdentity(g),statusOf(g),matchKickoff(g),h.name,h.slug,h.logo,a.name,a.slug,a.logo,s.home,s.away].join("|");}).join(";");}
 
+function lhCalendarNavigation(dates,selected,today){
+ const valid=dates.filter(d=>d.day);
+ if(!valid.length)return {previous:"",next:"",today:""};
+ const at=valid.findIndex(d=>d.day===selected);
+ return {previous:at>=0?valid[at-1]?.day||"":[...valid].reverse().find(d=>d.day<today)?.day||"",next:at>=0?valid[at+1]?.day||"":valid.find(d=>d.day>=today)?.day||"",today:valid.some(d=>d.day===today)?today:""};
+}
+function lhCalendarControls(dates,selected,today,results){
+ if(!dates.length)return "";
+ const nav=lhCalendarNavigation(dates,selected,today),count=dates.reduce((sum,d)=>sum+(results?d.finished:d.all),0);
+ const move=(day,label,icon)=>'<button type="button" class="lh-date-move" data-league-pick-date="'+esc(day)+'" aria-label="'+label+'" '+(!day?'disabled':'')+'>'+icon+'</button>';
+ return '<div class="lh-calendar-navigation"><div class="lh-calendar-heading"><strong>'+(results?"Resultados por data":"Calendário por data")+'</strong><span>'+count+' '+(count===1?'jogo':'jogos')+' · '+dates.length+' '+(dates.length===1?'data':'datas')+' disponíveis</span></div><div class="lh-calendar-pager">'+move(nav.previous,"Data anterior com jogos","‹")+'<label class="lh-date-select"><select data-league-date aria-label="Filtrar calendário por data"><option value="">Todas as datas</option>'+dates.map(d=>'<option value="'+esc(d.day)+'" '+(d.day===selected?'selected':'')+'>'+esc(fixtureDayName(d.day))+' · '+(results?d.finished:d.all)+'</option>').join("")+'</select></label>'+move(nav.next,"Próxima data com jogos","›")+'</div><div class="lh-calendar-shortcuts"><button type="button" data-league-pick-date="" aria-pressed="'+!selected+'">Todas</button>'+(nav.today?'<button type="button" data-league-pick-date="'+esc(nav.today)+'" aria-pressed="'+(selected===nav.today)+'">Hoje</button>':'')+'</div></div>';
+}
 async function requestLeagueData(ctx,section,force=false){
  const key=leagueDataKey(ctx,section);if(leagueHubPending.has(key))return;
  if(!force&&(section==="calendar"?leagueCalendarCache.has(calendarKey(ctx)):leagueHubCache.has(key)))return;
@@ -461,7 +493,7 @@ function paintLeagueHub(){
  const tabKey=ctx.sport+"|"+leagueHubTab;
  if(lastHubTabsKey!==tabKey){lastHubTabsKey=tabKey;const nav=hubEl.querySelector(".lh-tabs");nav.innerHTML=tabs.map(([key,label])=>'<button type="button" class="lh-tab'+(key===leagueHubTab?' active':'')+'" data-league-tab="'+key+'" aria-pressed="'+(key===leagueHubTab)+'">'+label+'</button>').join("");}
  const tools=hubEl.querySelector(".lh-actions"),dates=(ctx.dates||[]).filter(x=>leagueHubTab!=="results"||x.finished>0);if(leagueDateFilter&&!dates.some(x=>x.day===leagueDateFilter))leagueDateFilter="";
- const dateSelect=calendarTab&&leagueBrowse&&dates.length>1?'<label class="lh-date-select"><span>Data</span><select data-league-date aria-label="Filtrar calendário por data"><option value="">Todas as datas</option>'+dates.map(d=>'<option value="'+esc(d.day)+'" '+(d.day===leagueDateFilter?'selected':'')+'>'+esc(fixtureDayName(d.day))+' · '+(leagueHubTab==="results"?d.finished:d.all)+((leagueHubTab==="results"?d.finished:d.all)===1?' jogo':' jogos')+'</option>').join("")+'</select></label>':'';
+ const dateSelect=calendarTab&&leagueBrowse?lhCalendarControls(dates,leagueDateFilter,lisbonDay(new Date()),leagueHubTab==="results"):"";
  const canExtend=calendarTab||leagueHubTab==="form"||leagueHubTab==="overview";
  const remote=leagueRemoteTabs.includes(leagueHubTab),key=leagueDataKey(ctx,leagueHubTab),payload=leagueHubCache.get(key),error=leagueHubErrors.get(key);
  const toolbar=dateSelect+(canExtend?'<button type="button" data-league-extend '+(calLoading?'disabled':'')+'>'+(calLoading?'A consultar…':calError||cal?.partial?'↻ Recarregar calendário':cal?'↻ Atualizar calendário':'Consultar mais datas')+'</button>':'')+(remote?'<button type="button" data-league-retry '+(leagueHubPending.has(key)?'disabled':'')+'>↻ Atualizar dados</button>':'')+'<span class="lh-source">Dados: <a href="https://sportscore.com/" target="_blank" rel="noopener">SportScore</a></span>';
@@ -489,7 +521,9 @@ hubEl.addEventListener("click",e=>{
  if(e.target.closest("[data-league-back]")){selectLeague("");return;}
  const match=e.target.closest("[data-lh-match]");if(match){const game=(ctx.games||[]).find(g=>fixtureIdentity(g)===match.dataset.lhMatch);if(game){const h=lhFixtureSide(game,"home"),a=lhFixtureSide(game,"away"),s=lhFixtureScore(game);window.SBOpenEntityMatch?.({...game,id:field(game,["id","match_id","fixture_id","event_id"],""),slug:field(game,["slug","match_slug"],""),home:h.name,away:a.name,home_logo:h.logo,away_logo:a.logo,home_slug:h.slug,away_slug:a.slug,home_score:s.home,away_score:s.away,competition:ctx.name,time:matchKickoff(game)},ctx.sport,match);}return;}
  const tab=e.target.closest("[data-league-tab]");if(tab){if(leagueHubTab!==tab.dataset.leagueTab)leagueDateFilter="";leagueHubTab=tab.dataset.leagueTab;leagueBrowse=leagueHubTab==="results"||!datePinned;render({matches:lastMatches},lastSidebarMatches);if(leagueHubTab==="results"||leagueHubTab==="form"||leagueHubTab==="fixtures"&&!datePinned)requestLeagueData(ctx,"calendar");else if(leagueHubTab==="overview")requestLeagueData(ctx,"table");else if(leagueRemoteTabs.includes(leagueHubTab))requestLeagueData(ctx,leagueHubTab);hubEl.querySelector('.lh-tab.active')?.focus({preventScroll:true});return;}
- if(e.target.closest("[data-league-extend]")){requestLeagueData(ctx,"calendar",true);return;}
+ const view=e.target.closest("[data-lh-table-view]");if(view){leagueTableView=view.dataset.lhTableView==="full"?"full":"compact";const table=hubContent.querySelector(".lh-standings");if(table){table.dataset.lhView=leagueTableView;table.querySelectorAll("[data-lh-table-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lhTableView===leagueTableView)));}return;}
+ const datePick=e.target.closest("[data-league-pick-date]");if(datePick&&!datePick.disabled){leagueDateFilter=datePick.dataset.leaguePickDate;render({matches:lastMatches},lastSidebarMatches);hubEl.querySelector("[data-league-date]")?.focus({preventScroll:true});return;}
+ if(e.target.closest("[data-league-extend]")){if(leagueCalendarTabs.includes(leagueHubTab)&&!leagueBrowse){leagueBrowse=true;leagueDateFilter="";render({matches:lastMatches},lastSidebarMatches);}requestLeagueData(ctx,"calendar",true);return;}
  if(e.target.closest("[data-league-retry]")&&leagueRemoteTabs.includes(leagueHubTab))requestLeagueData(ctx,leagueHubTab,true);
  if(e.target.closest("[data-hub-clear]")){const field=hubContent.querySelector("[data-hub-search]");if(field){field.value="";hubSearchValues.set(leagueDataKey(ctx,leagueHubTab),"");applyHubSearch();field.focus();}}
 });
@@ -720,7 +754,7 @@ function sbToggleFavoriteLeague(key){
 }
 function render(data,sidebarMatches){
 const selectedDay=date();
-const listDate=document.getElementById("sbMatchListDate");if(listDate)listDate.textContent=leagueBrowse?"Calendário da liga":new Date(selectedDay+"T12:00:00Z").toLocaleDateString("pt-PT",{timeZone:"Europe/Lisbon",day:"numeric",month:"short",weekday:"short"});
+const listDate=document.getElementById("sbMatchListDate");if(listDate)listDate.textContent=leagueBrowse?(leagueDateFilter?fixtureDayName(leagueDateFilter):leagueHubTab==="results"?"Resultados da liga":"Calendário da liga"):new Date(selectedDay+"T12:00:00Z").toLocaleDateString("pt-PT",{timeZone:"Europe/Lisbon",day:"numeric",month:"short",weekday:"short"});
 const incoming=Array.isArray(data.matches)?data.matches:[];
 const allGames=incoming.every(g=>fixtureDay(g)===selectedDay)?incoming:incoming.filter(g=>fixtureDay(g)===selectedDay);
 if(Array.isArray(sidebarMatches))lastSidebarMatches=sidebarMatches;
@@ -855,6 +889,7 @@ const allowMinorFold=sport==="football"&&!competitionFilter&&!searchTerm&&select
 sbSyncFixtureFoldButton(false);
 if(box.hidden)return;
 box.classList.toggle("sb-large-fixtures",games.length>150);
+box.classList.toggle("sb-league-schedule",!!competitionFilter&&leagueBrowse);
 if(!games.length&&hubSelection&&leagueHubPending.has(leagueDataKey(hubSelection,"calendar"))){box.innerHTML='<div class="empty"><div class="empty-icon">◷</div><strong>A procurar jogos e resultados…</strong><p>A consultar as próximas jornadas e os últimos encontros desta competição.</p></div>';return;}
 if(!games.length){box.innerHTML='<div class="empty"><div class="empty-icon">⌕</div><strong>'+(competitionFilter&&!searchTerm?'Sem jogos disponíveis nesta competição':searchTerm?'Nenhum jogo corresponde à pesquisa':hubMine?'Sem jogos dos favoritos nesta seleção':'Não há jogos para mostrar')+'</strong><p>'+(competitionFilter&&leagueBrowse?'A fonte ainda não devolveu encontros desta liga nas datas consultadas.':'Experimenta alterar a pesquisa, a competição, o estado ou a data selecionada.')+'</p></div>';return;}
 const rankByCompetition=sport==="football"&&!competitionFilter&&!leagueBrowse;
