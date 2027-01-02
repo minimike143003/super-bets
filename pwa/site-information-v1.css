@@ -33,3 +33,10 @@
 .sb-info-page .info-bottom{max-width:860px;padding:0 14px max(16px,env(safe-area-inset-bottom));margin:auto;color:var(--sb-info-muted);text-align:center}
 .sb-info-page .sb-info-links a[aria-current=page]{font-weight:850;color:var(--sb-info-ink)}
 @media(max-width:480px){.sb-info-page .info-header{padding-left:12px;padding-right:12px}.sb-info-links{gap:4px 12px}.sb-info-links a{min-height:44px}.sb-info-page .info-card{border-radius:12px}.sb-info-page .info-home{font-size:12px;padding:8px 10px}.sb-info-page .info-card p,.sb-info-page .info-card li{font-size:15px}}
+
+/* Official contact cards, fluid on mobile and desktop. */
+.sb-info-page .info-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:20px 0}
+.sb-info-page .info-contact{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:15px;border:1px solid var(--sb-info-line);border-radius:11px;background:#faf9f6}
+.sb-info-page .info-contact h2{margin-bottom:3px}
+.sb-info-page .info-contact p{color:var(--sb-info-muted);font-size:14px;flex:1}
+.sb-info-page .info-contact .info-button{font-size:13px;width:100%;justify-content:center;overflow-wrap:anywhere;word-break:normal}
