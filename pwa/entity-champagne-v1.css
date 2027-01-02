@@ -1,0 +1,64 @@
+/* Club, player and competition profiles share the match-centre identity.
+   Only the default Champagne/Sport appearance changes; data and layout remain intact. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-dialog{
+ background:rgb(var(--sb-theme-rgb-canvas))!important;
+ border-color:rgb(var(--sb-theme-rgb-line))!important;
+ color:rgb(var(--sb-theme-rgb-ink))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay :is(.se-top,.se-hero),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-header{
+ background:var(--sb-graphite)!important;
+ border-color:var(--sb-graphite-rule)!important;
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-hero,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-header{
+ border-bottom:3px solid var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-hero h2,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-heading h2{
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay :is(.se-head-label,.se-hero p),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-heading :is(small,p){
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-hero>.se-image,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-heading>.league-badge{
+ background:#fff!important;
+ border-color:var(--sb-graphite-rule)!important;
+ color:var(--sb-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-hero>div{
+ min-width:0;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay :is(.se-top button,.se-hero .sbh-follow),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-header-actions button{
+ background:var(--sb-graphite-hover)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-hero .sbh-follow[aria-pressed=true],
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-header-actions .sb-league-hub-favorite[aria-pressed=true]{
+ color:var(--sb-champagne-light)!important;
+ border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay :is(.se-top button,.se-hero .sbh-follow):focus-visible,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-header-actions button:focus-visible{
+ outline:2px solid var(--sb-champagne-light)!important;
+ outline-offset:2px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-tabs{
+ background:rgb(var(--sb-theme-rgb-canvas))!important;
+ border-color:rgb(var(--sb-theme-rgb-line))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-tabs button{
+ color:rgb(var(--sb-theme-rgb-muted))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbEntityOverlay .se-tabs button[aria-pressed=true],
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #leagueHub .lh-tab.active{
+ background:var(--sb-champagne)!important;
+ border-color:var(--sb-champagne)!important;
+ color:var(--sb-graphite)!important;
+ font-weight:800;
+}
