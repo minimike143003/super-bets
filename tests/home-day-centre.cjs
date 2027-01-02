@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const src=fs.readFileSync('pwa/home-matchday-v4.js','utf8'),html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('pwa/home-day-centre-v1.css','utf8');
+const env={document:{getElementById:()=>({})},window:{},sessionStorage:{getItem:()=>null},Date,Intl,URL,URLSearchParams,Map,Set};
+vm.createContext(env);
+vm.runInContext(src.slice(0,src.indexOf(' function refreshControls(){'))+'\nthis.h={daySummary,dayPicks,matchLink,timeLabel,identity,cacheKey,write,read,rowModel};})();',env);
+const h=env.h,d=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const f=(id,state,time,competition='Premier League')=>({id,home:'Home '+id,away:'Away '+id,status:state,date:d,time,competition});
+const a=f('a','upcoming','20:00'),b=f('b','upcoming','12:00'),c=f('c','live','10:00'),e=f('e','finished','09:00'),z=f('z','postponed','11:00');
+const rows=[a,b,c,e,z,{...a}];const summary=h.daySummary(rows);
+assert.deepEqual(JSON.parse(JSON.stringify(summary.counts)),{all:4,live:1,upcoming:2,finished:1});
+assert.equal(h.dayPicks(rows,'all')[0].id,'c');assert.equal(h.dayPicks(rows,'upcoming')[0].id,'b');assert.equal(h.dayPicks(rows,'finished')[0].id,'e');assert.equal(h.dayPicks(rows,'live').length,1);
+const basketball={home:'Boston Celtics',away:'Miami Heat',status:'3rd quarter',date:d,time:'02:00',url:'/basketball/match/boston-celtics-vs-miami-heat',home_points:82,away_points:79,competition:'NBA'};
+const link=new URL(h.matchLink(basketball,d,'basketball'),'https://super-bets.pt');
+assert.equal(link.searchParams.get('sport'),'basketball');assert.equal(link.searchParams.get('date'),d);assert.equal(link.searchParams.get('matchSlug'),'boston-celtics-vs-miami-heat');assert.equal(link.searchParams.get('matchId'),null);
+assert.equal(h.timeLabel(basketball,'basketball'),'3º período');assert.equal(h.rowModel(basketball,d,'basketball').score,'82 : 79');
+assert.equal(h.timeLabel({status:'upcoming',date:d}),'Hora por confirmar');
+assert.equal(h.daySummary([basketball],'basketball').counts.live,1);
+assert.notEqual(h.rowModel(a,d,'football').key,h.rowModel(a,d,'basketball').key);
+h.write(d,rows,{partial:true},'football');h.write(d,[basketball],{partial:false},'basketball');
+assert.equal(h.read(d,'football').partial,true);assert.equal(h.read(d,'basketball').matches.length,1);assert.equal(h.read(d,'basketball').matches[0].home,'Boston Celtics');assert.equal(h.cacheKey(d,'basketball'),'basketball|all|'+d);
+assert(src.includes('if(epoch===requestEpoch)paint(d,item)'));assert(src.includes('homeSport===modality&&mode!=="tomorrow"'));assert(src.includes('pending.has(key)'));assert(src.includes('item.key!==cacheKey(d)'));
+for(const key of ['football','basketball'])assert(html.includes('data-home-sport="'+key+'"'));
+for(const key of ['all','live','upcoming','finished']){assert(html.includes('data-home-state="'+key+'"'));assert(html.includes('data-home-count="'+key+'"'));}
+assert(html.includes('data-sb-no-recolor href="/pwa/home-day-centre-v1.css'));assert(css.includes('@media(max-width:720px)'));assert(css.includes('grid-row:1/5'));
+console.log('PASS home day centre: sport-specific cache and links, exact basketball score/period, deduplicated counts, date and status filters, guarded asynchronous updates and responsive featured card.');
