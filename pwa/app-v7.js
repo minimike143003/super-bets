@@ -153,6 +153,9 @@ function buildFavoritesPanel(box){
  const list=document.createElement('div');list.className='sb-fav-list';panel.append(list);box.prepend(panel);return panel;
 }
 function paintFavoritePanel(panel){
+ // A zero-count panel is redundant with the main 'Os meus' action. Keep
+ // direct favorite links and any already-open panel accessible.
+ panel.hidden=!favorites.length&&!panel.open&&location.hash!=='#favoritos';
  const signature=JSON.stringify(favorites);if(panel.dataset.favoritesSignature===signature)return;panel.dataset.favoritesSignature=signature;
  panel.querySelector('.sb-fav-count').textContent=String(favorites.length);
  const list=panel.querySelector('.sb-fav-list');list.replaceChildren();
@@ -201,5 +204,5 @@ function keyboardState(){
  });
 }
 window.visualViewport?.addEventListener('resize',keyboardState);document.addEventListener('focusin',keyboardState);document.addEventListener('focusout',keyboardState);
-window.addEventListener('hashchange',()=>{paintDock();if(location.hash==='#favoritos'){favoritesOpen=true;const panel=el('sbMatchFavorites');if(panel){panel.open=true;panel.scrollIntoView({block:'start'});}}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});if(installed)setInterval(poll,10000);
+window.addEventListener('hashchange',()=>{paintDock();if(location.hash==='#favoritos'){favoritesOpen=true;const panel=el('sbMatchFavorites');if(panel){panel.hidden=false;panel.open=true;panel.scrollIntoView({block:'start'});}}});document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});if(installed)setInterval(poll,10000);
 })();

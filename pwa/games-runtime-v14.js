@@ -284,6 +284,7 @@ function sbApplyLeagueSearch(sidebar,query){
  if(!scroller)return;
  const scope=sbCurrentLeagueScope(),mode=sidebar.dataset.renderedMode||"all",favorites=mode==="favorites",nav=sidebar.querySelector(".sbx-scope-nav");
  if(nav){nav.hidden=favorites;for(const btn of nav.querySelectorAll("button[data-league-scope]")){const selected=!q&&btn.dataset.leagueScope===scope;btn.classList.toggle("active",selected);btn.setAttribute("aria-pressed",String(selected));}}
+ const optionSummary=sidebar.querySelector(".sbx-league-options summary small");if(optionSummary){const modeLabel=({live:"Ao vivo",upcoming:"Próximas",favorites:"Favoritas"})[mode]||"",scopeLabel=favorites?"":({portugal:"Portugal",europe:"Europa",major:"Top ligas",countries:"Países"})[scope]||"";optionSummary.textContent=[modeLabel,scopeLabel].filter(Boolean).join(" · ")||"Todas";}
  const clear=document.getElementById("liveLeagueSearchClear");if(clear)clear.hidden=!q;
  const info=sidebar.querySelector(".sbx-browse-caption");if(info){info.hidden=!q;info.textContent=favorites?"A pesquisar nas favoritas":mode==="all"?"A pesquisar em todas as ligas":"A pesquisar nas ligas deste filtro";}
  let hits=0,visibleGroups=0;
@@ -804,13 +805,17 @@ const countryGroups=new Map();
 for(const x of modeOthers){const name=sbLeagueCountryName(x.item.country),key=sbLeagueSearchKey(name);if(!countryGroups.has(key))countryGroups.set(key,{name,raw:x.item.country,items:[]});countryGroups.get(key).items.push(x);}
 const otherGroups=[...countryGroups.values()].sort((a,b)=>a.name.localeCompare(b.name,"pt")).map(g=>group("country:"+sbLeagueSearchKey(g.name),g.name,competitionFlag(g.raw),g.items,false,true)).join("");
 const previousScroller=sidebar.querySelector(".sbx-league-groups"),previousScroll=sidebar.dataset.renderedMode===mode?previousScroller?.scrollTop||0:0;
+const previousOptions=sidebar.querySelector(".sbx-league-options"),leagueScope=sbCurrentLeagueScope();
+const optionsOpen=previousOptions?previousOptions.open:mode!=="all"||leagueScope!=="all";
+const optionLabel=({all:"Todas",live:"Ao vivo",upcoming:"Próximas",favorites:"Favoritas"})[mode]||"Todas";
+const scopeLabel=({all:"",portugal:"Portugal",europe:"Europa",major:"Top ligas",countries:"Países"})[leagueScope]||"";
 sidebar.dataset.renderedMode=mode;
-sidebar.innerHTML='<div class="sbx-sidebar-modes" role="group" aria-label="Filtrar competições">'+
+sidebar.innerHTML='<details class="sbx-league-options"'+(optionsOpen?' open':'')+'><summary><span>Filtrar ligas</span><small>'+esc([mode!=="all"?optionLabel:"",scopeLabel].filter(Boolean).join(" · ")||"Todas")+'</small><i aria-hidden="true">⌄</i></summary><div class="sbx-sidebar-modes" role="group" aria-label="Filtrar competições">'+
 '<button type="button" data-sidebar-mode="all" class="'+(mode==="all"?'active':'')+'" aria-pressed="'+(mode==="all")+'"><span>Todas</span><b>'+display.length+'</b></button>'+
 '<button type="button" data-sidebar-mode="live" class="'+(mode==="live"?'active':'')+'" aria-pressed="'+(mode==="live")+'"><i></i><span>Ao vivo</span><b>'+liveInSidebar+'</b></button>'+
 '<button type="button" data-sidebar-mode="upcoming" class="'+(mode==="upcoming"?'active':'')+'" aria-pressed="'+(mode==="upcoming")+'"><span>Próximos</span><b>'+upcomingInSidebar+'</b></button>'+
 '<button type="button" data-sidebar-mode="favorites" class="'+(mode==="favorites"?'active':'')+'" aria-pressed="'+(mode==="favorites")+'"><span>Favoritas</span><b>'+favoriteCount+'</b></button></div>'+
-'<div class="sbx-scope-nav" role="group" aria-label="Navegar por categorias">'+[["all","Tudo","▤"],["portugal","Portugal","🇵🇹"],["europe","Europa","🏆"],["major","Top ligas","⚽"],["countries","Países","🌍"]].map(([key,title,icon])=>'<button type="button" data-league-scope="'+key+'" aria-pressed="false"><span aria-hidden="true">'+icon+'</span>'+title+'</button>').join("")+'</div><p class="sbx-browse-caption" hidden></p>'+
+'<div class="sbx-scope-nav" role="group" aria-label="Navegar por categorias">'+[["all","Tudo","▤"],["portugal","Portugal","🇵🇹"],["europe","Europa","🏆"],["major","Top ligas","⚽"],["countries","Países","🌍"]].map(([key,title,icon])=>'<button type="button" data-league-scope="'+key+'" aria-pressed="false"><span aria-hidden="true">'+icon+'</span>'+title+'</button>').join("")+'</div></details><p class="sbx-browse-caption" hidden></p>'+
 '<div class="sbx-league-groups" role="region" aria-label="Grupos de competições" tabindex="0">'+
 group("favorites","Favoritas","★",favorites,true)+
 group("portugal","Portugal","🇵🇹",port,true)+
@@ -824,7 +829,7 @@ const liveTotal=index.side.live,upcomingTotal=index.side.upcoming;
 const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=String(v).padStart(2,"0");};
 set("sidebarLiveCount",liveTotal);set("sidebarUpcomingCount",upcomingTotal);set("topModeAllCount",display.length);set("topModeLiveCount",liveInSidebar);set("topModeUpcomingCount",upcomingInSidebar);set("topModeFavoritesCount",favoriteCount);const activeMode=(()=>{try{return localStorage.getItem("sb_sidebar_mode")||"all";}catch(e){return "all";}})();document.querySelectorAll("#liveModeTiles [data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});set("liveOverviewTotal",allGames.length);set("liveOverviewNow",index.primary.live);set("liveOverviewLeagues",new Set(allGames.map(g=>index.info(g).canonical)).size);
 }
-const mobileToolsLabel=document.querySelector("#sbMobileToolsToggle b");if(mobileToolsLabel)mobileToolsLabel.textContent=searchTerm?"Filtros · "+searchTerm:"Filtros · "+(sport==="basketball"?"Basquetebol":"Futebol");
+const mobileToolsLabel=document.querySelector("#sbMobileToolsToggle b");if(mobileToolsLabel)mobileToolsLabel.textContent=searchTerm||competitionFilter?"Mais opções •":"Mais opções";
 const mobileLeagueSelection=document.getElementById("sbMobileLeagueSelection");if(mobileLeagueSelection)mobileLeagueSelection.textContent=competitionFilter?currentName:"Todas as ligas";
 const activeLeagueKey=competitionFilter||"";
 const activeCanonical=selectedLeague?.key||index.info(leagueSample||{}).canonical;

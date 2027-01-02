@@ -1,0 +1,94 @@
+/* One compact matchday layout; all game and account interactions remain.
+   Scoped to Jogos, and compatible with every existing theme. */
+html[data-sb-layout=sport] main.wrap.sb-games-simple{
+ --simple-surface:rgb(var(--sb-theme-rgb-canvas,23 16 31));
+ --simple-ink:rgb(var(--sb-theme-rgb-ink,249 241 255));
+ --simple-muted:rgb(var(--sb-theme-rgb-muted,196 180 215));
+ --simple-rule:rgb(var(--sb-theme-rgb-line,73 54 91));
+ --simple-accent:rgb(var(--sb-theme-rgb-accent,212 174 245));
+ --simple-selection:rgb(var(--sb-theme-rgb-sand,57 37 78));
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-impact-intro{
+ display:flex!important;align-items:center!important;flex-wrap:wrap;gap:8px 14px!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-impact-intro .sb-impact-meta{
+ display:flex!important;align-items:center!important;flex-wrap:wrap;gap:4px 8px!important;min-width:0;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-impact-hero{margin-bottom:10px!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .live-main-column>.sb-games-minimal{
+ display:flex!important;flex-direction:column!important;gap:8px!important;padding:9px!important;border-radius:12px!important;margin-bottom:8px!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;align-items:center;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary :is(.sb-sport-bar,.sb-clean-toolbar){min-width:0;margin:0!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary .sb-sport-bar .tabs{gap:4px!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary .sb-clean-toolbar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px!important;padding:0!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary :is(.tab,.date,.filter){min-width:0;white-space:nowrap;line-height:1.2}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub{
+ margin:0!important;padding:0!important;border:0!important;background:transparent!important;min-width:0;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(105px,auto) minmax(115px,auto)!important;gap:6px!important;align-items:stretch;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar .sbh-search-launch{
+ grid-column:auto!important;min-width:0!important;justify-content:flex-start!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar :is(.sbh-search-launch,[data-sbh-mine],#sbMobileToolsToggle){
+ min-height:44px!important;margin:0!important;border-radius:8px!important;font-size:12px!important;padding:7px 10px!important;min-width:0;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbDesktopToolsSlot:not([hidden]){display:contents!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbDesktopToolsSlot[hidden],
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbGamesMoreFilters[hidden],
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbMatchFavorites[hidden]{display:none!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub #sbGamesMoreFilters:not([hidden]){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;margin:8px 0 0!important;padding:9px 0 0!important;border-top:1px solid var(--simple-rule)!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbGamesMoreFilters .sb-clean-overview{
+ display:flex!important;grid-column:auto!important;grid-row:auto!important;justify-content:flex-start!important;flex-wrap:wrap;gap:8px!important;padding:6px 0!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbGamesMoreFilters .sb-clean-overview>div{
+ display:flex!important;align-items:center;gap:5px!important;padding:4px 9px!important;border:1px solid var(--simple-rule)!important;border-radius:8px!important;background:transparent!important;color:var(--simple-muted)!important;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbGamesMoreFilters .sbh-extra-tools{margin:0!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #sbGamesMoreFilters .sbh-compact-toggle{margin:0!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options{
+ min-width:0;margin:0 0 8px;padding:0;border:1px solid var(--simple-rule);border-radius:8px;overflow:hidden;
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options>summary{
+ display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:7px 9px;min-height:44px;box-sizing:border-box;font-size:12px;font-weight:700;color:var(--simple-ink);
+}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options>summary::-webkit-details-marker{display:none}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options>summary>small{margin-left:auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:600;color:var(--simple-muted)}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options>summary>i{font-style:normal;color:var(--simple-muted)}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options[open]>summary>i{transform:rotate(180deg)}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options:not([open])>:not(summary){display:none!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .sbx-league-options[open]>:is(.sbx-sidebar-modes,.sbx-scope-nav){margin:0 5px 5px!important;min-width:0}
+html[data-sb-layout=sport] main.wrap.sb-games-simple :is(.sbx-league-options>summary,#sbMobileToolsToggle,.sbh-search-launch,[data-sbh-mine]):focus-visible{outline:2px solid var(--simple-accent)!important;outline-offset:-2px}
+html[data-sb-layout=sport] main.wrap.sb-games-simple .live-main-column>.panel{border-radius:12px!important;margin-top:0!important}
+html[data-sb-layout=sport] main.wrap.sb-games-simple #matches .live-section-title{margin-top:5px!important}
+@media(min-width:1200px){
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary{grid-template-columns:minmax(185px, .7fr) minmax(0,2.4fr)}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary .sb-sport-bar .tab{font-size:12px!important;padding:5px 6px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary :is(.date,.filter){font-size:11px!important;padding:4px 3px!important}
+}
+@media(max-width:850px){
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-impact-hero{margin-bottom:5px!important;padding-block:4px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .live-main-column>.sb-games-minimal{padding:7px!important;gap:6px!important;margin-bottom:5px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbMatchdayUtilities:not([hidden]){margin:0 0 6px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbMatchdayUtilities :is(#sbMobileLeagueToggle,#sbMobileToolsToggle){min-height:44px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar{grid-template-columns:minmax(0,1fr) minmax(76px,auto)!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar .sbh-search-launch{grid-column:auto!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary .sb-clean-toolbar{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary .sb-clean-toolbar :is(.datebar,.filters){padding:0!important;border:0!important;gap:3px!important;background:transparent!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary :is(.date,.filter,.tab){min-height:44px!important;font-size:12px!important;padding:5px 3px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-toolbar :is(.sbh-search-launch,[data-sbh-mine]){padding-inline:7px!important}
+}
+@media(max-width:380px){
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-impact-intro{gap:5px 8px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple .sb-simple-primary :is(.date,.filter,.tab){font-size:11px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-search-launch>span:nth-child(2){font-size:11px!important}
+ html[data-sb-layout=sport] main.wrap.sb-games-simple #sbSportsHub .sbh-search-arrow{display:none!important}
+}
