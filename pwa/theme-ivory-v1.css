@@ -83,64 +83,66 @@ html[data-sb-theme="champagne"]{
  --sb-emerald:#27845B;
 }
 /* Dark header; only the controls themselves, not their light dropdowns. */
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header{
  background:var(--sb-graphite)!important;border-bottom-color:var(--sb-graphite-rule)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand>span:last-child{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header a.brand,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header a.brand>span:last-child{
  color:var(--sb-on-graphite)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand>span:last-child span,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand em{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header a.brand>span:last-child span,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header a.brand em{
  color:var(--sb-champagne-light)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] a{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav nav[aria-label="Navegação principal"] a{
  color:var(--sb-on-graphite-muted)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] a:hover{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav nav[aria-label="Navegação principal"] a:hover{
  background:var(--sb-graphite-hover)!important;color:var(--sb-on-graphite)!important;border-color:var(--sb-graphite-rule)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] :is(a.active,a[aria-current="page"]){
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav nav[aria-label="Navegação principal"] :is(a.active,a[aria-current="page"]){
  background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;border-color:var(--sb-champagne)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.sb-tg-top,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.notification-wrap>#notificationTrigger,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.user-menu-wrap>#userMenuTrigger{
  background:var(--sb-graphite-hover)!important;border-color:var(--sb-graphite-rule)!important;color:var(--sb-on-graphite)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top :is(span,svg),
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger :is(span,svg),
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger :is(span,svg){
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.sb-tg-top :is(span,svg),
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.notification-wrap>#notificationTrigger :is(span,svg),
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.user-menu-wrap>#userMenuTrigger :is(span,svg){
  color:inherit!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top:hover,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger:hover,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger:hover{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.sb-tg-top:hover,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.notification-wrap>#notificationTrigger:hover,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav >.user-menu-wrap>#userMenuTrigger:hover{
  border-color:var(--sb-champagne)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav :is(nav a,.sb-tg-top,#notificationTrigger,#userMenuTrigger):focus-visible{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header .nav :is(nav a,.sb-tg-top,#notificationTrigger,#userMenuTrigger):focus-visible{
  outline-color:var(--sb-champagne-light)!important;
 }
 /* Keep mobile navigation legible and visually related to the desktop header. */
-html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]):is(.sb-app-mode,.sb-mobile-nav) #sbAppDock{
  background:var(--sb-graphite)!important;border-top-color:var(--sb-graphite-rule)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is(a,button){
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]):is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is(a,button){
  color:var(--sb-on-graphite-muted)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is([aria-current="page"],[data-sb-navigating],a:active,button:active){
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]):is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is([aria-current="page"],[data-sb-navigating],a:active,button:active){
  background:var(--sb-graphite-hover)!important;border-color:var(--sb-graphite-rule)!important;color:var(--sb-champagne-light)!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock [aria-current="page"]::before{background:var(--sb-champagne)!important}
-html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock :focus-visible{outline-color:var(--sb-champagne-light)!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) #sbAppDock [aria-current="page"]::before{background:var(--sb-champagne)!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) #sbAppDock :focus-visible{outline-color:var(--sb-champagne-light)!important}
 /* Live fixtures carry an explicit red state instead of the brand accent. */
-html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches .fixture-state.state-live,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-card-time{
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) main.wrap #matches .fixture-state.state-live,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) main.wrap #matches button.fixture-card.is-live-match .fixture-card-time{
  color:rgb(var(--sb-theme-rgb-red))!important;
 }
-html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-card-time:before,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) main.wrap #matches button.fixture-card.is-live-match .fixture-card-time:before,
 html[data-sb-theme="champagne"] .fixture-live-dot{background:var(--sb-ruby)!important}
-html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-score,
-html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-score :is(.sb-score-home,.sb-score-away){
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) main.wrap #matches button.fixture-card.is-live-match .fixture-score,
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) main.wrap #matches button.fixture-card.is-live-match .fixture-score :is(.sb-score-home,.sb-score-away){
  background:rgb(var(--sb-theme-rgb-redBg))!important;color:rgb(var(--sb-theme-rgb-red))!important;border-color:rgb(var(--sb-theme-rgb-redLine))!important;
 }
+
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header #notificationTrigger svg :is(path,circle,line,polyline){stroke:currentColor!important}

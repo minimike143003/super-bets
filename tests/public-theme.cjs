@@ -34,8 +34,8 @@ assert.deepEqual(champagne.raised,[241,242,244]);assert.deepEqual(champagne.ink,
 for(const [fg,bg] of [['red','redBg'],['green','greenBg'],['red','paper'],['green','paper']])assert(contrast(champagne[fg],champagne[bg])>=4.5,fg+' on '+bg);
 assert(contrast([255,255,255],champagne.ink)>=4.5);assert(contrast([212,215,220],champagne.ink)>=4.5);assert(contrast([196,165,116],champagne.ink)>=4.5);
 const themeCSS=fs.readFileSync('pwa/theme-ivory-v1.css','utf8');
-assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header'));
-assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock'));
+assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header'));
+assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]):is(.sb-app-mode,.sb-mobile-nav) #sbAppDock'));
 assert(themeCSS.includes('background:var(--sb-graphite)!important'));assert(themeCSS.includes('.fixture-state.state-live'));
 assert(!themeCSS.includes(':is(>'),'no invalid relative selector in :is');
 class Style{
