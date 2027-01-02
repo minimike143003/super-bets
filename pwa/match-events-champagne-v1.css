@@ -1,0 +1,325 @@
+/* Match chronology: a graphite team header, two clearly identified sides,
+   semantic incident colours and a single readable timeline on phones. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay{
+ --sb-event-home:#B18A50;
+ --sb-event-away:#747D8C;
+ --sb-event-goal-ink:#70501F;
+ --sb-event-goal-bg:#F2E9D7;
+ --sb-event-yellow-ink:#77540A;
+ --sb-event-yellow-bg:#FAEBC7;
+ --sb-event-red-ink:#A82E39;
+ --sb-event-red-bg:#FBE8E9;
+ --sb-event-in-ink:#176346;
+ --sb-event-in-bg:#E6F3EB;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-toolbar{
+ background:var(--mc4-paper)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:12px;
+ padding:10px;
+ margin:0 0 12px;
+ gap:8px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-toolbar .mc-event-filter{
+ display:flex;flex:1 1 540px;gap:6px;min-width:0;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-event-filter button,.mc-order-toggle){
+ background:var(--mc4-paper)!important;
+ color:var(--mc4-ink)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:8px!important;
+ min-height:44px;
+ font-size:12px!important;
+ font-weight:700!important;
+ box-shadow:none!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-filter button{
+ display:flex;align-items:center;justify-content:center;gap:5px;
+ padding:7px 9px!important;
+ flex:1 0 auto;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-filter button b{
+ background:var(--mc4-soft)!important;
+ color:var(--mc4-muted)!important;
+ font-size:11px!important;
+ border-radius:5px;
+ min-width:17px;
+ padding:2px 4px;
+ margin:0!important;
+ font-variant-numeric:tabular-nums;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-filter button.active{
+ background:var(--sb-champagne)!important;
+ color:var(--sb-graphite)!important;
+ border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-filter button.active b{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-order-toggle{
+ flex:0 1 auto;
+ padding:8px 12px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-order-toggle:hover{
+ border-color:var(--sb-data-home,#B18A50)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-teams{
+ background:var(--sb-graphite)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ border-radius:10px;
+ padding:12px!important;
+ margin-bottom:12px!important;
+ gap:8px;
+ grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team{
+ color:var(--sb-on-graphite)!important;
+ border-bottom:3px solid var(--sb-event-home)!important;
+ padding-bottom:7px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team.away{
+ border-bottom-color:#AEB5C2!important;
+ justify-content:flex-start!important;
+ flex-direction:row-reverse;
+ text-align:right;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team-copy{
+ min-width:0;
+ display:grid;
+ gap:3px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team-copy b{
+ color:var(--sb-on-graphite)!important;
+ overflow-wrap:anywhere;
+ line-height:1.25;
+ font-size:14px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team-copy small,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-teams>span:nth-child(2){
+ color:var(--sb-on-graphite-muted)!important;
+ font-size:10px!important;
+ letter-spacing:0!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team :is(img,.mc-timeline-initial){
+ background:white!important;
+ color:var(--sb-graphite)!important;
+ border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-timeline{
+ gap:9px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-timeline:before{
+ background:var(--mc4-edge)!important;
+ width:2px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event{
+ grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);
+ gap:8px;
+ min-height:0;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-mc-period{
+ margin:12px 0 2px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-mc-period span{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-on-graphite)!important;
+ border-color:var(--sb-graphite-rule)!important;
+ border-radius:6px!important;
+ padding:6px 12px!important;
+ font-size:11px!important;
+ font-weight:750!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-minute time{
+ background:var(--mc4-paper)!important;
+ color:var(--mc4-ink)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:6px!important;
+ min-height:33px;
+ padding:4px 5px;
+ font-size:13px!important;
+ font-weight:850!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.goals .mc-dual-minute time{
+ background:var(--sb-champagne-light)!important;
+ border-color:var(--sb-event-home)!important;
+ color:var(--sb-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-card{
+ background:var(--mc4-paper)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:9px!important;
+ padding:10px 12px!important;
+ min-height:62px;
+ box-shadow:none!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.home .mc-dual-card{
+ border-right:3px solid var(--sb-event-home)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.away .mc-dual-card{
+ border-left:3px solid var(--sb-event-away)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.neutral .mc-dual-card{
+ grid-column:1/-1!important;grid-row:2;
+ justify-self:center;width:min(100%,520px);
+ border-style:dashed!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.goals .mc-dual-card{
+ background:var(--sb-event-goal-bg)!important;
+ border-top-color:#D7C5A3!important;
+ border-bottom-color:#D7C5A3!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event[data-event-visual="cancelled"] .mc-dual-card{
+ background:var(--sb-event-red-bg)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-copy{
+ gap:5px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-label{
+ color:var(--mc4-ink)!important;
+ font-size:12px!important;
+ font-weight:800!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-label small{
+ color:var(--mc4-muted)!important;
+ font-size:11px!important;
+ font-weight:600;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.goals .mc-dual-label{
+ color:var(--sb-event-goal-ink)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event[data-event-visual="cancelled"] .mc-dual-label{
+ color:var(--sb-event-red-ink)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-card .mc-event-person{
+ color:var(--mc4-ink)!important;
+ font-size:15px!important;
+ font-weight:800!important;
+ line-height:1.3;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-card .mc-event-assist{
+ color:var(--mc4-muted)!important;
+ font-size:12px!important;
+ line-height:1.3;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-score{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-champagne-light)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ font-variant-numeric:tabular-nums;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual{
+ background:var(--mc4-soft)!important;
+ color:var(--mc4-ink)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:8px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual.ball{
+ background:white!important;
+ border-color:#CAB48C!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual.card.yellow,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual.card.second-yellow{
+ background:var(--sb-event-yellow-bg)!important;
+ color:var(--sb-event-yellow-ink)!important;
+ border-color:#DDBB72!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual.card.red,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-dual-card,.mc-overview-event) .mc-event-visual.mc-cancel-icon{
+ background:var(--sb-event-red-bg)!important;
+ color:var(--sb-event-red-ink)!important;
+ border-color:#E4A4AB!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-visual.mc-var-icon{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-on-graphite)!important;
+ font-size:10px!important;
+ font-weight:900!important;
+ border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-subline>.mc-in-icon{
+ background:var(--sb-event-in-bg)!important;
+ color:var(--sb-event-in-ink)!important;
+ border-color:#A8D0BA!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-subline>.mc-out-icon{
+ background:var(--sb-event-red-bg)!important;
+ color:var(--sb-event-red-ink)!important;
+ border-color:#E4A4AB!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-subline strong{
+ color:var(--mc4-ink)!important;
+ font-size:13px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-subline small{
+ color:var(--mc4-muted)!important;
+ font-size:11px!important;
+}
+/* Compact event preview uses the same score and icon system. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-overview-event.goals{
+ background:var(--sb-event-goal-bg)!important;
+ border-left:3px solid var(--sb-event-home)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-map-marker.goal{
+ background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-map-marker.card{
+ background:var(--sb-event-yellow-bg)!important;color:var(--sb-event-yellow-ink)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-map-marker.sub{
+ background:var(--sb-graphite)!important;color:var(--sb-on-graphite)!important;
+}
+/* Basketball has period summaries instead of a football incident feed.
+   Keep the in-progress quarter clearly identifiable without assuming a score. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-periods thead th{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-quarter{
+ background:var(--mc4-paper)!important;
+ border-color:var(--mc4-edge)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-quarter.current{
+ background:var(--sb-event-goal-bg)!important;
+ border-color:var(--sb-event-home)!important;
+ border-top:3px solid var(--sb-event-home)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-quarter.current .sb-basket-quarter-head span{
+ background:var(--sb-event-red-bg)!important;
+ color:var(--sb-event-red-ink)!important;
+ border-radius:5px;
+ padding:3px 5px;
+}
+@media(max-width:720px){
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-toolbar{padding:7px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-toolbar .mc-event-filter{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex-basis:100%;gap:5px;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-filter button{
+  min-width:0;flex-wrap:wrap;gap:3px;padding:5px 3px!important;font-size:11px!important;white-space:normal;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-order-toggle{width:100%;flex-basis:100%;text-align:center}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-teams{
+  grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);padding:9px 7px!important;gap:4px;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team{gap:5px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team-copy b{font-size:11px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-team-copy small{font-size:9px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-timeline-teams>span:nth-child(2){font-size:8px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-timeline:before{left:20px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event{
+  grid-template-columns:40px minmax(0,1fr)!important;gap:6px!important;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event:is(.home,.away,.neutral) .mc-dual-card{
+  grid-column:2!important;grid-row:1!important;min-width:0;width:100%;padding:8px 7px!important;gap:6px!important;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-event.home .mc-dual-card{
+  border-right:1px solid var(--mc4-edge)!important;border-left:3px solid var(--sb-event-home)!important;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-minute time{min-width:36px;font-size:12px!important;padding:4px 3px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-card .mc-event-person{font-size:13px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-dual-card .mc-event-score{min-width:36px;font-size:12px;padding:5px 4px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-event-subline strong{font-size:12px!important}
+}
