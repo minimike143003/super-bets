@@ -60,7 +60,7 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  let navResult=nav('/jogos?match=abc&date=2026-12-28');
  assert.equal(await (await navResult.result).text(),'public shell','public match deep link uses cached canonical static shell even offline');
  await Promise.allSettled(navResult.waits);
- navResult=nav('/jogos?code=secret');const offlinePage=await navResult.result;assert.equal(offlinePage.status,503,'auth parameter must not use public shell');assert.match(await offlinePage.text(),/#FDFCF9/,'offline fallback uses Pearl & Champagne');
+ navResult=nav('/jogos?code=secret');const offlinePage=await navResult.result;assert.equal(offlinePage.status,503,'auth parameter must not use public shell');assert.match(await offlinePage.text(),/#FAF8F3/,'offline fallback uses Pearl & Champagne');
  rejectNetwork=false;
  navResult=nav('/jogos?match=abc','reload');assert.match(await (await navResult.result).text(),/^network /,'explicit reload still fetches actual link');
  await Promise.allSettled(navResult.waits);

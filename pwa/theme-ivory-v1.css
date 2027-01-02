@@ -67,3 +67,80 @@ html[data-sb-theme="champagne"][data-sb-layout="sport"] header a.brand>.mark>img
 html[data-sb-theme="champagne"][data-sb-layout="sport"] header a.brand>.mark::after{content:none!important;display:none!important}
 html[data-sb-theme="champagne"] #sbAppLaunch .sb-launch-mark{background:transparent!important;box-shadow:none!important;border:0!important}
 html[data-sb-theme="champagne"] #sbAppLaunch .sb-launch-mark img{visibility:visible!important}
+
+/* Pearl & Champagne — graphite chrome and neutral reading surfaces.
+   This refinement affects only the existing Champagne preference. The other
+   six themes, logo, page geometry and public account workflows are untouched. */
+html[data-sb-theme="champagne"]{
+ --sb-graphite:#25282E;
+ --sb-graphite-hover:#393D45;
+ --sb-graphite-rule:#555A63;
+ --sb-on-graphite:#FFFFFF;
+ --sb-on-graphite-muted:#D4D7DC;
+ --sb-champagne:#C4A574;
+ --sb-champagne-light:#E5CDA2;
+ --sb-ruby:#B83D46;
+ --sb-emerald:#27845B;
+}
+/* Dark header; only the controls themselves, not their light dropdowns. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header{
+ background:var(--sb-graphite)!important;border-bottom-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand>span:last-child{
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand>span:last-child span,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header a.brand em{
+ color:var(--sb-champagne-light)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] a{
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] a:hover{
+ background:var(--sb-graphite-hover)!important;color:var(--sb-on-graphite)!important;border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav nav[aria-label="Navegação principal"] :is(a.active,a[aria-current="page"]){
+ background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger{
+ background:var(--sb-graphite-hover)!important;border-color:var(--sb-graphite-rule)!important;color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top :is(span,svg),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger :is(span,svg),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger :is(span,svg){
+ color:inherit!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.sb-tg-top:hover,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.notification-wrap>#notificationTrigger:hover,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav >.user-menu-wrap>#userMenuTrigger:hover{
+ border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] body>header .nav :is(nav a,.sb-tg-top,#notificationTrigger,#userMenuTrigger):focus-visible{
+ outline-color:var(--sb-champagne-light)!important;
+}
+/* Keep mobile navigation legible and visually related to the desktop header. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock{
+ background:var(--sb-graphite)!important;border-top-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is(a,button){
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"]:is(.sb-app-mode,.sb-mobile-nav) #sbAppDock :is([aria-current="page"],[data-sb-navigating],a:active,button:active){
+ background:var(--sb-graphite-hover)!important;border-color:var(--sb-graphite-rule)!important;color:var(--sb-champagne-light)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock [aria-current="page"]::before{background:var(--sb-champagne)!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock :focus-visible{outline-color:var(--sb-champagne-light)!important}
+/* Live fixtures carry an explicit red state instead of the brand accent. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches .fixture-state.state-live,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-card-time{
+ color:rgb(var(--sb-theme-rgb-red))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-card-time:before,
+html[data-sb-theme="champagne"] .fixture-live-dot{background:var(--sb-ruby)!important}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-score,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.wrap #matches button.fixture-card.is-live-match .fixture-score :is(.sb-score-home,.sb-score-away){
+ background:rgb(var(--sb-theme-rgb-redBg))!important;color:rgb(var(--sb-theme-rgb-red))!important;border-color:rgb(var(--sb-theme-rgb-redLine))!important;
+}

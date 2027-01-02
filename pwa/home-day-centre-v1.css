@@ -57,3 +57,31 @@ html[data-sb-layout="sport"] main.sb-home-page #home .sb-day-centre .sb-home-pre
  #home .sb-day-centre .sb-home-preview-row:first-child .sb-home-preview-crest{width:56px!important;height:56px!important;flex-basis:56px!important}
  #home .sb-day-centre .sb-home-preview-row:first-child .sb-home-preview-score{font-size:26px!important}
 }
+
+/* Champagne: give the featured match a discreet brand edge, not a gold wash. */
+html[data-sb-theme="champagne"] #home .sb-day-centre{
+ --day-feature:rgb(var(--sb-theme-rgb-raised));
+ --day-selected:rgb(var(--sb-theme-rgb-selected));
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.sb-home-page #home .sb-day-centre .sb-home-preview-row:first-child{
+ background:linear-gradient(145deg,#fff 50%,#F5F5F6)!important;
+ border-color:rgb(var(--sb-theme-rgb-line))!important;
+ border-top:3px solid var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"] #home .sb-day-centre .sb-day-metrics button[data-home-state="live"]{
+ color:rgb(var(--sb-theme-rgb-red))!important;
+}
+html[data-sb-theme="champagne"] #home .sb-day-centre .sb-day-metrics button[data-home-state="live"] strong{color:inherit!important}
+html[data-sb-theme="champagne"] #home .sb-day-centre .sb-day-metrics button[data-home-state="live"][aria-pressed=true]{
+ background:rgb(var(--sb-theme-rgb-redBg))!important;
+ border-color:rgb(var(--sb-theme-rgb-redLine))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom .live-pill:not(.home-secondary-pill){
+ background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom .home-secondary-pill{
+ background:rgb(var(--sb-theme-rgb-paper))!important;color:var(--sb-graphite)!important;border-color:rgb(var(--sb-theme-rgb-line))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] main.sb-home-page #home.sb-home-dashboard .hero-bottom .live-pill:hover{
+ background:rgb(var(--sb-theme-rgb-selected))!important;border-color:var(--sb-champagne)!important;
+}

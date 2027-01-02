@@ -7,7 +7,7 @@
 'use strict';
 const KEY='sb_public_theme_v2', DEFAULT='champagne';
 const THEMES=Object.freeze({
- champagne:{label:'Pearl & Champagne',swatches:['#FDFCF9','#F3EBDD','#C6AD80','#302D28'],muted:'#574F42',accent:'#684C24',focus:'#82643A'},
+ champagne:{label:'Pearl & Champagne',swatches:['#FAF8F3','#F1F2F4','#C4A574','#25282E'],muted:'#515761',accent:'#745421',focus:'#88662F'},
  ivory:{label:'Ivory & Sand',swatches:['#FCFBF8','#F0EBE3','#CDBCA6','#403A34']},
  graphite:{label:'Pearl & Graphite',swatches:['#F8F9FB','#E5E7EB','#9CA3AF','#252830'],muted:'#4B5360',accent:'#405067',focus:'#58677C'},
  sage:{label:'Cloud & Sage',swatches:['#F8FAF7','#E4EBE3','#94AC98','#34483D'],muted:'#405748',accent:'#375A42',focus:'#4D7658'},
@@ -23,6 +23,16 @@ const fromHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 function roleColors(id){
  if(id==='ivory')return COLORS;
+ // Champagne is an accent, not the default surface. Semantic foregrounds
+ // are darker than their decorative swatches to remain readable on white.
+ if(id==='champagne')return {...COLORS,
+  canvas:fromHex('#FAF8F3'),paper:fromHex('#FFFFFF'),raised:fromHex('#F1F2F4'),
+  sand:fromHex('#F1EBDE'),selected:fromHex('#E8D8B9'),ink:fromHex('#25282E'),
+  muted:fromHex('#515761'),accent:fromHex('#745421'),line:fromHex('#E1E2E4'),
+  edge:fromHex('#A9A39A'),focus:fromHex('#88662F'),shadow:fromHex('#25282E'),overlay:fromHex('#25282E'),
+  red:fromHex('#B13B45'),redBg:fromHex('#FCEEF0'),redLine:fromHex('#E4A5AB'),
+  green:fromHex('#206D4B'),greenBg:fromHex('#E8F4ED'),greenLine:fromHex('#9BC7AC')
+ };
  const t=THEMES[id], [canvas,raised,highlight,ink]=t.swatches.map(fromHex);
  return {...COLORS,canvas,paper:[255,255,255],raised,sand:mix(raised,highlight,.28),selected:mix(raised,highlight,.40),ink,
   muted:fromHex(t.muted),accent:fromHex(t.accent),focus:fromHex(t.focus),line:mix(canvas,highlight,.34),edge:mix(highlight,ink,.12),shadow:ink,overlay:ink};
