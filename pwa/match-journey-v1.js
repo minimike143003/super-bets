@@ -38,7 +38,8 @@ function feedback(message){const status=document.getElementById('sbMatchShareSta
 function showManual(url){const input=document.getElementById('sbMatchShareUrl');if(!input)return;input.hidden=false;input.value=url;input.focus();input.select();feedback('Seleciona e copia o link.');}
 async function share(copyOnly=false){const m=current;if(!m)return;const url=new URL(matchURL(m),location.origin).href,title=hasNames(m)?`${m.home} – ${m.away} | SUPER BETS`:'Centro de jogo | SUPER BETS';if(!copyOnly&&typeof navigator.share==='function'){try{await navigator.share({title,url});if(current===m)feedback('Link partilhado.');return;}catch(e){if(e?.name==='AbortError')return;}}
  try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);if(current===m)feedback('Link copiado!');}catch{if(current===m)showManual(url);}}
-function setShare(){const row=document.getElementById('sbMatchShare');if(!row)return;row.hidden=!current;const shareBtn=document.getElementById('sbMatchShareNative');if(shareBtn)shareBtn.hidden=typeof navigator.share!=='function';const input=document.getElementById('sbMatchShareUrl');if(input){input.hidden=true;input.value='';}const status=document.getElementById('sbMatchShareStatus');if(status)status.textContent='';clearTimeout(feedbackTimer);}
+function setActions(open){const button=document.getElementById('sbMatchActionsToggle'),panel=document.getElementById('sbMatchActions');if(!button||!panel)return;button.setAttribute('aria-expanded',String(Boolean(open)));panel.hidden=!open;}
+function setShare(){const row=document.getElementById('sbMatchShare');if(!row)return;row.hidden=!current;const toggle=document.getElementById('sbMatchActionsToggle');if(toggle)toggle.hidden=!current;setActions(false);document.getElementById('sbMatchTeamActions')?.replaceChildren();const shareBtn=document.getElementById('sbMatchShareNative');if(shareBtn)shareBtn.hidden=typeof navigator.share!=='function';const input=document.getElementById('sbMatchShareUrl');if(input){input.hidden=true;input.value='';}const status=document.getElementById('sbMatchShareStatus');if(status)status.textContent='';clearTimeout(feedbackTimer);}
 function open(raw){current=normalize(raw);if(current){const old=history.find(x=>same(x,current));if(old){current={...current,id:current.id||old.id,slug:current.slug||old.slug,home:hasNames(current)?current.home:old.home,away:hasNames(current)?current.away:old.away,homeLogo:current.homeLogo||old.homeLogo,awayLogo:current.awayLogo||old.awayLogo,competition:current.competition==='Jogo'?old.competition:current.competition,date:current.date||old.date};}remember(current);}setShare();}
 function refine(raw){if(!current)return;const m=normalize({...current,...raw,date:raw.date||current.date,at:current.at},current.at);if(!m||!same(current,m))return;const changed=JSON.stringify(current)!==JSON.stringify(m);current=m;if(changed)remember(current);}
 function close(){current=null;setShare();}
@@ -46,16 +47,19 @@ function close(){current=null;setShare();}
 // direct-child observer never watches live stats, player rows or its own changes.
 function mountMatchTools(){
  const content=document.getElementById('detailContent'),shell=content?.querySelector('.sb-match-centre-shell');
- if(!shell||shell.querySelector('.my-match-tools'))return;
+ const target=document.getElementById('sbMatchTeamActions');
+ if(!shell){target?.replaceChildren();return;}
+ if(!target&&shell.querySelector('.my-match-tools'))return;
  const hero=shell.querySelector('.match-hero'),row=el('div','my-match-tools');row.setAttribute('aria-label','Acompanhamento personalizado');
  for(const b of shell.querySelectorAll('.match-hero-team[data-sb-team]')){
   const c={slug:b.dataset.sbTeam,name:b.dataset.sbName,logo:b.dataset.sbLogo,sport:b.dataset.sbSport};
   if(!idOf(c.slug,160)||!c.name)continue;
   const item=el('div','my-team-tool');item.append(el('span','',c.name));const wrap=el('span');wrap.innerHTML=window.SBHub?.followButton?.(c)||'';if(!wrap.firstElementChild)continue;item.append(wrap);row.append(item);
  }
- if(row.childElementCount)hero?.after(row);
+ if(target){target.replaceChildren();if(row.childElementCount)target.append(row);}
+ else if(row.childElementCount)hero?.after(row);
 }
-function init(){const row=document.getElementById('sbMatchShare');if(row){const btn=document.getElementById('sbMatchShareNative'),copy=document.getElementById('sbMatchShareCopy');btn.prepend(svg('share'));copy.prepend(svg('copy'));btn.addEventListener('click',()=>share(false));copy.addEventListener('click',()=>share(true));const alerts=document.getElementById('sbMatchAlerts');if(alerts){alerts.prepend(svg('bell'));alerts.addEventListener('click',()=>window.SBNotifications?.openPreferences?.(alerts));}setShare();}const content=document.getElementById("detailContent");if(content&&typeof MutationObserver==="function"){new MutationObserver(mountMatchTools).observe(content,{childList:true});mountMatchTools();}render();}
+function init(){const row=document.getElementById('sbMatchShare');if(row){const toggle=document.getElementById('sbMatchActionsToggle');toggle?.addEventListener('click',()=>setActions(toggle.getAttribute('aria-expanded')!=='true'));const btn=document.getElementById('sbMatchShareNative'),copy=document.getElementById('sbMatchShareCopy');btn.prepend(svg('share'));copy.prepend(svg('copy'));btn.addEventListener('click',()=>share(false));copy.addEventListener('click',()=>share(true));const alerts=document.getElementById('sbMatchAlerts');if(alerts){alerts.prepend(svg('bell'));alerts.addEventListener('click',()=>window.SBNotifications?.openPreferences?.(alerts));}setShare();}const content=document.getElementById("detailContent");if(content&&typeof MutationObserver==="function"){new MutationObserver(mountMatchTools).observe(content,{childList:true});mountMatchTools();}render();}
 function restoreFocus(trigger){if(!trigger?.dataset?.sbjKey)return;const replacement=[...document.querySelectorAll('#sbRecentMatches [data-sbj-key]')].find(x=>x.dataset.sbjKey===trigger.dataset.sbjKey);(replacement||document.querySelector('#sbRecentMatches .sbj-toggle'))?.focus();}
 window.SBMatchJourney={open,refine,close,restoreFocus};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

@@ -1,0 +1,47 @@
+/* Match detail: one primary navigation, compact scoreboard, optional actions.
+   All palette roles come from the existing match centre theme. */
+#detailOverlay #sbMatchActions[hidden],#detailOverlay #sbMatchActionsToggle[hidden],
+#detailOverlay #mcExtraTabs[hidden]{display:none!important}
+#detailOverlay .detail-head #sbMatchActionsToggle{display:inline-flex;justify-content:center;align-items:center;gap:6px;min-height:44px!important;padding:8px 12px!important;border:1px solid var(--mc4-edge)!important;background:var(--mc4-paper)!important;border-radius:8px!important;color:var(--mc4-accent)!important;font:700 12px/1.2 system-ui,sans-serif!important;box-shadow:none!important;white-space:nowrap;flex:none;cursor:pointer}
+#detailOverlay #sbMatchActionsToggle[aria-expanded=true]{background:var(--mc4-selected)!important;border-color:var(--mc4-focus)!important}
+#detailOverlay #sbMatchActions{background:var(--mc4-paper);border-bottom:1px solid var(--mc4-edge);padding:4px 0}
+#detailOverlay #sbMatchActions #sbMatchShare{border:0!important;justify-content:flex-start}
+#detailOverlay #sbMatchTeamActions:empty{display:none}
+#detailOverlay #sbMatchTeamActions .my-match-tools{margin:0 18px 7px;padding:7px;gap:8px;border:0;background:var(--mc4-soft);border-radius:8px}
+#detailOverlay #sbMatchTeamActions .my-team-tool{padding:0 6px;gap:7px}
+#detailOverlay #sbMatchTeamActions .my-team-tool button{min-width:44px;min-height:44px}
+#detailOverlay #detailContent .mc-scoreboard{padding:12px 18px 6px!important}
+#detailOverlay #detailContent .match-hero-teams{padding:12px 0 7px!important}
+#detailOverlay #detailContent .mc-scoreboard .detail-sync{margin:5px 0 0!important;padding:3px 0 0!important;border-top:1px solid var(--mc4-edge)!important;gap:8px}
+#detailOverlay #detailContent .mc-scoreboard .detail-refresh{min-height:40px!important;padding:5px 10px!important}
+#detailOverlay #detailContent .sb-match-centre-shell{margin-bottom:10px!important}
+#detailOverlay #detailContent .mc-focus-tabs{margin-bottom:12px!important;gap:4px!important}
+#detailOverlay #detailContent .mc-tab-primary{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#detailOverlay #detailContent .mc-more-tabs{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:44px;padding:7px 4px!important;border:1px solid transparent!important;background:transparent!important;color:var(--mc4-muted)!important;font:700 13px/1.15 system-ui,sans-serif!important;box-shadow:none!important;border-radius:7px!important;cursor:pointer;white-space:normal!important;text-align:center;overflow-wrap:anywhere}
+#detailOverlay #detailContent .mc-more-tabs:is(.active,[aria-expanded=true]){background:var(--mc4-selected)!important;border-color:var(--mc4-focus)!important;color:var(--mc4-accent)!important}
+#detailOverlay #detailContent .mc-tab-secondary{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:4px;padding-top:4px;border-top:1px solid var(--mc4-edge);overflow:visible}
+#detailOverlay #detailContent .mc-tab-secondary .detail-tab{white-space:normal!important;padding:7px 4px!important}
+#detailOverlay #detailContent .mc-overview-details{gap:0!important;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important}
+#detailOverlay #detailContent .mc-overview-details>div{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:9px 10px!important;min-width:0;overflow-wrap:anywhere}
+#detailOverlay #detailContent .mc-overview-details>div>small{font-size:11px!important;line-height:1.35}
+#detailOverlay #detailContent .mc-overview-details>div>b{font-size:13px!important;line-height:1.4}
+#detailOverlay #detailContent .mc-overview-details-panel .mc-overview-head{margin-bottom:3px!important;padding-bottom:7px!important}
+#detailOverlay #detailContent .mc-related-quick{margin-top:0!important}
+#detailOverlay #sbMatchActionsToggle:focus-visible,#detailOverlay #detailContent .mc-more-tabs:focus-visible{outline:2px solid var(--mc4-focus)!important;outline-offset:2px}
+@media(max-width:720px){
+ #detailOverlay .detail-head #sbMatchActionsToggle{padding:6px 7px!important;font-size:11px!important}
+ #detailOverlay .detail-head{gap:5px!important}
+ #detailOverlay #sbMatchTeamActions .my-match-tools{margin:0 10px 6px;padding:5px}
+ #detailOverlay #detailContent .mc-scoreboard{padding:10px 9px 4px!important}
+ #detailOverlay #detailContent .match-hero-teams{padding:10px 0 6px!important}
+ #detailOverlay #detailContent .mc-scoreboard .detail-refresh{min-height:44px!important;font-size:11px!important}
+ #detailOverlay #detailContent .mc-tab-primary{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ #detailOverlay #detailContent .mc-tab-primary .detail-tab,#detailOverlay #detailContent .mc-more-tabs{font-size:12px!important;min-height:44px!important;padding:6px 2px!important}
+ #detailOverlay #detailContent .mc-tab-secondary{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ #detailOverlay #detailContent .mc-overview-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #detailOverlay #detailContent .mc-overview-details>div{padding:8px 5px!important}
+}
+@media(max-width:350px){
+ #detailOverlay .detail-head #sbMatchActionsToggle{gap:2px;padding:5px!important}
+ #detailOverlay #detailContent .mc-tab-primary .detail-tab,#detailOverlay #detailContent .mc-more-tabs{font-size:11px!important}
+}
