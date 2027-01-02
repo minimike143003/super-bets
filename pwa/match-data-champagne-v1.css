@@ -1,0 +1,253 @@
+/* Statistics and lineups: a matched graphic language for the default sports theme.
+   Values, availability, confirmation status, player profiles and existing tabs are unchanged. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay{
+ --sb-data-home:#B18A50;
+ --sb-data-away:#454C58;
+ --sb-data-pitch:#25282E;
+ --sb-data-pitch-stripe:#2C3037;
+ --sb-data-pitch-line:#777C84;
+}
+/* Data comparison: the team markers match the colours of all comparison bars. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head{
+ background:var(--sb-graphite)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ border-radius:10px!important;
+ padding:13px 12px!important;
+ gap:8px;
+ margin-bottom:13px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head .mc-stats-team{
+ color:var(--sb-on-graphite)!important;
+ border-bottom:3px solid var(--sb-data-home)!important;
+ padding-bottom:7px;
+ min-width:0;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head .mc-stats-team:last-child{
+ border-bottom-color:#AEB5C2!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head .mc-stats-team b{
+ color:var(--sb-on-graphite)!important;
+ line-height:1.3;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head .mc-stats-team :is(img,.mc-timeline-initial){
+ background:white!important;
+ color:var(--sb-graphite)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head>span:nth-child(2){
+ color:var(--sb-on-graphite-muted)!important;
+ letter-spacing:0!important;
+ font-size:10px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-mc-stat-group{
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:10px;
+ overflow:hidden;
+ margin:10px 0!important;
+ padding:0 12px 4px;
+ background:var(--mc4-paper)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-mc-stat-group h4{
+ margin:0 -12px 3px!important;
+ padding:10px 12px!important;
+ border-radius:0!important;
+ border-left:3px solid var(--sb-champagne);
+ background:var(--mc4-soft)!important;
+ color:var(--mc4-ink)!important;
+ font-size:13px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-row{
+ padding:12px 2px!important;
+ gap:5px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-values{
+ grid-template-columns:minmax(46px,1fr) minmax(0,2.4fr) minmax(46px,1fr);
+ gap:8px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-values strong{
+ font-size:clamp(17px,2.4vw,25px)!important;
+ font-weight:760!important;
+ line-height:1.2;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-values strong.is-leading{
+ color:var(--mc4-ink)!important;
+ font-weight:900!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-values>span{
+ font-size:14px!important;
+ font-weight:680;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-mc-stat-track{
+ height:9px!important;
+ border-radius:6px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.sb-mc-stat-track,.sb-basket-legend,.sb-basket-quarter-bars) .home,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-shoot-side.home .sb-basket-shoot-track i{
+ background:var(--sb-data-home)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.sb-mc-stat-track,.sb-basket-legend,.sb-basket-quarter-bars) .away,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-shoot-side.away .sb-basket-shoot-track i{
+ background:var(--sb-data-away)!important;
+}
+/* Formation: a graphite tactical board, with light players and contrasting teams. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label{
+ background:var(--sb-graphite)!important;
+ border-color:var(--sb-graphite-rule)!important;
+ border-bottom:3px solid var(--sb-data-home)!important;
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label.away{
+ border-bottom-color:#AEB5C2!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label :is(b,b span){
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label small{
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label img{
+ background:white!important;
+ border-radius:6px;
+ padding:3px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-formation-label strong{
+ background:var(--sb-graphite-hover)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ border-radius:6px;
+ color:var(--sb-champagne-light)!important;
+ padding:5px 7px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium{
+ background:repeating-linear-gradient(90deg,var(--sb-data-pitch) 0 12.5%,var(--sb-data-pitch-stripe) 12.5% 25%)!important;
+ border:1px solid var(--sb-graphite-rule)!important;
+ box-shadow:none!important;
+ border-radius:12px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium :is(.mc-field-lines,.mc-field-lines i,.mc-field-lines b,.mc-field-lines em,.mc-field-lines s),
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-field-lines::before,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-field-lines::after{
+ border-color:var(--sb-data-pitch-line)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-player-disc{
+ width:48px;height:48px;
+ border:2px solid var(--sb-champagne)!important;
+ background:white!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .away .mc-player-disc{
+ border-color:#AEB5C2!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-pitch-premium,.mc-rosters) .mc-lineup-face,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-pitch-premium,.mc-rosters) .mc-lineup-face img{
+ background:white!important;
+ color:var(--sb-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-pitch-player b{
+ background:var(--sb-data-pitch)!important;
+ color:var(--sb-on-graphite)!important;
+ font-weight:700!important;
+ padding:3px 4px;
+ border-radius:5px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-pitch-player[data-sb-player]:focus-visible{
+ outline:2px solid var(--sb-champagne-light)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-pitch-number{
+ background:var(--sb-graphite)!important;
+ border:1px solid #AEB5C2!important;
+ color:white!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .sb-mc-pitch-rating{
+ top:-5px;
+ bottom:auto;
+ right:-6px;
+ background:var(--sb-champagne-light)!important;
+ color:var(--sb-graphite)!important;
+ border:1px solid var(--sb-data-home)!important;
+}
+/* Keep the compact roster readable and full names available below the pitch. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-roster-team,.lineup-side){
+ background:var(--mc4-paper)!important;
+ border:1px solid var(--mc4-edge)!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-roster-team>header,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .lineup-side>header{
+ background:var(--sb-graphite)!important;
+ color:var(--sb-on-graphite)!important;
+ border:0!important;
+ border-bottom:3px solid var(--sb-champagne)!important;
+ border-radius:8px!important;
+ padding:10px 9px!important;
+ margin:0 0 10px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-roster-team:nth-child(2)>header,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .lineup-side.away>header{
+ border-bottom-color:#AEB5C2!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-roster-team,.lineup-side)>header :is(h3,b){
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-roster-team,.lineup-side)>header :is(small,span){
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-roster-team-label img{
+ background:#fff!important;
+ border-radius:6px;
+ padding:3px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-roster-heading,.lineup-subhead){
+ color:var(--mc4-ink)!important;
+ background:var(--mc4-soft)!important;
+ border-radius:6px;
+ padding:9px 8px!important;
+ text-transform:none!important;
+ letter-spacing:0!important;
+ font-size:12px!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-rosters,.lineup-side) .lineup-player-card{
+ background:var(--mc4-paper)!important;
+ border:1px solid var(--mc4-edge)!important;
+ min-height:46px;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-rosters,.lineup-side) .lineup-player-name{
+ color:var(--mc4-ink)!important;
+ font-size:13px!important;
+ font-weight:700!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-rosters,.lineup-side) .lineup-shirt{
+ background:var(--mc4-soft)!important;
+ border-color:var(--mc4-edge)!important;
+ color:var(--mc4-ink)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-rosters,.lineup-side) .lineup-rating{
+ background:var(--sb-champagne-light)!important;
+ color:var(--sb-graphite)!important;
+ font-weight:800;
+ font-variant-numeric:tabular-nums;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .sb-basket-player-table thead th[aria-sort]{
+ color:var(--sb-graphite)!important;
+ background:var(--sb-champagne-light)!important;
+}
+@media(max-width:720px){
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head{
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:10px 7px!important;gap:4px;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head .mc-stats-team{gap:5px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-comparison-head>span:nth-child(2){font-size:8px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent :is(.mc-stat-panel,.sb-basket-panel) .mc-compare-values>span{font-size:12px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium{
+  background:repeating-linear-gradient(0deg,var(--sb-data-pitch) 0 12.5%,var(--sb-data-pitch-stripe) 12.5% 25%)!important;
+ }
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-player-disc{width:36px;height:36px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .mc-pitch-player b{font-size:10px!important}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-pitch-premium .sb-mc-pitch-rating{font-size:9px;right:-4px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-rosters .mc-roster-player{grid-template-columns:24px 30px minmax(0,1fr) auto auto;gap:5px;padding:7px 5px}
+ html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-rosters .mc-roster-player .mc-lineup-face{width:30px;height:30px}
+}
