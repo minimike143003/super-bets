@@ -47,6 +47,10 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  // Never put query navigation content into the canonical shell.
  await api.storeShell(new URL('/jogos?match=x',origin),new Response('query',{headers:{'Content-Type':'text/html'}}));
  assert.equal(await (await api.readShell(canonical)).text(),'public shell');
+ for(const control of ['private, max-age=60','no-store']){
+  await api.storeShell(canonical,new Response('private response',{headers:{'Content-Type':'text/html','Cache-Control':control}}));
+  assert.equal(await (await api.readShell(canonical)).text(),'public shell','no private/no-store caching');
+ }
  function nav(path,cache='default'){
   const waits=[];let result;const request={method:'GET',mode:'navigate',destination:'document',url:new URL(path,origin).href,cache};
   handlers.fetch[0]({request,preloadResponse:Promise.resolve(null),respondWith:v=>result=v,waitUntil:v=>waits.push(v)});
@@ -62,13 +66,21 @@ function early(path,date='2026-12-28T15:00:00Z',storage={},extra={}){
  await Promise.allSettled(navResult.waits);
  // A still-valid, older shell must not wait for a slow network. Reload is
  // deliberately different: the user asked for a fresh document.
- const oldShell=new Response('older public shell',{headers:{'Content-Type':'text/html','X-SB-Shell-Time':String(Date.now()-120000)}});
+ const oldShell=new Response('older public shell',{headers:{'Content-Type':'text/html','X-SB-Shell-Time':String(Date.now()-12*60*60*1000)}});
  await exactCache.put(api.shellKey(canonical),oldShell);
  let release;blockedNetwork=new Promise(r=>release=r);
  const staleNav=nav('/jogos');
  const outcome=await Promise.race([staleNav.result.then(r=>r.text()),new Promise(r=>setTimeout(()=>r('timed out'),70))]);
  assert.equal(outcome,'older public shell','cached public navigation returns without waiting for the network');
  release();blockedNetwork=null;await Promise.allSettled(staleNav.waits);
+ // Static documents survive overnight, but older-than-one-day or future
+ // timestamps do not. Explicit reload still obtains a fresh document.
+ for(const age of [24*60*60*1000+1000,-1000]){
+  await exactCache.put(api.shellKey(canonical),new Response('invalid age',{headers:{'Content-Type':'text/html','X-SB-Shell-Time':String(Date.now()-age)}}));
+  assert.equal(await api.readShell(canonical),null);
+ }
+ await exactCache.put(api.shellKey(canonical),oldShell);
+ const reload=nav('/jogos','reload');assert.match(await (await reload.result).text(),/^network /);await Promise.allSettled(reload.waits);
  const css='/pwa/sports-layout-v1.css',asset=new URL(css+'?v='+api.ASSET_VERSIONS[css],origin);
  assert(api.versionedAsset(asset));assert(!api.versionedAsset(new URL(css+'?v=made-up',origin)));
  const ac=await caches.open(api.STYLE_CACHE);

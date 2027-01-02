@@ -76,7 +76,8 @@ let h=warmHarness();assert.equal(h.calls.length,0);h.flush();assert.equal(h.call
 h.send('pointerdown',h.link('/jogos?sport=basketball'));h.events.visibilitychange();h.flush();assert.equal(h.calls.length,1,'idle and pointer intents share a cooldown');
 h.advance(76000);h.send('pointerdown',h.link('/jogos?sport=basketball&date=2027-01-03'));assert.equal(h.calls.length,2);assert.equal(h.calls[1].path,'/jogos','public query is stripped before warmup');
 h.advance(76000);for(const path of ['/jogos?access_token=secret','/jogos?sport=football&sport=basketball','/profile','/admin','https://outside.test/jogos','/#news'])h.send('pointerdown',h.link(path));assert.equal(h.calls.length,2);
-h=warmHarness({mobile:true,installed:true,path:'/jogos'});h.send('pointerdown',h.link('/#home'));assert.equal(h.calls.length,1);assert.equal(h.calls[0].path,'/');h.flush();assert.equal(h.calls.length,1);
+h=warmHarness({mobile:true,installed:true,path:'/jogos'});h.send('pointerdown',h.link('/#home'));assert.equal(h.calls.length,1);assert.equal(h.calls[0].path,'/');h.flush();assert.deepEqual(h.calls.map(x=>x.path),['/','/jogos'],'installed app also warms initial screen once');h.events.visibilitychange();h.flush();assert.equal(h.calls.length,2);
+h.advance(76000);h.events.visibilitychange();h.flush();assert.deepEqual(h.calls.map(x=>x.path),['/','/jogos','/'],'only the opposite screen warms again');
 h=warmHarness({saveData:true});h.flush();h.send('pointerdown',h.link('/jogos'));assert.equal(h.calls.length,0);
 h=warmHarness({active:false});h.flush();assert.equal(h.calls.length,0);h.registration.active=h.worker;h.swEvents.controllerchange();h.flush();assert.equal(h.calls.length,1);
 h=warmHarness({path:'/profile'});h.flush();assert.equal(h.calls.length,0);h.send('pointerdown',h.link('/jogos'));assert.equal(h.calls.length,1,'profile only warms on navigation intent');

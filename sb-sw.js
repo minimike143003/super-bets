@@ -1,10 +1,10 @@
-/* SUPER BETS PWA — short-lived public page shells, live data always fetched separately. */
+/* SUPER BETS PWA — versioned public page shells, live data always fetched separately. */
 const PAGES=new Set(['/','/index.html','/jogos','/jogos.html','/profile','/profile.html','/live','/live.html']);
 const OFFLINE=`<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FDFCF9"><title>Sem ligação | SUPER BETS</title><style>body{margin:0;min-height:100vh;min-height:100dvh;background:#FDFCF9;color:#302D28;display:grid;place-items:center;font:16px system-ui,sans-serif}main{box-sizing:border-box;width:min(92%,420px);padding:30px;border:1px solid #D9CBB3;border-radius:20px;background:#fff;text-align:center}.brand{display:inline-grid;place-items:center;width:70px;height:70px;border-radius:19px;background:linear-gradient(145deg,#F9F5EC,#E1D2B8);color:#684C24;font-size:30px;font-weight:900;font-style:italic}h1{font-size:24px}p{color:#574F42;line-height:1.55}button{padding:13px 22px;min-height:44px;background:#E1D2B8;border:1px solid #C6AD80;border-radius:10px;color:#302D28;font:700 15px system-ui;cursor:pointer}button:focus-visible{outline:2px solid #684C24;outline-offset:3px}</style></head><body><main><span class="brand">SB</span><h1>Sem ligação à internet</h1><p>Os jogos, prognósticos e dados da tua conta precisam de uma ligação ativa. Volta a ligar-te para veres informação atualizada.</p><button type="button" onclick="location.reload()">Tentar novamente</button></main></body></html>`;
 // Only bundled, public documents. Never cache APIs, private profile/admin, auth
 // callbacks, or cross-origin responses. Strictly public deep links may READ
 // the canonical static shell, but their responses are never written to it.
-const SHELL_CACHE='sb-public-shell-v46-11c4bf8b5375', SHELL_MAX_AGE=600000, SHELL_FRESH_AGE=75000;
+const SHELL_CACHE='sb-public-shell-v46-f3c02028a359', SHELL_MAX_AGE=86400000, SHELL_FRESH_AGE=75000;
 const PUBLIC_SHELLS=new Set(['/','/index.html','/jogos','/jogos.html']);
 const shellURL=u=>u.origin===self.location.origin&&PUBLIC_SHELLS.has(u.pathname)&&!u.search;
 const canonicalShell=path=>path==='/'||path==='/index.html'?'/':'/jogos';
@@ -33,10 +33,10 @@ function publicQueryShell(u){
 
 const shellKey=u=>new Request(u.origin+canonicalShell(u.pathname),{credentials:'omit'});
 // Versioned public static CSS and JavaScript only. Never intercept API calls, account data or arbitrary assets.
-const STYLE_CACHE='sb-style-bundles-v33-bd5097f758cc', STYLE_FRESH_AGE=300000;
+const STYLE_CACHE='sb-style-bundles-v33-a7ab385cec92', STYLE_FRESH_AGE=300000;
 const STYLE_BUNDLES=new Set(['/pwa/sports-layout-v1.css','/pwa/app-v7.js','/pwa/notifications-v1.js','/pwa/notifications-v1.css','/pwa/app-v6.css','/pwa/install-v5.js','/pwa/public-fixture-cache-v1.js','/pwa/home-base-v1.css','/pwa/home-finish-v1.css','/pwa/games-base-v1.css','/pwa/games-finish-v4.css','/pwa/home-runtime-v10.js','/pwa/home-matchday-v3.js','/pwa/home-matchday-v1.css','/pwa/home-personal-v1.css','/pwa/public-insights-v1.css','/pwa/predictions-vip-v1.css','/pwa/news-runtime-v3.js','/pwa/newsroom-v4.css','/pwa/games-runtime-v14.js','/pwa/match-series-v2.js','/pwa/match-series-v2.css','/pwa/match-journey-v1.js','/pwa/match-journey-v1.css','/pwa/match-context-v1.js','/pwa/match-centre-v3.css','/pwa/games-account-v2.js','/pwa/sports-hub-v3.css','/pwa/sports-hub-v7.js','/pwa/compact-polish-v1.css','/pwa/compact-polish-v2.css','/pwa/brand-icon-v3.css','/pwa/home-matchday-v4.js','/pwa/app-pull-refresh-v1.css','/pwa/app-pull-refresh-v1.js','/pwa/app-health-v1.css','/pwa/app-health-v1.js','/pwa/saved-sync-v1.js','/pwa/saved-sync-v1.css','/pwa/league-favorites-v1.js','/pwa/league-favorites-v1.css']);
 // Fingerprints are Git blob prefixes: only exact, known public asset URLs are immutable.
-const ASSET_VERSIONS=Object.freeze({"/pwa/account-password-v1.css":"5015622940a4","/pwa/account-password-v1.js":"dd38ae57912e","/pwa/app-health-v1.css":"95cb0d6b093f","/pwa/app-health-v1.js":"3591c100994b","/pwa/app-pull-refresh-v1.css":"b3bf535bee7c","/pwa/app-pull-refresh-v1.js":"8b2108f7a957","/pwa/app-v6.css":"059fa9a735b3","/pwa/app-v7.js":"25b4ea99187c","/pwa/brand-icon-v3.css":"e7758a31591c","/pwa/compact-polish-v1.css":"4577f804146d","/pwa/compact-polish-v2.css":"5750f66ec119","/pwa/competition-centre-v2.css":"ebdf62f4830f","/pwa/entities.css":"9f139b3cde96","/pwa/entities.js":"8d66d08e1304","/pwa/games-account-v2.js":"81d8397394bd","/pwa/games-base-v1.css":"aa44429495ba","/pwa/games-finish-v4.css":"fd6cd40ebeb6","/pwa/games-runtime-v14.js":"2988b89871bc","/pwa/home-base-v1.css":"4b3d8cf478ff","/pwa/home-finish-v1.css":"0148989e1ad5","/pwa/home-first-impression-v1.css":"cf348fd1b87f","/pwa/home-matchday-v1.css":"fddb02c9fd60","/pwa/home-matchday-v4.js":"f81d9f768bf7","/pwa/home-personal-v1.css":"b838269dc490","/pwa/home-runtime-v10.js":"7961fdd3ce81","/pwa/install-v5.js":"7d723a22428f","/pwa/league-favorites-v1.css":"3115b0a2b3a3","/pwa/league-favorites-v1.js":"5bcc3aa56015","/pwa/match-centre-v3.css":"7a5867b8d3da","/pwa/match-centre-v4.css":"1e187d27ae54","/pwa/match-context-v1.js":"8ef7a795094e","/pwa/match-journey-v1.css":"d00e8db4d717","/pwa/match-journey-v1.js":"94833a829e34","/pwa/match-series-v2.css":"3b9a1dda777d","/pwa/match-series-v2.js":"604b4daf7e10","/pwa/news-runtime-v3.js":"a5578cc61f1c","/pwa/newsroom-v4.css":"67c9bb2fc632","/pwa/notifications-v1.css":"13abdaec01b7","/pwa/notifications-v1.js":"a4e93ea9ef13","/pwa/personal-hub-v1.css":"da6262974f46","/pwa/personal-hub-v1.js":"6366f858129f","/pwa/predictions-vip-v1.css":"beaf0cf2bc20","/pwa/public-fixture-cache-v1.js":"2d1d8d1d9760","/pwa/public-insights-v1.css":"64f42bfdafa8","/pwa/saved-sync-v1.css":"4e1928f240ca","/pwa/saved-sync-v1.js":"9cac321a6a85","/pwa/sports-hub-v3.css":"a041f16dbf04","/pwa/sports-hub-v7.js":"e9be43ee155d","/pwa/sports-layout-v1.css":"f664808da87c","/pwa/theme-ivory-v1.css":"5616be4cc06e","/pwa/theme-ivory-v1.js":"3486233f879b","/pwa/vip-insights-v1.css":"d401b3aee8c8","/pwa/vip-insights-v1.js":"e33792c493b9","/pwa/vip-launch-v1.css":"df3017d6653f","/pwa/vip-launch-v1.js":"8cb49154f69e","/pwa/vip-library-v1.js":"a52ba349fd3a","/pwa/vip-members-v1.css":"1b98efcc650c","/pwa/vip-members-v1.js":"b40f44acd172"});
+const ASSET_VERSIONS=Object.freeze({"/pwa/account-password-v1.css":"5015622940a4","/pwa/account-password-v1.js":"dd38ae57912e","/pwa/app-health-v1.css":"95cb0d6b093f","/pwa/app-health-v1.js":"3591c100994b","/pwa/app-pull-refresh-v1.css":"b3bf535bee7c","/pwa/app-pull-refresh-v1.js":"8b2108f7a957","/pwa/app-v6.css":"059fa9a735b3","/pwa/app-v7.js":"d8dd1dce958d","/pwa/brand-icon-v3.css":"e7758a31591c","/pwa/compact-polish-v1.css":"4577f804146d","/pwa/compact-polish-v2.css":"5750f66ec119","/pwa/competition-centre-v2.css":"ebdf62f4830f","/pwa/entities.css":"9f139b3cde96","/pwa/entities.js":"8d66d08e1304","/pwa/games-account-v2.js":"81d8397394bd","/pwa/games-base-v1.css":"aa44429495ba","/pwa/games-finish-v4.css":"fd6cd40ebeb6","/pwa/games-runtime-v14.js":"2988b89871bc","/pwa/home-base-v1.css":"4b3d8cf478ff","/pwa/home-finish-v1.css":"0148989e1ad5","/pwa/home-first-impression-v1.css":"cf348fd1b87f","/pwa/home-matchday-v1.css":"fddb02c9fd60","/pwa/home-matchday-v4.js":"f81d9f768bf7","/pwa/home-personal-v1.css":"b838269dc490","/pwa/home-runtime-v10.js":"7961fdd3ce81","/pwa/install-v5.js":"3193b38cf298","/pwa/league-favorites-v1.css":"3115b0a2b3a3","/pwa/league-favorites-v1.js":"5bcc3aa56015","/pwa/match-centre-v3.css":"7a5867b8d3da","/pwa/match-centre-v4.css":"1e187d27ae54","/pwa/match-context-v1.js":"8ef7a795094e","/pwa/match-journey-v1.css":"d00e8db4d717","/pwa/match-journey-v1.js":"94833a829e34","/pwa/match-series-v2.css":"3b9a1dda777d","/pwa/match-series-v2.js":"604b4daf7e10","/pwa/news-runtime-v3.js":"a5578cc61f1c","/pwa/newsroom-v4.css":"67c9bb2fc632","/pwa/notifications-v1.css":"13abdaec01b7","/pwa/notifications-v1.js":"a4e93ea9ef13","/pwa/personal-hub-v1.css":"da6262974f46","/pwa/personal-hub-v1.js":"6366f858129f","/pwa/predictions-vip-v1.css":"beaf0cf2bc20","/pwa/public-fixture-cache-v1.js":"2d1d8d1d9760","/pwa/public-insights-v1.css":"64f42bfdafa8","/pwa/saved-sync-v1.css":"4e1928f240ca","/pwa/saved-sync-v1.js":"9cac321a6a85","/pwa/sports-hub-v3.css":"a041f16dbf04","/pwa/sports-hub-v7.js":"e9be43ee155d","/pwa/sports-layout-v1.css":"f664808da87c","/pwa/theme-ivory-v1.css":"5616be4cc06e","/pwa/theme-ivory-v1.js":"3486233f879b","/pwa/vip-insights-v1.css":"d401b3aee8c8","/pwa/vip-insights-v1.js":"e33792c493b9","/pwa/vip-launch-v1.css":"df3017d6653f","/pwa/vip-launch-v1.js":"8cb49154f69e","/pwa/vip-library-v1.js":"a52ba349fd3a","/pwa/vip-members-v1.css":"1b98efcc650c","/pwa/vip-members-v1.js":"b40f44acd172"});
 const versionedAsset=u=>Object.prototype.hasOwnProperty.call(ASSET_VERSIONS,u.pathname)&&u.search==='?v='+ASSET_VERSIONS[u.pathname];
 const versionedPath=p=>ASSET_VERSIONS[p]?p+'?v='+ASSET_VERSIONS[p]:p;
 const stylePending=new Map();
@@ -114,13 +114,13 @@ async function cleanStyleCache(){
 async function readShell(url){
  try{const cache=await caches.open(SHELL_CACHE),hit=await cache.match(shellKey(url));
   if(!hit)return null;const stored=Number(hit.headers.get('X-SB-Shell-Time'));
-  if(!stored||Date.now()-stored>=SHELL_MAX_AGE){await cache.delete(shellKey(url));return null;}
+  if(!Number.isFinite(stored)||stored<=0||Date.now()-stored<0||Date.now()-stored>=SHELL_MAX_AGE){await cache.delete(shellKey(url));return null;}
   return hit;
  }catch{return null;}
 }
 async function storeShell(url,response){
  if(!shellURL(url)||!response.ok||response.redirected||response.status!==200||
-    !response.headers.get('Content-Type')?.includes('text/html'))return;
+    !response.headers.get('Content-Type')?.includes('text/html')||/\b(?:private|no-store)\b/i.test(response.headers.get('Cache-Control')||''))return;
  const finalUrl=response.url?new URL(response.url):url;
  if(!shellURL(finalUrl)||canonicalShell(finalUrl.pathname)!==canonicalShell(url.pathname))return;
  const copy=response.clone(),headers=new Headers(copy.headers);
@@ -142,10 +142,13 @@ async function warmPublicDocument(u){
  try{await work;}finally{documentWarmPending.delete(key);}
 }
 const warmPending=new Map();
+let warmQueue=Promise.resolve();
 async function warmShell(path){
  const u=new URL(path,self.location.origin);if(!shellURL(u))return;
  if(warmPending.has(path))return warmPending.get(path);
- const work=(async()=>{await warmPublicDocument(u);await warmStyles(path);})();warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
+ // One speculative download batch at a time, even when both app screens are warmed.
+ const work=warmQueue.then(async()=>{await warmPublicDocument(u);await warmStyles(path);});
+ warmQueue=work.catch(()=>{});warmPending.set(path,work);try{await work;}finally{warmPending.delete(path);}
 }
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

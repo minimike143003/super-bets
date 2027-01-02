@@ -52,7 +52,49 @@
  }
  // Both Home and the mobile menu can use one browser install event. Never
  // invoke the native prompt except in response to a direct user click.
- window.SBInstall=Object.freeze({mount});
+ // Keep only a public calendar selection when an installed app changes tabs.
+ // The return link is optional, tab-local, expires, and never opens a private
+ // route, match detail, or an old "today" after the Lisbon day changes.
+ const calendarKey='sb_app_calendar_return_v1',calendarTTL=2*60*60*1000;
+ const isGames=path=>/^\/jogos(?:\.html)?\/?$/.test(path);
+ const lisbonDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ function publicCalendarLink(value){
+  if(typeof value!=='string'||value.length>240)return null;
+  let u;try{u=new URL(value,location.origin);}catch{return null;}
+  if(u.origin!==location.origin||!isGames(u.pathname)||u.hash)return null;
+  const seen=new Set(),day=lisbonDay();
+  for(const [key,value] of u.searchParams){
+   if(seen.has(key)||!value)return null;seen.add(key);
+   if(key==='sport'&&['football','basketball'].includes(value)||key==='status'&&['all','live','upcoming','finished'].includes(value))continue;
+   if(key==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+    const ms=Date.parse(value+'T12:00:00Z'),today=Date.parse(day+'T12:00:00Z');
+    if(Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value&&Math.abs(ms-today)<=30*86400000)continue;
+   }
+   return null;
+  }
+  return '/jogos'+u.search;
+ }
+ function rememberCalendar(){
+  if(!standalone()||!isGames(location.pathname))return;
+  const path=publicCalendarLink(location.href);if(!path)return;
+  try{
+   if(path==='/jogos')sessionStorage.removeItem(calendarKey);
+   else sessionStorage.setItem(calendarKey,JSON.stringify({path,day:lisbonDay(),at:Date.now()}));
+  }catch{}
+ }
+ function calendarHref(){
+  if(!standalone()||isGames(location.pathname))return '/jogos';
+  try{
+   const saved=JSON.parse(sessionStorage.getItem(calendarKey)||'null'),age=Date.now()-saved?.at;
+   if(saved?.day===lisbonDay()&&age>=0&&age<calendarTTL){
+    const path=publicCalendarLink(saved.path);if(path)return path;
+   }
+   sessionStorage.removeItem(calendarKey);
+  }catch{}
+  return '/jogos';
+ }
+ window.SBInstall=Object.freeze({mount,calendarHref});
+ window.addEventListener('pagehide',rememberCalendar);
  window.addEventListener('beforeinstallprompt',event=>{
   if(!available())return;
   if(!surfaces.size&&!document.getElementById('sbAppInstall')&&!window.matchMedia('(max-width:850px)').matches)return;
@@ -71,8 +113,7 @@
   const link=event.target.closest?.('#sbAppDock a[href],#sbAppMore a[href]');if(!link)return;
   const target=new URL(link.href,location.href);
   if(target.origin!==location.origin)return;
-  const isGames=path=>/^\/jogos(?:\.html)?\/?$/.test(path);
-  if(isGames(target.pathname)&&isGames(location.pathname)&&!target.search&&!location.search&&!target.hash&&!location.hash&&!document.querySelector('#detailOverlay.open')){
+  if(isGames(target.pathname)&&isGames(location.pathname)&&!target.search&&!target.hash&&publicCalendarLink(location.href)&&(!location.search||standalone())&&!document.querySelector('#detailOverlay.open')){
    event.preventDefault();window.scrollTo({top:0,left:0,behavior:'instant'});return;
   }
   if(target.pathname===location.pathname&&target.search===location.search)return;
@@ -84,7 +125,7 @@
  // The only speculative requests are the two canonical public page shells
  // and their versioned static assets. No match data, account or VIP API calls.
  function connectNavigationWarmup(registration){
-  let intentTimer=0,intentLink=null,idleQueued=false;
+  let intentTimer=0,intentLink=null,idleQueued=false,currentWarmed=false;
   const lastWarm=new Map();
   const constrained=()=>navigator.onLine===false||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
   const publicRoute=pathname=>/^\/(?:jogos|live)(?:\.html)?\/?$/.test(pathname)?'/jogos':/^\/(?:index\.html)?$/.test(pathname)?'/':null;
@@ -124,15 +165,15 @@
   document.addEventListener('pointerout',cancelIntent,{passive:true});
   document.addEventListener('focusin',intent);
   document.addEventListener('focusout',cancelIntent);
-  // On both desktop and app, warm the opposite public page only during idle
-  // time. Avoid doing it repeatedly on visibility changes or poor connections.
+  // During idle time warm the alternate screen. An installed app also warms
+  // its initial public screen once, including a first visit not yet controlled.
   const current=publicRoute(location.pathname);
   if(!current)return;
   const opposite=current==='/jogos'?'/':'/jogos';
   const queue=()=>{
-   if(idleQueued||document.hidden||constrained()||lastWarm.has(opposite)&&Date.now()-lastWarm.get(opposite)<75000)return;
+   if(idleQueued||document.hidden||constrained()||(!standalone()||currentWarmed)&&lastWarm.has(opposite)&&Date.now()-lastWarm.get(opposite)<75000)return;
    idleQueued=true;
-   const run=()=>{idleQueued=false;warm(opposite);};
+   const run=()=>{idleQueued=false;if(standalone()&&!currentWarmed)currentWarmed=warm(current);warm(opposite);};
    setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(run,{timeout:2500});else run();},standalone()||window.matchMedia('(max-width:850px)').matches?1200:1800);
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue,{once:true});else queue();
