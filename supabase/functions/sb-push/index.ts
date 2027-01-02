@@ -7,7 +7,8 @@ const SITE="https://super-bets.minimike143003.workers.dev";
 const DB_URL=Deno.env.get("SUPABASE_URL")||"";
 const SERVICE=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
 const db=createClient(DB_URL,SERVICE,{auth:{persistSession:false,autoRefreshToken:false}});
-const cors={"Access-Control-Allow-Origin":SITE,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin","Cache-Control":"no-store"};
+const PUBLIC_ORIGINS=new Set([SITE,"https://super-bets.pt","https://www.super-bets.pt"]);
+const cors={"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin","Cache-Control":"no-store"};
 const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{...cors,"Content-Type":"application/json"}});
 const text=(v,max=100)=>typeof v==="string"?v.slice(0,max):"";
 const safeId=(v,max)=>typeof v==="string"&&v.length<=max&&/^[A-Za-z0-9_-]+$/.test(v)&&!["__proto__","constructor","prototype"].includes(v)?v:"";
@@ -251,10 +252,9 @@ async function dispatch(config,vipOnly){
  if(vip.status==="rejected"||games.status==="rejected")return json({error:"Uma parte do envio está temporariamente indisponível"},503);
  return json({ok:true,vip:vip.value,games:games.value});
 }
-Deno.serve(async req=>{
+async function handleRequest(req){
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
  if(req.method!=="POST")return json({error:"Método inválido"},405);
- if(req.headers.get("origin")&&req.headers.get("origin")!==SITE)return json({error:"Origem inválida"},403);
  try{
   if(!SERVICE||!DB_URL)return json({error:"Serviço indisponível"},503);
   const raw=await req.text();if(raw.length>16000)return json({error:"Pedido demasiado grande"},413);
@@ -270,5 +270,13 @@ Deno.serve(async req=>{
   if(body.action==="subscribe")return ready?await registerDevice(user,body):json({error:"Serviço em configuração"},503);
   return json({error:"Ação inválida"},400);
  }catch{ return json({error:"Serviço de notificações temporariamente indisponível"},503); }
+}
+// Add the matching allowed origin only to this request's response.
+// The Workers URL remains valid for existing installations and internal dispatch.
+Deno.serve(async req=>{
+ const origin=req.headers.get("origin");
+ if(origin!==null&&!PUBLIC_ORIGINS.has(origin))return json({error:"Origem inválida"},403);
+ const response=await handleRequest(req);
+ if(origin!==null)response.headers.set("Access-Control-Allow-Origin",origin);
+ return response;
 });
-
