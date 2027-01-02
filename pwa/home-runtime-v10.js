@@ -155,28 +155,28 @@ function vipShowUser(user){currentVipUser=user;subscribeToNotifications(user);do
 function vipShowGuest(){clearTimeout(sbInitialVipTimer);sbInitialVipTimer=0;currentVipUser=null;sbVipGateRevision++;sbHideVipContent(true);sbSetVipGate('guest');if(notificationsChannel){vipDb.removeChannel(notificationsChannel);notificationsChannel=null;}loadNotifications();document.getElementById('vipLoggedOut').style.display='block';document.getElementById('vipLoggedIn').style.display='none';document.getElementById('vipStatus').textContent='';document.getElementById('navUserLabel').textContent='Entrar / Perfil';document.getElementById('userMenuTitle').textContent='A tua conta SUPER BETS';document.getElementById('userMenuSubtitle').textContent='Inicia sessão ou cria o teu perfil';document.getElementById('navUserAvatar').style.display='none'}
 async function vipSignUp(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
-if(!email||!window.SBAccountPassword.valid(password)){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return}
+if(!window.SBAccountPassword.validEmail(email)||!window.SBAccountPassword.valid(password)){vipSay('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return}
 vipSay('A criar conta...');
-const {data,error}=await vipDb.auth.signUp({email,password});
+const {data,error}=await window.SBAccountPassword.call(vipDb.auth,"signup",email,password,window.location.origin);
 if(error){vipSay(error.message);return}
 if(data.session){vipShowUser(data.user);vipSay('Conta criada. Já podes pedir acesso VIP.')}
-else{vipSay('Conta criada! Confirma o teu email através da mensagem enviada e depois inicia sessão aqui.')}
+else{vipSay(window.SBAccountPassword.signupMessage)}
 }
 async function vipSignIn(){
 const email=document.getElementById('vipEmail').value.trim(),password=document.getElementById('vipPassword').value;
-if(!email||!password){vipSay('Introduz o email e a palavra-passe.');return}
+if(!window.SBAccountPassword.validEmail(email)||!password){vipSay('Introduz o email e a palavra-passe.');return}
 vipSay('A iniciar sessão...');
-const {data,error}=await vipDb.auth.signInWithPassword({email,password});
+const {data,error}=await window.SBAccountPassword.call(vipDb.auth,"signin",email,password,window.location.origin);
 if(error){vipSay(error.message);return}
 vipShowUser(data.user);vipSay('Sessão iniciada.')
 }
 async function vipResetPassword(){
 const email=document.getElementById('vipEmail').value.trim();
-if(!email){vipSay('Escreve primeiro o teu email para receberes o link de recuperação.');return}
+if(!window.SBAccountPassword.validEmail(email)){vipSay('Escreve primeiro um email válido para receberes o link de recuperação.');return}
 vipSay('A enviar email de recuperação...');
-const {error}=await vipDb.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/profile.html'});
+const {error}=await window.SBAccountPassword.call(vipDb.auth,"recovery",email,"",window.location.origin);
 if(error){vipSay('Não foi possível enviar: '+error.message);return}
-vipSay('Email enviado! Abre a mensagem e segue o link para criares uma nova palavra-passe.');
+vipSay(window.SBAccountPassword.recoveryMessage);
 }
 async function vipSignOut(){await vipDb.auth.signOut();vipShowGuest();vipSay('Sessão terminada.')}
 async function refreshVipStatus(user){

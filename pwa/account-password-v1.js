@@ -3,6 +3,32 @@
  'use strict';
  const minimum=12;
  const valid=password=>typeof password==='string'&&Array.from(password).length>=minimum;
+ const validEmail=email=>typeof email==="string"&&email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ const requests=new WeakSet();
+ const recoveryMessage="Se existir uma conta para este email, receberás um link de recuperação. Verifica também o spam.";
+ const signupMessage="Se for necessário confirmar o endereço, receberás uma mensagem. Verifica também o spam antes de iniciares sessão.";
+ async function call(auth,mode,email,password,origin){
+  if(!validEmail(email))return {error:{message:"Introduz um endereço de email válido."}};
+  if(mode==="signup"&&!valid(password))return {error:{message:"Usa pelo menos 12 caracteres na nova palavra-passe."}};
+  if(mode==="signin"&&!password)return {error:{message:"Preenche a palavra-passe."}};
+  if(!["signup","signin","recovery"].includes(mode)||!auth)return {error:{message:"Pedido inválido."}};
+  if(requests.has(auth))return {error:{message:"Aguarda que o pedido anterior termine."}};
+  requests.add(auth);
+  try{
+   const redirectTo=new URL("/profile.html",origin).href;
+   const reply=mode==="signup"?await auth.signUp({email,password,options:{emailRedirectTo:redirectTo}}):mode==="signin"?await auth.signInWithPassword({email,password}):await auth.resetPasswordForEmail(email,{redirectTo});
+   if(reply?.error){
+    const code=reply.error.code||"",status=reply.error.status;
+    if(status===429||/rate_limit|over_email_send_rate_limit/.test(code))return {error:{message:"Demasiados pedidos. Aguarda alguns minutos antes de tentar novamente."}};
+    if(mode==="signin")return {error:{message:"Não foi possível iniciar sessão. Confirma o email e a palavra-passe ou recupera o acesso."}};
+    if(mode==="recovery")return {error:{message:"Não foi possível concluir o pedido de recuperação. Tenta novamente mais tarde."}};
+    return {error:{message:"Não foi possível criar conta. Verifica os dados ou tenta iniciar sessão."}};
+   }
+   return reply||{error:{message:"Não foi possível confirmar o pedido."}};
+  }catch{return {error:{message:"Serviço de conta temporariamente indisponível. Tenta novamente."}};}
+  finally{requests.delete(auth);}
+ }
+
  const initial=new URLSearchParams(location.hash.slice(1));
  const recoveryLink=initial.get('type')==='recovery';
  let initialToken=recoveryLink?initial.get('access_token'):null;
@@ -73,5 +99,5 @@
    else if(!active)setTimeout(()=>{if(!active&&!finished)report('Se o link expirou, pede uma nova recuperação de palavra-passe.');},100);
   }).catch(()=>report('Não foi possível verificar o link. Pede uma nova recuperação.'));
  }
- window.SBAccountPassword=Object.freeze({minimum,valid,bind});
+ window.SBAccountPassword=Object.freeze({minimum,valid,validEmail,call,recoveryMessage,signupMessage,bind});
 })();

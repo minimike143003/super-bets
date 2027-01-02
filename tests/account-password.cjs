@@ -21,7 +21,7 @@ function setup(hash,session,{updateError=false,signOutError=false}={}){
   async updateUser(data){sent.push(['update',data.password]);return {error:current.updateError?Error('test'):null}},
   async signOut(options){sent.push(['signout',options.scope]);if(!current.signOutError)current.session=null;return {error:current.signOutError?Error('test'):null}}
  };
- vm.runInNewContext(source,{window,document,location:{hash},URLSearchParams,setTimeout});
+ vm.runInNewContext(source,{window,document,location:{hash},URL,URLSearchParams,setTimeout});
  const api=window.SBAccountPassword;api.bind(auth,(message,signedOut)=>messages.push([message,signedOut]));
  const get=()=>{const dialog=document.body.children[0],form=dialog?.children[0];return {dialog,form,password:form?.children[3],confirmation:form?.children[5],status:form?.children[6],submit:form?.children[7],cancel:form?.children[8]}};
  return {api,auth,sent,messages,current,get};
@@ -45,5 +45,14 @@ const hash='#type=recovery&access_token=synthetic-recovery-token&refresh_token=s
  s=setup('',session);s.auth.event('PASSWORD_RECOVERY',session);await tick();ui=s.get();assert(ui.dialog.open);ui.password.value='never-submit-this';ui.confirmation.value='never-submit-this';await ui.cancel.click();await tick();assert(!s.get().dialog);assert.equal(s.sent.filter(x=>x[0]==='update').length,0);assert.equal(ui.password.value,'');assert.equal(s.messages[0][1],true);assert.match(s.messages[0][0],/cancelada/);
  for(const path of ['index.html','jogos.html','profile.html']){const html=fs.readFileSync(path,'utf8');assert.match(html,/account-password-v1\.js\?v=[a-f0-9]{12}/);assert.match(html,/account-password-v1\.css\?v=[a-f0-9]{12}/);}
  for(const path of ['pwa/home-runtime-v10.js','pwa/games-account-v2.js','profile.html']){const code=fs.readFileSync(path,'utf8');assert.match(code,/SBAccountPassword\.valid\(password\)/);assert.match(code,/SBAccountPassword\.bind\(/);assert(!code.includes("prompt('Define a tua nova palavra-passe"));}
+ const api=s.api;assert(api.validEmail("teste@example.com"));assert(!api.validEmail("email-invalido"));
+ let requests=[];const mock={signUp:async arg=>{requests.push(["signup",arg]);return {data:{session:null},error:null};},signInWithPassword:async arg=>{requests.push(["signin",arg]);return {data:{session:{}},error:null};},resetPasswordForEmail:async(email,options)=>{requests.push(["recovery",email,options]);return {data:{},error:null};}};
+ let result=await api.call(mock,"signup","bad","twelve-test-password","https://super-bets.pt");assert(result.error);assert.equal(requests.length,0);
+ result=await api.call(mock,"signup","teste@example.com","twelve-test-password","https://super-bets.pt");assert(!result.error);assert.equal(requests[0][1].options.emailRedirectTo,"https://super-bets.pt/profile.html");
+ await api.call(mock,"signin","teste@example.com","oldpass","https://super-bets.pt");assert.equal(requests[1][0],"signin","password minimum must not block existing logins");
+ await api.call(mock,"recovery","teste@example.com","","https://super-bets.pt");assert.equal(requests[2][2].redirectTo,"https://super-bets.pt/profile.html");assert.match(api.recoveryMessage,/Se existir uma conta/);
+ mock.resetPasswordForEmail=async()=>({error:{message:"private account info",status:429}});result=await api.call(mock,"recovery","teste@example.com","","https://super-bets.pt");assert.match(result.error.message,/Demasiados pedidos/);assert(!result.error.message.includes("private account info"));
+ let release;mock.signUp=()=>new Promise(resolve=>{release=resolve});const first=api.call(mock,"signup","teste@example.com","twelve-test-password","https://super-bets.pt");assert.match((await api.call(mock,"signup","teste@example.com","twelve-test-password","https://super-bets.pt")).error.message,/Aguarda/);release({data:{session:null}});await first;
+ mock.signUp=async()=>{throw Error("network")};assert.match((await api.call(mock,"signup","teste@example.com","twelve-test-password","https://super-bets.pt")).error.message,/temporariamente indisponível/);
  console.log('PASS account password: longer signup, masked confirmation, recovery session binding, cancellation, retry and no duplicate reset.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

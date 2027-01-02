@@ -324,7 +324,7 @@ function indexFixtures(allGames,catalogue,modality){
 }
 const europeanLeagueNames=["Liga dos Campeões","Liga Europa","Liga Conferência"],euroStorageKey="sb_uefa_public_calendars_v2";
 let euroPrefetchAt=0,leagueUiReady=false,euroRenderQueued=false;
-const euroFresh=(cal)=>!!cal&&cal.planVersion===5&&Date.now()-Number(cal.fetchedAt||0)<(cal.partial?300000:1800000);
+const euroFresh=(cal)=>!!cal&&cal.planVersion===6&&Date.now()-Number(cal.fetchedAt||0)<(cal.partial?300000:1800000);
 try{const saved=JSON.parse(localStorage.getItem(euroStorageKey)||"{}");for(const name of europeanLeagueNames){const key="football|"+leagueSlugs[name],cal=saved[key];if(cal&&Array.isArray(cal.matches)&&Date.now()-Number(cal.fetchedAt||0)<86400000&&Number(cal.fetchedAt||0)>Number(leagueCalendarCache.get(key)?.fetchedAt||0)){leagueCalendarCache.set(key,cal);calendarRevision++;}}}catch(e){}
 function rememberEuroCalendar(ctx,calendar){try{const saved=JSON.parse(localStorage.getItem(euroStorageKey)||"{}");saved[calendarKey(ctx)]=calendar;const compact={};for(const name of europeanLeagueNames){const key="football|"+leagueSlugs[name],cal=saved[key];if(cal&&Date.now()-Number(cal.fetchedAt||0)<86400000)compact[key]=cal;}if(JSON.stringify(compact).length<900000)localStorage.setItem(euroStorageKey,JSON.stringify(compact));}catch(e){}}
 async function prefetchEuroCalendars(){if(document.hidden||detailSession||primaryLoadingKey||lastMatches.some(g=>statusOf(g)==="live")||navigator.connection?.saveData||/^(slow-2g|2g)$/.test(navigator.connection?.effectiveType||"")||!leagueUiReady||sport!=="football"||Date.now()-euroPrefetchAt<180000)return;euroPrefetchAt=Date.now();for(const name of europeanLeagueNames){if(document.hidden||detailSession||primaryLoadingKey||sport!=="football")break;const definition=mainLeagueDefinitions.find(l=>l.name===name);if(!definition)continue;const ctx={sport:"football",key:definition.key,name,country:definition.country,slug:leagueSlugs[name],definition};const cached=leagueCalendarCache.get(calendarKey(ctx));if(!euroFresh(cached))await requestLeagueData(ctx,"calendar",!!cached||leagueHubErrors.has(leagueDataKey(ctx,"calendar")));}}
@@ -464,19 +464,47 @@ function lhCalendarControls(dates,selected,today,results){
  const move=(day,label,icon)=>'<button type="button" class="lh-date-move" data-league-pick-date="'+esc(day)+'" aria-label="'+label+'" '+(!day?'disabled':'')+'>'+icon+'</button>';
  return '<div class="lh-calendar-navigation"><div class="lh-calendar-heading"><strong>'+(results?"Resultados por data":"Calendário por data")+'</strong><span>'+count+' '+(count===1?'jogo':'jogos')+' · '+dates.length+' '+(dates.length===1?'data':'datas')+' disponíveis</span></div><div class="lh-calendar-pager">'+move(nav.previous,"Data anterior com jogos","‹")+'<label class="lh-date-select"><select data-league-date aria-label="Filtrar calendário por data"><option value="">Todas as datas</option>'+dates.map(d=>'<option value="'+esc(d.day)+'" '+(d.day===selected?'selected':'')+'>'+esc(fixtureDayName(d.day))+' · '+(results?d.finished:d.all)+'</option>').join("")+'</select></label>'+move(nav.next,"Próxima data com jogos","›")+'</div><div class="lh-calendar-shortcuts"><button type="button" data-league-pick-date="" aria-pressed="'+!selected+'">Todas</button>'+(nav.today?'<button type="button" data-league-pick-date="'+esc(nav.today)+'" aria-pressed="'+(selected===nav.today)+'">Hoje</button>':'')+'</div></div>';
 }
+function lhMergeCalendarPart(previous,chunk,sport,receivedCount,totalParts){
+ const days=new Set(chunk.successfulDates||[]);
+ const base=(previous?.matches||[]).filter(g=>{const d=fixtureDay(g);return d>=chunk.from&&d<=chunk.to&&(!days.has(d)||chunk.partial);});
+ return {...chunk,matches:mergeFixtures(base,chunk.matches),sport,fetchedAt:Date.now(),partial:chunk.partial||receivedCount<totalParts,loadedParts:receivedCount,totalParts};
+}
+function lhPaintCalendarProgress(ctx){
+ if(sport!==ctx.sport||!leagueUiReady||!(isEuropeanClub(ctx)||hubSelection?.key===ctx.key)||euroRenderQueued)return;
+ euroRenderQueued=true;requestAnimationFrame(()=>{euroRenderQueued=false;sidebarPaintKey="";render({matches:lastMatches},lastSidebarMatches);});
+}
 async function requestLeagueData(ctx,section,force=false){
  const key=leagueDataKey(ctx,section);if(leagueHubPending.has(key))return;
- if(!force&&(section==="calendar"?leagueCalendarCache.has(calendarKey(ctx)):leagueHubCache.has(key)))return;
+ const previous=leagueCalendarCache.get(calendarKey(ctx));
+ if(!force&&(section==="calendar"?previous&&previous.planVersion===6&&previous.loadedParts===previous.totalParts:leagueHubCache.has(key)))return;
  if(!force&&leagueHubErrors.has(key))return;
  leagueHubErrors.delete(key);leagueHubPending.add(key);paintLeagueHub();
  try{
- const query=new URLSearchParams({sport:ctx.sport,slug:ctx.slug,section});const r=await fetch("/api/league?"+query,{cache:"no-store"});const data=await r.json();if(!r.ok)throw Error(data.error||"Dados indisponíveis");
- if(section==="calendar"){
- const received=Array.isArray(data.data?.matches)?data.data.matches:[];const cleaned=received.filter(g=>{const slug=field(g,["competition_slug","league_slug"],"");const name=field(g,["competition_name","competition","league_name"],"");const country=field(g,["country","country_name"],"");return slug?String(slug)===ctx.slug:(ctx.definition?matchMainLeague(ctx.definition,hubText(name),hubText(country)):normaliseLiveCompetition(hubText(name))===normaliseLiveCompetition(ctx.name));});
- const previous=leagueCalendarCache.get(calendarKey(ctx));const calendar={...data.data,matches:data.data?.partial&&previous?mergeFixtures(previous.matches.filter(g=>{const d=fixtureDay(g);return d>=data.data.from&&d<=data.data.to;}),cleaned):cleaned,sport:ctx.sport,fetchedAt:Date.now()};leagueCalendarCache.set(calendarKey(ctx),calendar);calendarRevision++;rememberPublicLeague("calendar",calendarKey(ctx),calendar,calendar.partial?60000:600000);if(isEuropeanClub(ctx))rememberEuroCalendar(ctx,calendar);
- }else{leagueHubCache.set(key,data);rememberPublicLeague("data",key,data,180000);}
+  const query=new URLSearchParams({sport:ctx.sport,slug:ctx.slug,section});
+  const get=async part=>{const q=new URLSearchParams(query);if(part!==undefined)q.set("part",String(part));const r=await fetch("/api/league?"+q,{cache:"no-store",signal:AbortSignal.timeout(28000)}),data=await r.json();if(!r.ok)throw Error(data.error||"Dados indisponíveis");return data;};
+  if(section==="calendar"){
+   let calendar=previous,hadPartial=false,part=0,loaded=0,successful=0,failures=[],totalParts=1;
+   while(part<totalParts&&part<12){
+    try{
+     const data=await get(part),chunk=data.data;
+     if(!Array.isArray(chunk?.matches)||chunk.planVersion!==6||chunk.part!==part||!Number.isSafeInteger(chunk.parts)||chunk.parts<1||chunk.parts>12)throw Error("Bloco de calendário inválido");
+     totalParts=chunk.parts;
+     const cleaned=chunk.matches.filter(g=>{const slug=field(g,["competition_slug","league_slug"],""),name=field(g,["competition_name","competition","league_name"],""),country=field(g,["country","country_name"],"");return slug?String(slug)===ctx.slug:(ctx.definition?matchMainLeague(ctx.definition,hubText(name),hubText(country)):normaliseLiveCompetition(hubText(name))===normaliseLiveCompetition(ctx.name));});
+     loaded++;successful+=(chunk.successfulDates||[]).length;hadPartial=hadPartial||chunk.partial;failures.push(...(chunk.failedDates||[]));
+     calendar={...lhMergeCalendarPart(calendar,{...chunk,matches:cleaned},ctx.sport,loaded,totalParts),partial:hadPartial||loaded<totalParts,failedDates:[...failures]};
+     leagueCalendarCache.set(calendarKey(ctx),calendar);calendarRevision++;lhPaintCalendarProgress(ctx);
+    }catch(error){hadPartial=true;if(!loaded&&part===0)throw error;}
+    part++;
+    // Finish any explicitly opened calendar, but don't multiply background work
+    // after switching away from a non-European league.
+    if(!isEuropeanClub(ctx)&&(sport!==ctx.sport||hubSelection?.key!==ctx.key))break;
+   }
+   if(!calendar||(!successful&&hadPartial))throw Error("Não foi possível ampliar o calendário.");
+   calendar={...calendar,partial:hadPartial||loaded!==totalParts,loadedParts:loaded,totalParts,failedDates:failures};
+   leagueCalendarCache.set(calendarKey(ctx),calendar);calendarRevision++;rememberPublicLeague("calendar",calendarKey(ctx),calendar,calendar.partial?60000:300000);if(isEuropeanClub(ctx))rememberEuroCalendar(ctx,calendar);
+  }else{const data=await get();leagueHubCache.set(key,data);rememberPublicLeague("data",key,data,180000);}
  }catch(e){leagueHubErrors.set(key,String(e.message||"Dados indisponíveis"));}
- finally{leagueHubPending.delete(key);if(section==="calendar"&&sport===ctx.sport&&leagueUiReady&&(isEuropeanClub(ctx)||hubSelection?.key===ctx.key)){if(!euroRenderQueued){euroRenderQueued=true;requestAnimationFrame(()=>{euroRenderQueued=false;sidebarPaintKey="";render({matches:lastMatches},lastSidebarMatches);});}}else if(hubSelection?.key===ctx.key&&sport===ctx.sport)paintLeagueHub();}
+ finally{leagueHubPending.delete(key);if(section==="calendar")lhPaintCalendarProgress(ctx);else if(hubSelection?.key===ctx.key&&sport===ctx.sport)paintLeagueHub();}
 }
 function paintLeagueHub(){
  const ctx=hubSelection;if(!hubEl||!hubContent)return;
@@ -484,7 +512,7 @@ function paintLeagueHub(){
  hubEl.hidden=!ctx;hubContent.hidden=!ctx||calendarTab;box.hidden=!!ctx&&!calendarTab;
  if(!ctx){lastHubHeaderKey=lastHubTabsKey=lastHubToolsKey="";return;}
  const cal=leagueCalendarCache.get(calendarKey(ctx)),calKey=leagueDataKey(ctx,"calendar"),calLoading=leagueHubPending.has(calKey),calError=leagueHubErrors.get(calKey);
- let note=calLoading?"A consultar calendário alargado…":calError?"Não foi possível ampliar o calendário.":cal?(cal.partial?"Calendário alargado · cobertura parcial":"Calendário consultado · "+new Date(cal.from+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",timeZone:"Europe/Lisbon"})+" – "+new Date(cal.to+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",timeZone:"Europe/Lisbon"})):"Calendário e dados da competição";
+ let note=calLoading?(cal?.loadedParts?"Calendário · "+cal.loadedParts+"/"+cal.totalParts+" blocos consultados…":"A consultar calendário alargado…"):calError?"Datas disponíveis mantidas · não foi possível ampliar.":cal?(cal.partial?"Calendário alargado · cobertura parcial":"Calendário consultado · "+new Date(cal.from+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",timeZone:"Europe/Lisbon"})+" – "+new Date(cal.to+"T12:00:00Z").toLocaleDateString("pt-PT",{day:"2-digit",month:"2-digit",timeZone:"Europe/Lisbon"})):"Calendário e dados da competição";
  if(isEuropeanClub(ctx)&&ctx.slug==="uefa-europa-conference-league"&&fixtureDay({time:new Date().toISOString()})<"2027-01-15"&&!ctx.upcoming)note="Jogos por definir · sorteio a 15/01 · "+note;
  const tabs=[["overview","Resumo"],["fixtures","Calendário"],["results","Resultados"],["table","Classificação"],["form","Forma recente"],...(ctx.sport==="football"?[["goals","Marcadores"],["assists","Assistências"]]:[])];
  const hubSaved=window.SBLeagueFavorites?.isSaved(ctx.key)||false;

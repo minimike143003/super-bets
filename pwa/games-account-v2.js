@@ -74,25 +74,25 @@
  };
  window.vipSignUp=async function(){
   const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
-  if(!email||!window.SBAccountPassword.valid(password)){say('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return;}
+  if(!window.SBAccountPassword.validEmail(email)||!window.SBAccountPassword.valid(password)){say('Introduz um email válido e uma palavra-passe com pelo menos 12 caracteres.');return;}
   say('A criar conta...');
-  const {data,error}=await db.auth.signUp({email,password});
+  const {data,error}=await window.SBAccountPassword.call(db.auth,"signup",email,password,window.location.origin);
   if(error){say(error.message);return;}
   if(data.session){await showUser(data.user);say('Conta criada. Já podes pedir acesso VIP.');}
-  else say('Conta criada! Confirma o teu email e depois inicia sessão aqui.');
+  else say(window.SBAccountPassword.signupMessage);
  };
  window.vipSignIn=async function(){
   const email=$('vipEmail').value.trim(),password=$('vipPassword').value;
-  if(!email||!password){say('Introduz o email e a palavra-passe.');return;}
+  if(!window.SBAccountPassword.validEmail(email)||!password){say('Introduz o email e a palavra-passe.');return;}
   say('A iniciar sessão...');
-  const {data,error}=await db.auth.signInWithPassword({email,password});
+  const {data,error}=await window.SBAccountPassword.call(db.auth,"signin",email,password,window.location.origin);
   if(error){say(error.message);return;}await showUser(data.user);say('Sessão iniciada.');
  };
  window.vipResetPassword=async function(){
-  const email=$('vipEmail').value.trim();if(!email){say('Escreve primeiro o teu email para receberes o link de recuperação.');return;}
+  const email=$('vipEmail').value.trim();if(!window.SBAccountPassword.validEmail(email)){say('Escreve primeiro um email válido para receberes o link de recuperação.');return;}
   say('A enviar email de recuperação...');
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/profile.html'});
-  say(error?'Não foi possível enviar: '+error.message:'Email enviado! Abre a mensagem e segue o link para criares uma nova palavra-passe.');
+  const {error}=await window.SBAccountPassword.call(db.auth,"recovery",email,"",window.location.origin);
+  say(error?'Não foi possível enviar: '+error.message:window.SBAccountPassword.recoveryMessage);
  };
  window.vipSignOut=async function(){const {error}=await db.auth.signOut();if(error){say(error.message);return;}guest();say('Sessão terminada.');};
  window.requestVip=async function(){

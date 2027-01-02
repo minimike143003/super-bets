@@ -40,6 +40,17 @@ function leagueCalendarPlan(sport,slug,today){
  const dates=[];for(let i=start;i<=end;i++){const d=new Date(base+i*86400000);if(european&&![2,3,4].includes(d.getUTCDay()))continue;dates.push(d.toISOString().slice(0,10));}
  return {dates,from,to,european,targeted:false};
 }
+// Each date can use a cache read, provider request, one bounded retry and
+// cache write. Eight dates + shared cache calls leaves headroom on Free (50).
+const LEAGUE_CALENDAR_PART_SIZE=8,LEAGUE_CALENDAR_VERSION=6;
+function leagueCalendarParts(plan,today){
+ const future=plan.dates.filter(d=>d>=today).sort(),past=plan.dates.filter(d=>d<today).sort().reverse(),ordered=[];
+ while(future.length||past.length){if(future.length)ordered.push(future.shift());if(future.length)ordered.push(future.shift());if(past.length)ordered.push(past.shift());}
+ const parts=[];for(let i=0;i<ordered.length;i+=LEAGUE_CALENDAR_PART_SIZE)parts.push(ordered.slice(i,i+LEAGUE_CALENDAR_PART_SIZE));
+ return parts.length?parts:[[]];
+}
+const leagueDayPending=new Map();
+
 
 
 function json(data, status = 200, extraHeaders = {}) {
@@ -774,55 +785,64 @@ export default {
       const section = url.searchParams.get("section") || "table";
       if (!["football","basketball"].includes(sport) || !/^[a-z0-9][a-z0-9_-]{0,119}$/.test(slug) || !["table","goals","assists","calendar"].includes(section)) return json({error:"Competição ou secção inválida."},400,{"Cache-Control":"no-store"});
       if (sport !== "football" && ["goals","assists"].includes(section)) return json({error:"Indicador não disponível nesta modalidade."},400,{"Cache-Control":"no-store"});
-      const cache = caches.default;
-      const today = new Date().toISOString().slice(0,10);
-      const cacheKey = new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(section==="calendar"?"&date="+today+"&v=5":""),url.origin));
-      const cached = await cache.match(cacheKey);
-      if (cached) return new Response(cached.body,{status:cached.status,headers:cached.headers});
-      const upstream = async (path,params) => {
-        const target = new URL(path,"https://sportscore.com");
-        for (const [k,v] of Object.entries(params)) target.searchParams.set(k,String(v));
-        const response = await fetch(target.toString(),{headers:{Accept:"application/json"},signal:AbortSignal.timeout(10000)});
-        if (!response.ok) {const error = new Error("SportScore HTTP "+response.status);error.status=response.status;throw error;}
+      const cache=caches.default,today=new Date().toISOString().slice(0,10),calendar=section==="calendar";
+      const plan=calendar?leagueCalendarPlan(sport,slug,today):null,parts=calendar?leagueCalendarParts(plan,today):null;
+      const rawPart=url.searchParams.get("part")||"0",part=Number(rawPart);
+      if(calendar&&(!/^\d+$/.test(rawPart)||!Number.isSafeInteger(part)||part<0||part>=parts.length))return json({error:"Bloco de calendário inválido."},400,{"Cache-Control":"no-store"});
+      const cacheKey=new Request(new URL("/api/league?sport="+sport+"&slug="+slug+"&section="+section+(calendar?"&date="+today+"&part="+part+"&v="+LEAGUE_CALENDAR_VERSION:""),url.origin));
+      try{const cached=await cache.match(cacheKey);if(cached)return new Response(cached.body,{status:cached.status,headers:cached.headers});}catch{}
+      const upstream=async(path,params,timeout=9000)=>{
+        const target=new URL(path,"https://sportscore.com");for(const [k,v] of Object.entries(params))target.searchParams.set(k,String(v));
+        const response=await fetch(target.toString(),{headers:{Accept:"application/json"},signal:AbortSignal.timeout(timeout)});
+        if(!response.ok){const error=new Error("SportScore HTTP "+response.status);error.status=response.status;throw error;}
         return response.json();
       };
-      try {
+      try{
         let payload;
-        if (section==="calendar") {
-          const {dates,from,to,european,targeted}=leagueCalendarPlan(sport,slug,today);
-          // Bounded calendar lookup: never exceeds the platform's request budget.
-          const batches=new Array(dates.length),failedDates=[];let next=0;
+        if(calendar){
+          const dates=parts[part],{from,to,targeted}=plan,batches=new Array(dates.length),failedDates=[];let next=0;
           const fetchDay=async(day)=>{
-            const dayKey=new Request(new URL("/api/league-day-cache?sport="+sport+"&slug="+slug+"&date="+day+"&v=1",url.origin));
-            const hit=await cache.match(dayKey);if(hit)return (await hit.json()).matches;
-            let data;
-            try{data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:day,limit:100});}
-            catch(error){if(!targeted||error.status===404||error.status===403)throw error;await new Promise(resolve=>setTimeout(resolve,850));data=await upstream("/api/v1/fixtures/",{sport,competition:slug,date:day,limit:100});}
-            const matches=Array.isArray(data.matches)?data.matches:[];const ttl=day<today&&matches.length?7200:1800;
-            await cache.put(dayKey,json({matches},200,{"Cache-Control":"public, max-age="+ttl}));return matches;
+            const dayKey=new Request(new URL("/api/league-day-cache?sport="+sport+"&slug="+slug+"&date="+day+"&v=2",url.origin));
+            try{const hit=await cache.match(dayKey);if(hit){const saved=await hit.json();if(Array.isArray(saved.matches))return saved;}}catch{}
+            const running=leagueDayPending.get(dayKey.url);if(running)return running;
+            const task=(async()=>{
+              const params={sport,competition:slug,date:day,limit:200};let data;
+              try{data=await upstream("/api/v1/fixtures/",params,6500);}
+              catch(error){
+                if([400,422].includes(error.status)){params.limit=50;data=await upstream("/api/v1/fixtures/",params,4500);}
+                else if(targeted&&[502,503,504].includes(error.status)){await new Promise(resolve=>setTimeout(resolve,250));data=await upstream("/api/v1/fixtures/",params,4000);}
+                else throw error;
+              }
+              if(!Array.isArray(data?.matches))throw Error("Resposta do calendário inválida");
+              const total=Number(data.total??data.total_count??data.pagination?.total);
+              const limited=data.matches.length>=params.limit||!!(data.next??data.pagination?.next)||(Number.isFinite(total)&&total>data.matches.length);
+              const record={matches:data.matches,limited},ttl=day<today&&data.matches.length?7200:day===today?60:1800;
+              try{await cache.put(dayKey,json(record,200,{"Cache-Control":"public, max-age="+ttl}));}catch{}
+              return record;
+            })();
+            leagueDayPending.set(dayKey.url,task);try{return await task;}finally{leagueDayPending.delete(dayKey.url);}
           };
-          await Promise.all(Array.from({length:Math.min(targeted?2:3,dates.length)},async()=>{
+          let limited=false;
+          await Promise.all(Array.from({length:Math.min(3,dates.length)},async()=>{
             while(next<dates.length){
               const index=next++;
-              try{batches[index]=await fetchDay(dates[index]);}
+              try{const day=await fetchDay(dates[index]);batches[index]=day.matches;if(day.limited)limited=true;}
               catch(error){failedDates.push({date:dates[index],status:error.status||0});batches[index]=[];}
-              if(next<dates.length)await new Promise(resolve=>setTimeout(resolve,200));
             }
           }));
-          if(dates.length&&failedDates.length===dates.length)throw new Error("Calendário indisponível");
-          const matches=[...new Map(batches.flat().map(m=>[m.id||m.slug||[m.home,m.away,m.time,m.date].join("|"),m])).values()];
-          payload={matches,from,to,partial:failedDates.length>0,failedDates,matchdays:dates.length,targeted,planVersion:5};
+          // Preserve the distinction between an empty successful day and an unavailable day.
+          const identity=m=>String(m.id||m.match_id||m.fixture_id||(sport==="basketball"&&m.time?[(m.url||m.slug||[m.home,m.away].join("|")),m.time].join("|"):m.url||m.slug||[m.home,m.away,m.date,m.time].join("|")));
+          const matches=[...new Map(batches.flat().map(m=>[identity(m),m])).values()];
+          payload={matches,from,to,partial:limited||failedDates.length>0,failedDates,matchdays:plan.dates.length,part,parts:parts.length,dates,successfulDates:dates.filter(d=>!failedDates.some(f=>f.date===d)),nextPart:part+1<parts.length?part+1:null,targeted,planVersion:LEAGUE_CALENDAR_VERSION};
         }else{
-          const path=section==="table"?"/api/widget/standings/":"/api/widget/topscorers/";
-          const params={sport,slug};if(section!=="table"){params.stat=section;params.limit=30;}
+          const path=section==="table"?"/api/widget/standings/":"/api/widget/topscorers/",params={sport,slug};if(section!=="table"){params.stat=section;params.limit=30;}
           try{payload=await upstream(path,params);}catch(error){if(error.status===404)payload=null;else throw error;}
         }
-        const ttl=section==="calendar"?(payload.partial?120:1800):300;
+        const ttl=calendar?(payload.partial?30:300):300;
         const result=json({sport,slug,section,data:payload,updatedAt:new Date().toISOString()},200,{"Cache-Control":"public, max-age="+ttl+", s-maxage="+ttl});
-        await cache.put(cacheKey,result.clone());return result;
-      } catch(error) {
-        return json({error:"Dados da competição temporariamente indisponíveis."},502,{"Cache-Control":"no-store"});
-      }
+        try{await cache.put(cacheKey,result.clone());}catch{}
+        return result;
+      }catch(error){return json({error:"Dados da competição temporariamente indisponíveis."},502,{"Cache-Control":"no-store"});}
     }
     if (url.pathname === "/api/team-form") {
       if(request.method!=="GET")return json({error:"Método não permitido."},405,{"Allow":"GET"});

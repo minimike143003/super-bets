@@ -7,13 +7,14 @@
  * --check validates without writing. No third-party dependencies.
  */
 const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
-const repo=path.resolve(__dirname,'..'),shells=['index.html','jogos.html','profile.html'];
+const repo=path.resolve(__dirname,'..'),shells=['index.html','jogos.html','profile.html'],information=['privacidade.html','termos.html','contacto.html','jogo-responsavel.html'];
 const read=f=>fs.readFileSync(path.join(repo,f),'utf8'),sha=(algorithm,data)=>crypto.createHash(algorithm).update(data).digest('hex');
 const fingerprint=f=>{const data=fs.readFileSync(path.join(repo,f.slice(1)));return sha('sha1',Buffer.concat([Buffer.from('blob '+data.length+'\0'),data])).slice(0,12);};
 const assetPattern=/(?:src|href)="(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?"/g;
 const bootstrap=read('pwa/fixture-start-v1.js'),transport=read('pwa/public-live-transport-v1.js');
 const originals=Object.fromEntries(shells.map(f=>[f,read(f)])),outputs={...originals},paths=new Set();
 for(const html of Object.values(originals))for(const m of html.matchAll(assetPattern))paths.add(m[1]);
+for(const f of information)for(const m of read(f).matchAll(assetPattern))paths.add(m[1]);
 const versions=Object.fromEntries([...paths].sort().map(f=>[f,fingerprint(f)]));
 for(const f of shells){
  const liveRe=/<script id="sb-live-transport">\n[\s\S]*?<\/script>/;
@@ -26,6 +27,7 @@ for(const f of shells){
  }
  outputs[f]=outputs[f].replace(/((?:src|href)=")(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(_m,a,b,c)=>a+b+'?v='+versions[b]+c);
 }
+for(const f of information)outputs[f]=read(f).replace(/((?:src|href)=")(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(_m,a,b,c)=>a+b+'?v='+versions[b]+c);
 // The admin shell always loads the network, but its own static bundles need
 // exact revisions too. Never include these in the public service-worker map.
 outputs['admin.html']=read('admin.html').replace(/((?:src|href)=")(\/pwa\/[^"?]+\.(?:js|css))(?:\?[^"]*)?(")/g,(_m,a,b,c)=>a+b+'?v='+fingerprint(b)+c);
