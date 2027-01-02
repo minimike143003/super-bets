@@ -146,3 +146,13 @@ html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purp
 }
 
 html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]) body>header #notificationTrigger svg :is(path,circle,line,polyline){stroke:currentColor!important}
+
+/* The home shell has a legacy global svg path stroke rule; the games shell
+   does not. Own every outline in the shared dock so all five symbols render
+   as a single colour, exactly like the Jogos dock. Keep the active state
+   driven by aria-current, not by the originating screen's stylesheet. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock :is(a,button)[data-app-tab] svg,
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #sbAppDock :is(a,button)[data-app-tab] svg :is(path,circle,rect,line,polyline,polygon,ellipse){
+ color:inherit!important;stroke:currentColor!important;fill:none!important;
+ stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}

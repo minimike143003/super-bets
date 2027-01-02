@@ -35,4 +35,10 @@ assert(src.includes('data-detail-refresh>↻ Atualizar</button></div></section><
 assert(journey.includes('target.append(row)'));
 assert(css.includes('#detailOverlay #mcExtraTabs[hidden]{display:none!important}'));
 assert(css.includes('repeat(6,minmax(0,1fr))'));assert(css.includes('repeat(3,minmax(0,1fr))'));
+const champagneScope='html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay';
+for(const selector of [' .detail-head',' .detail-head #detailTitle',' #detailContent .mc-scoreboard',' #detailContent .mc-scoreboard .match-status.live',' #detailContent .mc-focus-tabs :is(.detail-tab.active'])assert(css.includes(champagneScope+selector),selector);
+assert(css.includes('background:var(--sb-graphite)!important'));
+assert(css.includes('color:var(--sb-champagne-light)!important'));
+assert(css.includes('background:#FFFFFF!important;border-color:var(--sb-graphite-rule)!important'));
+assert(css.includes('background:rgb(var(--sb-theme-rgb-redBg))!important'));
 console.log('PASS match simplification: football and basketball tabs, reversible disclosure, preserved history, share and following actions, mobile layout and score refresh.');

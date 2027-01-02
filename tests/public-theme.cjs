@@ -38,6 +38,11 @@ assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"
 assert(themeCSS.includes('html[data-sb-theme="champagne"][data-sb-layout="sport"]:not([data-sb-theme="purple"]):is(.sb-app-mode,.sb-mobile-nav) #sbAppDock'));
 assert(themeCSS.includes('background:var(--sb-graphite)!important'));assert(themeCSS.includes('.fixture-state.state-live'));
 assert(!themeCSS.includes(':is(>'),'no invalid relative selector in :is');
+// The homepage's old global SVG path stroke cannot override dock strokes.
+assert(themeCSS.includes('#sbAppDock :is(a,button)[data-app-tab] svg :is(path,circle,rect,line,polyline,polygon,ellipse)'));
+assert(themeCSS.includes('color:inherit!important;stroke:currentColor!important;fill:none!important'));
+assert(contrast([229,205,162],champagne.ink)>=4.5);
+
 class Style{
  constructor(props){this.val={...props};this.prio={color:'important'};this.writes=[];}
  get length(){return Object.keys(this.val).length;}

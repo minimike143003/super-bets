@@ -45,3 +45,67 @@
  #detailOverlay .detail-head #sbMatchActionsToggle{gap:2px;padding:5px!important}
  #detailOverlay #detailContent .mc-tab-primary .detail-tab,#detailOverlay #detailContent .mc-more-tabs{font-size:11px!important}
 }
+
+/* Match detail, Pearl & Champagne: the same dark chrome as all public
+   screens, white reading surfaces below, and a distinct scoreboard.
+   Scoped to this theme; crests remain on white and keep their original art. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay .detail-head{
+ background:var(--sb-graphite)!important;border-bottom-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay .detail-head #detailTitle{
+ color:var(--sb-on-graphite)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay .detail-head :is(#detailClose,#sbAppFollowMatch,#sbMatchActionsToggle){
+ background:var(--sb-graphite-hover)!important;color:var(--sb-on-graphite)!important;
+ border-color:var(--sb-graphite-rule)!important;box-shadow:none!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay .detail-head :is(#sbAppFollowMatch[aria-pressed=true],#sbMatchActionsToggle[aria-expanded=true]){
+ background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay .detail-head :is(#detailClose,#sbAppFollowMatch,#sbMatchActionsToggle):focus-visible{
+ outline:2px solid var(--sb-champagne-light)!important;outline-offset:2px!important;
+}
+/* Use the score display as the main visual anchor. The live state remains
+   ruby on a light ruby surface, while scores and names have strong contrast. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard{
+ background:var(--sb-graphite)!important;border-color:var(--sb-graphite-rule)!important;
+ border-top:3px solid var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard :is(.match-hero-top,.match-hero-top>span,.mc-kickoff,.detail-sync,.detail-sync-status){
+ color:var(--sb-on-graphite-muted)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard :is(.match-hero-team,.mc-score-team-name){
+ color:var(--sb-on-graphite)!important;background:transparent!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .match-hero-score{
+ color:var(--sb-champagne-light)!important;background:transparent!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard :is(.mc-score-crest,.mc-score-crest img){
+ background:#FFFFFF!important;border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .match-status:not(.live){
+ background:var(--sb-graphite-hover)!important;color:var(--sb-on-graphite-muted)!important;border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .match-status.live{
+ color:rgb(var(--sb-theme-rgb-red))!important;background:rgb(var(--sb-theme-rgb-redBg))!important;border-color:rgb(var(--sb-theme-rgb-redLine))!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .detail-sync{
+ border-top-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .detail-sync-status a{
+ color:var(--sb-champagne-light)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard .detail-refresh{
+ background:var(--sb-graphite-hover)!important;color:var(--sb-on-graphite)!important;border-color:var(--sb-graphite-rule)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-scoreboard :is(button,a):focus-visible{
+ outline-color:var(--sb-champagne-light)!important;
+}
+/* Navigation uses the same Champagne selected treatment as the main header.
+   Leave the existing primary and secondary layout, controls and content intact. */
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-focus-tabs :is(.detail-tab.active,.mc-more-tabs.active,.mc-more-tabs[aria-expanded=true]){
+ background:var(--sb-champagne)!important;color:var(--sb-graphite)!important;border-color:var(--sb-champagne)!important;
+}
+html[data-sb-theme="champagne"][data-sb-layout="sport"] #detailOverlay #detailContent .mc-overview-head{
+ border-bottom-color:rgb(var(--sb-theme-rgb-line))!important;
+}
