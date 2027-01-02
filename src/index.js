@@ -167,9 +167,19 @@ function newsPublisher(link, supplied) {
   }catch{}
   return supplied||"Google Notícias";
 }
+function sportNewsEditorialScope(item) {
+  let path="";try{path=new URL(item.link).pathname.toLowerCase();}catch{return false;}
+  // General-interest publisher sections are not sports coverage. Mixed multimedia
+  // sections need a positive sports signal rather than the publisher name alone.
+  if(/(?:^|\/)(?:mundo|politica|política|sociedade|economia|fora-de-campo|actualidade|atualidade)(?:\/|$)/i.test(path))return false;
+  if(!/(?:^|\/)(?:multimedia|multimédia|videos|vídeos|fotogalerias)(?:\/|$)/i.test(path))return true;
+  if(/(?:^|\/)(?:futebol|modalidades|basquetebol|tenis|ténis|andebol|automobilismo|formula-1|futsal|ciclismo|atletismo)(?:\/|$)/i.test(path))return true;
+  const text=String(item.title||"")+" "+String(item.summary||"");
+  return /desport|futebol|futebolista|\bgolos?\b|\bgol[oa]s?\b|\bbenfica\b|\bsporting\b|\bfc porto\b|liga portugal|premier league|champions league|liga dos campeões|basquetebol|basketball|\bnba\b|euroliga|t[eé]nis|tenistas?|\batp\b|\bwta\b|andebol|voleibol|ciclismo|atletismo|futsal|rugby|surf|nata[cç][aã]o|motogp|f[oó]rmula\s*1|\bf1\b|grande pr[eé]mio|ol[ií]mpic/i.test(text);
+}
 function editorialNews(item) {
   let path="";try{path=new URL(item.link).pathname.toLowerCase();}catch{return false;}
-  return !/(?:^|\/)(?:whatsapp|newsletter|publicidade|subscrever|google-search|promocoes)(?:\/|$)/i.test(path)
+  return sportNewsEditorialScope(item) && !/(?:^|\/)(?:whatsapp|newsletter|publicidade|subscrever|google-search|promocoes)(?:\/|$)/i.test(path)
     && !/(?:\bno whatsapp\b.*\b(?:essencial|notícias|aqui)\b|está cansado que o google lhe mostre notícias|subscrev[ae].*newsletter)/i.test(item.title);
 }
 function decodeNewsFeed(bytes) {
@@ -1064,7 +1074,7 @@ export default {
     const requested = (url.searchParams.get("category") || "all").toLowerCase();
     const category = ALLOWED.has(requested) ? requested : "all";
     const cache = caches.default;
-    const cacheUrl = new URL("/api/news?category=" + category, url.origin);
+    const cacheUrl = new URL("/api/news?category=" + category + "&edition=2", url.origin);
     cacheUrl.searchParams.set("version","4");
     const cacheKey = new Request(cacheUrl.toString(), { method: "GET" });
 

@@ -18,10 +18,20 @@ const sbNewsPending=new Map(),sbNewsMemory=new Map(),sbNewsRecheck=new Map();con
 function sbNewsText(value){return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();}
 function sbNewsUrl(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"";}catch{return "";}}
 function sbNewsPublisher(item){try{const host=new URL(item.link).hostname.toLowerCase().replace(/^www\./,"");if(host==="abola.pt"||host.endsWith(".abola.pt"))return "A Bola";if(host==="record.pt"||host.endsWith(".record.pt"))return "Record";if(host==="maisfutebol.iol.pt")return "Maisfutebol";if(host==="rtp.pt"||host.endsWith(".rtp.pt"))return "RTP";}catch{}return item.source||"Fonte externa";}
-function sbNewsEditorial(item){try{return !/(?:^|\/)(?:whatsapp|newsletter|publicidade|subscrever|google-search|promocoes)(?:\/|$)/i.test(new URL(item.link).pathname)&&!/(?:\bno whatsapp\b.*\b(?:essencial|notícias|aqui)\b|está cansado que o google lhe mostre notícias|subscrev[ae].*newsletter)/i.test(item.title);}catch{return false;}}
+function sportNewsEditorialScope(item) {
+  let path="";try{path=new URL(item.link).pathname.toLowerCase();}catch{return false;}
+  // General-interest publisher sections are not sports coverage. Mixed multimedia
+  // sections need a positive sports signal rather than the publisher name alone.
+  if(/(?:^|\/)(?:mundo|politica|política|sociedade|economia|fora-de-campo|actualidade|atualidade)(?:\/|$)/i.test(path))return false;
+  if(!/(?:^|\/)(?:multimedia|multimédia|videos|vídeos|fotogalerias)(?:\/|$)/i.test(path))return true;
+  if(/(?:^|\/)(?:futebol|modalidades|basquetebol|tenis|ténis|andebol|automobilismo|formula-1|futsal|ciclismo|atletismo)(?:\/|$)/i.test(path))return true;
+  const text=String(item.title||"")+" "+String(item.summary||"");
+  return /desport|futebol|futebolista|\bgolos?\b|\bgol[oa]s?\b|\bbenfica\b|\bsporting\b|\bfc porto\b|liga portugal|premier league|champions league|liga dos campeões|basquetebol|basketball|\bnba\b|euroliga|t[eé]nis|tenistas?|\batp\b|\bwta\b|andebol|voleibol|ciclismo|atletismo|futsal|rugby|surf|nata[cç][aã]o|motogp|f[oó]rmula\s*1|\bf1\b|grande pr[eé]mio|ol[ií]mpic/i.test(text);
+}
+function sbNewsEditorial(item){try{return sportNewsEditorialScope(item)&&!/(?:^|\/)(?:whatsapp|newsletter|publicidade|subscrever|google-search|promocoes)(?:\/|$)/i.test(new URL(item.link).pathname)&&!/(?:\bno whatsapp\b.*\b(?:essencial|notícias|aqui)\b|está cansado que o google lhe mostre notícias|subscrev[ae].*newsletter)/i.test(item.title);}catch{return false;}}
 function sbNewsTitle(item){const title=String(item.title||"Notícia desportiva"),suffix=" - "+String(item.source||"");return item.source&&title.toLowerCase().endsWith(suffix.toLowerCase())?title.slice(0,-suffix.length):title;}
-function sbNewsValidate(items){return Array.isArray(items)?[...new Map(items.filter(i=>i&&i.title&&sbNewsUrl(i.link)&&sbNewsEditorial(i)).map(i=>[i.link,i])).values()]:[];}
-function sbNewsSavedList(){try{return sbNewsValidate(JSON.parse(localStorage.getItem(sbNewsSavedKey)||"[]")).slice(0,60);}catch{return [];}}
+function sbNewsValidate(items,saved=false){return Array.isArray(items)?[...new Map(items.filter(i=>i&&i.title&&sbNewsUrl(i.link)&&(saved||sbNewsEditorial(i))).map(i=>[i.link,i])).values()]:[];}
+function sbNewsSavedList(){try{return sbNewsValidate(JSON.parse(localStorage.getItem(sbNewsSavedKey)||"[]"),true).slice(0,60);}catch{return [];}}
 function sbNewsEl(tag,cls,label){const el=document.createElement(tag);if(cls)el.className=cls;if(label!==undefined)el.textContent=label;return el;}
 function sbNewsSyncSaved(){const btn=document.getElementById("sbNewsSaved"),count=document.getElementById("sbNewsSavedCount"),n=sbNewsSavedList().length;if(!btn||!count)return;btn.setAttribute("aria-pressed",String(sbNewsSavedMode));count.textContent=String(n);count.hidden=!n;}
 function sbNewsSetStatus(message){sbNewsLastStatus=message;const el=document.getElementById("newsUpdatedAt");if(el&&!sbNewsSavedMode)el.textContent=message;}
