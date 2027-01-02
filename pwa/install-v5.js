@@ -81,41 +81,66 @@
  window.addEventListener('pageshow',clearFeedback);
  const setup=()=>mount(document.getElementById('sbAppInstall'),document.getElementById('sbAppInstallButton'),document.getElementById('sbAppInstallHelp'),document.getElementById('sbAppInstallSteps'));
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+ // The only speculative requests are the two canonical public page shells
+ // and their versioned static assets. No match data, account or VIP API calls.
+ function connectNavigationWarmup(registration){
+  let intentTimer=0,intentLink=null,idleQueued=false;
+  const lastWarm=new Map();
+  const constrained=()=>navigator.onLine===false||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
+  const publicRoute=pathname=>/^\/(?:jogos|live)(?:\.html)?\/?$/.test(pathname)?'/jogos':/^\/(?:index\.html)?$/.test(pathname)?'/':null;
+  const warm=path=>{
+   if(!path||document.hidden||constrained()||lastWarm.has(path)&&Date.now()-lastWarm.get(path)<75000)return false;
+   const worker=navigator.serviceWorker.controller||registration.active;if(!worker)return false;
+   try{worker.postMessage({type:'SB_WARM_PUBLIC_PAGE',path});lastWarm.set(path,Date.now());return true;}catch{return false;}
+  };
+  function routeFromLink(link){
+   if(!link||link.target==='_blank'||link.hasAttribute('download'))return null;
+   const u=new URL(link.href,location.href),path=publicRoute(u.pathname);
+   if(u.origin!==location.origin||!path||path===publicRoute(location.pathname))return null;
+   // Calendar links on Home may include a date/sport/status. Strip these
+   // before messaging the service worker; unknown or private queries do not warm.
+   if(u.search){
+    const seen=new Set();
+    for(const [key,value] of u.searchParams){
+     if(seen.has(key))return null;seen.add(key);
+     const valid=path==='/jogos'&&(key==='sport'?['football','basketball'].includes(value):key==='status'?['all','live','upcoming','finished'].includes(value):key==='date'?/^\d{4}-\d{2}-\d{2}$/.test(value):false);
+     if(!valid)return null;
+    }
+   }
+   return path;
+  }
+  const linkOf=event=>event.target.closest?.('header a[href],#sbAppDock a[href],#sbAppMore a[href],#home .hero-bottom a[href],#sbHomeAllMatches');
+  const intent=event=>{
+   if(constrained()||document.hidden||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+   if(event.type==='pointerover'&&event.pointerType!=='mouse'||event.type==='pointerdown'&&event.button!==0)return;
+   const link=linkOf(event),path=routeFromLink(link);if(!path)return;
+   if(event.type==='pointerdown'){clearTimeout(intentTimer);intentLink=null;warm(path);return;}
+   if(intentLink===link)return;clearTimeout(intentTimer);intentLink=link;
+   intentTimer=setTimeout(()=>{intentLink=null;warm(path);},150);
+  };
+  const cancelIntent=event=>{if(intentLink&&event.target.closest?.('a')===intentLink&&!intentLink.contains(event.relatedTarget)){clearTimeout(intentTimer);intentLink=null;}};
+  document.addEventListener('pointerover',intent,{passive:true});
+  document.addEventListener('pointerdown',intent,{passive:true});
+  document.addEventListener('pointerout',cancelIntent,{passive:true});
+  document.addEventListener('focusin',intent);
+  document.addEventListener('focusout',cancelIntent);
+  // On both desktop and app, warm the opposite public page only during idle
+  // time. Avoid doing it repeatedly on visibility changes or poor connections.
+  const current=publicRoute(location.pathname);
+  if(!current)return;
+  const opposite=current==='/jogos'?'/':'/jogos';
+  const queue=()=>{
+   if(idleQueued||document.hidden||constrained()||lastWarm.has(opposite)&&Date.now()-lastWarm.get(opposite)<75000)return;
+   idleQueued=true;
+   const run=()=>{idleQueued=false;warm(opposite);};
+   setTimeout(()=>{if('requestIdleCallback' in window)window.requestIdleCallback(run,{timeout:2500});else run();},standalone()||window.matchMedia('(max-width:850px)').matches?1200:1800);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue,{once:true});else queue();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue();});
+  navigator.serviceWorker.addEventListener?.('controllerchange',queue);
+  window.addEventListener('online',queue);
+ }
  if('serviceWorker' in navigator&&window.isSecureContext){
-  navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'}).then(registration=>{
-   // Desktop hover / keyboard intent warms only public page assets, not match or account APIs.
-   let intentTimer=0,intentLink=null;
-   const constrained=()=>navigator.onLine===false||navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
-   const publicRoute=pathname=>/^\/(?:jogos|live)(?:\.html)?\/?$/.test(pathname)?'/jogos':/^\/(?:index\.html)?$/.test(pathname)?'/':null;
-   const intent=event=>{
-    if(constrained()||document.hidden)return;
-    const link=event.target.closest?.('header a[href],#sbAppDock a[href],#sbAppMore a[href]');if(!link)return;
-    if(event.type==='pointerover'&&event.pointerType!=='mouse')return;
-    const u=new URL(link.href,location.href),path=publicRoute(u.pathname);
-    if(u.origin!==location.origin||!path||u.search||path===publicRoute(location.pathname))return;
-    if(intentLink===link)return;clearTimeout(intentTimer);intentLink=link;
-    intentTimer=setTimeout(()=>{if(constrained()||document.hidden)return;(navigator.serviceWorker.controller||registration.active)?.postMessage({type:'SB_WARM_PUBLIC_PAGE',path});},180);
-   };
-   const cancelIntent=event=>{if(intentLink&&event.target.closest?.('a')===intentLink&&!intentLink.contains(event.relatedTarget)){clearTimeout(intentTimer);intentLink=null;}};
-   document.addEventListener('pointerover',intent,{passive:true});
-   document.addEventListener('pointerout',cancelIntent,{passive:true});
-   document.addEventListener('focusin',intent);
-   document.addEventListener('focusout',cancelIntent);
-   // Warm the opposite public page once the current screen is interactive.
-   // This is especially important on iOS, which has no hover and may never
-   // fire load promptly while remote badges or photos are still downloading.
-   if(!publicRoute(location.pathname)||(!standalone()&&!matchMedia('(max-width:850px)').matches)||constrained())return;
-   const warm=()=>{if(document.hidden||constrained())return;const worker=navigator.serviceWorker.controller||registration.active;if(!worker)return;
-    const path=publicRoute(location.pathname)==='/jogos'?'/':'/jogos';
-    worker.postMessage({type:'SB_WARM_PUBLIC_PAGE',path});
-   };
-   let idleQueued=false;
-   const queue=()=>{if(idleQueued||document.hidden)return;idleQueued=true;setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:2500});else warm();},1200);};
-   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',queue,{once:true});else queue();
-   // If the app was backgrounded before the idle task ran, try on return.
-   document.addEventListener('visibilitychange',()=>{if(!document.hidden){idleQueued=false;queue();}});
-
-  }).catch(error=>console.warn('SUPER BETS PWA:',error));
+  navigator.serviceWorker.register('/sb-sw.js',{scope:'/',updateViaCache:'none'}).then(connectNavigationWarmup).catch(error=>console.warn('SUPER BETS PWA:',error));
  }
 })();
-
